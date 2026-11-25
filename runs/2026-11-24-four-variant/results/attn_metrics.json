@@ -1,0 +1,457 @@
+{
+  "variant": "attn",
+  "config": {
+    "data_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\books",
+    "output_dir": "checkpoints",
+    "results_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-24-four-variant\\results",
+    "context_len": 32,
+    "min_freq": 3,
+    "embed_dim": 128,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "attention_heads": 4,
+    "batch_size": 128,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "epochs": 30,
+    "patience": 4,
+    "grad_clip": 5.0,
+    "seed": 42,
+    "num_workers": 0,
+    "early_stop_metric": "word",
+    "copy_reads_readout": false,
+    "gen_max_len": 40,
+    "gen_temperature": 0.8,
+    "gen_top_k": 10,
+    "use_attention": true,
+    "use_copy": false,
+    "attention_view": "both",
+    "smoke_test": false,
+    "max_train_tokens": null,
+    "max_eval_tokens": null
+  },
+  "parameters": 5604608,
+  "best_val_loss": 4.356524505406222,
+  "best_val_metric": "all",
+  "test_id": {
+    "n": 122650,
+    "loss": 4.350078579342418,
+    "perplexity": 77.48455137113902,
+    "top1": 0.2267427639624949,
+    "top5": 0.45907867916836526,
+    "subsets": {
+      "word_target": {
+        "n": 102174,
+        "loss": 4.828602765836534,
+        "perplexity": 125.03613378837548,
+        "top1": 0.17211815138880732,
+        "top5": 0.3838647796895492
+      },
+      "freq_0_2": {
+        "n": 2029,
+        "loss": 3.913086281144719,
+        "perplexity": 50.05319205972997,
+        "top1": 0.2306554953178906,
+        "top5": 0.5110892065056678
+      },
+      "freq_3_5": {
+        "n": 1449,
+        "loss": 12.482081794014793,
+        "perplexity": 263571.9840786732,
+        "top1": 0.0,
+        "top5": 0.0
+      },
+      "freq_6_20": {
+        "n": 4764,
+        "loss": 10.195113996014086,
+        "perplexity": 26772.057607878996,
+        "top1": 0.00272879932829555,
+        "top5": 0.007136859781696054
+      },
+      "freq_21_100": {
+        "n": 11993,
+        "loss": 7.971873519001756,
+        "perplexity": 2898.2822677046956,
+        "top1": 0.015842574835320603,
+        "top5": 0.039606437088301506
+      },
+      "freq_101_plus": {
+        "n": 102415,
+        "loss": 3.5476712230266507,
+        "perplexity": 34.73233936206477,
+        "top1": 0.2649904799101694,
+        "top5": 0.5346873016647952
+      },
+      "proper_noun": {
+        "n": 729,
+        "loss": 7.590334163376977,
+        "perplexity": 1978.9747041372293,
+        "top1": 0.07681755829903979,
+        "top5": 0.12345679012345678
+      },
+      "oov_context": {
+        "n": 44284,
+        "loss": 4.495271308195321,
+        "perplexity": 89.59247286020211,
+        "top1": 0.21788907957727396,
+        "top5": 0.44679794056544125
+      },
+      "oov_target": {
+        "n": 2029,
+        "loss": 3.913086281144719,
+        "perplexity": 50.05319205972997,
+        "top1": 0.2306554953178906,
+        "top5": 0.5110892065056678
+      }
+    },
+    "freq_coverage": {
+      "covered": 122650,
+      "total": 122650
+    },
+    "mention_positions": {
+      "early_mention": {
+        "n": 1625,
+        "loss": 4.662869817505662,
+        "perplexity": 105.93967385248251,
+        "top1": 0.12738461538461537,
+        "top5": 0.32676923076923076
+      },
+      "late_mention": {
+        "n": 203,
+        "loss": 5.569897927820976,
+        "perplexity": 262.40731338698765,
+        "top1": 0.08866995073891626,
+        "top5": 0.2857142857142857
+      }
+    }
+  },
+  "test_ood": {
+    "n": 325122,
+    "loss": 4.435130263268649,
+    "perplexity": 84.36311358749245,
+    "top1": 0.22829583971555292,
+    "top5": 0.4530422426043147,
+    "subsets": {
+      "word_target": {
+        "n": 270385,
+        "loss": 4.932042669627847,
+        "perplexity": 138.66246485780607,
+        "top1": 0.16948425393420494,
+        "top5": 0.3737041625829835
+      },
+      "freq_0_2": {
+        "n": 14706,
+        "loss": 4.390794283951705,
+        "perplexity": 80.70449581536404,
+        "top1": 0.19305045559635522,
+        "top5": 0.41459268325853393
+      },
+      "freq_3_5": {
+        "n": 4503,
+        "loss": 12.710083767596336,
+        "perplexity": 331069.55478842696,
+        "top1": 0.0,
+        "top5": 0.0
+      },
+      "freq_6_20": {
+        "n": 12469,
+        "loss": 10.382069582124215,
+        "perplexity": 32275.689608229673,
+        "top1": 0.0019247734381265538,
+        "top5": 0.005854519207634934
+      },
+      "freq_21_100": {
+        "n": 26018,
+        "loss": 8.284337825270782,
+        "perplexity": 3961.3407701747747,
+        "top1": 0.010800215235606118,
+        "top5": 0.03290029979245138
+      },
+      "freq_101_plus": {
+        "n": 267426,
+        "loss": 3.6464590860695347,
+        "perplexity": 38.33867148266879,
+        "top1": 0.26579315399400205,
+        "top5": 0.5245114536357721
+      },
+      "proper_noun": {
+        "n": 548,
+        "loss": 8.462793510325634,
+        "perplexity": 4735.2675573393835,
+        "top1": 0.021897810218978103,
+        "top5": 0.05291970802919708
+      },
+      "oov_context": {
+        "n": 239378,
+        "loss": 4.455214935521383,
+        "perplexity": 86.07464935671086,
+        "top1": 0.2280034088345629,
+        "top5": 0.45134055761181063
+      },
+      "oov_target": {
+        "n": 14706,
+        "loss": 4.390794283951705,
+        "perplexity": 80.70449581536404,
+        "top1": 0.19305045559635522,
+        "top5": 0.41459268325853393
+      }
+    },
+    "freq_coverage": {
+      "covered": 325122,
+      "total": 325122
+    },
+    "mention_positions": {
+      "early_mention": {
+        "n": 5984,
+        "loss": 5.391817565584748,
+        "perplexity": 219.60216437714806,
+        "top1": 0.08856951871657753,
+        "top5": 0.24816176470588236
+      },
+      "late_mention": {
+        "n": 729,
+        "loss": 5.579078649647217,
+        "perplexity": 264.82749444202807,
+        "top1": 0.17969821673525377,
+        "top5": 0.31550068587105623
+      }
+    }
+  },
+  "copy_oov": {
+    "n": 0
+  },
+  "copy_diagnostics": {},
+  "generation": {
+    "mean_length": 40.0,
+    "distinct_1": 0.6875,
+    "distinct_2": 0.9487179487179487,
+    "repeated_4gram": 0.013513513513513487,
+    "unk_rate": 0.0,
+    "pad_rate": 0.0
+  },
+  "generation_examples": [
+    {
+      "prompt": "it is a truth universally acknowledged that",
+      "prompt_tokens": [
+        "it",
+        "is",
+        "a",
+        "truth",
+        "universally",
+        "acknowledged",
+        "that"
+      ],
+      "continuation": [
+        "it",
+        "is",
+        "not",
+        "to",
+        "be",
+        "supposed",
+        "that",
+        "it",
+        "was",
+        "not",
+        "to",
+        "be",
+        "supposed",
+        "of",
+        "the",
+        "most",
+        "agreeable",
+        "young",
+        "man",
+        "that",
+        "he",
+        "would",
+        "be",
+        "so",
+        "much",
+        "more",
+        "to",
+        "be",
+        "as",
+        "much",
+        "as",
+        "it",
+        "can",
+        ".",
+        "they",
+        "would",
+        "not",
+        "be",
+        "called",
+        "up"
+      ],
+      "text": "it is not to be supposed that it was not to be supposed of the most agreeable young man that he would be so much more to be as much as it can . they would not be called up",
+      "full_text": "it is a truth universally acknowledged that it is not to be supposed that it was not to be supposed of the most agreeable young man that he would be so much more to be as much as it can . they would not be called up"
+    },
+    {
+      "prompt": "pip was a young orphan",
+      "prompt_tokens": [
+        "pip",
+        "was",
+        "a",
+        "young",
+        "orphan"
+      ],
+      "continuation": [
+        ",",
+        "handsome",
+        "woman",
+        ",",
+        "who",
+        "would",
+        "be",
+        "a",
+        "good",
+        "girl",
+        ";",
+        "but",
+        "i",
+        "would",
+        "not",
+        "have",
+        "the",
+        "power",
+        "of",
+        "saying",
+        "the",
+        "sort",
+        "of",
+        "thing",
+        "to",
+        "you",
+        ",",
+        "and",
+        "i",
+        "shall",
+        "not",
+        "tell",
+        "me",
+        ".",
+        "\"",
+        "\"",
+        "yes",
+        ",",
+        "sir",
+        ","
+      ],
+      "text": ", handsome woman , who would be a good girl ; but i would not have the power of saying the sort of thing to you , and i shall not tell me . \" \" yes , sir ,",
+      "full_text": "pip was a young orphan , handsome woman , who would be a good girl ; but i would not have the power of saying the sort of thing to you , and i shall not tell me . \" \" yes , sir ,"
+    }
+  ],
+  "data": {
+    "books": [
+      {
+        "book_id": 1342,
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/1342",
+        "plain_text": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+      },
+      {
+        "book_id": 161,
+        "title": "Sense and Sensibility",
+        "author": "Jane Austen",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/161",
+        "plain_text": "https://www.gutenberg.org/cache/epub/161/pg161.txt"
+      },
+      {
+        "book_id": 158,
+        "title": "Emma",
+        "author": "Jane Austen",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/158",
+        "plain_text": "https://www.gutenberg.org/cache/epub/158/pg158.txt"
+      },
+      {
+        "book_id": 141,
+        "title": "Mansfield Park",
+        "author": "Jane Austen",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/141",
+        "plain_text": "https://www.gutenberg.org/cache/epub/141/pg141.txt"
+      },
+      {
+        "book_id": 121,
+        "title": "Northanger Abbey",
+        "author": "Jane Austen",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/121",
+        "plain_text": "https://www.gutenberg.org/cache/epub/121/pg121.txt"
+      },
+      {
+        "book_id": 1260,
+        "title": "Jane Eyre",
+        "author": "Charlotte Bronte",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/1260",
+        "plain_text": "https://www.gutenberg.org/cache/epub/1260/pg1260.txt"
+      },
+      {
+        "book_id": 768,
+        "title": "Wuthering Heights",
+        "author": "Emily Bronte",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/768",
+        "plain_text": "https://www.gutenberg.org/cache/epub/768/pg768.txt"
+      },
+      {
+        "book_id": 550,
+        "title": "Silas Marner",
+        "author": "George Eliot",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/550",
+        "plain_text": "https://www.gutenberg.org/cache/epub/550/pg550.txt"
+      },
+      {
+        "book_id": 105,
+        "title": "Persuasion",
+        "author": "Jane Austen",
+        "role": "test",
+        "url": "https://www.gutenberg.org/ebooks/105",
+        "plain_text": "https://www.gutenberg.org/cache/epub/105/pg105.txt"
+      },
+      {
+        "book_id": 1400,
+        "title": "Great Expectations",
+        "author": "Charles Dickens",
+        "role": "test",
+        "url": "https://www.gutenberg.org/ebooks/1400",
+        "plain_text": "https://www.gutenberg.org/cache/epub/1400/pg1400.txt"
+      }
+    ],
+    "download_date": "2026-10-25",
+    "context_len": 32,
+    "min_freq": 3,
+    "vocab_size": 10624,
+    "proper_noun_types": 1016,
+    "proper_noun_in_vocab": 363,
+    "splits": {
+      "train": {
+        "tokens": 983219,
+        "books": 8
+      },
+      "val": {
+        "tokens": 122903,
+        "oov": 2094,
+        "oov_rate": 0.017037826578684002
+      },
+      "test_id": {
+        "tokens": 122906,
+        "oov": 2032,
+        "oov_rate": 0.0165329601484061
+      },
+      "test_ood": {
+        "tokens": 325186,
+        "oov": 14709,
+        "oov_rate": 0.0452325745880819
+      }
+    }
+  },
+  "reevaluated_from": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-24-four-variant\\checkpoints\\attn.pt"
+}

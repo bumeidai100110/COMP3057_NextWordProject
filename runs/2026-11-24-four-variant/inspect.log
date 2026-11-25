@@ -1,0 +1,13 @@
+[Data] Vocabulary: 10,624 types (min_freq=3)
+[Data]   train: 983,219 tokens
+[Data]     val: 122,903 tokens, OOV 2,094 (1.70%)
+[Data] test_id: 122,906 tokens, OOV 2,032 (1.65%)
+[Data] test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+
+Baselines
+split       unigram PPL  uni Top-1  uni Top-5   bigram PPL   bi Top-1   bi Top-5
+val              436.41     0.0680     0.1900       173.52     0.1573     0.3515
+test_id          439.01     0.0662     0.1896       174.14     0.1581     0.3519
+test_ood         371.98     0.0740     0.2006       163.76     0.1649     0.3631
+
+Saved: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-24-four-variant\results\data_inspection.json

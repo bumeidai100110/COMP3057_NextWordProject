@@ -1,0 +1,17 @@
+# Model binaries: reproducible from checkpoints are excluded to keep the repo readable.
+*.pt
+*.pth
+*.ckpt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Office lock files
+~$*
+
+# OS
+.DS_Store
+Thumbs.db

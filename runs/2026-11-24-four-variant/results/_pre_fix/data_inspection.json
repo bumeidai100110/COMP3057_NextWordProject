@@ -1,0 +1,295 @@
+{
+  "data": {
+    "books": [
+      {
+        "book_id": 1342,
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/1342",
+        "plain_text": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+      },
+      {
+        "book_id": 161,
+        "title": "Sense and Sensibility",
+        "author": "Jane Austen",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/161",
+        "plain_text": "https://www.gutenberg.org/cache/epub/161/pg161.txt"
+      },
+      {
+        "book_id": 158,
+        "title": "Emma",
+        "author": "Jane Austen",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/158",
+        "plain_text": "https://www.gutenberg.org/cache/epub/158/pg158.txt"
+      },
+      {
+        "book_id": 141,
+        "title": "Mansfield Park",
+        "author": "Jane Austen",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/141",
+        "plain_text": "https://www.gutenberg.org/cache/epub/141/pg141.txt"
+      },
+      {
+        "book_id": 121,
+        "title": "Northanger Abbey",
+        "author": "Jane Austen",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/121",
+        "plain_text": "https://www.gutenberg.org/cache/epub/121/pg121.txt"
+      },
+      {
+        "book_id": 1260,
+        "title": "Jane Eyre",
+        "author": "Charlotte Bronte",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/1260",
+        "plain_text": "https://www.gutenberg.org/cache/epub/1260/pg1260.txt"
+      },
+      {
+        "book_id": 768,
+        "title": "Wuthering Heights",
+        "author": "Emily Bronte",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/768",
+        "plain_text": "https://www.gutenberg.org/cache/epub/768/pg768.txt"
+      },
+      {
+        "book_id": 550,
+        "title": "Silas Marner",
+        "author": "George Eliot",
+        "role": "train",
+        "url": "https://www.gutenberg.org/ebooks/550",
+        "plain_text": "https://www.gutenberg.org/cache/epub/550/pg550.txt"
+      },
+      {
+        "book_id": 105,
+        "title": "Persuasion",
+        "author": "Jane Austen",
+        "role": "test",
+        "url": "https://www.gutenberg.org/ebooks/105",
+        "plain_text": "https://www.gutenberg.org/cache/epub/105/pg105.txt"
+      },
+      {
+        "book_id": 1400,
+        "title": "Great Expectations",
+        "author": "Charles Dickens",
+        "role": "test",
+        "url": "https://www.gutenberg.org/ebooks/1400",
+        "plain_text": "https://www.gutenberg.org/cache/epub/1400/pg1400.txt"
+      }
+    ],
+    "download_date": "2026-10-25",
+    "context_len": 32,
+    "min_freq": 3,
+    "vocab_size": 10624,
+    "proper_noun_types": 1121,
+    "proper_noun_in_vocab": 369,
+    "splits": {
+      "train": {
+        "tokens": 983219,
+        "books": 8
+      },
+      "val": {
+        "tokens": 122903,
+        "oov": 2094,
+        "oov_rate": 0.017037826578684002
+      },
+      "test_id": {
+        "tokens": 122906,
+        "oov": 2032,
+        "oov_rate": 0.0165329601484061
+      },
+      "test_ood": {
+        "tokens": 325186,
+        "oov": 14709,
+        "oov_rate": 0.0452325745880819
+      }
+    }
+  },
+  "baselines": {
+    "val": {
+      "unigram": {
+        "n": 122647,
+        "perplexity": 436.41421426510664,
+        "top1": 0.06800818609505328,
+        "top5": 0.19002503118706532,
+        "word": {
+          "n": 102199,
+          "perplexity": 731.245919708633,
+          "top1": 0.0,
+          "top5": 0.10108709478566326
+        }
+      },
+      "bigram": {
+        "n": 122647,
+        "perplexity": 173.51672024102726,
+        "top1": 0.15728065097393332,
+        "top5": 0.35146395753667026,
+        "word": {
+          "n": 102199,
+          "perplexity": 276.26948627915897,
+          "top1": 0.10064677736572765,
+          "top5": 0.2626542334073719
+        }
+      }
+    },
+    "test_id": {
+      "unigram": {
+        "n": 122650,
+        "perplexity": 439.01218993122944,
+        "top1": 0.06622095393395842,
+        "top5": 0.18958825927435793,
+        "word": {
+          "n": 102174,
+          "perplexity": 735.7335241902373,
+          "top1": 0.0,
+          "top5": 0.10118033942098772
+        }
+      },
+      "bigram": {
+        "n": 122650,
+        "perplexity": 174.13688803302446,
+        "top1": 0.15811659192825112,
+        "top5": 0.3519119445576845,
+        "word": {
+          "n": 102174,
+          "perplexity": 279.6832390757884,
+          "top1": 0.09928161763266584,
+          "top5": 0.26149509659991776
+        }
+      }
+    },
+    "test_ood": {
+      "unigram": {
+        "n": 325122,
+        "perplexity": 371.98083890143147,
+        "top1": 0.0740368231002516,
+        "top5": 0.2005923930093934,
+        "word": {
+          "n": 270385,
+          "perplexity": 616.3122686714776,
+          "top1": 0.0,
+          "top5": 0.10849714296281229
+        }
+      },
+      "bigram": {
+        "n": 325122,
+        "perplexity": 163.76139446436372,
+        "top1": 0.16494423631744393,
+        "top5": 0.36314983298577147,
+        "word": {
+          "n": 270385,
+          "perplexity": 262.4537350524322,
+          "top1": 0.10099672688943544,
+          "top5": 0.26790687353218556
+        }
+      }
+    }
+  },
+  "proper_noun_examples": [
+    "adela",
+    "admiral's",
+    "agatha",
+    "albion",
+    "allenham",
+    "allens",
+    "america",
+    "anderson",
+    "andrews",
+    "anhalt",
+    "ann",
+    "antigua",
+    "arabian",
+    "atlantic",
+    "august",
+    "augusta",
+    "austen",
+    "austen's",
+    "baddeley",
+    "bartlett's",
+    "barton",
+    "bateses",
+    "bath",
+    "batherley",
+    "ben",
+    "bennets",
+    "berkeley",
+    "bertram's",
+    "bertrams",
+    "bessie's",
+    "betsey",
+    "bible",
+    "bickerton",
+    "bingleys",
+    "birmingham",
+    "bitternutt",
+    "bobby",
+    "bourgh",
+    "bourgh's",
+    "branderham",
+    "brandon",
+    "brandon's",
+    "brighton",
+    "bristol",
+    "british",
+    "brunswick",
+    "burns",
+    "camilla",
+    "campbell's",
+    "campbells",
+    "careys",
+    "carlo",
+    "caroline's",
+    "cassel",
+    "cathy's",
+    "charlie",
+    "charlotte",
+    "charlotte's",
+    "christ",
+    "christian",
+    "christians",
+    "christmas",
+    "churchills",
+    "clapham",
+    "cleveland",
+    "clifton",
+    "coles",
+    "collinses",
+    "combe",
+    "conduit",
+    "cottager",
+    "cowper",
+    "coxes",
+    "crags",
+    "crawfords",
+    "creole",
+    "cromer",
+    "dane",
+    "dashwoods",
+    "delaford",
+    "derbyshire",
+    "devonshire",
+    "dick",
+    "dixons",
+    "dolly's",
+    "donwell",
+    "dunstan's",
+    "durham",
+    "earnshaws",
+    "easter",
+    "ecclesford",
+    "edward's",
+    "elliott",
+    "eltons",
+    "emily",
+    "enscombe",
+    "eppie",
+    "eppie's",
+    "epsom",
+    "europe"
+  ]
+}
