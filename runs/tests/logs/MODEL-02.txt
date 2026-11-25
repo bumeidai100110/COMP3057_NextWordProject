@@ -1,0 +1,120 @@
+[PASS] json_parse::corpus_vocab.json | D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\diagnostics\corpus_vocab.json
+[PASS] provenance_present::corpus_vocab.json | provenance block must be a non-empty object
+[PASS] provenance_keys::corpus_vocab.json | unexpected keys: []
+[PASS] provenance_commit::corpus_vocab.json | git_commit=322dd05
+[PASS] json_parse::vocab_composition.json | D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\diagnostics\vocab_composition.json
+[PASS] provenance_present::vocab_composition.json | provenance block must be a non-empty object
+[PASS] provenance_keys::vocab_composition.json | unexpected keys: []
+[PASS] provenance_commit::vocab_composition.json | git_commit=322dd05
+[PASS] json_parse::punct_word_split.json | D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\diagnostics\punct_word_split.json
+[PASS] provenance_present::punct_word_split.json | provenance block must be a non-empty object
+[PASS] provenance_keys::punct_word_split.json | unexpected keys: []
+[PASS] provenance_commit::punct_word_split.json | git_commit=322dd05
+[PASS] json_parse::reeval_regression.json | D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\diagnostics\reeval_regression.json
+[PASS] provenance_present::reeval_regression.json | provenance block must be a non-empty object
+[PASS] provenance_keys::reeval_regression.json | unexpected keys: []
+[PASS] provenance_commit::reeval_regression.json | git_commit=322dd05
+[PASS] corpus_count::train_tokens | expected=983219 actual=983219
+[PASS] corpus_count::train_word_tokens | expected=820151 actual=820151
+[PASS] corpus_count::train_punct_tokens | expected=163068 actual=163068
+[PASS] corpus_count::train_punct_ratio | expected=0.1659 actual=0.1659
+[PASS] corpus_count::min_freq | expected=3 actual=3
+[PASS] corpus_count::context_len | expected=32 actual=32
+[PASS] corpus_count::test_id_targets | expected=122650 actual=122650
+[PASS] corpus_count::test_ood_oov | expected=14709 actual=14709
+[PASS] special_tokens | specials={'<pad>': 0, '<unk>': 1}
+[PASS] dataset_samples::test_id | test_id=122650
+[PASS] dataset_samples::test_ood | test_ood=325122
+[PASS] composition_counts | counts={'word_types': 10611, 'punct_types': 11, 'special_types': 2, 'total': 10624}
+[PASS] boundary_in_vocab::left | record={'in_vocab': True, 'id': 217, 'frequency': 470}
+[PASS] boundary_in_vocab::saw | record={'in_vocab': True, 'id': 165, 'frequency': 626}
+[PASS] boundary_in_vocab::rose | record={'in_vocab': True, 'id': 621, 'frequency': 141}
+[PASS] boundary_in_vocab::better | record={'in_vocab': True, 'id': 159, 'frequency': 653}
+[PASS] boundary_oov::156 | record={'in_vocab': False, 'id': None, 'frequency': None}
+[PASS] boundary_oov::lvi | record={'in_vocab': False, 'id': None, 'frequency': None}
+[PASS] boundary_in_vocab::bennet's | record={'in_vocab': True, 'id': 3031, 'frequency': 20}
+[PASS] boundary_in_vocab::happen | record={'in_vocab': True, 'id': 1260, 'frequency': 62}
+[PASS] boundary_in_vocab::happy | record={'in_vocab': True, 'id': 241, 'frequency': 418}
+[PASS] boundary_in_vocab::go | record={'in_vocab': True, 'id': 125, 'frequency': 913}
+[PASS] boundary_in_vocab::went | record={'in_vocab': True, 'id': 229, 'frequency': 439}
+[PASS] boundary_in_vocab::exceedingly | record={'in_vocab': True, 'id': 915, 'frequency': 92}
+[PASS] boundary_oov::luckiest | record={'in_vocab': False, 'id': None, 'frequency': None}
+[PASS] boundary_oov::retains | record={'in_vocab': False, 'id': None, 'frequency': None}
+[PASS] word_target_total::test_id | n=102174
+[PASS] word_target_total::test_ood | n=270385
+[PASS] punct_subset::n | n=20476
+[PASS] punct_subset::top1_share | share=0.372632350247298
+[PASS] punct_check::word_loss | verdict=PASS
+[PASS] punct_check::word_perplexity | verdict=PASS
+[PASS] punct_check::punct_loss_retained_fail | The 2.0083 vs 2.0081 nats mismatch must stay recorded, not be rounded away.
+[PASS] punct_check::punct_top1 | verdict=PASS
+[PASS] punct_check::punct_top1_share | verdict=PASS
+[PASS] regression::failure_list_empty | failures=[]
+[PASS] regression::parameters::basic | old=5011840 new=5011840
+[PASS] regression::basic.test_id.n | old=102174 new=102174
+[PASS] regression::basic.test_id.loss | old=4.8692588333487405 new=4.8692588333487405
+[PASS] regression::basic.test_id.perplexity | old=130.2243631645167 new=130.2243631645167
+[PASS] regression::basic.test_id.top1 | old=0.1675964531094016 new=0.1675964531094016
+[PASS] regression::basic.test_id.top5 | old=0.37819797600172256 new=0.37819797600172256
+[PASS] regression::basic.test_ood.n | old=270385 new=270385
+[PASS] regression::basic.test_ood.loss | old=4.991196387944155 new=4.991196387944155
+[PASS] regression::basic.test_ood.perplexity | old=147.11232166156398 new=147.11232166156398
+[PASS] regression::basic.test_ood.top1 | old=0.16772010281635447 new=0.16772010281635447
+[PASS] regression::basic.test_ood.top5 | old=0.37208055180575844 new=0.37208055180575844
+[PASS] regression::coverage::basic | coverage={'covered': 122650, 'total': 122650}
+[PASS] regression::parameters::attn | old=5604608 new=5604608
+[PASS] regression::attn.test_id.n | old=102174 new=102174
+[PASS] regression::attn.test_id.loss | old=4.828602765836534 new=4.828602765836534
+[PASS] regression::attn.test_id.perplexity | old=125.03613378837548 new=125.03613378837548
+[PASS] regression::attn.test_id.top1 | old=0.17211815138880732 new=0.17211815138880732
+[PASS] regression::attn.test_id.top5 | old=0.3838647796895492 new=0.3838647796895492
+[PASS] regression::attn.test_ood.n | old=270385 new=270385
+[PASS] regression::attn.test_ood.loss | old=4.932042669627847 new=4.932042669627847
+[PASS] regression::attn.test_ood.perplexity | old=138.66246485780607 new=138.66246485780607
+[PASS] regression::attn.test_ood.top1 | old=0.16948425393420494 new=0.16948425393420494
+[PASS] regression::attn.test_ood.top5 | old=0.3737041625829835 new=0.3737041625829835
+[PASS] regression::coverage::attn | coverage={'covered': 122650, 'total': 122650}
+[PASS] regression::parameters::copy | old=5307521 new=5307521
+[PASS] regression::copy.test_id.n | old=102174 new=102174
+[PASS] regression::copy.test_id.loss | old=4.8494194516568685 new=4.8494194516568685
+[PASS] regression::copy.test_id.perplexity | old=127.66625189676684 new=127.66625189676684
+[PASS] regression::copy.test_id.top1 | old=0.1675573042065496 new=0.1675573042065496
+[PASS] regression::copy.test_id.top5 | old=0.37858946503024254 new=0.37858946503024254
+[PASS] regression::copy.test_ood.n | old=270385 new=270385
+[PASS] regression::copy.test_ood.loss | old=4.913953637343146 new=4.913953637343146
+[PASS] regression::copy.test_ood.perplexity | old=136.17674496762632 new=136.17674496762632
+[PASS] regression::copy.test_ood.top1 | old=0.16783475414686466 new=0.16783475414686466
+[PASS] regression::copy.test_ood.top5 | old=0.3766037317158866 new=0.3766037317158866
+[PASS] regression::coverage::copy | coverage={'covered': 122650, 'total': 122650}
+[PASS] regression::parameters::both | old=5900289 new=5900289
+[PASS] regression::both.test_id.n | old=102174 new=102174
+[PASS] regression::both.test_id.loss | old=4.810668329205327 new=4.810668329205327
+[PASS] regression::both.test_id.perplexity | old=122.81367005766937 new=122.81367005766937
+[PASS] regression::both.test_id.top1 | old=0.17282283164014328 new=0.17282283164014328
+[PASS] regression::both.test_id.top5 | old=0.3849413745179791 new=0.3849413745179791
+[PASS] regression::both.test_ood.n | old=270385 new=270385
+[PASS] regression::both.test_ood.loss | old=4.883807069717353 new=4.883807069717353
+[PASS] regression::both.test_ood.perplexity | old=132.13274612480652 new=132.13274612480652
+[PASS] regression::both.test_ood.top1 | old=0.1710634835512325 new=0.1710634835512325
+[PASS] regression::both.test_ood.top5 | old=0.3798324611202544 new=0.3798324611202544
+[PASS] regression::coverage::both | coverage={'covered': 122650, 'total': 122650}
+[PASS] brief_baseline::basic.test_id_word_perplexity | expected=130.22 actual=130.2244
+[PASS] brief_baseline::basic.test_id_word_top1 | expected=0.1676 actual=0.1676
+[PASS] brief_baseline::basic.test_id_word_top5 | expected=0.3782 actual=0.3782
+[PASS] brief_baseline::attn.test_id_word_perplexity | expected=125.04 actual=125.0361
+[PASS] brief_baseline::attn.test_id_word_top1 | expected=0.1721 actual=0.1721
+[PASS] brief_baseline::attn.test_id_word_top5 | expected=0.3839 actual=0.3839
+[PASS] brief_baseline::copy.test_id_word_perplexity | expected=127.67 actual=127.6663
+[PASS] brief_baseline::copy.test_id_word_top1 | expected=0.1676 actual=0.1676
+[PASS] brief_baseline::copy.test_id_word_top5 | expected=0.3786 actual=0.3786
+[PASS] brief_baseline::both.test_id_word_perplexity | expected=122.81 actual=122.8137
+[PASS] brief_baseline::both.test_id_word_top1 | expected=0.1728 actual=0.1728
+[PASS] brief_baseline::both.test_id_word_top5 | expected=0.3849 actual=0.3849
+[PASS] regression::vocab_message_logged | Expected stdout message: vocabulary verified against checkpoint
+[PASS] canonical_run::untouched | git status output=''
+[PASS] parameters_crosscheck::basic | old=5011840 new=5011840
+[PASS] parameters_crosscheck::attn | old=5604608 new=5604608
+[PASS] parameters_crosscheck::copy | old=5307521 new=5307521
+[PASS] parameters_crosscheck::both | old=5900289 new=5900289
+==============================================================================
+ALL DIAGNOSTIC ASSERTIONS PASSED

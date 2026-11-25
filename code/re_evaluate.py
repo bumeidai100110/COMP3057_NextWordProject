@@ -15,6 +15,7 @@ from pathlib import Path
 from nwlm.config import BOOKS_DIR, CANONICAL_RUN
 from nwlm.data import NextWordDataset, make_loader, prepare_data
 from nwlm.generation import load_checkpoint
+from nwlm.provenance import collect_provenance
 from nwlm.training import VARIANT_FLAGS, evaluate_variant
 from nwlm.utils import count_parameters, ensure_dir, get_device, save_json
 
@@ -30,6 +31,11 @@ def parse_args() -> argparse.Namespace:
         nargs="+",
         choices=list(VARIANT_FLAGS),
         default=list(VARIANT_FLAGS),
+    )
+    parser.add_argument(
+        "--no-provenance",
+        action="store_true",
+        help="Drop the provenance block to reproduce the pre-stage-3 metrics schema.",
     )
     return parser.parse_args()
 
@@ -93,6 +99,10 @@ def main() -> None:
             "data": data.stats,
             "reevaluated_from": str(path),
         }
+        if not args.no_provenance:
+            metrics["provenance"] = collect_provenance(
+                seed=cfg.seed, device=str(device)
+            )
         out = Path(args.results_dir) / f"{variant}_metrics.json"
         save_json(metrics, out)
 

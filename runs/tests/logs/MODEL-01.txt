@@ -1,0 +1,44 @@
+[PASS] lambda::epoch_1 | value=0.1
+[PASS] lambda::epoch_4 | value=0.1
+[PASS] lambda::epoch_5 | value=0.250000 expected=0.250000
+[PASS] lambda::epoch_10 | value=1.0
+[PASS] lambda::epoch_30 | value=1.0
+[PASS] lambda::monotonic_non_decreasing | schedule=[0.1, 0.1, 0.1, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+[PASS] lambda::invalid_0 | ValueError raised
+[PASS] lambda::invalid_-1 | ValueError raised
+[PASS] lambda::invalid_-100 | ValueError raised
+[PASS] lambda::invalid_1.5 | ValueError raised
+[PASS] lambda::invalid_'3' | ValueError raised
+[PASS] lemma_head::row_count | shape=(6846, 256) expected_rows=6846
+[PASS] lemma_head::row_offset | a: id=0->row=2; a'most: id=1->row=3; aaron: id=2->row=4
+[PASS] lemma_head::pad_row_is_zero | row 0 reserved for <pad>
+[PASS] lemma_head::unk_row_is_one | row 1 reserved for <unk>
+[PASS] form_head::input_dim | in_features=320 expected=320
+[PASS] form_head::output_dim | out_features=9 expected=9
+[PASS] form_head::class_order | FORM_CLASSES=('base', 's', 'ed', 'ing', 'er', 'est', 'ly', "'s", 'irregular-past')
+[PASS] ce_mask::denominator_counts_mapped_only | denominator=1 (unk/punct/digit excluded; one mapped word kept)
+[PASS] ce_mask::finite_value | numerator=2.9428 denominator=1 ce=2.9428
+[PASS] warm_start::loaded_nonempty | loaded=11 keys
+[PASS] warm_start::missing_nonempty | missing=7 keys
+[PASS] warm_start::unexpected_empty | unexpected=[]
+[PASS] warm_start::carries_embedding.weight
+[PASS] warm_start::carries_lstm.weight_ih_l0
+[PASS] warm_start::carries_output.weight
+[PASS] warm_start::new_head_lemma_head.weight
+[PASS] warm_start::new_head_lemma_embedding.weight
+[PASS] warm_start::new_head_form_head.0.weight
+[PASS] warm_start::lemma_row_mean::lemma_7 | surfaces=[5558, 6025] max_abs_diff=0.00e+00
+[PASS] warm_start::lemma_row_mean::lemma_10 | surfaces=[2710, 7820] max_abs_diff=0.00e+00
+[PASS] warm_start::rows_initialized | initialized=6844 lemmas=6844
+[PASS] warm_start::fallback_recorded | fallback_used=0
+[PASS] m1::penalty_finite | penalty=0.192123
+[PASS] m1::penalty_grad_nonzero | grad_abs_sum=1.148073e+01
+[PASS] m1::tiny_penalty_finite | penalty=0.215181
+[PASS] m1::penalty_zero_on_equal_rows | penalty=4.86e-16
+[PASS] m2::surface_shape | shape=(4, 10624)
+[PASS] m2::lemma_shape | shape=(4, 6846) expected=(4,6846)
+[PASS] m2::form_shape | shape=(4, 9)
+[PASS] m2::lemma_head_grad | abs_sum=7.593225479125977
+[PASS] m2::form_head_grad | abs_sum=21.840341567993164
+==============================================================================
+ALL MODEL ASSERTIONS PASSED

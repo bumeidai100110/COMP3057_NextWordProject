@@ -1,0 +1,147 @@
+{
+  "variant": "m1",
+  "config": {
+    "data_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\books",
+    "output_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-26-morph\\checkpoints",
+    "results_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-26-morph\\results",
+    "context_len": 32,
+    "min_freq": 3,
+    "embed_dim": 128,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "attention_heads": 4,
+    "batch_size": 128,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "epochs": 30,
+    "patience": 4,
+    "grad_clip": 5.0,
+    "seed": 42,
+    "num_workers": 0,
+    "early_stop_metric": "word",
+    "copy_reads_readout": false,
+    "gen_max_len": 40,
+    "gen_temperature": 0.8,
+    "gen_top_k": 10,
+    "use_attention": false,
+    "use_copy": false,
+    "attention_view": "both",
+    "smoke_test": false,
+    "max_train_tokens": null,
+    "max_eval_tokens": null
+  },
+  "parameters": 5011840,
+  "best_epoch": 2,
+  "best_val_loss": 4.868219626656841,
+  "early_stop_metric": "word",
+  "lambda_history": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.25,
+    0.4
+  ],
+  "loss_components": [
+    {
+      "epoch": 1,
+      "lemma_nll": 0.0,
+      "form_ce": 0.0,
+      "family_penalty": 49.16391913984461
+    },
+    {
+      "epoch": 2,
+      "lemma_nll": 0.0,
+      "form_ce": 0.0,
+      "family_penalty": 20.483094238052175
+    },
+    {
+      "epoch": 3,
+      "lemma_nll": 0.0,
+      "form_ce": 0.0,
+      "family_penalty": 17.062586084154187
+    },
+    {
+      "epoch": 4,
+      "lemma_nll": 0.0,
+      "form_ce": 0.0,
+      "family_penalty": 15.981154248219651
+    },
+    {
+      "epoch": 5,
+      "lemma_nll": 0.0,
+      "form_ce": 0.0,
+      "family_penalty": 15.407184064558727
+    },
+    {
+      "epoch": 6,
+      "lemma_nll": 0.0,
+      "form_ce": 0.0,
+      "family_penalty": 15.055034099609061
+    }
+  ],
+  "warm_start": {
+    "source": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-24-four-variant\\checkpoints\\basic.pt",
+    "loaded_keys": [
+      "embedding.weight",
+      "lstm.weight_ih_l0",
+      "lstm.weight_hh_l0",
+      "lstm.bias_ih_l0",
+      "lstm.bias_hh_l0",
+      "lstm.weight_ih_l1",
+      "lstm.weight_hh_l1",
+      "lstm.bias_ih_l1",
+      "lstm.bias_hh_l1",
+      "output.weight",
+      "output.bias"
+    ],
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "lemma_rows_initialized": 0,
+    "fallback_used": 0,
+    "fallback_lemmas": []
+  },
+  "provenance": {
+    "git_commit": "11c3709",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "torch_version": "2.7.1+cu118",
+    "device": "cuda",
+    "seed": 42
+  },
+  "table_sha256": {
+    "lemma_vocab.json": "8275538df000b8ee79541feeb889e0c00a07b8649f9cef85dd16669da1ff6945",
+    "surface_map.json": "dd11e2011ef79a9b10090fb8c07c0f7c6a2182fef9c76304c81ef2c9750dd76d",
+    "form_table.json": "ab5af1449ade78aa9d8f5bb792df8316e6d96f9c5cd56914cef71f802c24ee7a",
+    "morph_stats.json": "400dfed25c04063ea453f0dcb72a5d80ba649641e20e1e2f7bfe3d3d8651db8f",
+    "oov_analysis.json": "9c0075c79c4db8d2f4cfcd98f02830809e0354d54cd713585c03ece631084900"
+  },
+  "runtime_seconds": 569.6021353999968,
+  "checkpoint_path": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-26-morph\\checkpoints\\m1.pt",
+  "family_beta": 0.001,
+  "calibration": {
+    "selected": 0.001,
+    "candidates": [
+      {
+        "beta": 0.0,
+        "val_word_loss": 4.8836007290158765
+      },
+      {
+        "beta": 0.001,
+        "val_word_loss": 4.868424145570864
+      },
+      {
+        "beta": 0.01,
+        "val_word_loss": 4.871473599003258
+      }
+    ],
+    "note": "Family beta chosen by short training runs scored on the validation word-target surface NLL; Test-ID / Test-OOD splits were not used for selection."
+  },
+  "val_summary": {
+    "best_val_word_ppl": 130.08912658691406,
+    "val_surface_top1": 0.2210653338442848,
+    "val_lemma_top1": 0.0,
+    "val_form_accuracy": 0.0
+  }
+}

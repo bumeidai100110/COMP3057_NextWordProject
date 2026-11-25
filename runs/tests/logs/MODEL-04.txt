@@ -1,0 +1,16 @@
+[Data] Vocabulary: 10,624 types (min_freq=3)
+[Data]   train: 983,219 tokens
+[Data]     val: 122,903 tokens, OOV 2,094 (1.70%)
+[Data] test_id: 122,906 tokens, OOV 2,032 (1.65%)
+[Data] test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+[Calibration] selected family beta=0.001
+Epoch 01/30 | train 4.2217 | val 4.4149 | word loss 4.8900 | lemma NLL 0.0000 | form CE 0.0000 | lambda 0.100
+Epoch 02/30 | train 4.1611 | val 4.3973 | word loss 4.8682 | lemma NLL 0.0000 | form CE 0.0000 | lambda 0.100
+Epoch 03/30 | train 4.1157 | val 4.4024 | word loss 4.8792 | lemma NLL 0.0000 | form CE 0.0000 | lambda 0.100
+Epoch 04/30 | train 4.0844 | val 4.4003 | word loss 4.8712 | lemma NLL 0.0000 | form CE 0.0000 | lambda 0.100
+Epoch 05/30 | train 4.0543 | val 4.4047 | word loss 4.8757 | lemma NLL 0.0000 | form CE 0.0000 | lambda 0.250
+Epoch 06/30 | train 4.0300 | val 4.4064 | word loss 4.8688 | lemma NLL 0.0000 | form CE 0.0000 | lambda 0.400
+[Early stopping] No improvement for 4 epochs.
+[Save] Checkpoint: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\checkpoints\m1.pt
+[Save] Metrics: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\results\m1_metrics.json
+[Result] best epoch=2 | best val word loss=4.8682 | params=5,011,840 | runtime=569.6s

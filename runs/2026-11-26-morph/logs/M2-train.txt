@@ -1,0 +1,18 @@
+[Data] Vocabulary: 10,624 types (min_freq=3)
+[Data]   train: 983,219 tokens
+[Data]     val: 122,903 tokens, OOV 2,094 (1.70%)
+[Data] test_id: 122,906 tokens, OOV 2,032 (1.65%)
+[Data] test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+Epoch 01/30 | train 4.2691 | val 4.4025 | word loss 4.8717 | lemma NLL 4.6703 | form CE 0.1434 | lambda 0.100
+Epoch 02/30 | train 4.1853 | val 4.3870 | word loss 4.8520 | lemma NLL 4.6306 | form CE 0.1266 | lambda 0.100
+Epoch 03/30 | train 4.1411 | val 4.3846 | word loss 4.8502 | lemma NLL 4.6159 | form CE 0.1201 | lambda 0.100
+Epoch 04/30 | train 4.1078 | val 4.3885 | word loss 4.8496 | lemma NLL 4.6132 | form CE 0.1172 | lambda 0.100
+Epoch 05/30 | train 4.0806 | val 4.3814 | word loss 4.8462 | lemma NLL 4.6019 | form CE 0.1153 | lambda 0.250
+Epoch 06/30 | train 4.0562 | val 4.3883 | word loss 4.8493 | lemma NLL 4.6056 | form CE 0.1141 | lambda 0.400
+Epoch 07/30 | train 4.0348 | val 4.3883 | word loss 4.8499 | lemma NLL 4.6036 | form CE 0.1125 | lambda 0.550
+Epoch 08/30 | train 4.0149 | val 4.3993 | word loss 4.8668 | lemma NLL 4.6113 | form CE 0.1136 | lambda 0.700
+Epoch 09/30 | train 3.9988 | val 4.4030 | word loss 4.8688 | lemma NLL 4.6144 | form CE 0.1128 | lambda 0.850
+[Early stopping] No improvement for 4 epochs.
+[Save] Checkpoint: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\checkpoints\m2.pt
+[Save] Metrics: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\results\m2_metrics.json
+[Result] best epoch=5 | best val word loss=4.8462 | params=7,251,527 | runtime=994.1s

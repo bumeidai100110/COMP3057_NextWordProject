@@ -1,0 +1,4 @@
+=== Morph artifact schema / sha256 / checkpoint reload ===
+m1: provenance6=True warm_start_keys=True sha256_match=True history_rows=6 ckpt_state_keys=11 variant=m1
+m2: provenance6=True warm_start_keys=True sha256_match=True history_rows=9 ckpt_state_keys=18 variant=m2
+ALL ARTIFACT CHECKS PASS: True
