@@ -1,0 +1,472 @@
+{
+  "variant": "m1",
+  "checkpoint_path": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-26-morph\\checkpoints\\m1.pt",
+  "config": {
+    "data_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\books",
+    "output_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\current\\checkpoints",
+    "results_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\current\\results",
+    "context_len": 32,
+    "min_freq": 3,
+    "embed_dim": 128,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "attention_heads": 4,
+    "batch_size": 128,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "epochs": 30,
+    "patience": 4,
+    "grad_clip": 5.0,
+    "seed": 42,
+    "num_workers": 0,
+    "early_stop_metric": "word",
+    "copy_reads_readout": false,
+    "gen_max_len": 40,
+    "gen_temperature": 0.8,
+    "gen_top_k": 10,
+    "use_attention": false,
+    "use_copy": false,
+    "attention_view": "both",
+    "smoke_test": false,
+    "max_train_tokens": null,
+    "max_eval_tokens": null
+  },
+  "parameters": 5011840,
+  "top_k": 5,
+  "splits": {
+    "test_id": {
+      "target_classes": {
+        "all": {
+          "surface_flat": {
+            "n": 122650,
+            "loss": 4.3854528833475594,
+            "perplexity": 80.2745590209961,
+            "top1": 0.22467183041174071,
+            "top5": 0.4560293518141052
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "word_target": {
+          "surface_flat": {
+            "n": 102174,
+            "loss": 4.867472729768887,
+            "perplexity": 129.99195861816406,
+            "top1": 0.16877092019496154,
+            "top5": 0.38000861275862746
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "punct_target": {
+          "surface_flat": {
+            "n": 20476,
+            "loss": 1.980203029629215,
+            "perplexity": 7.244213581085205,
+            "top1": 0.5036139871068568,
+            "top5": 0.8353682359835906
+          },
+          "surface_composed": null,
+          "lemma": null
+        }
+      },
+      "subsets": {
+        "freq_0_2": {
+          "surface_flat": {
+            "n": 2029,
+            "loss": 3.8889057662112188,
+            "perplexity": 48.85739517211914,
+            "top1": 0.27057663873829474,
+            "top5": 0.531789058649581
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "freq_3_5": {
+          "surface_flat": {
+            "n": 1449,
+            "loss": 13.555648960024016,
+            "perplexity": 771158.1875,
+            "top1": 0.0,
+            "top5": 0.0
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "freq_6_20": {
+          "surface_flat": {
+            "n": 4764,
+            "loss": 10.697654696295583,
+            "perplexity": 44251.94921875,
+            "top1": 0.00041981528127623844,
+            "top5": 0.004617968094038623
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "freq_21_100": {
+          "surface_flat": {
+            "n": 11993,
+            "loss": 7.99902533880517,
+            "perplexity": 2978.053955078125,
+            "top1": 0.012340531976986575,
+            "top5": 0.02893354456766447
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "freq_101_plus": {
+          "surface_flat": {
+            "n": 102415,
+            "loss": 3.548768571845164,
+            "perplexity": 34.77047348022461,
+            "top1": 0.2622369770053215,
+            "top5": 0.5319923839281355
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "proper_noun": {
+          "surface_flat": {
+            "n": 729,
+            "loss": 7.919776462291882,
+            "perplexity": 2751.156005859375,
+            "top1": 0.08093278463648834,
+            "top5": 0.1111111111111111
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "oov_context": {
+          "surface_flat": {
+            "n": 44284,
+            "loss": 4.534711015794069,
+            "perplexity": 93.19656372070312,
+            "top1": 0.2157212537259507,
+            "top5": 0.4432752235570409
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "oov_target": {
+          "surface_flat": {
+            "n": 2029,
+            "loss": 3.8889057662112188,
+            "perplexity": 48.85739517211914,
+            "top1": 0.27057663873829474,
+            "top5": 0.531789058649581
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "oov_attested": {
+          "surface_flat": {
+            "n": 0,
+            "loss": null,
+            "perplexity": null,
+            "top1": null,
+            "top5": null
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "oov_inventable": {
+          "surface_flat": {
+            "n": 643,
+            "loss": 4.117116962027958,
+            "perplexity": 61.38201904296875,
+            "top1": 0.21461897356143078,
+            "top5": 0.4416796267496112
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "oov_lexical_gap": {
+          "surface_flat": {
+            "n": 1386,
+            "loss": 3.783032895252646,
+            "perplexity": 43.94913101196289,
+            "top1": 0.29653679653679654,
+            "top5": 0.5735930735930735
+          },
+          "surface_composed": null,
+          "lemma": null
+        }
+      },
+      "coverage": {
+        "total_targets": 122650,
+        "flat": {
+          "computable_samples": 122650
+        },
+        "composed": {
+          "computable_samples": 0,
+          "zero_by_category": {}
+        }
+      },
+      "unk_passthrough_mass_share": {
+        "mean": null,
+        "samples": 0
+      },
+      "oov_band_counts": {
+        "oov_attested": 0,
+        "oov_inventable": 643,
+        "oov_lexical_gap": 1386
+      }
+    },
+    "test_ood": {
+      "target_classes": {
+        "all": {
+          "surface_flat": {
+            "n": 325122,
+            "loss": 4.49773897115558,
+            "perplexity": 89.8138198852539,
+            "top1": 0.22778218637926687,
+            "top5": 0.4519195871088391
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "word_target": {
+          "surface_flat": {
+            "n": 270385,
+            "loss": 5.000350337426449,
+            "perplexity": 148.46517944335938,
+            "top1": 0.16764983264604175,
+            "top5": 0.37202877378552807
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "punct_target": {
+          "surface_flat": {
+            "n": 54737,
+            "loss": 2.0149837473063115,
+            "perplexity": 7.500604629516602,
+            "top1": 0.5248186784076584,
+            "top5": 0.846557173392769
+          },
+          "surface_composed": null,
+          "lemma": null
+        }
+      },
+      "subsets": {
+        "freq_0_2": {
+          "surface_flat": {
+            "n": 14706,
+            "loss": 4.485794635171163,
+            "perplexity": 88.7474365234375,
+            "top1": 0.22303821569427446,
+            "top5": 0.4409084727322181
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "freq_3_5": {
+          "surface_flat": {
+            "n": 4503,
+            "loss": 15.092190220545007,
+            "perplexity": 3584716.0,
+            "top1": 0.0,
+            "top5": 0.0
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "freq_6_20": {
+          "surface_flat": {
+            "n": 12469,
+            "loss": 10.907847990306303,
+            "perplexity": 54603.23046875,
+            "top1": 0.0004009944662763654,
+            "top5": 0.0030475579437003767
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "freq_21_100": {
+          "surface_flat": {
+            "n": 26018,
+            "loss": 8.366887696050133,
+            "perplexity": 4302.22705078125,
+            "top1": 0.00834037973710508,
+            "top5": 0.024944269351987087
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "freq_101_plus": {
+          "surface_flat": {
+            "n": 267426,
+            "loss": 3.6446943099496982,
+            "perplexity": 38.27107238769531,
+            "top1": 0.2638299940918235,
+            "top5": 0.522604384016513
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "proper_noun": {
+          "surface_flat": {
+            "n": 548,
+            "loss": 9.051958734101623,
+            "perplexity": 8535.2421875,
+            "top1": 0.005474452554744526,
+            "top5": 0.03832116788321168
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "oov_context": {
+          "surface_flat": {
+            "n": 239378,
+            "loss": 4.512052883584071,
+            "perplexity": 91.10867309570312,
+            "top1": 0.2279866988612153,
+            "top5": 0.4499202098772652
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "oov_target": {
+          "surface_flat": {
+            "n": 14706,
+            "loss": 4.485794635171163,
+            "perplexity": 88.7474365234375,
+            "top1": 0.22303821569427446,
+            "top5": 0.4409084727322181
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "oov_attested": {
+          "surface_flat": {
+            "n": 11,
+            "loss": 3.35723259232261,
+            "perplexity": 28.70962905883789,
+            "top1": 0.36363636363636365,
+            "top5": 0.7272727272727273
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "oov_inventable": {
+          "surface_flat": {
+            "n": 2582,
+            "loss": 3.823798842249131,
+            "perplexity": 45.77778244018555,
+            "top1": 0.29318357862122385,
+            "top5": 0.576297443841983
+          },
+          "surface_composed": null,
+          "lemma": null
+        },
+        "oov_lexical_gap": {
+          "surface_flat": {
+            "n": 12113,
+            "loss": 4.6279301388281615,
+            "perplexity": 102.30209350585938,
+            "top1": 0.2079583918104516,
+            "top5": 0.41178898703871875
+          },
+          "surface_composed": null,
+          "lemma": null
+        }
+      },
+      "coverage": {
+        "total_targets": 325122,
+        "flat": {
+          "computable_samples": 325109
+        },
+        "composed": {
+          "computable_samples": 0,
+          "zero_by_category": {}
+        }
+      },
+      "unk_passthrough_mass_share": {
+        "mean": null,
+        "samples": 0
+      },
+      "oov_band_counts": {
+        "oov_attested": 11,
+        "oov_inventable": 2582,
+        "oov_lexical_gap": 12113
+      }
+    }
+  },
+  "subset_count_cross_check": {
+    "test_id": {
+      "word_target": {
+        "actual": 102174,
+        "expected": 102174
+      },
+      "oov_target": {
+        "actual": 2029,
+        "expected": 2029
+      },
+      "freq_0_2": {
+        "actual": 2029,
+        "expected": 2029
+      },
+      "freq_3_5": {
+        "actual": 1449,
+        "expected": 1449
+      },
+      "oov_bands": {
+        "actual": {
+          "oov_attested": 0,
+          "oov_inventable": 643,
+          "oov_lexical_gap": 1386
+        },
+        "expected": {
+          "oov_attested": 0,
+          "oov_inventable": 643,
+          "oov_lexical_gap": 1386
+        }
+      }
+    },
+    "test_ood": {
+      "word_target": {
+        "actual": 270385,
+        "expected": 270385
+      },
+      "oov_target": {
+        "actual": 14706,
+        "expected": 14706
+      },
+      "freq_0_2": {
+        "actual": 14706,
+        "expected": 14706
+      },
+      "freq_3_5": {
+        "actual": 4503,
+        "expected": 4503
+      },
+      "oov_bands": {
+        "actual": {
+          "oov_attested": 11,
+          "oov_inventable": 2582,
+          "oov_lexical_gap": 12113
+        },
+        "expected": {
+          "oov_attested": 11,
+          "oov_inventable": 2582,
+          "oov_lexical_gap": 12113
+        }
+      }
+    }
+  },
+  "lemma_target_convention_check": null,
+  "provenance": {
+    "git_commit": "d3ba56e",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "torch_version": "2.7.1+cu118",
+    "device": "cuda",
+    "seed": 42
+  },
+  "null_groups": {
+    "surface_composed": "M1 has a single flat surface head; no lemma/form second layer.",
+    "lemma": "M1 has a single flat surface head; no lemma head to score."
+  }
+}

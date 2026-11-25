@@ -1,0 +1,10 @@
+[Data] Vocabulary: 10,624 types (min_freq=3)
+[Data]   train: 983,219 tokens
+[Data]     val: 122,903 tokens, OOV 2,094 (1.70%)
+[Data] test_id: 122,906 tokens, OOV 2,032 (1.65%)
+[Data] test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+[Eval] n=122,650 | word flat ppl 127.2285 | top1 0.1710 | top5 0.3819
+[Eval] n=325,122 | word flat ppl 146.7481 | top1 0.1698 | top5 0.3727
+[Cross-check] test_id: {'word_target': {'actual': 102174, 'expected': 102174}, 'oov_target': {'actual': 2029, 'expected': 2029}, 'freq_0_2': {'actual': 2029, 'expected': 2029}, 'freq_3_5': {'actual': 1449, 'expected': 1449}, 'oov_bands': {'actual': {'oov_attested': 0, 'oov_inventable': 643, 'oov_lexical_gap': 1386}, 'expected': {'oov_attested': 0, 'oov_inventable': 643, 'oov_lexical_gap': 1386}}}
+[Cross-check] test_ood: {'word_target': {'actual': 270385, 'expected': 270385}, 'oov_target': {'actual': 14706, 'expected': 14706}, 'freq_0_2': {'actual': 14706, 'expected': 14706}, 'freq_3_5': {'actual': 4503, 'expected': 4503}, 'oov_bands': {'actual': {'oov_attested': 11, 'oov_inventable': 2582, 'oov_lexical_gap': 12113}, 'expected': {'oov_attested': 11, 'oov_inventable': 2582, 'oov_lexical_gap': 12113}}}
+[Save] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\results\m2_eval.json

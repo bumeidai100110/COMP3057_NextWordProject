@@ -1,0 +1,307 @@
+{
+  "checkpoint_path": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-26-morph\\checkpoints\\m2.pt",
+  "decoded_windows": 1000,
+  "entry_weighted_assembled_share": 0.0006,
+  "token_weighted_assembled_share": 0.001,
+  "argmax_assembled_share": 0.0,
+  "total_entries": 5000,
+  "assembled_entries": 3,
+  "per_form": {
+    "base": {
+      "attempts": 20000,
+      "attested_hit": 19237,
+      "vocab_assembled": 189,
+      "novel_assembled": 574,
+      "unassemblable": 0
+    },
+    "s": {
+      "attempts": 20000,
+      "attested_hit": 6147,
+      "vocab_assembled": 698,
+      "novel_assembled": 13155,
+      "unassemblable": 0
+    },
+    "ed": {
+      "attempts": 20000,
+      "attested_hit": 2211,
+      "vocab_assembled": 7,
+      "novel_assembled": 17782,
+      "unassemblable": 0
+    },
+    "ing": {
+      "attempts": 20000,
+      "attested_hit": 3642,
+      "vocab_assembled": 6,
+      "novel_assembled": 16352,
+      "unassemblable": 0
+    },
+    "er": {
+      "attempts": 20000,
+      "attested_hit": 2888,
+      "vocab_assembled": 16,
+      "novel_assembled": 17096,
+      "unassemblable": 0
+    },
+    "est": {
+      "attempts": 20000,
+      "attested_hit": 628,
+      "vocab_assembled": 12,
+      "novel_assembled": 19360,
+      "unassemblable": 0
+    },
+    "ly": {
+      "attempts": 20000,
+      "attested_hit": 1404,
+      "vocab_assembled": 0,
+      "novel_assembled": 18596,
+      "unassemblable": 0
+    },
+    "'s": {
+      "attempts": 20000,
+      "attested_hit": 3145,
+      "vocab_assembled": 0,
+      "novel_assembled": 16855,
+      "unassemblable": 0
+    },
+    "irregular-past": {
+      "attempts": 20000,
+      "attested_hit": 1224,
+      "vocab_assembled": 0,
+      "novel_assembled": 0,
+      "unassemblable": 18776
+    }
+  },
+  "assembled_success_samples": [
+    {
+      "surface": "ands",
+      "lemma": "and",
+      "form": "s",
+      "joint_score": 2e-10,
+      "in_vocab": false
+    },
+    {
+      "surface": "anded",
+      "lemma": "and",
+      "form": "ed",
+      "joint_score": 0.0,
+      "in_vocab": false
+    },
+    {
+      "surface": "anding",
+      "lemma": "and",
+      "form": "ing",
+      "joint_score": 1.1e-09,
+      "in_vocab": false
+    },
+    {
+      "surface": "ander",
+      "lemma": "and",
+      "form": "er",
+      "joint_score": 0.0,
+      "in_vocab": false
+    },
+    {
+      "surface": "andest",
+      "lemma": "and",
+      "form": "est",
+      "joint_score": 0.0,
+      "in_vocab": false
+    },
+    {
+      "surface": "andly",
+      "lemma": "and",
+      "form": "ly",
+      "joint_score": 1.3e-09,
+      "in_vocab": false
+    },
+    {
+      "surface": "and's",
+      "lemma": "and",
+      "form": "'s",
+      "joint_score": 0.0,
+      "in_vocab": false
+    },
+    {
+      "surface": "buts",
+      "lemma": "but",
+      "form": "s",
+      "joint_score": 1.238e-07,
+      "in_vocab": false
+    },
+    {
+      "surface": "buted",
+      "lemma": "but",
+      "form": "ed",
+      "joint_score": 1.2931e-06,
+      "in_vocab": false
+    },
+    {
+      "surface": "buting",
+      "lemma": "but",
+      "form": "ing",
+      "joint_score": 1.54331e-05,
+      "in_vocab": false
+    },
+    {
+      "surface": "butest",
+      "lemma": "but",
+      "form": "est",
+      "joint_score": 0.0,
+      "in_vocab": false
+    },
+    {
+      "surface": "butly",
+      "lemma": "but",
+      "form": "ly",
+      "joint_score": 6.3126e-06,
+      "in_vocab": false
+    },
+    {
+      "surface": "but's",
+      "lemma": "but",
+      "form": "'s",
+      "joint_score": 2.61331e-05,
+      "in_vocab": false
+    },
+    {
+      "surface": "fors",
+      "lemma": "for",
+      "form": "s",
+      "joint_score": 1.23e-08,
+      "in_vocab": false
+    },
+    {
+      "surface": "fored",
+      "lemma": "for",
+      "form": "ed",
+      "joint_score": 0.0,
+      "in_vocab": false
+    },
+    {
+      "surface": "foring",
+      "lemma": "for",
+      "form": "ing",
+      "joint_score": 3.943e-07,
+      "in_vocab": false
+    },
+    {
+      "surface": "forer",
+      "lemma": "for",
+      "form": "er",
+      "joint_score": 5.1e-08,
+      "in_vocab": false
+    },
+    {
+      "surface": "forly",
+      "lemma": "for",
+      "form": "ly",
+      "joint_score": 1.4189e-06,
+      "in_vocab": false
+    },
+    {
+      "surface": "for's",
+      "lemma": "for",
+      "form": "'s",
+      "joint_score": 4.62e-08,
+      "in_vocab": false
+    },
+    {
+      "surface": "shes",
+      "lemma": "she",
+      "form": "s",
+      "joint_score": 4.393e-07,
+      "in_vocab": false
+    }
+  ],
+  "unassemblable_samples": [
+    {
+      "lemma": "and",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "but",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "for",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "she",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "he",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "though",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "that",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "it",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "the",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "his",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "which",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "her",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "or",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "to",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "a",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "as",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "when",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "in",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "so",
+      "form": "irregular-past"
+    },
+    {
+      "lemma": "on",
+      "form": "irregular-past"
+    }
+  ],
+  "structural_gap_note": "All unassemblable pairs fall under irregular-past: English irregular past forms have no regular rule and are absent from the stage-2 form table by design. This is a structural coverage gap, not a decoder bug.",
+  "provenance": {
+    "git_commit": "d3ba56e",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "torch_version": "2.7.1+cu118",
+    "device": "cuda",
+    "seed": 42
+  }
+}

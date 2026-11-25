@@ -1,0 +1,15 @@
+[PASS] assembly::table_hit_present | candidates=['see', 'sees', 'seeed', 'seeing', 'seeer', 'seeest', 'seely', "see's", 'saw', 'go', 'goes', 'goed', 'going', 'goer', 'goest', 'goly', "go's", 'run', 'runs', 'runed']
+[PASS] assembly::rule_assembled_novel_string | runs=DecodedCandidate(surface='runs', lemma='run', form='s', score=0.006445801968385956, lemma_prob=0.0580122172832489, form_prob=0.1111111119389534, assembled=True, surface_id=None)
+[PASS] realize::irregular_past_returns_none | realize(see, irregular-past) is None by design
+[PASS] realize::unassemblable_pair_recorded | unassemblable=[(0, 'irregular-past'), (2, 'irregular-past')]
+[PASS] realize::no_candidate_from_unassemblable | assembled irregular-past surface must not leak; attested irregular-past is allowed.
+[PASS] ordering::scores_descending | scores=[0.028888, 0.028888, 0.028888, 0.028888, 0.028888, 0.028888, 0.028888, 0.028888, 0.028888, 0.010627, 0.010627, 0.010627, 0.010627, 0.010627, 0.010627, 0.010627, 0.010627, 0.006446, 0.006446, 0.006446]
+[PASS] ordering::top_k_capped | len=5
+[PASS] lemma_offset::argmax_row_minus_2 | top=see/see/base
+[PASS] composed::normalizes_to_one | max_abs_dev=0.000e+00 sums=[1.0, 1.0]
+[PASS] unk::passthrough_probability_positive | p_composed(<unk>)=0.706215
+[PASS] unk::share_reported | share=0.706215 p=0.706215
+[PASS] empty_context::hidden_finite | shape=(1, 8)
+[PASS] empty_context::decode_no_crash | len=5
+==============================================================================
+ALL DECODE ASSERTIONS PASSED

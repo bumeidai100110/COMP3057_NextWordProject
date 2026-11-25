@@ -1,0 +1,23 @@
+[PASS] parse m1_eval.json
+[PASS] parse m2_eval.json
+[PASS] parse comparison.json
+[PASS] parse rule_assembly.json
+[PASS] parse edge_cases.json
+[PASS] m1_eval.json provenance six keys
+[PASS] m2_eval.json provenance six keys
+[PASS] comparison every numeric cell carries a source
+[PASS] test_id.word_target n=102174
+[PASS] test_id.oov_target n=2029
+[PASS] test_id.freq_0_2 n=2029
+[PASS] test_id.freq_3_5 n=1449
+[PASS] test_ood.word_target n=270385
+[PASS] test_ood.oov_target n=14706
+[PASS] test_ood.freq_0_2 n=14706
+[PASS] test_ood.freq_3_5 n=4503
+[PASS] edge case empty_context
+[PASS] edge case homographs
+[PASS] edge case non_word_tokens
+[PASS] edge case possessive
+[PASS] edge case punctuation_passthrough
+======================================================================
+ALL STAGE-4 ARTIFACT CHECKS PASS: True

@@ -1,0 +1,220 @@
+{
+  "checkpoint_path": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-26-morph\\checkpoints\\m2.pt",
+  "cases": [
+    {
+      "id": "empty_context",
+      "expected": "Decode does not crash and returns up to five candidates.",
+      "actual": {
+        "candidates": [
+          {
+            "surface": "in",
+            "lemma": "in",
+            "form": "base"
+          },
+          {
+            "surface": "to",
+            "lemma": "to",
+            "form": "base"
+          },
+          {
+            "surface": "and",
+            "lemma": "and",
+            "form": "base"
+          },
+          {
+            "surface": "of",
+            "lemma": "of",
+            "form": "base"
+          },
+          {
+            "surface": "for",
+            "lemma": "for",
+            "form": "base"
+          }
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "homographs",
+      "expected": "left/saw/rose decode returns candidates; table mapping records the frozen (lemma, form).",
+      "actual": {
+        "left": {
+          "table_mapping": [
+            3564,
+            "irregular-past"
+          ],
+          "decode_top5": [
+            {
+              "surface": "and",
+              "lemma": "and",
+              "form": "base"
+            },
+            {
+              "surface": "in",
+              "lemma": "in",
+              "form": "base"
+            },
+            {
+              "surface": "by",
+              "lemma": "by",
+              "form": "base"
+            },
+            {
+              "surface": "than",
+              "lemma": "than",
+              "form": "base"
+            },
+            {
+              "surface": "of",
+              "lemma": "of",
+              "form": "base"
+            }
+          ],
+          "note": "Homograph sense is fixed to one (lemma, form); multi-sense resolution is a known limitation."
+        },
+        "saw": {
+          "table_mapping": [
+            5275,
+            "irregular-past"
+          ],
+          "decode_top5": [
+            {
+              "surface": "and",
+              "lemma": "and",
+              "form": "base"
+            },
+            {
+              "surface": "in",
+              "lemma": "in",
+              "form": "base"
+            },
+            {
+              "surface": "by",
+              "lemma": "by",
+              "form": "base"
+            },
+            {
+              "surface": "than",
+              "lemma": "than",
+              "form": "base"
+            },
+            {
+              "surface": "of",
+              "lemma": "of",
+              "form": "base"
+            }
+          ],
+          "note": "Homograph sense is fixed to one (lemma, form); multi-sense resolution is a known limitation."
+        },
+        "rose": {
+          "table_mapping": [
+            5156,
+            "irregular-past"
+          ],
+          "decode_top5": [
+            {
+              "surface": "and",
+              "lemma": "and",
+              "form": "base"
+            },
+            {
+              "surface": "in",
+              "lemma": "in",
+              "form": "base"
+            },
+            {
+              "surface": "by",
+              "lemma": "by",
+              "form": "base"
+            },
+            {
+              "surface": "than",
+              "lemma": "than",
+              "form": "base"
+            },
+            {
+              "surface": "of",
+              "lemma": "of",
+              "form": "base"
+            }
+          ],
+          "note": "Homograph sense is fixed to one (lemma, form); multi-sense resolution is a known limitation."
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "non_word_tokens",
+      "expected": "156 and lvi are not in the vocabulary and have no lemma mapping; no digit-stem lemma is emitted.",
+      "actual": {
+        "156": {
+          "in_vocab": false,
+          "in_surface_map": false,
+          "is_mapped_word": false
+        },
+        "lvi": {
+          "in_vocab": false,
+          "in_surface_map": false,
+          "is_mapped_word": false
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "possessive",
+      "expected": "bennet's resolves to lemma bennet with form 's; rule realization bennet + 's matches.",
+      "actual": {
+        "table_mapping": [
+          593,
+          "'s"
+        ],
+        "realize_bennet_possessive": "bennet's"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "punctuation_passthrough",
+      "expected": "Every punctuation row keeps non-zero composed probability from flat passthrough; <unk> keeps passthrough mass.",
+      "actual": {
+        "punctuation": [
+          {
+            "surface": ",",
+            "flat_prob": 0.0012674303725361824,
+            "composed_prob": 0.000850879993846712
+          },
+          {
+            "surface": ".",
+            "flat_prob": 0.0004380579630378634,
+            "composed_prob": 0.0002940869691707815
+          },
+          {
+            "surface": "\"",
+            "flat_prob": 0.0032524208072572947,
+            "composed_prob": 0.0021834886210974095
+          },
+          {
+            "surface": ";",
+            "flat_prob": 0.00041292671812698245,
+            "composed_prob": 0.0002772152940251552
+          },
+          {
+            "surface": "-",
+            "flat_prob": 0.03648112714290619,
+            "composed_prob": 0.02449133452338107
+          }
+        ],
+        "composed_unk_probability": 0.0008469009105236001
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "provenance": {
+    "git_commit": "d3ba56e",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "torch_version": "2.7.1+cu118",
+    "device": "cuda",
+    "seed": 42
+  }
+}
