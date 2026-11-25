@@ -1,0 +1,149 @@
+{
+  "counts": {
+    "word_types": 10611,
+    "punct_types": 11,
+    "special_types": 2,
+    "total": 10624
+  },
+  "punctuation_ids": {
+    "!": 34,
+    "\"": 7,
+    "'": 77,
+    "(": 280,
+    ")": 282,
+    ",": 2,
+    "-": 16,
+    ".": 3,
+    ":": 37,
+    ";": 12,
+    "?": 38
+  },
+  "digit_tokens": {
+    "definition": "Vocabulary types matching the regular expression ^\\d+$.",
+    "count": 23,
+    "examples": [
+      "10",
+      "22",
+      "1",
+      "15",
+      "24",
+      "2",
+      "5",
+      "18",
+      "23",
+      "6"
+    ]
+  },
+  "roman_numeral_tokens": {
+    "definition": "Vocabulary types matching ^[ivxlcdm]+$ (lowercase Roman-set letters). Single-letter common words such as i, v, x match by construction.",
+    "count": 68,
+    "examples": [
+      "i",
+      "did",
+      "ill",
+      "civil",
+      "c",
+      "dim",
+      "mild",
+      "v",
+      "m",
+      "ii"
+    ]
+  },
+  "apostrophe_tokens": {
+    "definition": "Vocabulary types containing an apostrophe character.",
+    "count": 275,
+    "examples": [
+      "'",
+      "don't",
+      "i'll",
+      "i'm",
+      "it's",
+      "i've",
+      "that's",
+      "father's",
+      "there's",
+      "he's"
+    ]
+  },
+  "boundary_words": {
+    "left": {
+      "in_vocab": true,
+      "id": 217,
+      "frequency": 470
+    },
+    "saw": {
+      "in_vocab": true,
+      "id": 165,
+      "frequency": 626
+    },
+    "rose": {
+      "in_vocab": true,
+      "id": 621,
+      "frequency": 141
+    },
+    "better": {
+      "in_vocab": true,
+      "id": 159,
+      "frequency": 653
+    },
+    "156": {
+      "in_vocab": false,
+      "id": null,
+      "frequency": null
+    },
+    "lvi": {
+      "in_vocab": false,
+      "id": null,
+      "frequency": null
+    },
+    "bennet's": {
+      "in_vocab": true,
+      "id": 3031,
+      "frequency": 20
+    },
+    "happen": {
+      "in_vocab": true,
+      "id": 1260,
+      "frequency": 62
+    },
+    "happy": {
+      "in_vocab": true,
+      "id": 241,
+      "frequency": 418
+    },
+    "go": {
+      "in_vocab": true,
+      "id": 125,
+      "frequency": 913
+    },
+    "went": {
+      "in_vocab": true,
+      "id": 229,
+      "frequency": 439
+    },
+    "exceedingly": {
+      "in_vocab": true,
+      "id": 915,
+      "frequency": 92
+    },
+    "luckiest": {
+      "in_vocab": false,
+      "id": null,
+      "frequency": null
+    },
+    "retains": {
+      "in_vocab": false,
+      "id": null,
+      "frequency": null
+    }
+  },
+  "provenance": {
+    "git_commit": "322dd05",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "torch_version": "2.7.1+cu118",
+    "device": "cuda",
+    "seed": 42
+  }
+}

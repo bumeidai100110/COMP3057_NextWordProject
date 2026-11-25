@@ -1,0 +1,35 @@
+
+=== basic ===
+[Checkpoint] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-24-four-variant\checkpoints\basic.pt
+[Data] 10,624 types, vocabulary verified against checkpoint
+[Eval] Test-ID
+[Eval] Test-OOD
+[Eval] Early/late mention subsets
+[Result] Test-ID WORD ppl 130.22 | Top-1 0.1676 | Top-5 0.3782
+[Save] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\reeval\basic_metrics.json
+
+=== attn ===
+[Checkpoint] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-24-four-variant\checkpoints\attn.pt
+[Eval] Test-ID
+[Eval] Test-OOD
+[Eval] Early/late mention subsets
+[Result] Test-ID WORD ppl 125.04 | Top-1 0.1721 | Top-5 0.3839
+[Save] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\reeval\attn_metrics.json
+
+=== copy ===
+[Checkpoint] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-24-four-variant\checkpoints\copy.pt
+[Eval] Test-ID
+[Eval] Test-OOD
+[Eval] Early/late mention subsets
+[Eval] OOV copy subset
+[Result] Test-ID WORD ppl 127.67 | Top-1 0.1676 | Top-5 0.3786
+[Save] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\reeval\copy_metrics.json
+
+=== both ===
+[Checkpoint] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-24-four-variant\checkpoints\both.pt
+[Eval] Test-ID
+[Eval] Test-OOD
+[Eval] Early/late mention subsets
+[Eval] OOV copy subset
+[Result] Test-ID WORD ppl 122.81 | Top-1 0.1728 | Top-5 0.3849
+[Save] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\reeval\both_metrics.json

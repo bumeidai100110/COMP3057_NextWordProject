@@ -265,6 +265,111 @@ After any of these, create `runs/<new>/`, then update `CANONICAL_RUN` in
 
 ---
 
+## Test ledger specification
+
+The ledger lives in `runs/tests/TEST_LOG.md`; this section states the rules it enforces. The ledger
+file itself is appended to by the execution stages — this document only specifies the format.
+
+1. One row per test. Never delete or rewrite a written row; a superseded test gets a new row marked
+   `SUPERSEDED` in the verdict column, pointing at the replacement id.
+2. Id format `<AREA>-<NN>`; `AREA` is one of `DIAG`, `DATA`, `MODEL`, `EVAL`. Ids are never reused.
+3. `Command` is the complete copy-pasteable command, including the absolute interpreter path and
+   every argument; no abbreviations, no "see above".
+4. `Input` names the consumed file(s) or artifact(s) by repository-relative path.
+5. `Expected` states the numeric or structural value; ranges and tolerances are stated explicitly.
+6. `Actual` is copied from the raw log, not retyped from memory.
+7. `Verdict` is exactly one of `PASS`, `FAIL`, `SUPERSEDED`. A `FAIL` row stays in the ledger and
+   is reported as a negative result instead of being fixed silently.
+8. Raw stdout of each run is saved under `runs/tests/logs/` and committed next to the row that cites
+   it.
+9. `Commit` records `git rev-parse --short HEAD` at the moment the test ran, with `+dirty` appended
+   when the working tree was dirty. The stage commit that ships the code under test is recorded in
+   the ledger's stage-commit table, which the orchestrator fills.
+
+## Run directory layout
+
+The M2 workstream writes under `runs/2026-11-26-morph/`. The `diagnostics/` outputs below are
+already present from the `v1-diagnostics` stage; `data/`, `checkpoints/`, `results/`, `logs/` are
+created by their owning stages, and `reeval/` holds non-destructive re-measurement. Subdirectories:
+
+| Subdirectory | Contents |
+|---|---|
+| `diagnostics/` | Re-measured corpus / vocabulary / punctuation / OOV baseline outputs: `corpus_vocab.json`, `vocab_composition.json` (written by `code/tools/build_corpus_diagnostics.py`) |
+| `data/` | Lemma and form table JSONs: `lemma_vocab.json`, `surface_map.json`, `form_table.json`, `morph_stats.json`, `oov_analysis.json` |
+| `checkpoints/` | M2 dual-head checkpoint, M1 control checkpoint; binaries are git-ignored |
+| `results/` | Evaluation metrics, decoding outputs, comparison tables, plots for the M2 model |
+| `logs/` | Training and evaluation stdout/stderr logs |
+| `reeval/` | Non-destructive re-measurement of canonical checkpoints; never the canonical run's own results dir |
+
+Naming follows the existing convention `<YYYY-MM-DD>-<short-tag>/`, lowercase, hyphens.
+
+## Provenance fields
+
+Every metrics JSON written by a new run must carry these top-level provenance fields:
+
+| Field | Meaning |
+|---|---|
+| `git_commit` | `git rev-parse --short HEAD` when the run started |
+| `git_dirty` | `true` when the working tree was dirty, `false` otherwise |
+| `python_version` | Interpreter version string from `sys.version` |
+| `torch_version` | Installed torch version |
+| `device` | Device used (`cuda` / `mps` / `cpu`) |
+| `seed` | Seed passed to the training run |
+
+These fields are collected by the existing `code/nwlm/provenance.py::collect_provenance(seed,
+device)` helper; git failures degrade to `"unknown"` with a `git_available: false` flag rather than
+raising. A metrics file missing these fields cannot be cited in a report. The canonical
+2026-11-24 metrics pre-date this requirement and are not retro-fitted.
+
+## Do not overwrite the canonical run
+
+`runs/2026-11-24-four-variant/` is **read-only**. Its checkpoints, metrics JSONs, history, plots and
+logs are the delivered baseline numbers. No new run, re-evaluation, audit or document regeneration
+may write into it:
+
+- `re_evaluate.py` and any measurement script must point `--results-dir` at a directory under
+  `runs/2026-11-26-morph/` (typically `reeval/`), never at
+  `2026-11-24-four-variant/results`.
+- Checkpoints are never hand-edited; metric JSONs are never hand-edited.
+- The `_pre_fix/` snapshot inside the canonical run is audit material and must stay in place.
+
+## Git workflow
+
+- Single `main` branch, linear history; one commit per verifiable stage plus an annotated tag
+  (`v1-diagnostics`, `v2-morph-data`, `v3-model`, `v4-eval`).
+- Commit messages English, subject ≤ 50 characters.
+- `*.pt` / `*.pth` / `*.ckpt` and Office lock files are ignored by `.gitignore`; run directories
+  commit readable artifacts (JSON, logs, plots) only.
+- No push: no remote is configured. Inspect with `git status` / `git diff --stat`; do not use
+  `git reset --hard`. The orchestrator performs commits and tags.
+
+## Test commands for this zone
+
+Commands below are non-destructive: they read the canonical run and write only under
+`runs/2026-11-26-morph/`.
+
+```powershell
+Set-Location -LiteralPath "D:\Desktop\作业\COMP3057\3057Project\code"
+$py = "D:\Anything\python\python.exe"
+
+# read-only summary of the canonical baseline
+& $py report_metrics.py --results-dir ..\runs\2026-11-24-four-variant\results
+
+# non-destructive re-measurement of canonical checkpoints into the M2 reeval dir
+& $py re_evaluate.py `
+    --checkpoint-dir ..\runs\2026-11-24-four-variant\checkpoints `
+    --results-dir ..\runs\2026-11-26-morph\reeval
+
+# ledger and log directory check (read-only)
+Get-ChildItem ..\runs\tests -Recurse
+```
+
+- Expected artifacts: `report_metrics.py` prints the four-variant table; `re_evaluate.py` writes
+  `{variant}_metrics.json` under `runs/2026-11-26-morph/reeval/`; raw stdout is copied to
+  `runs/tests/logs/` for the ledger row.
+- Ledger: record under the matching stage section in `runs/tests/TEST_LOG.md`. Status is
+  `planned` / `see runs/tests/TEST_LOG.md` until the row exists; no test is claimed passed.
+
 ## 8. Changelog
 
 | Date | Change |
@@ -272,3 +377,4 @@ After any of these, create `runs/<new>/`, then update `CANONICAL_RUN` in
 | 2026-11-24 | Canonical run produced: four variants, one seed, full evaluation block |
 | 2026-11-25 | `runs/` created; `checkpoints/` and `results/` moved into `2026-11-24-four-variant/`; `run_full.log` moved with them; smoke artefacts quarantined in `runs/smoke/` |
 | 2026-11-25 | Re-evaluated all four checkpoints after the metric fix (D1/D2/D4): sections 3.2 and 3.4 rewritten with new numbers; old measurements preserved in `results/_pre_fix/`; corpus-level proper-noun count 1,121 → 1,016 |
+| 2026-11-25 | Test ledger specification, M2 run directory layout, provenance fields, canonical-run read-only rule, Git workflow and zone test commands added |

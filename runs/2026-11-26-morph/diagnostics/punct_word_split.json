@@ -1,0 +1,180 @@
+{
+  "provenance": {
+    "git_commit": "322dd05",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "torch_version": "2.7.1+cu118",
+    "device": "cuda",
+    "seed": 42
+  },
+  "artifact_inventory": {
+    "basic_metrics.json": {
+      "exists": true,
+      "repository_path": "runs/2026-11-24-four-variant/results/basic_metrics.json"
+    },
+    "data_inspection.json": {
+      "exists": true,
+      "repository_path": "runs/2026-11-24-four-variant/results/data_inspection.json"
+    },
+    "readout_probe.json": {
+      "exists": true,
+      "repository_path": "runs/2026-11-24-four-variant/results/readout_probe.json"
+    },
+    "comparison.json": {
+      "exists": true,
+      "repository_path": "runs/2026-11-24-four-variant/results/comparison.json"
+    },
+    "summary.json": {
+      "exists": true,
+      "repository_path": "runs/2026-11-24-four-variant/results/summary.json"
+    }
+  },
+  "direct_readings": {
+    "basic_test_id_overall": {
+      "source_file": "basic_metrics.json",
+      "json_path": "test_id",
+      "n": 122650,
+      "loss_nats": 4.391594657291455,
+      "perplexity": 80.76911539865881,
+      "top1": 0.22254382388911537,
+      "top5": 0.45436608234814513
+    },
+    "basic_test_id_word": {
+      "source_file": "basic_metrics.json",
+      "json_path": "test_id.subsets.word_target",
+      "n": 102174,
+      "loss_nats": 4.8692588333487405,
+      "perplexity": 130.2243631645167,
+      "top1": 0.1675964531094016,
+      "top5": 0.37819797600172256
+    },
+    "basic_test_ood_word": {
+      "source_file": "basic_metrics.json",
+      "json_path": "test_ood.subsets.word_target",
+      "n": 270385,
+      "loss_nats": 4.991196387944155,
+      "perplexity": 147.11232166156398,
+      "top1": 0.16772010281635447,
+      "top5": 0.37208055180575844
+    }
+  },
+  "derivation_method": "The evaluator accumulates mean loss, top-1 count and top-5 count per subset. Because both loss sums and hit counts are additive over examples, the punctuation subset satisfies n_p = n - n_w, loss_p = (loss*n - loss_w*n_w)/n_p, top1_p = (top1*n - top1_w*n_w)/n_p. Perplexity is exp(loss_p).",
+  "basic_test_id_punct": {
+    "n": 20476,
+    "loss_nats": 2.008079345488506,
+    "perplexity": 7.448996650143493,
+    "top1": 0.4967278765383864,
+    "top5": 0.8344403203750732,
+    "top1_hit_share": 0.372632350247298,
+    "punct_top1_correct": 10171.0,
+    "all_top1_correct": 27295.0
+  },
+  "variant_test_id_punct": {
+    "basic": {
+      "n": 20476,
+      "loss_nats": 2.008079345488506,
+      "perplexity": 7.448996650143493,
+      "top1": 0.4967278765383864,
+      "top5": 0.8344403203750732,
+      "top1_hit_share": 0.372632350247298,
+      "punct_top1_correct": 10171.0,
+      "all_top1_correct": 27295.0
+    },
+    "attn": {
+      "n": 20476,
+      "loss_nats": 1.96227186754081,
+      "perplexity": 7.115474130929763,
+      "top1": 0.49931627270951356,
+      "top5": 0.8343914827114671,
+      "top1_hit_share": 0.36763754045307445,
+      "punct_top1_correct": 10224.0,
+      "all_top1_correct": 27810.0
+    },
+    "copy": {
+      "n": 20476,
+      "loss_nats": 1.9291564746162906,
+      "perplexity": 6.883701215186247,
+      "top1": 0.5123559288923618,
+      "top5": 0.8466497362766165,
+      "top1_hit_share": 0.3799572634095107,
+      "punct_top1_correct": 10491.0,
+      "all_top1_correct": 27611.0
+    },
+    "both": {
+      "n": 20476,
+      "loss_nats": 1.9249210178817178,
+      "perplexity": 6.854607253117651,
+      "top1": 0.5004883766360617,
+      "top5": 0.8434752881422153,
+      "top1_hit_share": 0.36723285314986026,
+      "punct_top1_correct": 10248.0,
+      "all_top1_correct": 27906.0
+    }
+  },
+  "word_target_totals": {
+    "test_id": {
+      "n": 102174,
+      "source": "basic_metrics.json -> test_id.subsets.word_target.n"
+    },
+    "test_ood": {
+      "n": 270385,
+      "source": "basic_metrics.json -> test_ood.subsets.word_target.n"
+    }
+  },
+  "baseline_checks": [
+    {
+      "metric": "word_loss_nats",
+      "expected": 4.8692,
+      "actual": 4.8693,
+      "delta": 0.0001,
+      "tolerance": 0.0001,
+      "source": "basic_metrics.json -> test_id.subsets.word_target",
+      "verdict": "PASS"
+    },
+    {
+      "metric": "word_perplexity",
+      "expected": 130.22,
+      "actual": 130.2244,
+      "delta": 0.0044,
+      "tolerance": 0.01,
+      "source": "basic_metrics.json -> test_id.subsets.word_target",
+      "verdict": "PASS"
+    },
+    {
+      "metric": "punct_loss_nats",
+      "expected": 2.0083,
+      "actual": 2.0081,
+      "delta": -0.0002,
+      "tolerance": 0.0001,
+      "source": "derived from basic_metrics.json -> test_id and test_id.subsets.word_target via additive accumulator identity; no punct_target subset is persisted in any canonical artifact",
+      "verdict": "FAIL"
+    },
+    {
+      "metric": "punct_perplexity",
+      "expected": 7.45,
+      "actual": 7.449,
+      "delta": -0.001,
+      "tolerance": 0.01,
+      "source": "derived from basic_metrics.json -> test_id and test_id.subsets.word_target via additive accumulator identity; no punct_target subset is persisted in any canonical artifact",
+      "verdict": "PASS"
+    },
+    {
+      "metric": "punct_top1",
+      "expected": 0.4964,
+      "actual": 0.4967,
+      "delta": 0.0003,
+      "tolerance": 0.001,
+      "source": "derived from basic_metrics.json -> test_id and test_id.subsets.word_target via additive accumulator identity; no punct_target subset is persisted in any canonical artifact",
+      "verdict": "PASS"
+    },
+    {
+      "metric": "punct_top1_share",
+      "expected": 0.372,
+      "actual": 0.3726,
+      "delta": 0.0006,
+      "tolerance": 0.001,
+      "source": "derived from basic_metrics.json -> test_id and test_id.subsets.word_target via additive accumulator identity; no punct_target subset is persisted in any canonical artifact",
+      "verdict": "PASS"
+    }
+  ]
+}

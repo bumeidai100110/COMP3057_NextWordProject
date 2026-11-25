@@ -1,0 +1,464 @@
+{
+  "provenance": {
+    "git_commit": "322dd05",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "torch_version": "2.7.1+cu118",
+    "device": "cuda",
+    "seed": 42
+  },
+  "tolerance": {
+    "float": 1e-09,
+    "description": "Stored metrics compared within 1e-9."
+  },
+  "variants": {
+    "basic": {
+      "test_id": {
+        "word_target": {
+          "n": {
+            "old": 102174,
+            "new": 102174,
+            "verdict": "PASS"
+          },
+          "loss": {
+            "old": 4.8692588333487405,
+            "new": 4.8692588333487405,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "perplexity": {
+            "old": 130.2243631645167,
+            "new": 130.2243631645167,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top1": {
+            "old": 0.1675964531094016,
+            "new": 0.1675964531094016,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top5": {
+            "old": 0.37819797600172256,
+            "new": 0.37819797600172256,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          }
+        }
+      },
+      "test_ood": {
+        "word_target": {
+          "n": {
+            "old": 270385,
+            "new": 270385,
+            "verdict": "PASS"
+          },
+          "loss": {
+            "old": 4.991196387944155,
+            "new": 4.991196387944155,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "perplexity": {
+            "old": 147.11232166156398,
+            "new": 147.11232166156398,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top1": {
+            "old": 0.16772010281635447,
+            "new": 0.16772010281635447,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top5": {
+            "old": 0.37208055180575844,
+            "new": 0.37208055180575844,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          }
+        }
+      },
+      "parameters": {
+        "old": 5011840,
+        "new": 5011840,
+        "verdict": "PASS"
+      },
+      "freq_coverage": {
+        "covered": 122650,
+        "total": 122650
+      }
+    },
+    "attn": {
+      "test_id": {
+        "word_target": {
+          "n": {
+            "old": 102174,
+            "new": 102174,
+            "verdict": "PASS"
+          },
+          "loss": {
+            "old": 4.828602765836534,
+            "new": 4.828602765836534,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "perplexity": {
+            "old": 125.03613378837548,
+            "new": 125.03613378837548,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top1": {
+            "old": 0.17211815138880732,
+            "new": 0.17211815138880732,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top5": {
+            "old": 0.3838647796895492,
+            "new": 0.3838647796895492,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          }
+        }
+      },
+      "test_ood": {
+        "word_target": {
+          "n": {
+            "old": 270385,
+            "new": 270385,
+            "verdict": "PASS"
+          },
+          "loss": {
+            "old": 4.932042669627847,
+            "new": 4.932042669627847,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "perplexity": {
+            "old": 138.66246485780607,
+            "new": 138.66246485780607,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top1": {
+            "old": 0.16948425393420494,
+            "new": 0.16948425393420494,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top5": {
+            "old": 0.3737041625829835,
+            "new": 0.3737041625829835,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          }
+        }
+      },
+      "parameters": {
+        "old": 5604608,
+        "new": 5604608,
+        "verdict": "PASS"
+      },
+      "freq_coverage": {
+        "covered": 122650,
+        "total": 122650
+      }
+    },
+    "copy": {
+      "test_id": {
+        "word_target": {
+          "n": {
+            "old": 102174,
+            "new": 102174,
+            "verdict": "PASS"
+          },
+          "loss": {
+            "old": 4.8494194516568685,
+            "new": 4.8494194516568685,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "perplexity": {
+            "old": 127.66625189676684,
+            "new": 127.66625189676684,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top1": {
+            "old": 0.1675573042065496,
+            "new": 0.1675573042065496,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top5": {
+            "old": 0.37858946503024254,
+            "new": 0.37858946503024254,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          }
+        }
+      },
+      "test_ood": {
+        "word_target": {
+          "n": {
+            "old": 270385,
+            "new": 270385,
+            "verdict": "PASS"
+          },
+          "loss": {
+            "old": 4.913953637343146,
+            "new": 4.913953637343146,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "perplexity": {
+            "old": 136.17674496762632,
+            "new": 136.17674496762632,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top1": {
+            "old": 0.16783475414686466,
+            "new": 0.16783475414686466,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top5": {
+            "old": 0.3766037317158866,
+            "new": 0.3766037317158866,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          }
+        }
+      },
+      "parameters": {
+        "old": 5307521,
+        "new": 5307521,
+        "verdict": "PASS"
+      },
+      "freq_coverage": {
+        "covered": 122650,
+        "total": 122650
+      }
+    },
+    "both": {
+      "test_id": {
+        "word_target": {
+          "n": {
+            "old": 102174,
+            "new": 102174,
+            "verdict": "PASS"
+          },
+          "loss": {
+            "old": 4.810668329205327,
+            "new": 4.810668329205327,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "perplexity": {
+            "old": 122.81367005766937,
+            "new": 122.81367005766937,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top1": {
+            "old": 0.17282283164014328,
+            "new": 0.17282283164014328,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top5": {
+            "old": 0.3849413745179791,
+            "new": 0.3849413745179791,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          }
+        }
+      },
+      "test_ood": {
+        "word_target": {
+          "n": {
+            "old": 270385,
+            "new": 270385,
+            "verdict": "PASS"
+          },
+          "loss": {
+            "old": 4.883807069717353,
+            "new": 4.883807069717353,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "perplexity": {
+            "old": 132.13274612480652,
+            "new": 132.13274612480652,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top1": {
+            "old": 0.1710634835512325,
+            "new": 0.1710634835512325,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          },
+          "top5": {
+            "old": 0.3798324611202544,
+            "new": 0.3798324611202544,
+            "delta": 0.0,
+            "abs_delta": 0.0,
+            "verdict": "PASS"
+          }
+        }
+      },
+      "parameters": {
+        "old": 5900289,
+        "new": 5900289,
+        "verdict": "PASS"
+      },
+      "freq_coverage": {
+        "covered": 122650,
+        "total": 122650
+      }
+    }
+  },
+  "brief_baselines": [
+    {
+      "variant": "basic",
+      "metric": "test_id_word_perplexity",
+      "expected": 130.22,
+      "actual": 130.2244,
+      "tolerance": 0.01,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "basic",
+      "metric": "test_id_word_top1",
+      "expected": 0.1676,
+      "actual": 0.1676,
+      "tolerance": 0.0001,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "basic",
+      "metric": "test_id_word_top5",
+      "expected": 0.3782,
+      "actual": 0.3782,
+      "tolerance": 0.0001,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "attn",
+      "metric": "test_id_word_perplexity",
+      "expected": 125.04,
+      "actual": 125.0361,
+      "tolerance": 0.01,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "attn",
+      "metric": "test_id_word_top1",
+      "expected": 0.1721,
+      "actual": 0.1721,
+      "tolerance": 0.0001,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "attn",
+      "metric": "test_id_word_top5",
+      "expected": 0.3839,
+      "actual": 0.3839,
+      "tolerance": 0.0001,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "copy",
+      "metric": "test_id_word_perplexity",
+      "expected": 127.67,
+      "actual": 127.6663,
+      "tolerance": 0.01,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "copy",
+      "metric": "test_id_word_top1",
+      "expected": 0.1676,
+      "actual": 0.1676,
+      "tolerance": 0.0001,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "copy",
+      "metric": "test_id_word_top5",
+      "expected": 0.3786,
+      "actual": 0.3786,
+      "tolerance": 0.0001,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "both",
+      "metric": "test_id_word_perplexity",
+      "expected": 122.81,
+      "actual": 122.8137,
+      "tolerance": 0.01,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "both",
+      "metric": "test_id_word_top1",
+      "expected": 0.1728,
+      "actual": 0.1728,
+      "tolerance": 0.0001,
+      "verdict": "PASS"
+    },
+    {
+      "variant": "both",
+      "metric": "test_id_word_top5",
+      "expected": 0.3849,
+      "actual": 0.3849,
+      "tolerance": 0.0001,
+      "verdict": "PASS"
+    }
+  ],
+  "vocab_verification": {
+    "raw_log": "runs/tests/logs/reeval_raw.txt",
+    "message_found": true,
+    "expected_message": "vocabulary verified against checkpoint"
+  },
+  "freq_coverage_test_id": {
+    "covered": 122650,
+    "total": 122650
+  },
+  "failures": []
+}

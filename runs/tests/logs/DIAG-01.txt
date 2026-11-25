@@ -1,0 +1,9 @@
+{
+  "git_commit": "322dd05",
+  "git_dirty": true,
+  "python_version": "3.13.0",
+  "torch_version": "2.7.1+cu118",
+  "device": "cuda",
+  "seed": 42
+}
+PROVENANCE_KEYS_OK

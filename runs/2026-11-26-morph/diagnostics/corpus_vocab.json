@@ -1,0 +1,232 @@
+{
+  "checks": [
+    {
+      "name": "vocab_total_types",
+      "expected": 10622,
+      "actual": 10624,
+      "delta": 2,
+      "verdict": "FAIL",
+      "note": ""
+    },
+    {
+      "name": "train_tokens",
+      "expected": 983219,
+      "actual": 983219,
+      "delta": 0,
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "name": "train_word_tokens",
+      "expected": 820151,
+      "actual": 820151,
+      "delta": 0,
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "name": "train_punct_tokens",
+      "expected": 163068,
+      "actual": 163068,
+      "delta": 0,
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "name": "train_punct_ratio",
+      "expected": 0.1659,
+      "actual": 0.1659,
+      "delta": 0.0,
+      "verdict": "PASS",
+      "note": "Punctuation share of the training token stream."
+    },
+    {
+      "name": "min_freq",
+      "expected": 3,
+      "actual": 3,
+      "delta": 0,
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "name": "context_len",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "name": "min_freq_enforced",
+      "expected": [],
+      "actual": [],
+      "delta": null,
+      "verdict": "PASS",
+      "note": "Every type kept in the vocabulary must have train count >= min_freq."
+    },
+    {
+      "name": "test_id_targets",
+      "expected": 122650,
+      "actual": 122650,
+      "delta": 0,
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "name": "test_ood_oov",
+      "expected": 14709,
+      "actual": 14709,
+      "delta": 0,
+      "verdict": "PASS",
+      "note": ""
+    }
+  ],
+  "specials": [
+    {
+      "token": "<pad>",
+      "id": 0
+    },
+    {
+      "token": "<unk>",
+      "id": 1
+    }
+  ],
+  "split_ratios": {
+    "train": 0.8,
+    "val": 0.1,
+    "test_id": 0.1,
+    "note": "Ratios are fixed by config; each training book is cut 0.8 / 0.1 / 0.1."
+  },
+  "splits": {
+    "train": {
+      "segments": 8,
+      "tokens": 983219
+    },
+    "val": {
+      "segments": 8,
+      "tokens": 122903
+    },
+    "test_id": {
+      "segments": 8,
+      "tokens": 122906
+    },
+    "test_ood": {
+      "segments": 2,
+      "tokens": 325186
+    }
+  },
+  "segments_per_book": [
+    {
+      "book_id": 1342,
+      "title": "Pride and Prejudice",
+      "train_tokens": 121271,
+      "val_tokens": 15159,
+      "test_id_tokens": 15159,
+      "raw_total": 151589,
+      "train_ratio": 0.8,
+      "val_ratio": 0.1,
+      "test_id_ratio": 0.1
+    },
+    {
+      "book_id": 161,
+      "title": "Sense and Sensibility",
+      "train_tokens": 113695,
+      "val_tokens": 14212,
+      "test_id_tokens": 14212,
+      "raw_total": 142119,
+      "train_ratio": 0.8,
+      "val_ratio": 0.1,
+      "test_id_ratio": 0.1
+    },
+    {
+      "book_id": 158,
+      "title": "Emma",
+      "train_tokens": 155701,
+      "val_tokens": 19463,
+      "test_id_tokens": 19463,
+      "raw_total": 194627,
+      "train_ratio": 0.8,
+      "val_ratio": 0.1,
+      "test_id_ratio": 0.1
+    },
+    {
+      "book_id": 141,
+      "title": "Mansfield Park",
+      "train_tokens": 150468,
+      "val_tokens": 18809,
+      "test_id_tokens": 18809,
+      "raw_total": 188086,
+      "train_ratio": 0.8,
+      "val_ratio": 0.1,
+      "test_id_ratio": 0.1
+    },
+    {
+      "book_id": 121,
+      "title": "Northanger Abbey",
+      "train_tokens": 73715,
+      "val_tokens": 9214,
+      "test_id_tokens": 9215,
+      "raw_total": 92144,
+      "train_ratio": 0.8,
+      "val_ratio": 0.1,
+      "test_id_ratio": 0.1
+    },
+    {
+      "book_id": 1260,
+      "title": "Jane Eyre",
+      "train_tokens": 185143,
+      "val_tokens": 23143,
+      "test_id_tokens": 23143,
+      "raw_total": 231429,
+      "train_ratio": 0.8,
+      "val_ratio": 0.1,
+      "test_id_ratio": 0.1
+    },
+    {
+      "book_id": 768,
+      "title": "Wuthering Heights",
+      "train_tokens": 114992,
+      "val_tokens": 14374,
+      "test_id_tokens": 14375,
+      "raw_total": 143741,
+      "train_ratio": 0.8,
+      "val_ratio": 0.1,
+      "test_id_ratio": 0.1
+    },
+    {
+      "book_id": 550,
+      "title": "Silas Marner",
+      "train_tokens": 68234,
+      "val_tokens": 8529,
+      "test_id_tokens": 8530,
+      "raw_total": 85293,
+      "train_ratio": 0.8,
+      "val_ratio": 0.1,
+      "test_id_ratio": 0.1
+    },
+    {
+      "book_id": 105,
+      "title": "Persuasion",
+      "test_ood_tokens": 98138
+    },
+    {
+      "book_id": 1400,
+      "title": "Great Expectations",
+      "test_ood_tokens": 227048
+    }
+  ],
+  "dataset_samples": {
+    "train": 982963,
+    "val": 122647,
+    "test_id": 122650,
+    "test_ood": 325122
+  },
+  "provenance": {
+    "git_commit": "322dd05",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "torch_version": "2.7.1+cu118",
+    "device": "cuda",
+    "seed": 42
+  }
+}

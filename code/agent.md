@@ -337,6 +337,220 @@ proposal text says "learned gate"), and the modules are named `DualViewAttention
 
 ---
 
+## Morphology architecture contract (M2)
+
+This section is the cross-stage contract for the dual-head morphology model. It freezes module
+boundaries, the lemma criteria, the form categories, the table schemas, the head I/O, the loss and
+λ schedule, the warm start, the decoding path, and the boundary cases. Files listed here that do
+not exist yet are created by the stage named in each subsection; do not create them earlier.
+
+### M2.1 Module boundaries and file ownership
+
+| File | Ownership | Responsibility |
+|---|---|---|
+| `code/nwlm/morphology.py` | `v2-morph-data` | Rule engine: inflectional suffix stripping, e-reduction, consonant doubling, irregular table, candidate lemma generation |
+| `code/nwlm/morph_data.py` | `v2-morph-data` | Lemma table / form table construction and consistency validation |
+| `code/nwlm/morph_model.py` | `v3-model` | M2 dual head; M1 word-family L2 pull-together regularization |
+| `code/nwlm/morph_decode.py` | `v4-eval` | Decoding path: candidate lemma × form combination, surface lookup, ranking |
+| `code/nwlm/provenance.py` | existing module; reused by `v3-model` | Existing provenance collector: `collect_provenance(seed, device)` returns `git_commit`, `git_dirty`, `python_version`, `torch_version`, `device`, `seed`; every new metrics JSON attaches this snapshot |
+| `code/build_morph_data.py` | `v2-morph-data` | CLI: build the five table JSONs under `runs/2026-11-26-morph/data/` |
+| `code/train_morph.py` | `v3-model` | CLI: warm-started dual-head training and the M1 control |
+| `code/evaluate_morph.py` | `v4-eval` | CLI: decoding, three-way comparison, rule-assembly share |
+| `code/tests/test_morphology.py` | `v2-morph-data` | Rule-engine unit cases (irregular forms, doubling, e-reduction, boundary cases) |
+| `code/tests/test_morph_tables.py` | `v2-morph-data` | Table schema and invariant checks |
+| `code/tests/test_diagnostics.py` | `v1-diagnostics` | Baseline / OOV regression checks against the re-measured diagnostics |
+| `code/tools/build_corpus_diagnostics.py` | existing tool, run by `v1-diagnostics` | Stage-1 corpus / vocabulary diagnostics; writes `runs/2026-11-26-morph/diagnostics/corpus_vocab.json` and `vocab_composition.json`; measurement only, no training, no writes into the canonical run |
+
+Every test file runs standalone and exits nonzero on failure; no test depends on another test's
+side effects.
+
+### M2.2 Lemma criteria
+
+- A lemma is obtained by stripping **only** inflectional suffixes: `-s`, `-es`, `-ies`, `-ed`,
+  `-ied`, `-ing`, `-er`, `-est`, `-'s`, then applying e-reduction, consonant doubling undo, and the
+  irregular table.
+- **Derivational suffixes are never stripped:** `-ment`, `-ness`, `-tion`, `-able` remain part of
+  the surface token.
+- When stripping yields several candidate lemmas, choose the candidate that occurs in the lemma
+  table and has the highest training frequency.
+- Every surface token maps to exactly one `(lemma_id, form)`.
+- Every lemma's form set must contain a `base` entry.
+- **Why prefix clustering was rejected:** a prefix-based clusterer groups by shared prefix, so
+  `happen` and `happy` would fall into one cluster (shared `hap-`) although they are unrelated,
+  while `go` and `went` would stay apart although they are the same lemma. Prefix overlap is neither
+  necessary nor sufficient for lemma identity; the inflectional rule + irregular table is the
+  adopted criterion.
+
+### M2.3 Form categories (frozen)
+
+The category list below is frozen; its order **is** the output order of the form head (index 0 … 8):
+
+`base`, `s`, `ed`, `ing`, `er`, `est`, `ly`, `'s`, `irregular-past` — 9 categories.
+
+### M2.4 Table structures and JSON schemas
+
+These files are the cross-stage interface. Schemas below describe field names and shapes; measured
+sizes are reference targets pending re-measurement (see `data/agent.md` §Lemma table specification).
+
+- `runs/2026-11-26-morph/data/lemma_vocab.json`
+
+  ```json
+  {
+    "size": "int",
+    "lemmas": [
+      {
+        "lemma_id": "int",
+        "lemma": "string",
+        "base_surface": "string",
+        "total_freq": "int",
+        "forms": { "<form>": ["<surface>", "..."] }
+      }
+    ]
+  }
+  ```
+
+- `runs/2026-11-26-morph/data/surface_map.json`
+
+  ```json
+  {
+    "entries": [
+      {
+        "surface_id": "int",
+        "surface": "string",
+        "lemma_id": "int",
+        "form": "string",
+        "freq": "int"
+      }
+    ],
+    "coverage": { "..." : "..." }
+  }
+  ```
+
+- `runs/2026-11-26-morph/data/form_table.json`
+
+  ```json
+  [
+    {
+      "lemma_id": "int",
+      "form": "string",
+      "surface_ids": ["int", "..."],
+      "surfaces": ["string", "..."],
+      "attested": "bool",
+      "rule_generated": "bool"
+    }
+  ]
+  ```
+
+- `runs/2026-11-26-morph/data/morph_stats.json` — table sizes, form-category distribution, and the
+  consistency-check results (mapping uniqueness, `base` presence, reverse lookup, non-word
+  exclusion, determinism).
+- `runs/2026-11-26-morph/data/oov_analysis.json` — three-band OOV decomposition.
+
+### M2.5 Head inputs and outputs
+
+- **Lemma head:** `Linear(256 → lemma_vocab + 2)`. The two extra rows follow the `Vocab.itos`
+  order: row 0 = `<pad>`, row 1 = `<unk>`; real lemma rows begin at index 2.
+- **Form head:** input `[h_t ; E_lemma]`, hidden layer 128, 9-class softmax output matching the
+  category order in M2.3.
+- `E_lemma` is an independent `lemma_vocab × 64` embedding table; it is not tied to the surface
+  token embedding.
+
+### M2.6 Loss and λ schedule
+
+- `L = NLL_lemma + λ(t) · CE_form`.
+- `CE_form` is computed **only** on samples whose target lemma is in the table. Targets masked out
+  of `CE_form`: `<unk>` targets, punctuation targets, digit tokens.
+- λ schedule: epochs 1–4 = 0.1; epochs 5–10 linear ramp to 1.0; afterwards fixed at 1.0. λ must
+  **not** start from 0 — a zero initial weight leaves the form head with no gradient signal early,
+  and it dies cold.
+- The λ value used at each epoch is recorded in the metrics JSON so the curve is reproducible.
+
+### M2.7 Warm start
+
+- Initialize from `runs/2026-11-24-four-variant/checkpoints/basic.pt` (canonical baseline,
+  read-only).
+- Lemma-head initial values: average the baseline's surface output rows that belong to the same
+  lemma; the averaged vector becomes that lemma's row in the new lemma head. Other embedding and
+  recurrent weights carry over from the baseline checkpoint.
+
+### M2.8 Decoding path
+
+1. Lemma top-20 × form top-2 candidate combination.
+2. Look the combination up in `form_table.json`.
+3. Resolve the surface string from the table; rank candidates by `p(lemma) · p(form)`, take top-5.
+4. When the `(lemma, form)` combination is absent from the table, assemble the surface by rule and
+   flag the entry as rule-generated. The share of rule-assembled surfaces is reported in the
+   evaluation results (`v4-eval`).
+
+### M2.9 Boundary cases that must be handled explicitly
+
+| Case | Example | Treatment |
+|---|---|---|
+| Homonyms | `left`, `saw`, `rose` | One surface may map to different lemmas by sense; the surface_map keeps the context-independent mapping, and unresolved sense ambiguity is reported, not guessed |
+| Digit tokens | `156` | Not a lemma; excluded from lemma and form losses, treated as non-word |
+| Roman numerals | `lvi` | Tokenized as alphabetic; must be classified and counted explicitly in the OOV / non-word analysis rather than silently lemmatized |
+| Proper-noun possessive | `bennet's` | Possessive `-'s` stripped only where the base is an attested lemma; proper-noun bases stay flagged |
+| Empty context | empty prompt | Decoding rejects an empty window, matching the existing generation behavior (D4) |
+
+### M2.10 M1 contrastive control
+
+The M1 control keeps the flat surface softmax of the baseline; the only added term is an L2
+pull-together regularization on the output rows of surfaces that share a lemma. Its role is the
+fallback control for M2: it has no second layer and therefore no second-layer failure mode, so any
+gain attributable to the dual-head structure cannot be explained away as extra regularization alone.
+
+## Git workflow
+
+- Single `main` branch, linear history. One commit per verifiable stage, followed by an annotated
+  tag: `v1-diagnostics`, `v2-morph-data`, `v3-model`, `v4-eval`; `v0-baseline` (`322dd05`) already
+  exists.
+- Commit messages are English; subject line ≤ 50 characters, imperative mood.
+- `*.pt` / `*.pth` / `*.ckpt` and Office lock files (`~$*`) are already in `.gitignore`; this zone
+  commits source, tests, docs and JSON/log artifacts only.
+- No push: no remote is configured. Do not add a remote. Use `git status` and `git diff --stat` to
+  inspect; do not use `git reset --hard`.
+- Commits and tags are made by the orchestrator; zone work does not run git write commands.
+
+## Test commands for this zone
+
+All commands use the absolute interpreter `D:\Anything\python\python.exe`; first `Set-Location` into
+`code/`. Default paths derive from `code/nwlm/config.py` file locations and do not depend on cwd.
+
+```powershell
+Set-Location -LiteralPath "D:\Desktop\作业\COMP3057\3057Project\code"
+$py = "D:\Anything\python\python.exe"
+
+# Stage-1 corpus / vocabulary diagnostics (existing tool; writes morph/diagnostics/)
+& $py tools\build_corpus_diagnostics.py
+
+# Rule-engine and table tests (files created by v2-morph-data; v1 diagnostics test by v1-diagnostics)
+& $py tests\test_morphology.py
+& $py tests\test_morph_tables.py
+& $py tests\test_diagnostics.py
+
+# Build the lemma / form tables (writes runs/2026-11-26-morph/data/*.json)
+& $py build_morph_data.py --results-dir ..\runs\2026-11-26-morph\data
+
+# Non-destructive baseline regression: re-measure canonical checkpoints into the M2 diagnostics dir
+& $py re_evaluate.py `
+    --checkpoint-dir ..\runs\2026-11-24-four-variant\checkpoints `
+    --results-dir ..\runs\2026-11-26-morph\reeval
+```
+
+Why `--results-dir` must never point back to `runs/2026-11-24-four-variant/results`: that directory
+holds the delivered baseline metrics; `re_evaluate.py` overwrites `{variant}_metrics.json` under its
+target results dir, so pointing it at the canonical run would clobber delivered numbers. The
+`reeval/` directory under `runs/2026-11-26-morph/` is the only allowed target for a non-destructive
+re-measurement.
+
+- Expected artifacts: `build_corpus_diagnostics.py` writes `corpus_vocab.json` and
+  `vocab_composition.json` under `runs/2026-11-26-morph/diagnostics/`; test files exit 0;
+  `build_morph_data.py` writes the five table JSONs under `runs/2026-11-26-morph/data/`;
+  `re_evaluate.py` writes `{variant}_metrics.json` under `runs/2026-11-26-morph/reeval/`.
+- Ledger: record each command in `runs/tests/TEST_LOG.md` under the matching stage section
+  (`DIAG` / `DATA` / `MODEL` / `EVAL` area). Status is `planned` / `see runs/tests/TEST_LOG.md` until
+  the ledger row exists; do not claim a test has passed.
+
 ## 10. Changelog
 
 | Date | Change |
@@ -345,3 +559,4 @@ proposal text says "learned gate"), and the modules are named `DualViewAttention
 | 2026-11-24 | Added `PUNCT_TOKENS` / `punctuation_ids` and the `word_target` accumulator; proper-noun rule tightened to ≥ 90 % capitalisation over training books; `context_len` 24 → 32; `evaluate_baselines` rewritten to emit a `word` block |
 | 2026-11-25 | Zone split: files moved under `code/`; `config.py` given absolute path anchors and `CANONICAL_RUN`; CLI defaults rewired to those anchors; `report_metrics.py` gained `--results-dir`; `tools/_paths.py` added and all four tools rewired to it; `audit_corpus.py` `CONTEXT_LEN` 24 → 32 |
 | 2026-11-25 | **Metric revision.** D1 fixed: buckets retiled to `freq_0_2 … freq_101_plus` plus a `freq_coverage` guard. D2 fixed: proper-noun flags from the train slice only. D4 fixed: `encode_prompt` no longer pads. D5 fixed: `early_stop_metric` defaults to `word`. D3 made available behind `copy_reads_readout` / `--copy-readout`. Added `re_evaluate.py` and extracted `evaluate_variant` so measurement can be redone without retraining |
+| 2026-11-25 | M2 morphology architecture contract added: module boundaries, lemma criteria, 9 frozen form categories, table schemas, dual-head I/O, loss and λ schedule, warm start, decoding path, boundary cases, M1 control; Git workflow and zone test commands |

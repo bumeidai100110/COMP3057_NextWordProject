@@ -176,6 +176,78 @@ Rule: never edit a `.docx` by hand. Edit the `.md`, re-run, re-export.
 
 ---
 
+## Requirements R18-R21
+
+Continuing the R1–R17 ledger in §3. Status values follow the same `done` / `partial` / `open` /
+`frozen` scheme. All four are `open` until their evidence lands in the M2 run directory.
+
+| # | Requirement | Source | Status | Evidence / blocker |
+|---|---|---|---|---|
+| R18 | Dual-output contract: the model outputs lemma and form together; the surface string is obtained by table lookup; both the flat surface probability and the lemma × form probability are reported | user, M2 design | open | `runs/2026-11-26-morph/results/` (created by `v4-eval`); schema in `../code/agent.md` §M2.5 |
+| R19 | Joint training under the λ schedule: lemma selection is learned first, then form; the λ curve is reproducible and written into the metrics JSON | user, M2 design | open | per-epoch λ recorded in `runs/2026-11-26-morph/results/`; schedule in `../code/agent.md` §M2.6 |
+| R20 | Structurally derivable decoding: `(lemma, form)` combinations absent from training are assembled by rule; the rule-assembled share is counted and reported | user, M2 design | open | decoding outputs under `runs/2026-11-26-morph/results/`; path in `../code/agent.md` §M2.8 |
+| R21 | Provenance and test ledger: every number traces to a commit, a command and a raw log | user, M2 design | open | provenance fields in metrics JSON (`../runs/agent.md` §Provenance fields); rows in `runs/tests/TEST_LOG.md` |
+
+## Version plan
+
+| Version | Tag | Deliverables | Acceptance criterion |
+|---|---|---|---|
+| v0-baseline | `v0-baseline` (`322dd05`) | Five-zone snapshot; four-variant baseline delivered | closed; baseline numbers in `runs/2026-11-24-four-variant/` |
+| v1-diagnostics | `v1-diagnostics` | Docs refresh; corpus / vocabulary / punctuation / OOV baseline re-measurement; `re_evaluate.py` regression | diagnostics artefacts under `runs/2026-11-26-morph/diagnostics/`; Stage 1 ledger rows |
+| v2-morph-data | `v2-morph-data` | Morphology rules; lemma and form tables | five table JSONs under `runs/2026-11-26-morph/data/`; table tests exit 0; Stage 2 ledger rows |
+| v3-model | `v3-model` | M2 dual-head model; M1 word-family control; warm start from `basic.pt` | checkpoints and provenance-carrying metrics under `runs/2026-11-26-morph/`; Stage 3 ledger rows |
+| v4-eval | `v4-eval` | Decoding, three-way comparison, implementation report | comparison results under `results/`; `report/M2_IMPLEMENTATION_REPORT.md`; Stage 4 ledger rows |
+
+Stage commits and dates are filled by the orchestrator in `runs/tests/TEST_LOG.md` §2.
+
+## M2 implementation report outline
+
+`report/M2_IMPLEMENTATION_REPORT.md` (created by `v4-eval`; does not exist yet) follows this
+skeleton:
+
+1. **Problem definition** — next-word prediction on the 10-book corpus; why a flat surface head
+   struggles with inflected forms; what the dual-head output adds.
+2. **Criteria choice and rejected alternatives** — inflectional rule + irregular table; why prefix
+   clustering was rejected (`happen` / `happy` cluster together, `go` / `went` do not); why
+   derivational suffixes are kept.
+3. **Implementation** — rule engine, lemma / form tables, dual head and `E_lemma` table, λ
+   schedule, warm start, decoding path, boundary cases handled.
+4. **Four-group number comparison** — baseline bigram, `basic` surface model, M1 word-family
+   control, M2 dual-head; same test splits and ALL / WORD metric families; every number cited to
+   its metrics JSON.
+5. **Negative results** — failures, coverage gaps, head or decoding weaknesses, reported verbatim
+   without polishing.
+6. **Next steps** — unresolved questions, seed variance, further ablations.
+
+## Git workflow
+
+- Single `main` branch, linear history; one commit per verifiable stage plus an annotated tag.
+- Commit messages English, subject ≤ 50 characters.
+- `*.pt` binaries and Office lock files are ignored by `.gitignore`; this zone commits source
+  documents and derived artifacts only.
+- No push: no remote configured. Inspect with `git status` / `git diff --stat`; no `reset --hard`.
+- The orchestrator performs commits and tags; frozen proposal files are never edited as part of a
+  workflow change.
+
+## Test commands for this zone
+
+```powershell
+Set-Location -LiteralPath "D:\Desktop\作业\COMP3057\3057Project\report"
+$py = "D:\Anything\python\python.exe"
+
+# regenerate derived documents from the working md sources (existing pipeline)
+& $py make_docs.py
+
+# read-only check that the baseline metrics still parse
+Set-Location -LiteralPath "D:\Desktop\作业\COMP3057\3057Project\code"
+& $py report_metrics.py --results-dir ..\runs\2026-11-24-four-variant\results
+```
+
+- Expected artifacts: `make_docs.py` rewrites the derived `.docx` source under `report/`; the
+  metrics summary reads the canonical run without writing into it.
+- Ledger: document-pipeline checks are recorded under `runs/tests/TEST_LOG.md`; status is
+  `planned` / `see runs/tests/TEST_LOG.md` until the row exists.
+
 ## 9. Changelog
 
 | Date | Change |
@@ -183,3 +255,4 @@ Rule: never edit a `.docx` by hand. Edit the `.md`, re-run, re-export.
 | 2026-10-26 | Proposal and overview produced and exported; proposal submitted |
 | 2026-11-25 | `report/` zone created; all documents, course PDFs and the generator moved here; requirement ledger derived from the course spec PDF; stale-claim list written against `PROJECT_OVERVIEW.md` section by section |
 | 2026-11-25 | R16 closed after the metric fix; §5 gains the stale-draft markers and the merged-`<unk>` reading; all v2 numbers now point at the re-measured run |
+| 2026-11-25 | R18–R21 ledger rows added; version plan v0–v4; M2 implementation report outline; Git workflow and zone test commands |

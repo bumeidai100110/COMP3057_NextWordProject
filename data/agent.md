@@ -195,6 +195,119 @@ only**, so no capitalisation evidence leaks in from validation or Test-ID window
 
 ---
 
+## Lemma table and form table specification
+
+This section defines the lemma / form tables built for the M2 morphology stage. The tables are an
+upstream interface for `code/` and `runs/`; schemas live in `../code/agent.md` §M2.4.
+
+### Build inputs
+
+- Corpus: the ten books in `data/books/` (eight training books + two held-out test books, as in §2).
+- Frequency threshold: `min_freq ≥ 3`, applied the same way as the surface vocabulary.
+- Statistics are collected from the training 80 % slices only; validation, Test-ID and Test-OOD
+  tokens do not contribute frequencies to the tables (same leakage rule as the surface vocabulary).
+- Build command (CLI created by the `v2-morph-data` stage; does not exist yet):
+
+  ```powershell
+  Set-Location -LiteralPath "D:\Desktop\作业\COMP3057\3057Project\code"
+  & "D:\Anything\python\python.exe" build_morph_data.py --results-dir ..\runs\2026-11-26-morph\data
+  ```
+
+### Field semantics
+
+- `lemma_id`: stable integer id for a lemma, unique within `lemma_vocab.json`.
+- `lemma`: canonical lemma string; `base_surface`: the attested surface carrying the `base` form.
+- `total_freq`: summed training frequency of all surfaces under this lemma.
+- `forms`: mapping from form category to the surface strings attested for that lemma.
+- `surface_map.json` entries: per-surface unique mapping to one `(lemma_id, form)` with its
+  frequency; `coverage` records how many surfaces were mapped versus excluded.
+- `form_table.json`: per `(lemma_id, form)` row, the surface ids and strings; `attested` means seen
+  in training, `rule_generated` means produced by the rule engine for decoding.
+
+### Five invariants
+
+1. **Unique surface mapping.** Every `surface_id` maps to exactly one `(lemma_id, form)`; no
+   surface appears under two lemmas or two forms.
+2. **Every lemma has a base.** Each lemma's form set contains the `base` category.
+3. **Reverse lookup.** `form_table.json` can be reverse-queried from any `(lemma_id, form)` back to
+   its surfaces; the tables must round-trip without loss.
+4. **Non-word exclusion.** Punctuation, digit tokens and special tokens are not entries in the
+   lemma table; they are handled by the non-word path, not lemmatized.
+5. **Deterministic rebuild.** Same input corpus and same rule code produce byte-stable tables; the
+   build must be reproducible without hidden randomness or ordering by filesystem traversal.
+
+### Irregular table policy
+
+- The irregular-verb / irregular-form table holds roughly one hundred manually maintained entries,
+  kept inside `code/nwlm/morphology.py` (created by `v2-morph-data`).
+- Every change to the irregular table must come with a unit case in
+  `code/tests/test_morphology.py` covering the irregular form and its lemma.
+- Entries outside the irregular table follow the inflectional rule only; do not special-case a form
+  in the decoder.
+
+### Derivational suffix boundary
+
+Derivational suffixes (`-ment`, `-ness`, `-tion`, `-able`, and similar) are **not** stripped. A
+surface such as `agreement` keeps its `-ment`; it is its own lemma candidate rather than being
+reduced to `agree`. Only the inflectional list in `../code/agent.md` §M2.2 is stripped.
+
+### Vocabulary size regression targets
+
+Measured already — do not relabel as a target:
+
+| Quantity | Measured value | Source |
+|---|---:|---|
+| Surface vocabulary, total | 10,624 | canonical run §3; `runs/2026-11-26-morph/diagnostics/vocab_composition.json` (`counts.total`) |
+| Word types (excl. punctuation and specials) | 10,611 | `vocab_composition.json` (`counts.word_types`) |
+
+Pending **reference target (design study, pending re-measurement)** — not measured results:
+
+| Quantity | Reference target | Authoritative future file |
+|---|---:|---|
+| Surface-type expectation carried by the diagnostics check | 10,622 | `runs/2026-11-26-morph/diagnostics/corpus_vocab.json` (`vocab_total_types`); the JSON records expected 10,622, actual 10,624, verdict FAIL, delta +2 |
+| Lemmas | ≈ 7,971 | `runs/2026-11-26-morph/data/morph_stats.json` |
+| `(lemma, form)` pairs | ≈ 13,864 | `runs/2026-11-26-morph/data/morph_stats.json` |
+
+The 10,622 figure is the hard-coded expectation in the diagnostics script, not a measured size; the
+measured total is 10,624. The lemma and pair targets must not be quoted as measured until
+`morph_stats.json` records them.
+
+## Git workflow
+
+- Single `main` branch, linear history; one commit per verifiable stage plus an annotated tag
+  (`v1-diagnostics` … `v4-eval`).
+- Commit messages in English, subject ≤ 50 characters.
+- `*.pt` binaries and Office lock files are ignored by `.gitignore`; this zone tracks corpus
+  decisions and statistics only.
+- No push (no remote configured). Inspect with `git status` / `git diff --stat`; no `reset --hard`.
+- Git write operations are performed by the orchestrator.
+
+## Test commands for this zone
+
+Existing audit tools run on any Python; the project interpreter is used for the morph-data build
+(which depends on the `nwlm` package).
+
+```powershell
+Set-Location -LiteralPath "D:\Desktop\作业\COMP3057\3057Project\code"
+$py = "D:\Anything\python\python.exe"
+
+# existing corpus audits (read-only, stdout only)
+& $py tools\verify_corpus_additions.py
+& $py tools\audit_corpus.py
+
+# morph-data build (CLI created by v2-morph-data; writes the five table JSONs)
+& $py build_morph_data.py --results-dir ..\runs\2026-11-26-morph\data
+
+# table consistency tests (created by v2-morph-data)
+& $py tests\test_morph_tables.py
+```
+
+- Expected artifacts: audit tools print composition summaries; `build_morph_data.py` writes
+  `lemma_vocab.json`, `surface_map.json`, `form_table.json`, `morph_stats.json`, `oov_analysis.json`
+  under `runs/2026-11-26-morph/data/`.
+- Ledger: record under `runs/tests/TEST_LOG.md`, Stage 2 (`DATA` area). Status is
+  `planned` / `see runs/tests/TEST_LOG.md` until the row exists.
+
 ## 10. Changelog
 
 | Date | Change |
@@ -203,3 +316,4 @@ only**, so no capitalisation evidence leaks in from validation or Test-ID window
 | 2026-11-24 | Punctuation share, words-per-window and proper-noun precision measured; six candidates downloaded, verified and measured; decision recorded to keep the 10-book configuration |
 | 2026-11-25 | Corpus moved to `data/books` and `data/candidates`; audit tools rewired to `code/tools/_paths.py`; per-book token table re-measured with the pipeline tokenizer |
 | 2026-11-25 | Proper-noun collection restricted to the training slice; corpus-level count 1,121 → 1,016 types (363 in vocabulary); `data_inspection.json` regenerated, baselines byte-for-byte unchanged |
+| 2026-11-25 | Lemma / form table specification added: build inputs, field semantics, five invariants, irregular-table policy, derivational suffix boundary, reference-target sizes; Git workflow and zone test commands |

@@ -30,15 +30,30 @@ resolves to a sandbox runtime without torch — always use the absolute path.
 
 ## Quick start
 
+The project interpreter is `D:\Anything\python\python.exe` (Python 3.13, torch 2.7.1+cu118). The
+bare `python` on PATH is a sandbox runtime without torch — always use the absolute path. Default
+paths derive from the file location in `code/nwlm/config.py`, so they do not depend on the working
+directory; `code/` is still where the CLI scripts live.
+
+Two primary entries:
+
 ```powershell
-Set-Location "D:\Desktop\作业\COMP3057\3057Project\code"
+Set-Location -LiteralPath "D:\Desktop\作业\COMP3057\3057Project\code"
 $py = "D:\Anything\python\python.exe"
 
-& $py inspect_data.py                 # corpus statistics and baselines
-& $py train.py --variant both --smoke-test    # one-epoch sanity check
+# 1. Corpus statistics and smoothed baselines (writes data_inspection.json)
+& $py inspect_data.py --results-dir ..\runs\current\results
+
+# 2. Baselines + all four variants into a new run directory
 & $py run_experiments.py --output-dir ..\runs\<name>\checkpoints --results-dir ..\runs\<name>\results
+```
+
+Secondary demo commands:
+
+```powershell
+& $py train.py --variant both --smoke-test          # one-epoch sanity check
 & $py predict.py --prompt "it is a truth universally acknowledged that" --generate
-& $py report_metrics.py               # four-variant comparison table
+& $py report_metrics.py                             # four-variant comparison table
 ```
 
 ## Variants
@@ -63,9 +78,58 @@ $py = "D:\Anything\python\python.exe"
 
 ## Where the numbers live
 
-`runs/2026-11-24-four-variant/` is the canonical run. `runs/agent.md` §3 holds the result tables and
-§6 lists the caveats (single seed, known metric defects). No figure in any document may come from
-anywhere else.
+- **Baseline numbers:** `runs/2026-11-24-four-variant/results/` (canonical run, read-only).
+  `runs/agent.md` §3 holds the result tables and §6 lists the caveats (single seed, known metric
+  defects).
+- **M2 morphology numbers:** `runs/2026-11-26-morph/results/` (created by the `v3-model` /
+  `v4-eval` stages; does not exist yet). Table artefacts land in `runs/2026-11-26-morph/data/`.
+- **Test evidence:** `runs/tests/` — `TEST_LOG.md` ledger plus raw stdout under `runs/tests/logs/`.
+
+No figure in any document may come from a location not listed here.
+
+## Project status
+
+Baseline snapshot is tagged `v0-baseline` (commit `322dd05`). The M2 morphology workstream runs in
+four staged increments; each stage closes with a clean tree and an annotated tag.
+
+| Stage | Tag | Scope | Acceptance criterion |
+|---|---|---|---|
+| 0 | `v0-baseline` | Five-zone snapshot, four-variant baseline delivered | closed; checkpoint at `322dd05` |
+| 1 | `v1-diagnostics` | Docs refresh; corpus / vocabulary / punctuation / OOV baseline re-measurement, `re_evaluate.py` regression | diagnostics artefacts under `runs/2026-11-26-morph/diagnostics/`; ledger rows in Stage 1 |
+| 2 | `v2-morph-data` | Morphology rules; lemma and form tables | five table JSONs under `runs/2026-11-26-morph/data/`; table tests exit 0 |
+| 3 | `v3-model` | M2 dual-head model and M1 word-family control, warm start from `basic.pt` | checkpoints + metrics with provenance under `runs/2026-11-26-morph/` |
+| 4 | `v4-eval` | Decoding, three-way comparison, implementation report | comparison results under `results/`; `report/M2_IMPLEMENTATION_REPORT.md` |
+
+Stage commits and dates are filled by the orchestrator in `runs/tests/TEST_LOG.md` §2; status here
+is `planned` until a ledger row records the result.
+
+## Git workflow
+
+- Single `main` branch, linear history; one commit per verifiable stage plus an annotated tag.
+- Commit messages are English; subject line ≤ 50 characters.
+- Model binaries (`*.pt`, `*.pth`, `*.ckpt`) and Office lock files (`~$*`) are ignored by
+  `.gitignore`; the repository tracks readable artifacts only.
+- No remote is configured and no push is permitted. Inspect problems with `git status` and
+  `git diff --stat`; do not use `git reset --hard`. Commits and tags are created by the orchestrator.
+
+## Test commands for this zone
+
+```powershell
+Set-Location -LiteralPath "D:\Desktop\作业\COMP3057\3057Project"
+$py = "D:\Anything\python\python.exe"
+
+# repository hygiene (read-only)
+git status --short
+git rev-parse --short HEAD
+
+# canonical baseline summary, read-only
+Set-Location -LiteralPath "D:\Desktop\作业\COMP3057\3057Project\code"
+& $py report_metrics.py --results-dir ..\runs\2026-11-24-four-variant\results
+```
+
+Expected: the status check lists only changed documentation files; the metrics command prints the
+four-variant table from the canonical run. Record any verification row in `runs/tests/TEST_LOG.md`;
+test status remains `planned` / `see runs/tests/TEST_LOG.md` until the ledger row exists.
 
 ## Documentation set
 
