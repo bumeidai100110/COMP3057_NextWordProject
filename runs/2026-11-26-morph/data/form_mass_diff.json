@@ -1,0 +1,2234 @@
+{
+  "band_b_conclusion": {
+    "actual": {
+      "test_id": 0,
+      "test_ood": 11
+    },
+    "possible_reference_definition": "The reference may define B more broadly, e.g. the lemma's base surface is attested, or the lemma+form can be produced from an observed entry; under such a definition part of our band C (inventable) would be counted as B. This implementation follows the data-layer spec (pair observed in training); the judgment logic was not altered to raise the B percentage.",
+    "reasoning": "Band B (attested_pair) fires when the recovered lemma already has an observed (lemma, form) pair in training. The observed surface of that pair is a training surface; the OOV target is a distinct surface of the same lemma and form. Injectivity of surface -> (lemma, form) therefore does not force B to zero, so B > 0 is possible in principle. The v1/v3 near-zero B follows from sparse lemma grouping: most lemmas carry a single surface, so an OOV candidate rarely matches an observed same-form pair. The reference 26.48% ID B implies its recovered lemmas usually already have an observed same-form surface.",
+    "verdict": "implementation consequence, not a structural necessity"
+  },
+  "calibration_changes": [
+    {
+      "after_v3": {
+        "'s": 4295,
+        "base": 683679,
+        "ed": 31299,
+        "er": 21342,
+        "est": 1324,
+        "ing": 22269,
+        "irregular-past": 15103,
+        "ly": 11061,
+        "s": 29779
+      },
+      "before_v1": {
+        "'s": 4295,
+        "base": 676417,
+        "ed": 28072,
+        "er": 6706,
+        "est": 826,
+        "ing": 18729,
+        "irregular-past": 45416,
+        "ly": 10891,
+        "s": 28799
+      },
+      "explanation": "The lemma table is a product, not a surface-vocab filter: a rule-derived stem is admitted when it is either itself an attested surface or corroborated by at least one other surface analysis; a one-off stem that no other surface supports stays a fragment and falls back to identity.",
+      "id": "C1",
+      "mass_delta": {
+        "'s": 0,
+        "base": 7262,
+        "ed": 3227,
+        "er": 14636,
+        "est": 498,
+        "ing": 3540,
+        "ly": 170,
+        "s": 980
+      },
+      "note": "Irregular-past mass movement is attributed to C2, not C1.",
+      "rule": "lemma_table_admission"
+    },
+    {
+      "explanation": "The irregular-past table keeps only high-confidence simple preterites. Auxiliary/linking-verb conjugations (be/have/do) and distinct past participles (seen, gone, taken, given, ...) are removed; they are not preterites and their high frequency inflated the v1 irregular mass.",
+      "id": "C2",
+      "net_delta": -30313,
+      "removed_aux_mass": 0,
+      "removed_auxiliary_mass": 26669,
+      "removed_participle_mass": 3644,
+      "retained_preterite_mass": 15103,
+      "rule": "irregular_narrowing",
+      "v1_mass": 45416,
+      "v3_mass": 15103
+    }
+  ],
+  "excluded_nonword": {
+    "count": 69,
+    "digit_types": [
+      {
+        "freq": 7,
+        "surface": "10"
+      },
+      {
+        "freq": 6,
+        "surface": "22"
+      },
+      {
+        "freq": 5,
+        "surface": "1"
+      },
+      {
+        "freq": 5,
+        "surface": "15"
+      },
+      {
+        "freq": 5,
+        "surface": "24"
+      },
+      {
+        "freq": 4,
+        "surface": "18"
+      },
+      {
+        "freq": 4,
+        "surface": "2"
+      },
+      {
+        "freq": 4,
+        "surface": "23"
+      },
+      {
+        "freq": 4,
+        "surface": "5"
+      },
+      {
+        "freq": 3,
+        "surface": "12"
+      },
+      {
+        "freq": 3,
+        "surface": "13"
+      },
+      {
+        "freq": 3,
+        "surface": "16"
+      },
+      {
+        "freq": 3,
+        "surface": "19"
+      },
+      {
+        "freq": 3,
+        "surface": "20"
+      },
+      {
+        "freq": 3,
+        "surface": "21"
+      },
+      {
+        "freq": 3,
+        "surface": "26"
+      },
+      {
+        "freq": 3,
+        "surface": "28"
+      },
+      {
+        "freq": 3,
+        "surface": "3"
+      },
+      {
+        "freq": 3,
+        "surface": "4"
+      },
+      {
+        "freq": 3,
+        "surface": "6"
+      },
+      {
+        "freq": 3,
+        "surface": "7"
+      },
+      {
+        "freq": 3,
+        "surface": "8"
+      },
+      {
+        "freq": 3,
+        "surface": "9"
+      }
+    ],
+    "reconciliation": "vocab.itos = 10,624 = 10,611 word types + 11 punctuation + 2 special. surface_map: mapped 10,542 + non_word_excluded 82; the 82 = 11 punctuation + 2 special + 69 lexical-looking types. The 69 split into 23 digit tokens and 46 strict Roman numerals, carrying 498 train tokens (0.06% of 820,151). Their mass is excluded from every lemma class but is not removed from the corpus.",
+    "roman_numeral_types": [
+      {
+        "freq": 19,
+        "surface": "ii"
+      },
+      {
+        "freq": 18,
+        "surface": "iii"
+      },
+      {
+        "freq": 17,
+        "surface": "iv"
+      },
+      {
+        "freq": 16,
+        "surface": "ix"
+      },
+      {
+        "freq": 16,
+        "surface": "vi"
+      },
+      {
+        "freq": 16,
+        "surface": "vii"
+      },
+      {
+        "freq": 16,
+        "surface": "xiv"
+      },
+      {
+        "freq": 15,
+        "surface": "viii"
+      },
+      {
+        "freq": 15,
+        "surface": "xii"
+      },
+      {
+        "freq": 15,
+        "surface": "xiii"
+      },
+      {
+        "freq": 15,
+        "surface": "xv"
+      },
+      {
+        "freq": 15,
+        "surface": "xvi"
+      },
+      {
+        "freq": 14,
+        "surface": "xi"
+      },
+      {
+        "freq": 14,
+        "surface": "xviii"
+      },
+      {
+        "freq": 13,
+        "surface": "xvii"
+      },
+      {
+        "freq": 9,
+        "surface": "xix"
+      },
+      {
+        "freq": 9,
+        "surface": "xx"
+      },
+      {
+        "freq": 9,
+        "surface": "xxi"
+      },
+      {
+        "freq": 9,
+        "surface": "xxv"
+      },
+      {
+        "freq": 8,
+        "surface": "xxii"
+      },
+      {
+        "freq": 8,
+        "surface": "xxiv"
+      },
+      {
+        "freq": 7,
+        "surface": "xxiii"
+      },
+      {
+        "freq": 7,
+        "surface": "xxvi"
+      },
+      {
+        "freq": 7,
+        "surface": "xxvii"
+      },
+      {
+        "freq": 7,
+        "surface": "xxx"
+      },
+      {
+        "freq": 7,
+        "surface": "xxxi"
+      },
+      {
+        "freq": 6,
+        "surface": "xxix"
+      },
+      {
+        "freq": 6,
+        "surface": "xxviii"
+      },
+      {
+        "freq": 6,
+        "surface": "xxxii"
+      },
+      {
+        "freq": 6,
+        "surface": "xxxiv"
+      },
+      {
+        "freq": 6,
+        "surface": "xxxvi"
+      },
+      {
+        "freq": 5,
+        "surface": "xl"
+      },
+      {
+        "freq": 5,
+        "surface": "xxxiii"
+      },
+      {
+        "freq": 5,
+        "surface": "xxxv"
+      },
+      {
+        "freq": 5,
+        "surface": "xxxvii"
+      },
+      {
+        "freq": 5,
+        "surface": "xxxviii"
+      },
+      {
+        "freq": 4,
+        "surface": "xli"
+      },
+      {
+        "freq": 4,
+        "surface": "xlii"
+      },
+      {
+        "freq": 4,
+        "surface": "xliii"
+      },
+      {
+        "freq": 4,
+        "surface": "xliv"
+      },
+      {
+        "freq": 4,
+        "surface": "xlvi"
+      },
+      {
+        "freq": 4,
+        "surface": "xxxix"
+      },
+      {
+        "freq": 3,
+        "surface": "xlix"
+      },
+      {
+        "freq": 3,
+        "surface": "xlv"
+      },
+      {
+        "freq": 3,
+        "surface": "xlvii"
+      },
+      {
+        "freq": 3,
+        "surface": "xlviii"
+      }
+    ],
+    "total_mass": 498
+  },
+  "gate_status": {
+    "form_classes": {
+      "'s": {
+        "actual": 4295,
+        "delta": -471,
+        "dev_pct": -9.8825,
+        "reference": 4766,
+        "within_5pct": false
+      },
+      "base": {
+        "actual": 683679,
+        "delta": 39645,
+        "dev_pct": 6.1557,
+        "reference": 644034,
+        "within_5pct": false
+      },
+      "ed": {
+        "actual": 31299,
+        "delta": -29310,
+        "dev_pct": -48.3592,
+        "reference": 60609,
+        "within_5pct": false
+      },
+      "er": {
+        "actual": 21342,
+        "delta": 959,
+        "dev_pct": 4.7049,
+        "reference": 20383,
+        "within_5pct": true
+      },
+      "est": {
+        "actual": 1324,
+        "delta": -445,
+        "dev_pct": -25.1555,
+        "reference": 1769,
+        "within_5pct": false
+      },
+      "ing": {
+        "actual": 22269,
+        "delta": 211,
+        "dev_pct": 0.9566,
+        "reference": 22058,
+        "within_5pct": true
+      },
+      "irregular-past": {
+        "actual": 15103,
+        "delta": 411,
+        "dev_pct": 2.7974,
+        "reference": 14692,
+        "within_5pct": true
+      },
+      "ly": {
+        "actual": 11061,
+        "delta": 80,
+        "dev_pct": 0.7285,
+        "reference": 10981,
+        "within_5pct": true
+      },
+      "s": {
+        "actual": 29779,
+        "delta": -11080,
+        "dev_pct": -27.1176,
+        "reference": 40859,
+        "within_5pct": false
+      }
+    },
+    "identities": {
+      "a_plus_d_equals_total": true,
+      "b_plus_c_equals_a": true,
+      "base_plus_nonbase_equals_word_tokens": true
+    },
+    "lemma_count": {
+      "actual": 6844,
+      "dev_pct": -14.1388,
+      "reference": 7971,
+      "within_5pct": false
+    },
+    "pair_count": {
+      "actual": 17385,
+      "dev_pct": 25.3967,
+      "reference": 13864,
+      "within_10pct": false
+    }
+  },
+  "generated_round": "2-final",
+  "irregular_past": {
+    "auxiliary_be_have_do_mass": 0,
+    "distinct_participle_mass": 0,
+    "simple_preterite_mass": 15106,
+    "top20": [
+      {
+        "freq": 2677,
+        "lemma": "say",
+        "surface": "said"
+      },
+      {
+        "freq": 968,
+        "lemma": "think",
+        "surface": "thought"
+      },
+      {
+        "freq": 891,
+        "lemma": "make",
+        "surface": "made"
+      },
+      {
+        "freq": 635,
+        "lemma": "come",
+        "surface": "came"
+      },
+      {
+        "freq": 632,
+        "lemma": "feel",
+        "surface": "felt"
+      },
+      {
+        "freq": 626,
+        "lemma": "see",
+        "surface": "saw"
+      },
+      {
+        "freq": 544,
+        "lemma": "hear",
+        "surface": "heard"
+      },
+      {
+        "freq": 475,
+        "lemma": "find",
+        "surface": "found"
+      },
+      {
+        "freq": 470,
+        "lemma": "leave",
+        "surface": "left"
+      },
+      {
+        "freq": 439,
+        "lemma": "go",
+        "surface": "went"
+      },
+      {
+        "freq": 403,
+        "lemma": "take",
+        "surface": "took"
+      },
+      {
+        "freq": 395,
+        "lemma": "tell",
+        "surface": "told"
+      },
+      {
+        "freq": 384,
+        "lemma": "know",
+        "surface": "knew"
+      },
+      {
+        "freq": 372,
+        "lemma": "get",
+        "surface": "got"
+      },
+      {
+        "freq": 354,
+        "lemma": "begin",
+        "surface": "began"
+      },
+      {
+        "freq": 324,
+        "lemma": "give",
+        "surface": "gave"
+      },
+      {
+        "freq": 306,
+        "lemma": "bring",
+        "surface": "brought"
+      },
+      {
+        "freq": 273,
+        "lemma": "sit",
+        "surface": "sat"
+      },
+      {
+        "freq": 224,
+        "lemma": "speak",
+        "surface": "spoke"
+      },
+      {
+        "freq": 196,
+        "lemma": "stand",
+        "surface": "stood"
+      }
+    ],
+    "total_mass": 15103
+  },
+  "per_class_top30": {
+    "'s": [
+      {
+        "form": "'s",
+        "freq": 165,
+        "lemma": "it",
+        "surface": "it's"
+      },
+      {
+        "form": "'s",
+        "freq": 131,
+        "lemma": "that",
+        "surface": "that's"
+      },
+      {
+        "form": "'s",
+        "freq": 129,
+        "lemma": "father",
+        "surface": "father's"
+      },
+      {
+        "form": "'s",
+        "freq": 128,
+        "lemma": "there",
+        "surface": "there's"
+      },
+      {
+        "form": "'s",
+        "freq": 121,
+        "lemma": "he",
+        "surface": "he's"
+      },
+      {
+        "form": "'s",
+        "freq": 107,
+        "lemma": "mother",
+        "surface": "mother's"
+      },
+      {
+        "form": "'s",
+        "freq": 100,
+        "lemma": "crawford",
+        "surface": "crawford's"
+      },
+      {
+        "form": "'s",
+        "freq": 100,
+        "lemma": "sister",
+        "surface": "sister's"
+      },
+      {
+        "form": "'s",
+        "freq": 91,
+        "lemma": "fanny",
+        "surface": "fanny's"
+      },
+      {
+        "form": "'s",
+        "freq": 89,
+        "lemma": "catherine",
+        "surface": "catherine's"
+      },
+      {
+        "form": "'s",
+        "freq": 78,
+        "lemma": "brother",
+        "surface": "brother's"
+      },
+      {
+        "form": "'s",
+        "freq": 66,
+        "lemma": "harriet",
+        "surface": "harriet's"
+      },
+      {
+        "form": "'s",
+        "freq": 61,
+        "lemma": "elton",
+        "surface": "elton's"
+      },
+      {
+        "form": "'s",
+        "freq": 59,
+        "lemma": "one",
+        "surface": "one's"
+      },
+      {
+        "form": "'s",
+        "freq": 58,
+        "lemma": "emma",
+        "surface": "emma's"
+      },
+      {
+        "form": "'s",
+        "freq": 58,
+        "lemma": "marianne",
+        "surface": "marianne's"
+      },
+      {
+        "form": "'s",
+        "freq": 58,
+        "lemma": "she",
+        "surface": "she's"
+      },
+      {
+        "form": "'s",
+        "freq": 47,
+        "lemma": "linton",
+        "surface": "linton's"
+      },
+      {
+        "form": "'s",
+        "freq": 47,
+        "lemma": "moment",
+        "surface": "moment's"
+      },
+      {
+        "form": "'s",
+        "freq": 45,
+        "lemma": "man",
+        "surface": "man's"
+      },
+      {
+        "form": "'s",
+        "freq": 44,
+        "lemma": "elinor",
+        "surface": "elinor's"
+      },
+      {
+        "form": "'s",
+        "freq": 43,
+        "lemma": "heathcliff",
+        "surface": "heathcliff's"
+      },
+      {
+        "form": "'s",
+        "freq": 43,
+        "lemma": "rochester",
+        "surface": "rochester's"
+      },
+      {
+        "form": "'s",
+        "freq": 42,
+        "lemma": "darcy",
+        "surface": "darcy's"
+      },
+      {
+        "form": "'s",
+        "freq": 41,
+        "lemma": "weston",
+        "surface": "weston's"
+      },
+      {
+        "form": "'s",
+        "freq": 40,
+        "lemma": "edward",
+        "surface": "edward's"
+      },
+      {
+        "form": "'s",
+        "freq": 40,
+        "lemma": "lady",
+        "surface": "lady's"
+      },
+      {
+        "form": "'s",
+        "freq": 39,
+        "lemma": "edmund",
+        "surface": "edmund's"
+      },
+      {
+        "form": "'s",
+        "freq": 39,
+        "lemma": "friend",
+        "surface": "friend's"
+      },
+      {
+        "form": "'s",
+        "freq": 38,
+        "lemma": "bingley",
+        "surface": "bingley's"
+      }
+    ],
+    "base": [
+      {
+        "form": "base",
+        "freq": 32092,
+        "lemma": "the",
+        "surface": "the"
+      },
+      {
+        "form": "base",
+        "freq": 27146,
+        "lemma": "and",
+        "surface": "and"
+      },
+      {
+        "form": "base",
+        "freq": 25531,
+        "lemma": "to",
+        "surface": "to"
+      },
+      {
+        "form": "base",
+        "freq": 21766,
+        "lemma": "of",
+        "surface": "of"
+      },
+      {
+        "form": "base",
+        "freq": 17877,
+        "lemma": "i",
+        "surface": "i"
+      },
+      {
+        "form": "base",
+        "freq": 16632,
+        "lemma": "a",
+        "surface": "a"
+      },
+      {
+        "form": "base",
+        "freq": 12294,
+        "lemma": "her",
+        "surface": "her"
+      },
+      {
+        "form": "base",
+        "freq": 12290,
+        "lemma": "in",
+        "surface": "in"
+      },
+      {
+        "form": "base",
+        "freq": 11623,
+        "lemma": "was",
+        "surface": "was"
+      },
+      {
+        "form": "base",
+        "freq": 10975,
+        "lemma": "it",
+        "surface": "it"
+      },
+      {
+        "form": "base",
+        "freq": 9910,
+        "lemma": "you",
+        "surface": "you"
+      },
+      {
+        "form": "base",
+        "freq": 9606,
+        "lemma": "she",
+        "surface": "she"
+      },
+      {
+        "form": "base",
+        "freq": 8794,
+        "lemma": "that",
+        "surface": "that"
+      },
+      {
+        "form": "base",
+        "freq": 8634,
+        "lemma": "he",
+        "surface": "he"
+      },
+      {
+        "form": "base",
+        "freq": 8538,
+        "lemma": "not",
+        "surface": "not"
+      },
+      {
+        "form": "base",
+        "freq": 7684,
+        "lemma": "as",
+        "surface": "as"
+      },
+      {
+        "form": "base",
+        "freq": 7596,
+        "lemma": "be",
+        "surface": "be"
+      },
+      {
+        "form": "base",
+        "freq": 7080,
+        "lemma": "for",
+        "surface": "for"
+      },
+      {
+        "form": "base",
+        "freq": 6991,
+        "lemma": "had",
+        "surface": "had"
+      },
+      {
+        "form": "base",
+        "freq": 6944,
+        "lemma": "his",
+        "surface": "his"
+      },
+      {
+        "form": "base",
+        "freq": 6519,
+        "lemma": "with",
+        "surface": "with"
+      },
+      {
+        "form": "base",
+        "freq": 6191,
+        "lemma": "but",
+        "surface": "but"
+      },
+      {
+        "form": "base",
+        "freq": 5521,
+        "lemma": "is",
+        "surface": "is"
+      },
+      {
+        "form": "base",
+        "freq": 5286,
+        "lemma": "have",
+        "surface": "have"
+      },
+      {
+        "form": "base",
+        "freq": 5267,
+        "lemma": "at",
+        "surface": "at"
+      },
+      {
+        "form": "base",
+        "freq": 5138,
+        "lemma": "my",
+        "surface": "my"
+      },
+      {
+        "form": "base",
+        "freq": 4525,
+        "lemma": "on",
+        "surface": "on"
+      },
+      {
+        "form": "base",
+        "freq": 4221,
+        "lemma": "me",
+        "surface": "me"
+      },
+      {
+        "form": "base",
+        "freq": 4082,
+        "lemma": "him",
+        "surface": "him"
+      },
+      {
+        "form": "base",
+        "freq": 3808,
+        "lemma": "so",
+        "surface": "so"
+      }
+    ],
+    "ed": [
+      {
+        "form": "ed",
+        "freq": 661,
+        "lemma": "seem",
+        "surface": "seemed"
+      },
+      {
+        "form": "ed",
+        "freq": 628,
+        "lemma": "inde",
+        "surface": "indeed"
+      },
+      {
+        "form": "ed",
+        "freq": 568,
+        "lemma": "look",
+        "surface": "looked"
+      },
+      {
+        "form": "ed",
+        "freq": 444,
+        "lemma": "cry",
+        "surface": "cried"
+      },
+      {
+        "form": "ed",
+        "freq": 414,
+        "lemma": "reply",
+        "surface": "replied"
+      },
+      {
+        "form": "ed",
+        "freq": 350,
+        "lemma": "ask",
+        "surface": "asked"
+      },
+      {
+        "form": "ed",
+        "freq": 318,
+        "lemma": "pass",
+        "surface": "passed"
+      },
+      {
+        "form": "ed",
+        "freq": 290,
+        "lemma": "continue",
+        "surface": "continued"
+      },
+      {
+        "form": "ed",
+        "freq": 278,
+        "lemma": "turn",
+        "surface": "turned"
+      },
+      {
+        "form": "ed",
+        "freq": 273,
+        "lemma": "call",
+        "surface": "called"
+      },
+      {
+        "form": "ed",
+        "freq": 258,
+        "lemma": "oblige",
+        "surface": "obliged"
+      },
+      {
+        "form": "ed",
+        "freq": 252,
+        "lemma": "answer",
+        "surface": "answered"
+      },
+      {
+        "form": "ed",
+        "freq": 248,
+        "lemma": "return",
+        "surface": "returned"
+      },
+      {
+        "form": "ed",
+        "freq": 248,
+        "lemma": "wish",
+        "surface": "wished"
+      },
+      {
+        "form": "ed",
+        "freq": 245,
+        "lemma": "ad",
+        "surface": "added"
+      },
+      {
+        "form": "ed",
+        "freq": 239,
+        "lemma": "walk",
+        "surface": "walked"
+      },
+      {
+        "form": "ed",
+        "freq": 239,
+        "lemma": "want",
+        "surface": "wanted"
+      },
+      {
+        "form": "ed",
+        "freq": 231,
+        "lemma": "us",
+        "surface": "used"
+      },
+      {
+        "form": "ed",
+        "freq": 225,
+        "lemma": "appear",
+        "surface": "appeared"
+      },
+      {
+        "form": "ed",
+        "freq": 223,
+        "lemma": "enter",
+        "surface": "entered"
+      },
+      {
+        "form": "ed",
+        "freq": 198,
+        "lemma": "expect",
+        "surface": "expected"
+      },
+      {
+        "form": "ed",
+        "freq": 196,
+        "lemma": "marry",
+        "surface": "married"
+      },
+      {
+        "form": "ed",
+        "freq": 195,
+        "lemma": "receive",
+        "surface": "received"
+      },
+      {
+        "form": "ed",
+        "freq": 189,
+        "lemma": "talk",
+        "surface": "talked"
+      },
+      {
+        "form": "ed",
+        "freq": 181,
+        "lemma": "please",
+        "surface": "pleased"
+      },
+      {
+        "form": "ed",
+        "freq": 180,
+        "lemma": "settle",
+        "surface": "settled"
+      },
+      {
+        "form": "ed",
+        "freq": 168,
+        "lemma": "determine",
+        "surface": "determined"
+      },
+      {
+        "form": "ed",
+        "freq": 162,
+        "lemma": "believe",
+        "surface": "believed"
+      },
+      {
+        "form": "ed",
+        "freq": 160,
+        "lemma": "follow",
+        "surface": "followed"
+      },
+      {
+        "form": "ed",
+        "freq": 159,
+        "lemma": "engage",
+        "surface": "engaged"
+      }
+    ],
+    "er": [
+      {
+        "form": "er",
+        "freq": 1424,
+        "lemma": "nev",
+        "surface": "never"
+      },
+      {
+        "form": "er",
+        "freq": 1038,
+        "lemma": "aft",
+        "surface": "after"
+      },
+      {
+        "form": "er",
+        "freq": 1031,
+        "lemma": "oth",
+        "surface": "other"
+      },
+      {
+        "form": "er",
+        "freq": 865,
+        "lemma": "ov",
+        "surface": "over"
+      },
+      {
+        "form": "er",
+        "freq": 789,
+        "lemma": "eve",
+        "surface": "ever"
+      },
+      {
+        "form": "er",
+        "freq": 653,
+        "lemma": "bet",
+        "surface": "better"
+      },
+      {
+        "form": "er",
+        "freq": 616,
+        "lemma": "howev",
+        "surface": "however"
+      },
+      {
+        "form": "er",
+        "freq": 571,
+        "lemma": "sist",
+        "surface": "sister"
+      },
+      {
+        "form": "er",
+        "freq": 559,
+        "lemma": "rath",
+        "surface": "rather"
+      },
+      {
+        "form": "er",
+        "freq": 550,
+        "lemma": "fath",
+        "surface": "father"
+      },
+      {
+        "form": "er",
+        "freq": 515,
+        "lemma": "chapt",
+        "surface": "chapter"
+      },
+      {
+        "form": "er",
+        "freq": 490,
+        "lemma": "anoth",
+        "surface": "another"
+      },
+      {
+        "form": "er",
+        "freq": 477,
+        "lemma": "moth",
+        "surface": "mother"
+      },
+      {
+        "form": "er",
+        "freq": 416,
+        "lemma": "und",
+        "surface": "under"
+      },
+      {
+        "form": "er",
+        "freq": 404,
+        "lemma": "broth",
+        "surface": "brother"
+      },
+      {
+        "form": "er",
+        "freq": 376,
+        "lemma": "togeth",
+        "surface": "together"
+      },
+      {
+        "form": "er",
+        "freq": 346,
+        "lemma": "man",
+        "surface": "manner"
+      },
+      {
+        "form": "er",
+        "freq": 334,
+        "lemma": "mast",
+        "surface": "master"
+      },
+      {
+        "form": "er",
+        "freq": 323,
+        "lemma": "wheth",
+        "surface": "whether"
+      },
+      {
+        "form": "er",
+        "freq": 320,
+        "lemma": "answ",
+        "surface": "answer"
+      },
+      {
+        "form": "er",
+        "freq": 301,
+        "lemma": "let",
+        "surface": "letter"
+      },
+      {
+        "form": "er",
+        "freq": 289,
+        "lemma": "eith",
+        "surface": "either"
+      },
+      {
+        "form": "er",
+        "freq": 288,
+        "lemma": "long",
+        "surface": "longer"
+      },
+      {
+        "form": "er",
+        "freq": 274,
+        "lemma": "rochest",
+        "surface": "rochester"
+      },
+      {
+        "form": "er",
+        "freq": 237,
+        "lemma": "charact",
+        "surface": "character"
+      },
+      {
+        "form": "er",
+        "freq": 225,
+        "lemma": "pow",
+        "surface": "power"
+      },
+      {
+        "form": "er",
+        "freq": 221,
+        "lemma": "neith",
+        "surface": "neither"
+      },
+      {
+        "form": "er",
+        "freq": 219,
+        "lemma": "mat",
+        "surface": "matter"
+      },
+      {
+        "form": "er",
+        "freq": 206,
+        "lemma": "wond",
+        "surface": "wonder"
+      },
+      {
+        "form": "er",
+        "freq": 194,
+        "lemma": "din",
+        "surface": "dinner"
+      }
+    ],
+    "est": [
+      {
+        "form": "est",
+        "freq": 212,
+        "lemma": "inter",
+        "surface": "interest"
+      },
+      {
+        "form": "est",
+        "freq": 111,
+        "lemma": "great",
+        "surface": "greatest"
+      },
+      {
+        "form": "est",
+        "freq": 76,
+        "lemma": "eld",
+        "surface": "eldest"
+      },
+      {
+        "form": "est",
+        "freq": 68,
+        "lemma": "small",
+        "surface": "smallest"
+      },
+      {
+        "form": "est",
+        "freq": 65,
+        "lemma": "earn",
+        "surface": "earnest"
+      },
+      {
+        "form": "est",
+        "freq": 64,
+        "lemma": "dear",
+        "surface": "dearest"
+      },
+      {
+        "form": "est",
+        "freq": 55,
+        "lemma": "requ",
+        "surface": "request"
+      },
+      {
+        "form": "est",
+        "freq": 36,
+        "lemma": "high",
+        "surface": "highest"
+      },
+      {
+        "form": "est",
+        "freq": 33,
+        "lemma": "hon",
+        "surface": "honest"
+      },
+      {
+        "form": "est",
+        "freq": 29,
+        "lemma": "gu",
+        "surface": "guest"
+      },
+      {
+        "form": "est",
+        "freq": 29,
+        "lemma": "young",
+        "surface": "youngest"
+      },
+      {
+        "form": "est",
+        "freq": 28,
+        "lemma": "fine",
+        "surface": "finest"
+      },
+      {
+        "form": "est",
+        "freq": 27,
+        "lemma": "sweet",
+        "surface": "sweetest"
+      },
+      {
+        "form": "est",
+        "freq": 25,
+        "lemma": "mode",
+        "surface": "modest"
+      },
+      {
+        "form": "est",
+        "freq": 24,
+        "lemma": "near",
+        "surface": "nearest"
+      },
+      {
+        "form": "est",
+        "freq": 23,
+        "lemma": "happy",
+        "surface": "happiest"
+      },
+      {
+        "form": "est",
+        "freq": 18,
+        "lemma": "ch",
+        "surface": "chest"
+      },
+      {
+        "form": "est",
+        "freq": 17,
+        "lemma": "early",
+        "surface": "earliest"
+      },
+      {
+        "form": "est",
+        "freq": 17,
+        "lemma": "que",
+        "surface": "quest"
+      },
+      {
+        "form": "est",
+        "freq": 16,
+        "lemma": "prot",
+        "surface": "protest"
+      },
+      {
+        "form": "est",
+        "freq": 15,
+        "lemma": "slight",
+        "surface": "slightest"
+      },
+      {
+        "form": "est",
+        "freq": 14,
+        "lemma": "handsome",
+        "surface": "handsomest"
+      },
+      {
+        "form": "est",
+        "freq": 14,
+        "lemma": "kind",
+        "surface": "kindest"
+      },
+      {
+        "form": "est",
+        "freq": 13,
+        "lemma": "strong",
+        "surface": "strongest"
+      },
+      {
+        "form": "est",
+        "freq": 13,
+        "lemma": "wise",
+        "surface": "wisest"
+      },
+      {
+        "form": "est",
+        "freq": 11,
+        "lemma": "conqu",
+        "surface": "conquest"
+      },
+      {
+        "form": "est",
+        "freq": 11,
+        "lemma": "det",
+        "surface": "detest"
+      },
+      {
+        "form": "est",
+        "freq": 10,
+        "lemma": "farth",
+        "surface": "farthest"
+      },
+      {
+        "form": "est",
+        "freq": 10,
+        "lemma": "harv",
+        "surface": "harvest"
+      },
+      {
+        "form": "est",
+        "freq": 10,
+        "lemma": "long",
+        "surface": "longest"
+      }
+    ],
+    "ing": [
+      {
+        "form": "ing",
+        "freq": 1255,
+        "lemma": "be",
+        "surface": "being"
+      },
+      {
+        "form": "ing",
+        "freq": 1140,
+        "lemma": "noth",
+        "surface": "nothing"
+      },
+      {
+        "form": "ing",
+        "freq": 748,
+        "lemma": "the",
+        "surface": "thing"
+      },
+      {
+        "form": "ing",
+        "freq": 578,
+        "lemma": "have",
+        "surface": "having"
+      },
+      {
+        "form": "ing",
+        "freq": 566,
+        "lemma": "someth",
+        "surface": "something"
+      },
+      {
+        "form": "ing",
+        "freq": 494,
+        "lemma": "morn",
+        "surface": "morning"
+      },
+      {
+        "form": "ing",
+        "freq": 492,
+        "lemma": "go",
+        "surface": "going"
+      },
+      {
+        "form": "ing",
+        "freq": 422,
+        "lemma": "even",
+        "surface": "evening"
+      },
+      {
+        "form": "ing",
+        "freq": 382,
+        "lemma": "anyth",
+        "surface": "anything"
+      },
+      {
+        "form": "ing",
+        "freq": 370,
+        "lemma": "look",
+        "surface": "looking"
+      },
+      {
+        "form": "ing",
+        "freq": 300,
+        "lemma": "come",
+        "surface": "coming"
+      },
+      {
+        "form": "ing",
+        "freq": 259,
+        "lemma": "feel",
+        "surface": "feeling"
+      },
+      {
+        "form": "ing",
+        "freq": 258,
+        "lemma": "everyth",
+        "surface": "everything"
+      },
+      {
+        "form": "ing",
+        "freq": 252,
+        "lemma": "see",
+        "surface": "seeing"
+      },
+      {
+        "form": "ing",
+        "freq": 211,
+        "lemma": "make",
+        "surface": "making"
+      },
+      {
+        "form": "ing",
+        "freq": 203,
+        "lemma": "say",
+        "surface": "saying"
+      },
+      {
+        "form": "ing",
+        "freq": 194,
+        "lemma": "do",
+        "surface": "doing"
+      },
+      {
+        "form": "ing",
+        "freq": 187,
+        "lemma": "talk",
+        "surface": "talking"
+      },
+      {
+        "form": "ing",
+        "freq": 184,
+        "lemma": "sit",
+        "surface": "sitting"
+      },
+      {
+        "form": "ing",
+        "freq": 184,
+        "lemma": "think",
+        "surface": "thinking"
+      },
+      {
+        "form": "ing",
+        "freq": 183,
+        "lemma": "draw",
+        "surface": "drawing"
+      },
+      {
+        "form": "ing",
+        "freq": 182,
+        "lemma": "speak",
+        "surface": "speaking"
+      },
+      {
+        "form": "ing",
+        "freq": 178,
+        "lemma": "take",
+        "surface": "taking"
+      },
+      {
+        "form": "ing",
+        "freq": 168,
+        "lemma": "br",
+        "surface": "bring"
+      },
+      {
+        "form": "ing",
+        "freq": 163,
+        "lemma": "give",
+        "surface": "giving"
+      },
+      {
+        "form": "ing",
+        "freq": 151,
+        "lemma": "live",
+        "surface": "living"
+      },
+      {
+        "form": "ing",
+        "freq": 138,
+        "lemma": "dur",
+        "surface": "during"
+      },
+      {
+        "form": "ing",
+        "freq": 135,
+        "lemma": "turn",
+        "surface": "turning"
+      },
+      {
+        "form": "ing",
+        "freq": 134,
+        "lemma": "hear",
+        "surface": "hearing"
+      },
+      {
+        "form": "ing",
+        "freq": 132,
+        "lemma": "begin",
+        "surface": "beginning"
+      }
+    ],
+    "irregular-past": [
+      {
+        "form": "irregular-past",
+        "freq": 2677,
+        "lemma": "say",
+        "surface": "said"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 968,
+        "lemma": "think",
+        "surface": "thought"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 891,
+        "lemma": "make",
+        "surface": "made"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 635,
+        "lemma": "come",
+        "surface": "came"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 632,
+        "lemma": "feel",
+        "surface": "felt"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 626,
+        "lemma": "see",
+        "surface": "saw"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 544,
+        "lemma": "hear",
+        "surface": "heard"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 475,
+        "lemma": "find",
+        "surface": "found"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 470,
+        "lemma": "leave",
+        "surface": "left"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 439,
+        "lemma": "go",
+        "surface": "went"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 403,
+        "lemma": "take",
+        "surface": "took"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 395,
+        "lemma": "tell",
+        "surface": "told"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 384,
+        "lemma": "know",
+        "surface": "knew"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 372,
+        "lemma": "get",
+        "surface": "got"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 354,
+        "lemma": "begin",
+        "surface": "began"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 324,
+        "lemma": "give",
+        "surface": "gave"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 306,
+        "lemma": "bring",
+        "surface": "brought"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 273,
+        "lemma": "sit",
+        "surface": "sat"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 224,
+        "lemma": "speak",
+        "surface": "spoke"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 196,
+        "lemma": "stand",
+        "surface": "stood"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 157,
+        "lemma": "keep",
+        "surface": "kept"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 157,
+        "lemma": "meet",
+        "surface": "met"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 157,
+        "lemma": "send",
+        "surface": "sent"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 152,
+        "lemma": "mean",
+        "surface": "meant"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 147,
+        "lemma": "lie",
+        "surface": "lay"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 142,
+        "lemma": "strike",
+        "surface": "struck"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 141,
+        "lemma": "rise",
+        "surface": "rose"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 122,
+        "lemma": "spend",
+        "surface": "spent"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 121,
+        "lemma": "lose",
+        "surface": "lost"
+      },
+      {
+        "form": "irregular-past",
+        "freq": 120,
+        "lemma": "hold",
+        "surface": "held"
+      }
+    ],
+    "ly": [
+      {
+        "form": "ly",
+        "freq": 1565,
+        "lemma": "on",
+        "surface": "only"
+      },
+      {
+        "form": "ly",
+        "freq": 430,
+        "lemma": "real",
+        "surface": "really"
+      },
+      {
+        "form": "ly",
+        "freq": 338,
+        "lemma": "certain",
+        "surface": "certainly"
+      },
+      {
+        "form": "ly",
+        "freq": 331,
+        "lemma": "hard",
+        "surface": "hardly"
+      },
+      {
+        "form": "ly",
+        "freq": 287,
+        "lemma": "immediate",
+        "surface": "immediately"
+      },
+      {
+        "form": "ly",
+        "freq": 207,
+        "lemma": "perfect",
+        "surface": "perfectly"
+      },
+      {
+        "form": "ly",
+        "freq": 190,
+        "lemma": "direct",
+        "surface": "directly"
+      },
+      {
+        "form": "ly",
+        "freq": 190,
+        "lemma": "entire",
+        "surface": "entirely"
+      },
+      {
+        "form": "ly",
+        "freq": 189,
+        "lemma": "scarce",
+        "surface": "scarcely"
+      },
+      {
+        "form": "ly",
+        "freq": 185,
+        "lemma": "like",
+        "surface": "likely"
+      },
+      {
+        "form": "ly",
+        "freq": 182,
+        "lemma": "ear",
+        "surface": "early"
+      },
+      {
+        "form": "ly",
+        "freq": 180,
+        "lemma": "exact",
+        "surface": "exactly"
+      },
+      {
+        "form": "ly",
+        "freq": 146,
+        "lemma": "particular",
+        "surface": "particularly"
+      },
+      {
+        "form": "ly",
+        "freq": 116,
+        "lemma": "mere",
+        "surface": "merely"
+      },
+      {
+        "form": "ly",
+        "freq": 113,
+        "lemma": "especial",
+        "surface": "especially"
+      },
+      {
+        "form": "ly",
+        "freq": 109,
+        "lemma": "instant",
+        "surface": "instantly"
+      },
+      {
+        "form": "ly",
+        "freq": 109,
+        "lemma": "near",
+        "surface": "nearly"
+      },
+      {
+        "form": "ly",
+        "freq": 105,
+        "lemma": "general",
+        "surface": "generally"
+      },
+      {
+        "form": "ly",
+        "freq": 104,
+        "lemma": "equal",
+        "surface": "equally"
+      },
+      {
+        "form": "ly",
+        "freq": 102,
+        "lemma": "extreme",
+        "surface": "extremely"
+      },
+      {
+        "form": "ly",
+        "freq": 98,
+        "lemma": "absolute",
+        "surface": "absolutely"
+      },
+      {
+        "form": "ly",
+        "freq": 95,
+        "lemma": "easy",
+        "surface": "easily"
+      },
+      {
+        "form": "ly",
+        "freq": 92,
+        "lemma": "exceeding",
+        "surface": "exceedingly"
+      },
+      {
+        "form": "ly",
+        "freq": 91,
+        "lemma": "sudden",
+        "surface": "suddenly"
+      },
+      {
+        "form": "ly",
+        "freq": 90,
+        "lemma": "present",
+        "surface": "presently"
+      },
+      {
+        "form": "ly",
+        "freq": 89,
+        "lemma": "high",
+        "surface": "highly"
+      },
+      {
+        "form": "ly",
+        "freq": 77,
+        "lemma": "live",
+        "surface": "lively"
+      },
+      {
+        "form": "ly",
+        "freq": 71,
+        "lemma": "natural",
+        "surface": "naturally"
+      },
+      {
+        "form": "ly",
+        "freq": 70,
+        "lemma": "quiet",
+        "surface": "quietly"
+      },
+      {
+        "form": "ly",
+        "freq": 69,
+        "lemma": "evident",
+        "surface": "evidently"
+      }
+    ],
+    "s": [
+      {
+        "form": "s",
+        "freq": 2177,
+        "lemma": "mr",
+        "surface": "mrs"
+      },
+      {
+        "form": "s",
+        "freq": 2042,
+        "lemma": "mis",
+        "surface": "miss"
+      },
+      {
+        "form": "s",
+        "freq": 1240,
+        "lemma": "ha",
+        "surface": "has"
+      },
+      {
+        "form": "s",
+        "freq": 969,
+        "lemma": "it",
+        "surface": "its"
+      },
+      {
+        "form": "s",
+        "freq": 610,
+        "lemma": "ye",
+        "surface": "yes"
+      },
+      {
+        "form": "s",
+        "freq": 507,
+        "lemma": "eye",
+        "surface": "eyes"
+      },
+      {
+        "form": "s",
+        "freq": 442,
+        "lemma": "do",
+        "surface": "does"
+      },
+      {
+        "form": "s",
+        "freq": 405,
+        "lemma": "feeling",
+        "surface": "feelings"
+      },
+      {
+        "form": "s",
+        "freq": 355,
+        "lemma": "year",
+        "surface": "years"
+      },
+      {
+        "form": "s",
+        "freq": 352,
+        "lemma": "toward",
+        "surface": "towards"
+      },
+      {
+        "form": "s",
+        "freq": 315,
+        "lemma": "thing",
+        "surface": "things"
+      },
+      {
+        "form": "s",
+        "freq": 303,
+        "lemma": "minute",
+        "surface": "minutes"
+      },
+      {
+        "form": "s",
+        "freq": 288,
+        "lemma": "lady",
+        "surface": "ladies"
+      },
+      {
+        "form": "s",
+        "freq": 277,
+        "lemma": "other",
+        "surface": "others"
+      },
+      {
+        "form": "s",
+        "freq": 272,
+        "lemma": "word",
+        "surface": "words"
+      },
+      {
+        "form": "s",
+        "freq": 266,
+        "lemma": "friend",
+        "surface": "friends"
+      },
+      {
+        "form": "s",
+        "freq": 258,
+        "lemma": "day",
+        "surface": "days"
+      },
+      {
+        "form": "s",
+        "freq": 256,
+        "lemma": "spirit",
+        "surface": "spirits"
+      },
+      {
+        "form": "s",
+        "freq": 227,
+        "lemma": "mean",
+        "surface": "means"
+      },
+      {
+        "form": "s",
+        "freq": 213,
+        "lemma": "hand",
+        "surface": "hands"
+      },
+      {
+        "form": "s",
+        "freq": 202,
+        "lemma": "sister",
+        "surface": "sisters"
+      },
+      {
+        "form": "s",
+        "freq": 181,
+        "lemma": "manner",
+        "surface": "manners"
+      },
+      {
+        "form": "s",
+        "freq": 181,
+        "lemma": "thought",
+        "surface": "thoughts"
+      },
+      {
+        "form": "s",
+        "freq": 178,
+        "lemma": "hour",
+        "surface": "hours"
+      },
+      {
+        "form": "s",
+        "freq": 147,
+        "lemma": "say",
+        "surface": "says"
+      },
+      {
+        "form": "s",
+        "freq": 146,
+        "lemma": "time",
+        "surface": "times"
+      },
+      {
+        "form": "s",
+        "freq": 143,
+        "lemma": "beside",
+        "surface": "besides"
+      },
+      {
+        "form": "s",
+        "freq": 138,
+        "lemma": "girl",
+        "surface": "girls"
+      },
+      {
+        "form": "s",
+        "freq": 131,
+        "lemma": "month",
+        "surface": "months"
+      },
+      {
+        "form": "s",
+        "freq": 130,
+        "lemma": "look",
+        "surface": "looks"
+      }
+    ]
+  },
+  "raw_suffix_ceiling": {
+    "'s": {
+      "reference_mass": 4766,
+      "strip_ceiling_reaches_reference": true,
+      "suffix_bucket_mass": 4768
+    },
+    "ed": {
+      "reference_mass": 60609,
+      "strip_ceiling_reaches_reference": false,
+      "suffix_bucket_mass": 33044
+    },
+    "er": {
+      "reference_mass": 20383,
+      "strip_ceiling_reaches_reference": true,
+      "suffix_bucket_mass": 21919
+    },
+    "est": {
+      "reference_mass": 1769,
+      "strip_ceiling_reaches_reference": false,
+      "suffix_bucket_mass": 1476
+    },
+    "ing": {
+      "reference_mass": 22058,
+      "strip_ceiling_reaches_reference": true,
+      "suffix_bucket_mass": 23593
+    },
+    "ly": {
+      "reference_mass": 10981,
+      "strip_ceiling_reaches_reference": true,
+      "suffix_bucket_mass": 13448
+    },
+    "s": {
+      "reference_mass": 40859,
+      "strip_ceiling_reaches_reference": true,
+      "suffix_bucket_mass": 63567
+    }
+  },
+  "reference_forms": {
+    "'s": 4766,
+    "base": 644034,
+    "ed": 60609,
+    "er": 20383,
+    "est": 1769,
+    "ing": 22058,
+    "irregular-past": 14692,
+    "ly": 10981,
+    "s": 40859
+  },
+  "scope": "Diagnostic evidence and calibration ledger; no downstream schema, frozen literal, invariant or CLI flag changed.",
+  "unreachable_classes": [
+    "ed: every -ed/-ied train token totals 33,044 against reference 60,609; perfect suffix stripping cannot close this gap. The reference ed label must cover a token set this surface-stripping rule cannot reach.",
+    "est: every -est/-iest train token totals 1,476 against reference 1,769; the stripping ceiling sits below the reference count."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "provenance": {
+    "device": "cuda",
+    "git_commit": "8a48d15",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "seed": 42,
+    "torch_version": "2.7.1+cu118"
+  },
+  "band_b_conclusion": {
+    "verdict": "implementation consequence, not a structural necessity",
+    "reasoning": "Band B (attested_pair) fires when the recovered lemma already has an observed (lemma, form) pair in training. The observed surface of that pair is a training surface; the OOV target is a distinct surface of the same lemma and form. Injectivity of surface -> (lemma, form) therefore does not force B to zero, so B > 0 is possible in principle. The near-zero B here follows from sparse lemma grouping: most lemmas carry a single surface, so an OOV candidate rarely matches an observed same-form pair. The reference 26.48% Test-ID B implies its recovered lemmas usually already have an observed same-form surface.",
+    "possible_reference_definition": "The reference may define B more broadly, e.g. the lemma's base surface is attested, or the lemma+form can be produced from an observed entry; under such a definition part of our band C (inventable) would be counted as B. This implementation follows the data-layer spec (pair observed in training); the judgment logic was not altered to raise the B percentage.",
+    "actual": {"test_id": 0, "test_ood": 11}
+  },
+  "test_id": {
+    "actual_total": 2029,
+    "bands": {
+      "attested_pair": {
+        "actual_n": 0,
+        "actual_pct": 0.0,
+        "delta_n": -538,
+        "reference_n": 538,
+        "reference_pct": 26.4764
+      },
+      "inventable": {
+        "actual_n": 643,
+        "actual_pct": 31.6905,
+        "delta_n": 429,
+        "reference_n": 214,
+        "reference_pct": 10.5315
+      },
+      "lemma_recoverable": {
+        "actual_n": 643,
+        "actual_pct": 31.6905,
+        "delta_n": -109,
+        "reference_n": 752,
+        "reference_pct": 37.0079
+      },
+      "lexical_gap": {
+        "actual_n": 1386,
+        "actual_pct": 68.3095,
+        "delta_n": 106,
+        "reference_n": 1280,
+        "reference_pct": 62.9921
+      }
+    },
+    "identity": {
+      "a_plus_d_equals_total": true,
+      "b_plus_c_equals_a": true
+    },
+    "non_word_oov": 15,
+    "note": "The authoritative OOV target total matches basic_metrics.json -> subsets.oov_target.n. The design-study reference total is three tokens larger because those OOV raw tokens sit in the segment prefixes that never become window targets; band deltas are computed against the reference counts.",
+    "reference_total": 2032,
+    "total_delta": 0
+  },
+  "test_ood": {
+    "actual_total": 14706,
+    "bands": {
+      "attested_pair": {
+        "actual_n": 11,
+        "actual_pct": 0.0748,
+        "delta_n": -2328,
+        "reference_n": 2339,
+        "reference_pct": 0.159
+      },
+      "inventable": {
+        "actual_n": 2582,
+        "actual_pct": 17.5575,
+        "delta_n": 1361,
+        "reference_n": 1221,
+        "reference_pct": 0.083
+      },
+      "lemma_recoverable": {
+        "actual_n": 2593,
+        "actual_pct": 17.6323,
+        "delta_n": -967,
+        "reference_n": 3560,
+        "reference_pct": 0.242
+      },
+      "lexical_gap": {
+        "actual_n": 12113,
+        "actual_pct": 82.3677,
+        "delta_n": 964,
+        "reference_n": 11149,
+        "reference_pct": 0.758
+      }
+    },
+    "identity": {
+      "a_plus_d_equals_total": true,
+      "b_plus_c_equals_a": true
+    },
+    "non_word_oov": 31,
+    "note": "The authoritative OOV target total matches basic_metrics.json -> subsets.oov_target.n. The design-study reference total is three tokens larger because those OOV raw tokens sit in the segment prefixes that never become window targets; band deltas are computed against the reference counts.",
+    "reference_total": 14709,
+    "total_delta": 0
+  }
+}

@@ -1,0 +1,6 @@
+[MorphData] Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\data\lemma_vocab.json
+[MorphData] Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\data\surface_map.json
+[MorphData] Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\data\form_table.json
+[MorphData] Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\data\morph_stats.json
+[MorphData] Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\data\oov_analysis.json
+[MorphData] lemmas=6757 pairs=17259 word_tokens=820151

@@ -1,0 +1,42 @@
+[PASS] lemma_size_matches_list | size=6757 list=6757
+[PASS] lemma_ids_unique | ids=6757
+[PASS] lemma_ids_contiguous
+[PASS] surface_ids_unique
+[PASS] invariant1_unmapped_zero | coverage={'mapped': 10542, 'non_word_excluded': 82, 'unmapped': 0, 'word_types': 10542}
+[PASS] invariant1_mapped_equals_types | mapped=10542 types=10542
+[PASS] invariant2_every_lemma_base | missing=[]
+[PASS] invariant3_reverse_lookup | errors=[]
+[PASS] invariant4_non_word_excluded | leaked=[]
+[PASS] invariant5_byte_identical
+[PASS] invariant5_hashes_match
+[PASS] distribution_sum_word_tokens | sum=820151 target=820151
+[INFO] form::base actual=676417 reference=644034 delta=32383
+[PASS] form_present::base
+[INFO] form::s actual=28799 reference=40859 delta=-12060
+[PASS] form_present::s
+[INFO] form::ed actual=28072 reference=60609 delta=-32537
+[PASS] form_present::ed
+[INFO] form::ing actual=18729 reference=22058 delta=-3329
+[PASS] form_present::ing
+[INFO] form::er actual=6706 reference=20383 delta=-13677
+[PASS] form_present::er
+[INFO] form::est actual=826 reference=1769 delta=-943
+[PASS] form_present::est
+[INFO] form::ly actual=10891 reference=10981 delta=-90
+[PASS] form_present::ly
+[INFO] form::'s actual=4295 reference=4766 delta=-471
+[PASS] form_present::'s
+[INFO] form::irregular-past actual=45416 reference=14692 delta=30724
+[PASS] form_present::irregular-past
+[PASS] non_base_reconciles
+[INFO] lemmas=6757 reference=7971 delta=-1214
+[INFO] pairs=17259 reference=13864 delta=3395
+[PASS] size_pairs_present
+[PASS] oov_total::test_id | actual=2029 expected=2029
+[PASS] oov_identity::test_id
+[PASS] oov_total::test_ood | actual=14706 expected=14706
+[PASS] oov_identity::test_ood
+[PASS] minfreq_sensitivity_differs | min2=8535 min3=6757
+[PASS] minfreq3_matches_delivered | rebuilt=6757 delivered=6757
+==============================================================================
+ALL TABLE ASSERTIONS PASSED

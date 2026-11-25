@@ -1,0 +1,61 @@
+[PASS] retains->retain+s | retain, s
+[PASS] went->go+irregular-past | go, irregular-past
+[PASS] bennet's->bennet+'s | bennet, 's
+[PASS] luckiest->lucky+est | lucky, est
+[PASS] making->make+ing | [LemmaCandidate(lemma='mak', form='ing', source='rule', rule='ing-plain'), LemmaCandidate(lemma='make', form='ing', source='rule', rule='ing-e-reduction'), LemmaCandidate(lemma='mak', form='ing', source='rule', rule='ing-doubling'), LemmaCandidate(lemma='making', form='base', source='identity', rule='identity')]
+[PASS] hoped->hope+ed | [LemmaCandidate(lemma='hop', form='ed', source='rule', rule='ed-plain'), LemmaCandidate(lemma='hope', form='ed', source='rule', rule='ed-e-reduction'), LemmaCandidate(lemma='hop', form='ed', source='rule', rule='ed-doubling'), LemmaCandidate(lemma='hoped', form='base', source='identity', rule='identity')]
+[PASS] stopped->stop+ed | [LemmaCandidate(lemma='stopp', form='ed', source='rule', rule='ed-plain'), LemmaCandidate(lemma='stoppe', form='ed', source='rule', rule='ed-e-reduction'), LemmaCandidate(lemma='stop', form='ed', source='rule', rule='ed-doubling'), LemmaCandidate(lemma='stopped', form='base', source='identity', rule='identity')]
+[PASS] running->run+ing | [LemmaCandidate(lemma='runn', form='ing', source='rule', rule='ing-plain'), LemmaCandidate(lemma='runne', form='ing', source='rule', rule='ing-e-reduction'), LemmaCandidate(lemma='run', form='ing', source='rule', rule='ing-doubling'), LemmaCandidate(lemma='running', form='base', source='identity', rule='identity')]
+[PASS] studies->study+s | [LemmaCandidate(lemma='study', form='s', source='rule', rule='ies->y'), LemmaCandidate(lemma='studi', form='s', source='rule', rule='es'), LemmaCandidate(lemma='studie', form='s', source='rule', rule='s'), LemmaCandidate(lemma='studies', form='base', source='identity', rule='identity')]
+[PASS] carried->carry+ed | [LemmaCandidate(lemma='carry', form='ed', source='rule', rule='ied->y'), LemmaCandidate(lemma='carri', form='ed', source='rule', rule='ed-plain'), LemmaCandidate(lemma='carrie', form='ed', source='rule', rule='ed-e-reduction'), LemmaCandidate(lemma='carri', form='ed', source='rule', rule='ed-doubling'), LemmaCandidate(lemma='carried', form='base', source='identity', rule='identity')]
+[PASS] exceedingly_no_exceed_lemma | lemmas=['exceeding', 'exceedingly']
+[PASS] exceedingly_single_step | [('exceeding', 'ly', 'rule'), ('exceedingly', 'base', 'identity')]
+[PASS] happen_happy_different_lemmas | happen={'happen'} happy={'happy'}
+[PASS] go_went_same_lemma | go=go went=go
+[PASS] digit_156_non_word
+[PASS] roman_lvi_non_word
+[PASS] english_word_mix | mix
+[PASS] english_word_civil | civil
+[PASS] english_word_mild | mild
+[PASS] english_word_mill | mill
+[PASS] special_pad_non_word
+[PASS] special_unk_non_word
+[INFO] homograph left: chosen=(leave, irregular-past) rejected=['left/base']
+[PASS] homograph_unique::left | chosen=(leave, irregular-past)
+[INFO] homograph saw: chosen=(see, irregular-past) rejected=['saw/base']
+[PASS] homograph_unique::saw | chosen=(see, irregular-past)
+[INFO] homograph rose: chosen=(rise, irregular-past) rejected=['rose/base']
+[PASS] homograph_unique::rose | chosen=(rise, irregular-past)
+[PASS] irregular_table_size | entries=96
+[PASS] irregular::went | -> go, irregular-past
+[PASS] irregular::said | -> say, irregular-past
+[PASS] irregular::made | -> make, irregular-past
+[PASS] irregular::took | -> take, irregular-past
+[PASS] irregular::came | -> come, irregular-past
+[PASS] irregular::saw | -> see, irregular-past
+[PASS] irregular::knew | -> know, irregular-past
+[PASS] irregular::got | -> get, irregular-past
+[PASS] irregular::gave | -> give, irregular-past
+[PASS] irregular::found | -> find, irregular-past
+[PASS] irregular::thought | -> think, irregular-past
+[PASS] irregular::told | -> tell, irregular-past
+[PASS] irregular::left | -> leave, irregular-past
+[PASS] irregular::felt | -> feel, irregular-past
+[PASS] irregular::meant | -> mean, irregular-past
+[PASS] irregular::kept | -> keep, irregular-past
+[PASS] irregular::began | -> begin, irregular-past
+[PASS] irregular::ran | -> run, irregular-past
+[PASS] irregular::heard | -> hear, irregular-past
+[PASS] irregular::held | -> hold, irregular-past
+[PASS] realize::retain.s | -> retains
+[PASS] realize::hope.ed | -> hopeed
+[PASS] realize::run.ing | -> runing
+[PASS] realize::lucky.est | -> luckyest
+[PASS] realize::bennet.'s | -> bennet's
+[PASS] realize::quick.ly | -> quickly
+[PASS] realize_irregular_past_none
+[PASS] realize_unknown_form_none
+[PASS] form_classes_frozen | ('base', 's', 'ed', 'ing', 'er', 'est', 'ly', "'s", 'irregular-past')
+==============================================================================
+ALL MORPHOLOGY ASSERTIONS PASSED
+EXIT=0

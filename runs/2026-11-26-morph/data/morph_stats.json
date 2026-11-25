@@ -1,0 +1,120 @@
+{
+  "determinism": {
+    "build_a_sha256": {
+      "form_table.json": "ab5af1449ade78aa9d8f5bb792df8316e6d96f9c5cd56914cef71f802c24ee7a",
+      "lemma_vocab.json": "8275538df000b8ee79541feeb889e0c00a07b8649f9cef85dd16669da1ff6945",
+      "surface_map.json": "dd11e2011ef79a9b10090fb8c07c0f7c6a2182fef9c76304c81ef2c9750dd76d"
+    },
+    "build_b_sha256": {
+      "form_table.json": "ab5af1449ade78aa9d8f5bb792df8316e6d96f9c5cd56914cef71f802c24ee7a",
+      "lemma_vocab.json": "8275538df000b8ee79541feeb889e0c00a07b8649f9cef85dd16669da1ff6945",
+      "surface_map.json": "dd11e2011ef79a9b10090fb8c07c0f7c6a2182fef9c76304c81ef2c9750dd76d"
+    },
+    "byte_identical": true,
+    "note": "The three table payloads are rebuilt twice and compared by sha256. morph_stats.json and oov_analysis.json are pure deterministic functions of those tables plus the fixed splits; they carry no randomness, timestamp or filesystem-ordered field."
+  },
+  "distribution_total": {
+    "non_base_ratio": 0.1664,
+    "non_base_tokens": 136472,
+    "word_tokens": 820151
+  },
+  "form_distribution": {
+    "'s": {
+      "actual": 4295,
+      "delta": -471,
+      "reference": 4766
+    },
+    "base": {
+      "actual": 683679,
+      "delta": 39645,
+      "reference": 644034
+    },
+    "ed": {
+      "actual": 31299,
+      "delta": -29310,
+      "reference": 60609
+    },
+    "er": {
+      "actual": 21342,
+      "delta": 959,
+      "reference": 20383
+    },
+    "est": {
+      "actual": 1324,
+      "delta": -445,
+      "reference": 1769
+    },
+    "ing": {
+      "actual": 22269,
+      "delta": 211,
+      "reference": 22058
+    },
+    "irregular-past": {
+      "actual": 15103,
+      "delta": 411,
+      "reference": 14692
+    },
+    "ly": {
+      "actual": 11061,
+      "delta": 80,
+      "reference": 10981
+    },
+    "s": {
+      "actual": 29779,
+      "delta": -11080,
+      "reference": 40859
+    }
+  },
+  "invariants": [
+    {
+      "detail": "mapped=10542 unmapped=0 duplicates=[]",
+      "name": "unique_surface_mapping",
+      "passed": true
+    },
+    {
+      "detail": "missing_base=[]",
+      "name": "every_lemma_has_base",
+      "passed": true
+    },
+    {
+      "detail": "errors=[]",
+      "name": "reverse_lookup_consistent",
+      "passed": true
+    },
+    {
+      "detail": "leaked=[]",
+      "name": "non_word_excluded",
+      "passed": true
+    },
+    {
+      "detail": "byte-identity verified in build CLI via sha256 of both builds",
+      "name": "deterministic_rebuild",
+      "passed": true
+    }
+  ],
+  "min_freq": 3,
+  "provenance": {
+    "device": "cuda",
+    "git_commit": "8a48d15",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "seed": 42,
+    "torch_version": "2.7.1+cu118"
+  },
+  "size_reference": {
+    "lemma_form_pairs": 13864,
+    "lemmas": 7971,
+    "lemmas_delta": -1127,
+    "pairs_delta": 3521
+  },
+  "sizes": {
+    "attested_pairs": 10541,
+    "lemma_form_pairs": 17385,
+    "lemmas": 6844,
+    "mapped": 10542,
+    "non_word_excluded": 82,
+    "rule_generated_base": 654,
+    "unmapped": 0,
+    "word_types": 10542
+  }
+}
