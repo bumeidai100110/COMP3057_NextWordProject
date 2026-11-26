@@ -1,0 +1,1 @@
+[Thermal] sampling started | idle before launch: {'temperature_c': 57.0, 'power_w': 28.64, 'clock_mhz': 1665.0, 'utilisation_pct': 0.0, 'memory_mib': 0.0}

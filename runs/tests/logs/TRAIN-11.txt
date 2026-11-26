@@ -1,0 +1,4 @@
+[Thermal] sampling started | idle before launch: {'temperature_c': 56.0, 'power_w': 29.02, 'clock_mhz': 1665.0, 'utilisation_pct': 0.0, 'memory_mib': 0.0}
+[Thermal] in-run peak 56.0 C | mean 56.0 C | peak power 29.02 W | samples 1 | child exit 3221225786
+[Thermal] record: D:\Desktop\作业\COMP3057\3057Project\runs\tests\logs\TRAIN-11.thermal.json
+[Aborted] Detached child terminated with exit 3221225786 (0xC000013A) after 13s; wrapper recorded non-zero honestly. No checkpoint or results. Invalid, not a result. Superseded by TRAIN-12.

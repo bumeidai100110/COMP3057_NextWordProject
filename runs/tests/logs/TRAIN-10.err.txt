@@ -1,0 +1,5 @@
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFAB71D79FD  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFAB86FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFAB9C59C5C  Unknown               Unknown  Unknown

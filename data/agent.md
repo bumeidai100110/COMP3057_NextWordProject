@@ -46,6 +46,11 @@ two excluded books are excluded **by design**: `105` is a held-out Austen novel 
 book) and `1400` is a held-out Dickens novel (unseen author and unseen book). Adding either to
 training destroys the Test-OOD design.
 
+> `[unverified]` The per-book token and punctuation columns above have no persisted JSON on disk;
+> they trace to an earlier `prepare_data` / `nwlm.data.tokenize` stdout. The train subtotal
+> 1,229,028 and corpus total 1,554,214 reconcile internally. Re-run the pipeline and save its output
+> before any per-book figure enters a submitted document.
+
 ---
 
 ## 3. Splits as measured
@@ -53,15 +58,39 @@ training destroys the Test-OOD design.
 Contiguous, per book: first 80 % train, next 10 % validation, last 10 % Test-ID. Windows never cross
 a book boundary or a split boundary.
 
-| Split | Tokens | Windows (T = 32) | OOV | OOV rate |
+| Split | Tokens | Windows (T = 32) | Segment OOV | OOV rate |
 |---|---:|---:|---:|---:|
 | train | 983,219 | 982,963 | 0 | 0.00 % |
 | val | 122,903 | 122,647 | 2,094 | 1.70 % |
 | Test-ID | 122,906 | 122,650 | 2,032 | 1.65 % |
 | Test-OOD | 325,186 | 325,122 | 14,709 | 4.52 % |
 
+Segment OOV counts come from `data_stats.json -> splits.*.oov` (every OOV token in the segment). The
+evaluated window-target OOV totals — the figures the metrics JSON subsets use — are three tokens
+smaller, because those raw OOV tokens sit in segment prefixes that never become window targets:
+Test-ID **2,029**, Test-OOD **14,706** (`basic_metrics.json -> subsets.oov_target.n`, confirmed by
+`oov_analysis.json`).
+
 Vocabulary: **10,624** types (`min_freq = 3`, training 80 % only, `<pad>` = 0, `<unk>` = 1).
-Singleton types are 2,551, i.e. 39 % of the raw type inventory is dropped.
+Singleton types are 2,551, i.e. 39 % of the raw type inventory is dropped `[unverified: no persisted
+JSON records the singleton count; trace to an earlier `prepare_data` stdout]`.
+
+### OOV band decomposition (authoritative: `runs/2026-11-26-morph/data/oov_analysis.json`)
+
+Bands: A `lemma_recoverable` (a candidate lemma exists in the lemma table); B `attested_pair` (the
+same `(lemma, form)` pair was observed in training, subset of A); C `inventable` (lemma reachable,
+pair not observed, surface rule-assemblable at decode time; A − B); D `lexical_gap` (true new word).
+Identity checks hold: `A + D = total`, `B + C = A`.
+
+| Split | OOV targets | A recoverable | B attested pair | C rule-inventable | D lexical gap |
+|---|---:|---:|---:|---:|---:|
+| Test-ID | 2,029 | 643 (31.69 %) | 0 (0.00 %) | 643 (31.69 %) | 1,386 (68.31 %) |
+| Test-OOD | 14,706 | 2,593 (17.63 %) | 11 (0.07 %) | 2,582 (17.56 %) | 12,113 (82.37 %) |
+
+The `reference_*` counts and percentages stored in the same JSON are design-study baselines, not
+current measurements; do not quote them as results. The near-zero band B is an implementation
+consequence of sparse lemma grouping, not a structural necessity (see
+`oov_analysis.json -> band_b_conclusion`).
 
 Note: `data_stats.json` records `download_date: "2026-10-25"` as a hardcoded constant in
 `code/nwlm/data.py`, not as a filesystem reading.
@@ -77,12 +106,14 @@ Note: `data_stats.json` records `download_date: "2026-10-25"` as a hardcoded con
    with ` - `, `…` with `...`.
 3. **Whitespace.** Collapse runs of spaces and 3+ newlines.
 4. **Tokenise.** `[a-z]+(?:'[a-z]+)? | \d+ | [.,!?;:'"()\-]`, case-insensitive, then lower-case.
-   Punctuation is kept **as tokens**, which is why 16.65 % of the corpus, and 16.65 % of prediction
-   targets, are punctuation. The `PUNCT_TOKENS` set is `.,!?;:'"()-`.
+   Punctuation is kept **as tokens**. On the training stream, punctuation is 163,068 of 983,219 tokens
+   (16.59 %, `corpus_vocab.json -> checks.train_punct_tokens / train_punct_ratio`); the audit tool's
+   corpus-wide figure over all ten books is 16.65 %, and the Test-ID punctuation target subset is
+   20,476 of 122,650 (16.69 %, `punct_word_split.json`). The `PUNCT_TOKENS` set is `.,!?;:'"()-`.
 5. **Split** contiguously per book, then build the vocabulary from the train slices only.
 
 Consequence to keep in mind: "words" in every metric means tokens, and the WORD metric family exists
-precisely because a fifth of the targets are commas and full stops.
+precisely because roughly a sixth of the targets are commas and full stops.
 
 ---
 
@@ -125,6 +156,11 @@ If all six entered training: tokens 983,219 → **2,363,024** (+140.3 %), vocabu
 **18,040** (+7,416), Test-OOD OOV 4.52 % → 2.69 %, val/Test-ID OOV 0.80 %. Style proximity is
 moderate: 6.5–9.3 % of each candidate's 4-grams already occur in the current corpus 4-gram
 inventory (858,539 types).
+
+> `[unverified]` The per-book rows and the expansion totals above derive from an earlier run of
+> `code/tools/expand_corpus.py` stdout; that tool writes no persisted JSON, so these figures cannot
+> be traced to a saved artifact. They are decision-support context only, not report evidence. Re-run
+> the tool and save its output before any of them enters a submitted document.
 
 **Decision (2026-11-24, took effect):** the primary configuration stays at 10 books. Reasons:
 983 K tokens is already past the point where a 2-layer LSTM is data-limited; the open problems are
@@ -176,6 +212,12 @@ Set-Location "D:\Desktop\作业\COMP3057\3057Project\code"
 | `expand_corpus.py` | the table in §6 |
 | `verify_corpus_additions.py` | six candidates: START/END present, title and author lines correct, non-ASCII ≤ 1.13 % (curly quotes and French accents in *The Tenant of Wildfell Hall*) |
 
+> `[unverified]` These audit rows are stdout-only measurements; no JSON persists them. The 24-token
+> composition row is the legacy context window, retained for reference; the current 32-token figures
+> are the valid baseline. Persisted punctuation measurements live in
+> `runs/2026-11-26-morph/diagnostics/punct_word_split.json` (train stream 163,068 punctuation tokens,
+> 16.59 %); the 16.65 % figure above is the audit tool's corpus-wide number over all ten books.
+
 After the rule change, `prepare_data` reports **1,016** proper-noun types, 363 of them in
 vocabulary. Since 2026-11-25 the flags are collected from **the first 80 % of each training book
 only**, so no capitalisation evidence leaks in from validation or Test-ID windows
@@ -206,11 +248,11 @@ upstream interface for `code/` and `runs/`; schemas live in `../code/agent.md` �
 - Frequency threshold: `min_freq ≥ 3`, applied the same way as the surface vocabulary.
 - Statistics are collected from the training 80 % slices only; validation, Test-ID and Test-OOD
   tokens do not contribute frequencies to the tables (same leakage rule as the surface vocabulary).
-- Build command (CLI created by the `v2-morph-data` stage; does not exist yet):
+- Build command (CLI shipped by the `v2-morph-data` stage):
 
   ```powershell
   Set-Location -LiteralPath "D:\Desktop\作业\COMP3057\3057Project\code"
-  & "D:\Anything\python\python.exe" build_morph_data.py --results-dir ..\runs\2026-11-26-morph\data
+  & "D:\Anything\python\python.exe" build_morph_data.py --out-dir ..\runs\2026-11-26-morph\data
   ```
 
 ### Field semantics
@@ -259,28 +301,42 @@ Measured already — do not relabel as a target:
 |---|---:|---|
 | Surface vocabulary, total | 10,624 | canonical run §3; `runs/2026-11-26-morph/diagnostics/vocab_composition.json` (`counts.total`) |
 | Word types (excl. punctuation and specials) | 10,611 | `vocab_composition.json` (`counts.word_types`) |
+| Lemmas | 6,844 | `runs/2026-11-26-morph/data/morph_stats.json` (`sizes.lemmas`) |
+| `(lemma, form)` pairs | 17,385 | `morph_stats.json` (`sizes.lemma_form_pairs`) |
+| Mapped word surfaces | 10,542 | `morph_stats.json` (`sizes.mapped`) |
+| Attested pairs | 10,541 | `morph_stats.json` (`sizes.attested_pairs`) |
+| Rule-generated base entries | 654 | `morph_stats.json` (`sizes.rule_generated_base`) |
+| Non-word types excluded from tables | 82 | `morph_stats.json` (`sizes.non_word_excluded`) |
+| Training word tokens in tables | 820,151 | `morph_stats.json` (`distribution_total.word_tokens`) |
+| Non-base tokens | 136,472 (16.64 %) | `morph_stats.json` (`distribution_total.non_base_tokens`, `non_base_ratio`) |
 
-Pending **reference target (design study, pending re-measurement)** — not measured results:
+Design-study **reference targets** (not measured results; kept for the acceptance-gate comparison):
 
-| Quantity | Reference target | Authoritative future file |
+| Quantity | Reference target | Source |
 |---|---:|---|
 | Surface-type expectation carried by the diagnostics check | 10,622 | `runs/2026-11-26-morph/diagnostics/corpus_vocab.json` (`vocab_total_types`); the JSON records expected 10,622, actual 10,624, verdict FAIL, delta +2 |
-| Lemmas | ≈ 7,971 | `runs/2026-11-26-morph/data/morph_stats.json` |
-| `(lemma, form)` pairs | ≈ 13,864 | `runs/2026-11-26-morph/data/morph_stats.json` |
+| Lemmas | ≈ 7,971 | `morph_stats.json` (`size_reference.lemmas`); measured 6,844, delta −1,127 |
+| `(lemma, form)` pairs | ≈ 13,864 | `morph_stats.json` (`size_reference.lemma_form_pairs`); measured 17,385, delta +3,521 |
 
 The 10,622 figure is the hard-coded expectation in the diagnostics script, not a measured size; the
-measured total is 10,624. The lemma and pair targets must not be quoted as measured until
-`morph_stats.json` records them.
+measured total is 10,624. The 7,971 lemma and 13,864 pair figures are design-study baselines; the
+measured lemma/pair counts are the 6,844 / 17,385 rows above.
 
 ## Git workflow
 
-- Single `main` branch, linear history; one commit per verifiable stage plus an annotated tag
-  (`v1-diagnostics` … `v4-eval`).
-- Commit messages in English, subject ≤ 50 characters.
-- `*.pt` binaries and Office lock files are ignored by `.gitignore`; this zone tracks corpus
-  decisions and statistics only.
-- No push (no remote configured). Inspect with `git status` / `git diff --stat`; no `reset --hard`.
-- Git write operations are performed by the orchestrator.
+Full rules and the verified commit/tag table live in `../agent.md` §Git workflow. Zone-local notes:
+
+- Call git by absolute path: `& "D:\Desktop\作业\Git\cmd\git.exe"`. `git` is not on `PATH`; the
+  registry-era `D:\作业\Git` path is stale and must not be used.
+- The remote `origin` is the private HTTPS repository
+  `https://github.com/bumeidai100110/COMP3057_NextWordProject.git`, authenticated through the
+  bundled Git Credential Manager.
+- Existing commits: `322dd05`, `8a48d15`, `11c3709`, `d3ba56e`, `0dd5efa`, `c6b29cc` (defect
+  fix), `7390106` (`v4-eval`). `v5-final` will be cut on the document-final commit; do not invent its
+  hash.
+- This zone tracks corpus decisions and statistics only; `*.pt` binaries, `__pycache__/` and Office
+  lock files are git-ignored. Inspect with `git status --short` / `git diff --stat`; never
+  `git reset --hard`. The orchestrator performs all git write operations.
 
 ## Test commands for this zone
 
@@ -295,16 +351,17 @@ $py = "D:\Anything\python\python.exe"
 & $py tools\verify_corpus_additions.py
 & $py tools\audit_corpus.py
 
-# morph-data build (CLI created by v2-morph-data; writes the five table JSONs)
-& $py build_morph_data.py --results-dir ..\runs\2026-11-26-morph\data
+# morph-data build (writes the five table JSONs)
+& $py build_morph_data.py --out-dir ..\runs\2026-11-26-morph\data
 
-# table consistency tests (created by v2-morph-data)
+# rule-engine and table consistency tests
+& $py tests\test_morphology.py
 & $py tests\test_morph_tables.py
 ```
 
 - Expected artifacts: audit tools print composition summaries; `build_morph_data.py` writes
   `lemma_vocab.json`, `surface_map.json`, `form_table.json`, `morph_stats.json`, `oov_analysis.json`
-  under `runs/2026-11-26-morph/data/`.
+  (plus `form_mass_diff.json`) under `runs/2026-11-26-morph/data/`.
 - Ledger: record under `runs/tests/TEST_LOG.md`, Stage 2 (`DATA` area). Status is
   `planned` / `see runs/tests/TEST_LOG.md` until the row exists.
 
@@ -317,3 +374,4 @@ $py = "D:\Anything\python\python.exe"
 | 2026-11-25 | Corpus moved to `data/books` and `data/candidates`; audit tools rewired to `code/tools/_paths.py`; per-book token table re-measured with the pipeline tokenizer |
 | 2026-11-25 | Proper-noun collection restricted to the training slice; corpus-level count 1,121 → 1,016 types (363 in vocabulary); `data_inspection.json` regenerated, baselines byte-for-byte unchanged |
 | 2026-11-25 | Lemma / form table specification added: build inputs, field semantics, five invariants, irregular-table policy, derivational suffix boundary, reference-target sizes; Git workflow and zone test commands |
+| 2026-11-26 | OOV split rebuilt on `oov_analysis.json` (window-target totals 2,029 / 14,706; band decomposition); lemma/pair/mapped sizes filled from `morph_stats.json`, design-study targets kept separate; `build_morph_data.py` flag corrected to `--out-dir`; Git facts aligned with root; unverified audit/candidate figures marked |

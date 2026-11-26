@@ -1,9 +1,47 @@
-
-=== basic ===
-[Checkpoint] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-attn-morph\checkpoints\basic_seed43\basic.pt
-[Data] 10,624 types, vocabulary verified against checkpoint
-[Eval] Test-ID
-[Eval] Test-OOD
-[Eval] Early/late mention subsets
-[Result] Test-ID WORD ppl 224.13 | Top-1 0.1210 | Top-5 0.2932
-[Save] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-attn-morph\results\basic_seed43\basic_metrics.json
+[Evidence] 103 JSON files, 98,366 numeric values
+[PASS] M2_IMPLEMENTATION_REPORT.md: 691 decimals checked, 0 forbidden, 48 review
+    REVIEW    0.0198 @ line 24
+    REVIEW    +56.52% @ line 130
+    REVIEW    1.89% @ line 130
+    REVIEW    1.89% @ line 130
+    REVIEW    56.52% @ line 130
+    REVIEW    +11.83% @ line 134
+    REVIEW    +44.69% @ line 136
+    REVIEW    2.30% @ line 136
+    REVIEW    +17.73% @ line 138
+    REVIEW    +56.52% @ line 139
+    REVIEW    1.89% @ line 139
+    REVIEW    44.69% @ line 141
+    REVIEW    2.30% @ line 141
+    REVIEW    56.52% @ line 141
+    REVIEW    1.89% @ line 141
+    REVIEW    83.45% @ line 155
+    REVIEW    83.45% @ line 159
+    REVIEW    0.8345 @ line 159
+    REVIEW    6.3 @ line 236
+    REVIEW    0.0198 @ line 260
+    REVIEW    0.0198 @ line 263
+    REVIEW    0.0198 @ line 271
+    REVIEW    93.88% @ line 272
+    REVIEW    2.30% @ line 274
+    REVIEW    +2.18% @ line 277
+    REVIEW    1.89% @ line 277
+    REVIEW    2.93% @ line 277
+    REVIEW    +3.37% @ line 277
+    REVIEW    2.57% @ line 277
+    REVIEW    +56.52% @ line 277
+    REVIEW    +8.17% @ line 277
+    REVIEW    +39.96% @ line 277
+    REVIEW    1.89% @ line 290
+    REVIEW    +2.18% @ line 291
+    REVIEW    131.5159 @ line 364
+    REVIEW    149.5797 @ line 364
+    REVIEW    0.1672 @ line 364
+    REVIEW    0.3709 @ line 364
+    REVIEW    127.0875 @ line 373
+    REVIEW    0.1733 @ line 373
+    ... 8 more review items
+[PASS] agent.md: 24 decimals checked, 0 forbidden, 0 review
+[PASS] README.md: 39 decimals checked, 0 forbidden, 1 review
+    REVIEW    2.18% @ line 84
+[Summary] review items: 49
