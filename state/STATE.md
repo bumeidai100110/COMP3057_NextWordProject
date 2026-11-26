@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-27T00:05:00+08:00
-phase: agent-operations-rollout
+updated: 2026-11-27T00:15:00+08:00
+phase: agent-operations-live
 owner: main
-gate: G0
+gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: commit the protocol under D-0008, then run G1 and G2 before pushing
+next_action: none; the protocol is live and the next workstream starts from a task card
 blocked_by: none
 ---
 
@@ -28,18 +28,22 @@ Python processes that touch this repository but were never registered.
 
 None.
 
+## Leases
+
+None held. `state/locks/` is empty apart from its README.
+
 ## Recent commits
 
 | Ref | Commit | Summary |
 |---|---|---|
 | `v5-final` | `9ad14b6` | Report freeze, documentation closure, ledger closure |
-| worktree | uncommitted | `D-0008` protocol rollout, committed once G0 passes |
+| current `main` | `git log -1 --format=%h` at read time | Protocol rollout under `D-0008` and `T-0001`: gates, task cards, process registry, leases, naming registry, fact injection |
 
-## Next action
+## Verification
 
-Commit the protocol (`state/`, `code/tools/agentops.py`, the hook template, the CI
-workflow, `agent.md` §0.5 and the README layout row) under `D-0008`, then run
-`gate g1` and `gate g2` before `push origin main --tags`.
+`gate g0`, `gate g1` and `gate g2` all pass on the current tree. The negative case was
+exercised deliberately: a probe file containing a `TBD` cell made G0 fail, and removing
+it made G0 pass again, so the gate is not decoration.
 
 ## Update rule
 

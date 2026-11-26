@@ -24,7 +24,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -547,6 +547,41 @@ def cmd_pid(args: argparse.Namespace) -> int:
     return 1
 
 
+def cmd_lock(args: argparse.Namespace) -> int:
+    """Claim, release or list a zone lease."""
+    zone = args.zone.strip("/").replace("/", "-") or "root"
+    path = LOCKS_DIR / f"{zone}.lock"
+    if args.action == "claim":
+        if path.exists() and not args.force_set:
+            current = path.read_text(encoding="utf-8")
+            print(f"[FAIL] zone {args.zone} already leased:\n{current}")
+            return 1
+        expires = datetime.now(timezone.utc) + timedelta(hours=args.hours)
+        path.write_text(
+            f"zone: {args.zone}\nagent: {args.agent}\ntask: {args.task}\n"
+            f"expires: {expires.isoformat(timespec='minutes')}\n",
+            encoding="utf-8",
+        )
+        print(f"[PASS] leased {args.zone} to {args.agent} until {expires.isoformat(timespec='minutes')}")
+        return 0
+    if args.action == "release":
+        if not path.exists():
+            print(f"[WARN] zone {args.zone} has no lease")
+            return 1
+        path.unlink()
+        print(f"[PASS] released {args.zone}")
+        return 0
+    if args.action == "list":
+        leases = sorted(LOCKS_DIR.glob("*.lock"))
+        for lease in leases:
+            header = lease.read_text(encoding="utf-8").replace("\n", " | ").strip()
+            print(f"{lease.name}: {header}")
+        print(f"[INFO] {len(leases)} lease(s)")
+        return 0
+    print(f"[FAIL] unknown action {args.action}")
+    return 1
+
+
 # ------------------------------------------------------------------------------ main
 
 
@@ -575,6 +610,16 @@ def main() -> int:
     pid.add_argument("--command", default="")
     pid.add_argument("--run-dir", default="")
     pid.set_defaults(func=cmd_pid)
+
+    lock = sub.add_parser("lock", help="zone leases")
+    lock.add_argument("action", choices=["claim", "release", "list"])
+    lock.add_argument("--zone", default="")
+    lock.add_argument("--agent", default="main")
+    lock.add_argument("--task", default="")
+    lock.add_argument("--hours", type=float, default=12.0)
+    lock.add_argument("--force-set", dest="force_set", action="store_true",
+                      help="take over an existing lease")
+    lock.set_defaults(func=cmd_lock)
 
     args = parser.parse_args()
     return args.func(args)

@@ -29,3 +29,14 @@ agent: doc-worker
 task: T-0001
 expires: 2026-11-27T12:00:00+08:00
 ```
+
+## Commands
+
+```powershell
+& 'D:\Anything\python\python.exe' code\tools\agentops.py lock claim --zone report --agent doc-worker --task T-0002 --hours 8
+& 'D:\Anything\python\python.exe' code\tools\agentops.py lock release --zone report
+& 'D:\Anything\python\python.exe' code\tools\agentops.py lock list
+```
+
+A claim on a zone that is already leased fails unless `--force-set` is passed, and that
+flag is only legitimate after the previous lease expired.

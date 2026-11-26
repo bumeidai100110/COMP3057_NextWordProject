@@ -98,8 +98,20 @@ Agents are kept by domain, not created per task: `code-worker` for code and trai
 `eval-worker` for evaluation and the ledger, `doc-worker` for documents. A second request
 goes to the same worker by message, because its context is already warm. An Organizer
 is added only when three or more lines run in parallel or the work exceeds two hours;
-below that it is an extra hop. One writer per zone at a time, leases in `state/locks/`.
-A brief that exceeds ~1.5k tokens means the split is wrong and the tasks should merge.
+below that it is an extra hop. One writer per zone at a time, leases in `state/locks/`,
+and at most two lines in flight, because a single GPU serialises training anyway. A brief
+that exceeds ~1.5k tokens means the split is wrong and the tasks should merge.
+
+An interrupted task resumes before it restarts: wake the worker that owns the work, and
+only if that fails create a new one whose first action is reading `STATE.md`. A fresh
+agent spends five to ten thousand tokens before it does anything useful and cannot see
+the files its predecessor already wrote.
+
+```powershell
+& 'D:\Anything\python\python.exe' code\tools\agentops.py lock claim --zone report --agent doc-worker --task T-0002 --hours 8
+& 'D:\Anything\python\python.exe' code\tools\agentops.py lock list
+```
+
 
 ### Naming
 
