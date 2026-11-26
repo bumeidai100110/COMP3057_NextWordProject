@@ -57,7 +57,11 @@ bare date.
 3. An agent that cannot find a decision covering its action must stop and ask.
 4. The index is generated: run `code/tools/gen_decision_index.py`. It fails on
    duplicate ids, missing fields, or a dangling `supersedes` reference.
-5. Absence of a decision is denial for L2 actions (tag, push, delete, publish).
+5. Absence of a decision is denial for L3 actions: starting a training run, anything
+   that takes effect outside this repository (push, publish, release), and anything
+   irreversible beyond a plain deletion (history rewrite, force push, data purge).
+   L2 actions - cross-zone work, deletion, three or more parallel lines - need a
+   card and the gates, not an approval. `D-0012`.
 
 ## Adding one
 

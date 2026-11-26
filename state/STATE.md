@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-27T01:05+08:00
+updated: 2026-11-27T01:19+08:00
 phase: agent-operations-live
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: T-0002 closes with this commit; the next workstream starts from a new card
+next_action: the two local commits wait on an explicit L3 approval before they are pushed
 blocked_by: none
 ---
 
@@ -27,6 +27,12 @@ enumerates through PowerShell CIM (`wmic` is gone from Windows 11), names the
 backend that answered, refuses to answer at all when it cannot enumerate, and
 excludes its own interpreter, which used to count as an orphan.
 
+## Pending approvals
+
+| Action | Tier | State |
+|---|---|---|
+| `git push origin main`, two commits | L3, effect outside the repository | awaiting the user's explicit approval |
+
 ## Blockers
 
 None.
@@ -41,7 +47,8 @@ None held. `state/locks/` is empty apart from its README.
 |---|---|---|
 | `v5-final` | `9ad14b6` | Report freeze, documentation closure, ledger closure |
 | protocol rollout | `0c3ecb9` | Protocol rollout under `D-0008` and `T-0001`: gates, task cards, process registry, leases, naming registry, fact injection |
-| current `main` | `git log -1 --format=%h` at read time | `T-0002` hardening under `D-0010` and `D-0011`: sweep enumeration backend, minute-precision stamps, G0 timestamp check |
+| hardening | `34a9637` | `T-0002` under `D-0010` and `D-0011`: sweep enumeration backend, minute-precision stamps, G0 timestamp check |
+| head | `git log -1 --format=%h` at read time | `T-0003` under `D-0012`: L3 for a training start, an external effect or an irreversible action; L2 keeps its triggers and loses its approval |
 
 ## Verification
 

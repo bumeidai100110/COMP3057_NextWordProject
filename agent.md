@@ -37,14 +37,19 @@ downloaded and audited but deliberately not wired into the primary corpus.
 
 ## 0.5 Operating protocol
 
-Every action belongs to exactly one tier. The tier is decided by how much must be
-read, not by how large the task feels.
+Most actions are tiered by how much must be read, not by how large the task feels.
+One tier is tiered by consequence instead: L3, which starts a training run or takes
+effect outside the repository.
 
 | Tier | Trigger | Required artefacts |
 |---|---|---|
 | **L0** | touches one file, reads under ~2k tokens, edits at most a few lines, no training, no publication | the main agent edits directly; no task card; G0 if the change is committed |
-| **L1** | spans two to four files, or launches one training run | task card with owned globs, one worker, G0 before commit |
-| **L2** | spans zones, tags, pushes, deletions, or three or more parallel lines | task card, G0, G1, G2, and an explicit approval before the action |
+| **L1** | spans two to four files | task card with owned globs, one worker, G0 before commit |
+| **L2** | spans zones, tags, deletions, or three or more parallel lines | task card, G0, G1, G2; no approval |
+| **L3** | starts a training run, takes effect outside the repository (push, publish, release), or is irreversible beyond a plain file deletion (history rewrite, force push, data purge) | task card, G0, G1, G2, and an explicit approval recorded before the action |
+
+An action can occupy two tiers: a cross-zone push is L2 by breadth and L3 by
+effect. The stricter tier governs. `D-0012`.
 
 ### Sequence
 

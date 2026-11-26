@@ -484,7 +484,7 @@ def gate_g1() -> bool:
 
 
 def gate_g2() -> bool:
-    """Push gate: G1, a clean tree, a reachable remote and an up-to-date index."""
+    """Push gate: G1, a clean tree, a reachable remote and the L3 reminder."""
     ok = gate_g1()
     porcelain = run([str(GIT), "status", "--porcelain"]).stdout.strip()
     ok &= status(not porcelain, "clean working tree", "clean" if not porcelain else porcelain[:160])
@@ -492,6 +492,7 @@ def gate_g2() -> bool:
     ok &= status(remote.returncode == 0, "remote reachable", f"exit {remote.returncode}")
     checkpoints = [str(p.relative_to(ROOT)) for p in (ROOT / "runs").rglob("*.pt")]
     ok &= status(True, "checkpoints untracked", f"{len(checkpoints)} on disk, .gitignore covers them")
+    print("[INFO] L3 - a push takes effect outside this repository; record the approval first")
     return ok
 
 
