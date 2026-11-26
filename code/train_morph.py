@@ -484,6 +484,14 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--lr", type=float, default=5e-4)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--context-len", type=int, default=32)
+    parser.add_argument(
+        "--readout",
+        choices=["flat", "attn"],
+        default="flat",
+        help="Readout between the LSTM backbone and the M2 heads. 'flat' "
+        "preserves the original last-step hidden state; 'attn' routes through "
+        "the dual-view attention readout.",
+    )
     parser.add_argument("--warm-start", type=Path, default=DEFAULT_WARM_START)
     parser.add_argument(
         "--family-beta", type=float, default=None,
@@ -510,6 +518,7 @@ def main(argv: list[str] | None = None) -> int:
         patience=args.patience,
         seed=args.seed,
         smoke_test=args.smoke_test,
+        morph_readout=args.readout,
     )
     if args.smoke_test:
         cfg = replace(

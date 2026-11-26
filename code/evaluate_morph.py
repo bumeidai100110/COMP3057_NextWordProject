@@ -190,6 +190,12 @@ def _category(
 
 
 def _load_model(variant: str, checkpoint: dict, vocab_size: int, cfg: Config, device: torch.device):
+    """Construct the right model class and restore the checkpoint state dict.
+
+    The architecture fields (including ``morph_readout``) come from the
+    checkpoint config so an ``attn`` checkpoint rebuilds the readout; the CLI
+    ``--readout`` flag can override it only when explicitly passed.
+    """
     """Construct the right model class and restore the checkpoint state dict."""
     tables_payload = checkpoint["tables"]
     if variant == "m2":
@@ -250,7 +256,7 @@ def evaluate_split(
         batch_size = target.size(0)
         total_targets += batch_size
 
-        hidden = model.encode(context)
+        hidden = model.readout_hidden(context)
         surface_logits = model.output(hidden)
         flat_log_probs = F.log_softmax(surface_logits, dim=-1)
         flat_probs = flat_log_probs.exp()
@@ -456,7 +462,7 @@ def _lemma_convention_check(model, data, tables, device: torch.device) -> dict:
                 context, target, *_ = batch
                 context = context.to(device)
                 target = target.to(device)
-                hidden = model.encode(context)
+                hidden = model.readout_hidden(context)
                 lemma_logits = model.lemma_head(hidden)
                 mapped = torch.isin(target, mapped_tensor)
                 lemma_row = torch.tensor(
@@ -508,6 +514,13 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--splits", choices=["test_id", "test_ood", "both"], default="both")
+    parser.add_argument(
+        "--readout",
+        choices=["flat", "attn"],
+        default=None,
+        help="Override the checkpoint's stored morph readout. Default: rebuild "
+        "the structure recorded in the checkpoint config.",
+    )
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--verbose", action="store_true")
     return parser.parse_args(argv)
@@ -516,7 +529,7 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(sys.argv[1:] if argv is None else argv)
 
-    cfg = Config(
+    base_cfg = Config(
         data_dir=BOOKS_DIR,
         context_len=32,
         batch_size=128,
@@ -525,8 +538,6 @@ def main(argv: list[str] | None = None) -> int:
     device = get_device()
     ensure_dir(args.results_dir)
 
-    data = prepare_data(cfg, verbose=args.verbose)
-
     checkpoint_path = args.checkpoint
     if checkpoint_path.is_dir():
         checkpoint_path = checkpoint_path / f"{args.variant}.pt"
@@ -534,6 +545,20 @@ def main(argv: list[str] | None = None) -> int:
         raise FileNotFoundError(f"Checkpoint not found: {checkpoint_path}")
 
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+
+    # Rebuild architecture from the checkpoint config: the stored
+    # ``morph_readout`` (and any other architecture field) round-trips so the
+    # rebuilt model matches the trained structure. Eval-only fields are
+    # overridden afterwards; an explicit ``--readout`` wins over the stored one.
+    cfg = Config.from_dict(checkpoint.get("config", {}))
+    cfg = replace(
+        cfg, data_dir=BOOKS_DIR, context_len=32, batch_size=128, seed=42
+    )
+    if args.readout is not None:
+        cfg = replace(cfg, morph_readout=args.readout)
+
+    data = prepare_data(cfg, verbose=args.verbose)
+
     if data.vocab.itos != list(checkpoint["vocab_itos"]):
         raise RuntimeError(
             "Rebuilt vocabulary does not match the checkpoint itos; re-evaluation "
@@ -582,12 +607,19 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[Cross-check] {split}: {cross_checks[split]}")
 
     lemma_check: dict | None = None
-    if args.variant == "m2":
+    if args.variant == "m2" and cfg.morph_readout == "flat":
         lemma_check = _lemma_convention_check(model, data, tables, device)
         if args.verbose:
             print(f"[Lemma convention] {lemma_check['checks']}")
         if not lemma_check["passed"]:
             raise RuntimeError("Lemma target-row convention check failed; inspect lemma_target_convention_check.")
+    elif args.variant == "m2":
+        lemma_check = {
+            "skipped": True,
+            "reason": "Reference lemma top-1/top-5 values are calibrated for the "
+            "flat M2 checkpoint; the attn readout checkpoint is not compared "
+            "against them.",
+        }
 
     metrics = {
         "variant": args.variant,

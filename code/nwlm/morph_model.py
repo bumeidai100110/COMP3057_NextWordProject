@@ -30,6 +30,7 @@ import torch.nn.functional as F
 
 from .config import Config
 from .data import PAD_ID, UNK_ID
+from .models import DualViewAttentionReadout
 from .morphology import FORM_CLASSES
 from .utils import load_json
 
@@ -194,6 +195,10 @@ class DualHeadLM(nn.Module):
     def __init__(self, vocab_size: int, lemma_size: int, cfg: Config):
         super().__init__()
         self.cfg = cfg
+        if cfg.morph_readout not in {"flat", "attn"}:
+            raise ValueError(
+                f"Unknown morph_readout {cfg.morph_readout!r}; expected 'flat' or 'attn'."
+            )
         self.embedding = nn.Embedding(
             vocab_size, cfg.embed_dim, padding_idx=PAD_ID
         )
@@ -205,6 +210,21 @@ class DualHeadLM(nn.Module):
             batch_first=True,
         )
         self.dropout = nn.Dropout(cfg.dropout)
+        # Optional dual-view attention readout. It is constructed only for the
+        # ``attn`` readout; the default ``flat`` path leaves no extra
+        # parameters and no extra state-dict keys, so existing M2 checkpoints
+        # keep their weight names, parameter count and numeric behaviour.
+        self.readout = (
+            DualViewAttentionReadout(
+                cfg.embed_dim,
+                cfg.hidden_dim,
+                cfg.attention_heads,
+                cfg.dropout,
+                cfg.attention_view,
+            )
+            if cfg.morph_readout == "attn"
+            else None
+        )
         # Retained flat surface head, carried over from the baseline checkpoint.
         self.output = nn.Linear(cfg.hidden_dim, vocab_size)
         self.lemma_head = nn.Linear(
@@ -217,8 +237,28 @@ class DualHeadLM(nn.Module):
             nn.Linear(128, len(FORM_CLASSES)),
         )
 
+    def encode_parts(
+        self, context: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Return embeddings, full LSTM state sequence and last-step state.
+
+        Args:
+            context: Long tensor of shape ``(batch, context_len)``.
+
+        Returns:
+            Tuple ``(token_embeddings, lstm_states, final_state)`` where
+            ``final_state`` is the last-step hidden state.
+        """
+        token_embeddings = self.embedding(context)
+        lstm_states, _ = self.lstm(token_embeddings)
+        final_state = lstm_states[:, -1, :]
+        return token_embeddings, lstm_states, final_state
+
     def encode(self, context: torch.Tensor) -> torch.Tensor:
-        """Return the last-step LSTM hidden state for a batch of contexts.
+        """Return the last-step LSTM hidden state (backward-compatible path).
+
+        This intentionally bypasses the optional attention readout; callers
+        that feed head inputs should use :meth:`readout_hidden` instead.
 
         Args:
             context: Long tensor of shape ``(batch, context_len)``.
@@ -226,9 +266,29 @@ class DualHeadLM(nn.Module):
         Returns:
             Hidden tensor of shape ``(batch, hidden_dim)``.
         """
-        token_embeddings = self.embedding(context)
-        lstm_states, _ = self.lstm(token_embeddings)
-        return lstm_states[:, -1, :]
+        _, _, final_state = self.encode_parts(context)
+        return final_state
+
+    def readout_hidden(self, context: torch.Tensor) -> torch.Tensor:
+        """Hidden state consumed by the surface / lemma / form heads.
+
+        With ``morph_readout="flat"`` this is exactly the last-step LSTM state;
+        with ``"attn"`` it is the dual-view attention readout fused onto that
+        state.
+
+        Args:
+            context: Long tensor of shape ``(batch, context_len)``.
+
+        Returns:
+            Hidden tensor of shape ``(batch, hidden_dim)``.
+        """
+        token_embeddings, lstm_states, final_state = self.encode_parts(context)
+        if self.readout is None:
+            return final_state
+        readout, _aux = self.readout(
+            token_embeddings, lstm_states, final_state, context
+        )
+        return readout
 
     def form_logits_for_lemma(
         self, hidden: torch.Tensor, lemma_ids: torch.Tensor
@@ -262,7 +322,7 @@ class DualHeadLM(nn.Module):
         Returns:
             Tuple ``(surface_logits, lemma_logits, form_logits)``.
         """
-        hidden = self.encode(context)
+        hidden = self.readout_hidden(context)
         hidden = self.dropout(hidden)
         surface_logits = self.output(hidden)
         lemma_logits = self.lemma_head(hidden)

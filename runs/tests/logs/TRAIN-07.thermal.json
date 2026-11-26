@@ -1,0 +1,47 @@
+{
+  "label": "basic_seed44",
+  "command": [
+    "D:\\Anything\\python\\python.exe",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\code\\train.py",
+    "--variant",
+    "basic",
+    "--seed",
+    "44",
+    "--epochs",
+    "30",
+    "--patience",
+    "4",
+    "--output-dir",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-11-26-attn-morph\\checkpoints\\basic_seed44",
+    "--results-dir",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-11-26-attn-morph\\results\\basic_seed44"
+  ],
+  "exit_code": 0,
+  "duration_s": 866.3,
+  "interval_s": 10.0,
+  "started_at": "2026-11-26T20:40:15+0800",
+  "idle_before": {
+    "temperature_c": 53.0,
+    "power_w": 28.76,
+    "clock_mhz": 1665.0,
+    "utilisation_pct": 0.0,
+    "memory_mib": 0.0
+  },
+  "idle_after": {
+    "temperature_c": 64.0,
+    "power_w": 29.56,
+    "clock_mhz": 1665.0,
+    "utilisation_pct": 0.0,
+    "memory_mib": 0.0
+  },
+  "in_run": {
+    "samples": 86,
+    "peak_temp_c": 76.0,
+    "mean_temp_c": 73.53,
+    "min_temp_c": 53.0,
+    "peak_power_w": 67.28,
+    "mean_power_w": 64.13,
+    "peak_clock_mhz": 1800.0
+  },
+  "warning": ""
+}

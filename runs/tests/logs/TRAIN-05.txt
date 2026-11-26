@@ -1,0 +1,108 @@
+[Data] Vocabulary: 10,624 types (min_freq=3)
+[Data]   train: 983,219 tokens
+[Data]     val: 122,903 tokens, OOV 2,094 (1.70%)
+[Data] test_id: 122,906 tokens, OOV 2,032 (1.65%)
+[Data] test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+==============================================================================
+Variant: basic | device: cuda
+Model parameters: 5,011,840 | context: 32 | vocab: 10,624
+Train windows: 982,963 | Val windows: 122,647 | Test-ID: 122,650 | Test-OOD: 325,122
+==============================================================================
+  epoch 01 | batch   200/ 7680 | loss 6.3157
+  epoch 01 | batch   400/ 7680 | loss 6.0781
+  epoch 01 | batch   600/ 7680 | loss 5.3791
+  epoch 01 | batch   800/ 7680 | loss 5.5471
+  epoch 01 | batch  1000/ 7680 | loss 5.9202
+  epoch 01 | batch  1200/ 7680 | loss 5.8897
+  epoch 01 | batch  1400/ 7680 | loss 5.4705
+  epoch 01 | batch  1600/ 7680 | loss 5.5544
+  epoch 01 | batch  1800/ 7680 | loss 5.2187
+  epoch 01 | batch  2000/ 7680 | loss 5.7260
+  epoch 01 | batch  2200/ 7680 | loss 5.2337
+  epoch 01 | batch  2400/ 7680 | loss 5.6424
+  epoch 01 | batch  2600/ 7680 | loss 5.4983
+  epoch 01 | batch  2800/ 7680 | loss 5.5171
+  epoch 01 | batch  3000/ 7680 | loss 5.3911
+  epoch 01 | batch  3200/ 7680 | loss 4.9741
+  epoch 01 | batch  3400/ 7680 | loss 5.2860
+  epoch 01 | batch  3600/ 7680 | loss 5.0271
+  epoch 01 | batch  3800/ 7680 | loss 5.1033
+  epoch 01 | batch  4000/ 7680 | loss 5.3212
+  epoch 01 | batch  4200/ 7680 | loss 5.2740
+  epoch 01 | batch  4400/ 7680 | loss 5.5139
+  epoch 01 | batch  4600/ 7680 | loss 5.0460
+  epoch 01 | batch  4800/ 7680 | loss 4.6173
+  epoch 01 | batch  5000/ 7680 | loss 5.2400
+  epoch 01 | batch  5200/ 7680 | loss 5.5156
+  epoch 01 | batch  5400/ 7680 | loss 4.9713
+  epoch 01 | batch  5600/ 7680 | loss 5.5104
+  epoch 01 | batch  5800/ 7680 | loss 5.3118
+  epoch 01 | batch  6000/ 7680 | loss 5.3689
+  epoch 01 | batch  6200/ 7680 | loss 5.3876
+  epoch 01 | batch  6400/ 7680 | loss 5.2804
+  epoch 01 | batch  6600/ 7680 | loss 4.9248
+  epoch 01 | batch  6800/ 7680 | loss 4.8778
+  epoch 01 | batch  7000/ 7680 | loss 5.0821
+  epoch 01 | batch  7200/ 7680 | loss 5.1250
+  epoch 01 | batch  7400/ 7680 | loss 5.0665
+  epoch 01 | batch  7600/ 7680 | loss 4.7491
+Epoch 01/30 | train 5.3808 | val 4.9046 | val ppl 134.91 | word ppl 222.42 | 1m 15s
+  epoch 02 | batch   200/ 7680 | loss 5.1701
+  epoch 02 | batch   400/ 7680 | loss 5.0608
+  epoch 02 | batch   600/ 7680 | loss 4.9422
+  epoch 02 | batch   800/ 7680 | loss 4.9759
+  epoch 02 | batch  1000/ 7680 | loss 5.0192
+  epoch 02 | batch  1200/ 7680 | loss 4.7930
+  epoch 02 | batch  1400/ 7680 | loss 5.1610
+  epoch 02 | batch  1600/ 7680 | loss 5.4228
+  epoch 02 | batch  1800/ 7680 | loss 4.7652
+  epoch 02 | batch  2000/ 7680 | loss 5.0701
+  epoch 02 | batch  2200/ 7680 | loss 4.4907
+  epoch 02 | batch  2400/ 7680 | loss 4.7163
+  epoch 02 | batch  2600/ 7680 | loss 4.7252
+  epoch 02 | batch  2800/ 7680 | loss 4.8823
+  epoch 02 | batch  3000/ 7680 | loss 4.6888
+  epoch 02 | batch  3200/ 7680 | loss 4.9109
+  epoch 02 | batch  3400/ 7680 | loss 5.4377
+  epoch 02 | batch  3600/ 7680 | loss 5.1322
+  epoch 02 | batch  3800/ 7680 | loss 5.0814
+  epoch 02 | batch  4000/ 7680 | loss 4.6111
+  epoch 02 | batch  4200/ 7680 | loss 5.0630
+  epoch 02 | batch  4400/ 7680 | loss 4.7198
+  epoch 02 | batch  4600/ 7680 | loss 4.5892
+  epoch 02 | batch  4800/ 7680 | loss 4.8924
+  epoch 02 | batch  5000/ 7680 | loss 4.6438
+  epoch 02 | batch  5200/ 7680 | loss 4.9325
+  epoch 02 | batch  5400/ 7680 | loss 4.8961
+  epoch 02 | batch  5600/ 7680 | loss 4.8584
+  epoch 02 | batch  5800/ 7680 | loss 4.7693
+  epoch 02 | batch  6000/ 7680 | loss 4.4330
+  epoch 02 | batch  6200/ 7680 | loss 5.2385
+  epoch 02 | batch  6400/ 7680 | loss 4.8406
+  epoch 02 | batch  6600/ 7680 | loss 4.7082
+  epoch 02 | batch  6800/ 7680 | loss 4.7412
+  epoch 02 | batch  7000/ 7680 | loss 4.7920
+  epoch 02 | batch  7200/ 7680 | loss 4.8668
+  epoch 02 | batch  7400/ 7680 | loss 5.1890
+  epoch 02 | batch  7600/ 7680 | loss 4.3701
+Epoch 02/30 | train 4.8403 | val 4.6755 | val ppl 107.28 | word ppl 173.96 | 55.2s
+  epoch 03 | batch   200/ 7680 | loss 4.7130
+  epoch 03 | batch   400/ 7680 | loss 4.2558
+  epoch 03 | batch   600/ 7680 | loss 5.0071
+  epoch 03 | batch   800/ 7680 | loss 4.9183
+  epoch 03 | batch  1000/ 7680 | loss 4.2027
+  epoch 03 | batch  1200/ 7680 | loss 5.1154
+  epoch 03 | batch  1400/ 7680 | loss 4.6919
+  epoch 03 | batch  1600/ 7680 | loss 4.4699
+  epoch 03 | batch  1800/ 7680 | loss 4.3660
+  epoch 03 | batch  2000/ 7680 | loss 4.4039
+  epoch 03 | batch  2200/ 7680 | loss 5.2299
+  epoch 03 | batch  2400/ 7680 | loss 4.5126
+  epoch 03 | batch  2600/ 7680 | loss 4.7257
+  epoch 03 | batch  2800/ 7680 | loss 4.5326
+  epoch 03 | batch  3000/ 7680 | loss 4.5709
+  epoch 03 | batch  3200/ 7680 | loss 4.3471
+  epoch 03 | batch  3400/ 7680 | loss 4.6241
+  epoch 03 | batch  3600/ 7680 | loss 4.6284
+  epoch 03 | batch  3800/ 7680 | loss 5.1538
+  epoch 03 | batch  4000/ 7680 | loss 4.6297

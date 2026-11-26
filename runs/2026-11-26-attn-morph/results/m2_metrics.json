@@ -1,0 +1,253 @@
+{
+  "variant": "m2",
+  "config": {
+    "data_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\books",
+    "output_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-26-attn-morph\\checkpoints",
+    "results_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-26-attn-morph\\results",
+    "context_len": 32,
+    "min_freq": 3,
+    "embed_dim": 128,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "attention_heads": 4,
+    "batch_size": 128,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "epochs": 22,
+    "patience": 8,
+    "grad_clip": 5.0,
+    "seed": 42,
+    "num_workers": 0,
+    "early_stop_metric": "word",
+    "copy_reads_readout": false,
+    "gen_max_len": 40,
+    "gen_temperature": 0.8,
+    "gen_top_k": 10,
+    "use_attention": false,
+    "use_copy": false,
+    "attention_view": "both",
+    "morph_readout": "attn",
+    "smoke_test": false,
+    "max_train_tokens": null,
+    "max_eval_tokens": null
+  },
+  "parameters": 7844295,
+  "best_epoch": 11,
+  "best_val_loss": 4.846569211846068,
+  "early_stop_metric": "word",
+  "lambda_history": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.25,
+    0.4,
+    0.55,
+    0.7,
+    0.85,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "loss_components": [
+    {
+      "epoch": 1,
+      "lemma_nll": 4.960669426438249,
+      "form_ce": 0.23701630583017805,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 2,
+      "lemma_nll": 4.569291789962651,
+      "form_ce": 0.14612459945370618,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 3,
+      "lemma_nll": 4.48871414838637,
+      "form_ce": 0.13247666264317726,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 4,
+      "lemma_nll": 4.434537993851293,
+      "form_ce": 0.12484211246972995,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 5,
+      "lemma_nll": 4.386573374750976,
+      "form_ce": 0.12079477924327171,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 6,
+      "lemma_nll": 4.345946361440288,
+      "form_ce": 0.11597712457971285,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 7,
+      "lemma_nll": 4.313119823667299,
+      "form_ce": 0.11238388652104182,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 8,
+      "lemma_nll": 4.286798936573025,
+      "form_ce": 0.10916903474955784,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 9,
+      "lemma_nll": 4.26100742853902,
+      "form_ce": 0.10673270991583779,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 10,
+      "lemma_nll": 4.23858023930055,
+      "form_ce": 0.10440782604989812,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 11,
+      "lemma_nll": 4.2198791156418105,
+      "form_ce": 0.10171915596652531,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 12,
+      "lemma_nll": 4.198136483290877,
+      "form_ce": 0.09989538686598157,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 13,
+      "lemma_nll": 4.181714791300292,
+      "form_ce": 0.09839525630553712,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 14,
+      "lemma_nll": 4.163471797505891,
+      "form_ce": 0.09703415389505239,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 15,
+      "lemma_nll": 4.146126718301746,
+      "form_ce": 0.09533040214750212,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 16,
+      "lemma_nll": 4.133034252592074,
+      "form_ce": 0.09427634059223056,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 17,
+      "lemma_nll": 4.118547760281114,
+      "form_ce": 0.09343606441954105,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 18,
+      "lemma_nll": 4.1027589610762645,
+      "form_ce": 0.09235783101391622,
+      "family_penalty": 0.0
+    },
+    {
+      "epoch": 19,
+      "lemma_nll": 4.090152123772187,
+      "form_ce": 0.09114540044804142,
+      "family_penalty": 0.0
+    }
+  ],
+  "warm_start": {
+    "source": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-24-four-variant\\checkpoints\\basic.pt",
+    "loaded_keys": [
+      "embedding.weight",
+      "lstm.weight_ih_l0",
+      "lstm.weight_hh_l0",
+      "lstm.bias_ih_l0",
+      "lstm.bias_hh_l0",
+      "lstm.weight_ih_l1",
+      "lstm.weight_hh_l1",
+      "lstm.bias_ih_l1",
+      "lstm.bias_hh_l1",
+      "output.weight",
+      "output.bias"
+    ],
+    "missing_keys": [
+      "readout.lexical_attention.in_proj_weight",
+      "readout.lexical_attention.in_proj_bias",
+      "readout.lexical_attention.out_proj.weight",
+      "readout.lexical_attention.out_proj.bias",
+      "readout.contextual_attention.in_proj_weight",
+      "readout.contextual_attention.in_proj_bias",
+      "readout.contextual_attention.out_proj.weight",
+      "readout.contextual_attention.out_proj.bias",
+      "readout.lexical_query.weight",
+      "readout.lexical_query.bias",
+      "readout.contextual_query.weight",
+      "readout.contextual_query.bias",
+      "readout.lexical_projection.weight",
+      "readout.lexical_projection.bias",
+      "readout.gate.weight",
+      "readout.gate.bias",
+      "readout.norm.weight",
+      "readout.norm.bias",
+      "lemma_head.weight",
+      "lemma_head.bias",
+      "lemma_embedding.weight",
+      "form_head.0.weight",
+      "form_head.0.bias",
+      "form_head.2.weight",
+      "form_head.2.bias"
+    ],
+    "unexpected_keys": [],
+    "lemma_rows_initialized": 6844,
+    "fallback_used": 0,
+    "fallback_lemmas": []
+  },
+  "provenance": {
+    "git_commit": "unknown",
+    "git_dirty": false,
+    "python_version": "3.13.0",
+    "torch_version": "2.7.1+cu118",
+    "device": "cuda",
+    "seed": 42,
+    "git_available": false
+  },
+  "table_sha256": {
+    "lemma_vocab.json": "8275538df000b8ee79541feeb889e0c00a07b8649f9cef85dd16669da1ff6945",
+    "surface_map.json": "dd11e2011ef79a9b10090fb8c07c0f7c6a2182fef9c76304c81ef2c9750dd76d",
+    "form_table.json": "ab5af1449ade78aa9d8f5bb792df8316e6d96f9c5cd56914cef71f802c24ee7a",
+    "morph_stats.json": "400dfed25c04063ea453f0dcb72a5d80ba649641e20e1e2f7bfe3d3d8651db8f",
+    "oov_analysis.json": "9c0075c79c4db8d2f4cfcd98f02830809e0354d54cd713585c03ece631084900"
+  },
+  "runtime_seconds": 2388.1018998,
+  "checkpoint_path": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-26-attn-morph\\checkpoints\\m2.pt",
+  "family_beta": null,
+  "calibration": {
+    "selected": null,
+    "candidates": [],
+    "note": ""
+  },
+  "val_summary": {
+    "best_val_word_ppl": 127.30287170410156,
+    "val_surface_top1": 0.21998092085415868,
+    "val_lemma_top1": 0.19305748458717614,
+    "val_form_accuracy": 0.9580331538084913
+  }
+}

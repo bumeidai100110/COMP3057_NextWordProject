@@ -165,6 +165,10 @@ def encode(model: torch.nn.Module, context_ids: torch.Tensor) -> torch.Tensor:
     embedding = getattr(model, "embedding", None)
     device = getattr(getattr(embedding, "weight", None), "device", context_ids.device)
     context_ids = context_ids.to(device)
+    # Head-facing hidden: the attention readout when the model exposes one,
+    # otherwise the legacy last-step LSTM state.
+    if hasattr(model, "readout_hidden"):
+        return model.readout_hidden(context_ids)
     return model.encode(context_ids)
 
 

@@ -1,0 +1,46 @@
+[Data] Vocabulary: 10,624 types (min_freq=3)
+[Data]   train: 983,219 tokens
+[Data]     val: 122,903 tokens, OOV 2,094 (1.70%)
+[Data] test_id: 122,906 tokens, OOV 2,032 (1.65%)
+[Data] test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+==============================================================================
+Variant: basic | device: cuda
+Model parameters: 5,011,840 | context: 32 | vocab: 10,624
+Train windows: 982,963 | Val windows: 122,647 | Test-ID: 122,650 | Test-OOD: 325,122
+==============================================================================
+  epoch 01 | batch   200/ 7680 | loss 6.1118
+  epoch 01 | batch   400/ 7680 | loss 6.9737
+  epoch 01 | batch   600/ 7680 | loss 6.1840
+  epoch 01 | batch   800/ 7680 | loss 5.6145
+  epoch 01 | batch  1000/ 7680 | loss 5.8776
+  epoch 01 | batch  1200/ 7680 | loss 5.9278
+  epoch 01 | batch  1400/ 7680 | loss 5.6532
+  epoch 01 | batch  1600/ 7680 | loss 5.9239
+  epoch 01 | batch  1800/ 7680 | loss 5.5074
+  epoch 01 | batch  2000/ 7680 | loss 5.5413
+  epoch 01 | batch  2200/ 7680 | loss 5.1358
+  epoch 01 | batch  2400/ 7680 | loss 5.9483
+  epoch 01 | batch  2600/ 7680 | loss 5.5164
+  epoch 01 | batch  2800/ 7680 | loss 5.2706
+  epoch 01 | batch  3000/ 7680 | loss 5.2906
+  epoch 01 | batch  3200/ 7680 | loss 5.5318
+  epoch 01 | batch  3400/ 7680 | loss 5.0775
+  epoch 01 | batch  3600/ 7680 | loss 5.1883
+  epoch 01 | batch  3800/ 7680 | loss 5.4425
+  epoch 01 | batch  4000/ 7680 | loss 5.1307
+  epoch 01 | batch  4200/ 7680 | loss 5.1807
+  epoch 01 | batch  4400/ 7680 | loss 4.7385
+  epoch 01 | batch  4600/ 7680 | loss 5.3881
+  epoch 01 | batch  4800/ 7680 | loss 5.7749
+  epoch 01 | batch  5000/ 7680 | loss 5.3473
+  epoch 01 | batch  5200/ 7680 | loss 5.5826
+  epoch 01 | batch  5400/ 7680 | loss 5.0077
+  epoch 01 | batch  5600/ 7680 | loss 5.1689
+  epoch 01 | batch  5800/ 7680 | loss 4.9947
+  epoch 01 | batch  6000/ 7680 | loss 4.2888
+  epoch 01 | batch  6200/ 7680 | loss 5.0627
+  epoch 01 | batch  6400/ 7680 | loss 4.8069
+  epoch 01 | batch  6600/ 7680 | loss 4.8832
+  epoch 01 | batch  6800/ 7680 | loss 4.8194
+  epoch 01 | batch  7000/ 7680 | loss 4.9725
+  epoch 01 | batch  7200/ 7680 | loss 5.2885

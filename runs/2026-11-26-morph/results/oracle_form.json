@@ -1,0 +1,221 @@
+{
+  "training_side_reference": {
+    "form_accuracy": 0.9556,
+    "base_class_share": 0.8336,
+    "note": "The 0.9556 training-side figure is pulled up by the base class (83.36%); non-base accuracy is the harder signal."
+  },
+  "splits": {
+    "val": {
+      "n_mapped": 100079,
+      "n_unmapped": 22568,
+      "form_top1_oracle": 0.9556250562055976,
+      "form_top5_oracle": 0.9999300552563475,
+      "non_base_n": 16448,
+      "non_base_accuracy": 0.8081225680933852,
+      "per_class": {
+        "base": {
+          "n": 83631,
+          "accuracy": 0.9846348841936603
+        },
+        "s": {
+          "n": 3163,
+          "accuracy": 0.6964906734113183
+        },
+        "ed": {
+          "n": 3998,
+          "accuracy": 0.8929464732366184
+        },
+        "ing": {
+          "n": 2558,
+          "accuracy": 0.793979671618452
+        },
+        "er": {
+          "n": 2637,
+          "accuracy": 0.9249146757679181
+        },
+        "est": {
+          "n": 173,
+          "accuracy": 0.7225433526011561
+        },
+        "ly": {
+          "n": 1339,
+          "accuracy": 0.7684839432412248
+        },
+        "'s": {
+          "n": 528,
+          "accuracy": 0.21401515151515152
+        },
+        "irregular-past": {
+          "n": 2052,
+          "accuracy": 0.868421052631579
+        }
+      },
+      "mass_split": {
+        "lemma_correct": {
+          "pair": 0.3451352634906397,
+          "same_lemma_other": 0.0027440458145105697,
+          "other_lemma": 0.6521206906948491,
+          "n": 19235
+        },
+        "lemma_wrong": {
+          "pair": 0.026396108400685465,
+          "same_lemma_other": 0.0006465510864855924,
+          "other_lemma": 0.9729573405128323,
+          "n": 80844
+        },
+        "all": {
+          "pair": 0.08765718862885721,
+          "same_lemma_other": 0.0010496857210598733,
+          "other_lemma": 0.9112931256500839,
+          "n": 100079
+        }
+      }
+    },
+    "test_id": {
+      "n_mapped": 100122,
+      "n_unmapped": 22528,
+      "form_top1_oracle": 0.9541659175805517,
+      "form_top5_oracle": 0.999930085295939,
+      "non_base_n": 16574,
+      "non_base_accuracy": 0.8031253770966574,
+      "per_class": {
+        "base": {
+          "n": 83548,
+          "accuracy": 0.9841288839948293
+        },
+        "s": {
+          "n": 3247,
+          "accuracy": 0.6763165999384047
+        },
+        "ed": {
+          "n": 4036,
+          "accuracy": 0.8912289395441031
+        },
+        "ing": {
+          "n": 2541,
+          "accuracy": 0.79456906729634
+        },
+        "er": {
+          "n": 2721,
+          "accuracy": 0.9411980889378905
+        },
+        "est": {
+          "n": 183,
+          "accuracy": 0.6830601092896175
+        },
+        "ly": {
+          "n": 1388,
+          "accuracy": 0.781700288184438
+        },
+        "'s": {
+          "n": 573,
+          "accuracy": 0.22164048865619546
+        },
+        "irregular-past": {
+          "n": 1885,
+          "accuracy": 0.8493368700265252
+        }
+      },
+      "mass_split": {
+        "lemma_correct": {
+          "pair": 0.3435855743440811,
+          "same_lemma_other": 0.0027603184322077833,
+          "other_lemma": 0.65365410722371,
+          "n": 19478
+        },
+        "lemma_wrong": {
+          "pair": 0.02607955829936504,
+          "same_lemma_other": 0.0007018493958087436,
+          "other_lemma": 0.9732185923048283,
+          "n": 80644
+        },
+        "all": {
+          "pair": 0.08784802257813457,
+          "same_lemma_other": 0.001102309433472586,
+          "other_lemma": 0.9110496679883967,
+          "n": 100122
+        }
+      }
+    },
+    "test_ood": {
+      "n_mapped": 255542,
+      "n_unmapped": 69580,
+      "form_top1_oracle": 0.9516674362727067,
+      "form_top5_oracle": 0.999906081974783,
+      "non_base_n": 41888,
+      "non_base_accuracy": 0.796672077922078,
+      "per_class": {
+        "base": {
+          "n": 213654,
+          "accuracy": 0.9820550984301721
+        },
+        "s": {
+          "n": 7875,
+          "accuracy": 0.6730158730158731
+        },
+        "ed": {
+          "n": 9377,
+          "accuracy": 0.8580569478511251
+        },
+        "ing": {
+          "n": 7324,
+          "accuracy": 0.7712998361551064
+        },
+        "er": {
+          "n": 6354,
+          "accuracy": 0.9191060749134403
+        },
+        "est": {
+          "n": 314,
+          "accuracy": 0.7165605095541401
+        },
+        "ly": {
+          "n": 2928,
+          "accuracy": 0.75
+        },
+        "'s": {
+          "n": 755,
+          "accuracy": 0.12317880794701987
+        },
+        "irregular-past": {
+          "n": 6961,
+          "accuracy": 0.8651055882775464
+        }
+      },
+      "mass_split": {
+        "lemma_correct": {
+          "pair": 0.3270870694690031,
+          "same_lemma_other": 0.0014155822888259019,
+          "other_lemma": 0.6714973482421679,
+          "n": 49258
+        },
+        "lemma_wrong": {
+          "pair": 0.02454988073981459,
+          "same_lemma_other": 0.0006313129299927992,
+          "other_lemma": 0.9748188063301885,
+          "n": 206284
+        },
+        "all": {
+          "pair": 0.08286662257646901,
+          "same_lemma_other": 0.000782487844791151,
+          "other_lemma": 0.9163508895787351,
+          "n": 255542
+        }
+      }
+    }
+  },
+  "form_head_gap": {
+    "val": -2.5056205597562275e-05,
+    "test_id": 0.0014340824194483126,
+    "test_ood": 0.003932563727293337
+  },
+  "conclusion": "non-base oracle form accuracy stays high; (a) is not the dominant cause. same-lemma other-form mass share averages 0.0010; it is small, so (b) is not the main driver.",
+  "provenance": {
+    "git_commit": "0dd5efa",
+    "git_dirty": true,
+    "python_version": "3.13.0",
+    "torch_version": "2.7.1+cu118",
+    "device": "cuda",
+    "seed": 42
+  }
+}

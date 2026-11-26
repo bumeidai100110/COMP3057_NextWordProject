@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "D:\Desktop\作业\COMP3057\3057Project\code\diagnostics_stage4.py", line 22, in <module>
+    from __future import annotations
+ModuleNotFoundError: No module named '__future'

@@ -1,0 +1,6 @@
+[Thermal] sampling started | idle before launch: {'temperature_c': 53.0, 'power_w': 28.25, 'clock_mhz': 1665.0, 'utilisation_pct': 0.0, 'memory_mib': 0.0}
+[Save] Checkpoint: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-attn-morph\checkpoints\seed43\m2.pt
+[Save] Metrics: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-attn-morph\results\seed43\m2_metrics.json
+[Result] best epoch=8 | best val word loss=4.8402 | params=7,844,295 | runtime=1814.0s
+[Thermal] in-run peak 75.0 C | mean 73.03 C | peak power 63.58 W | samples 182 | child exit 0
+[Thermal] record: D:\Desktop\作业\COMP3057\3057Project\runs\tests\logs\TRAIN-08.thermal.json

@@ -228,6 +228,59 @@ def main() -> int:
     check("m2::form_head_grad", form_grad is not None and _abs_sum(form_grad) > 0,
           f"abs_sum={_abs_sum(form_grad)}")
 
+    # --- 8. Morph readout switch: default flat, attn adds readout only. ------
+    flat_model = DualHeadLM(vocab_size=10_624, lemma_size=tables.lemma_size, cfg=cfg)
+    check("readout::default_flat", cfg.morph_readout == "flat",
+          f"morph_readout={cfg.morph_readout!r}")
+    check("readout::flat_has_no_submodule", flat_model.readout is None,
+          "flat model must not construct an attention readout")
+    legacy_keys = {
+        "embedding.weight", "lstm.weight_ih_l0", "lstm.weight_hh_l0",
+        "lstm.bias_ih_l0", "lstm.bias_hh_l0", "lstm.weight_ih_l1",
+        "lstm.weight_hh_l1", "lstm.bias_ih_l1", "lstm.bias_hh_l1",
+        "output.weight", "output.bias", "lemma_head.weight", "lemma_head.bias",
+        "lemma_embedding.weight", "form_head.0.weight", "form_head.0.bias",
+        "form_head.2.weight", "form_head.2.bias",
+    }
+    check(
+        "readout::flat_keys_match_legacy",
+        set(flat_model.state_dict().keys()) == legacy_keys,
+        f"keys={sorted(flat_model.state_dict().keys())}",
+    )
+
+    attn_cfg = Config(morph_readout="attn")
+    attn_model = DualHeadLM(vocab_size=10_624, lemma_size=tables.lemma_size, cfg=attn_cfg)
+    check("readout::attn_submodule_built", attn_model.readout is not None,
+          "attn model must construct the dual-view readout")
+    attn_context = _torch.randint(0, 10_624, (4, cfg.context_len))
+    attn_hidden = attn_model.readout_hidden(attn_context)
+    check(
+        "readout::attn_hidden_shape",
+        tuple(attn_hidden.shape) == (4, cfg.hidden_dim),
+        f"shape={tuple(attn_hidden.shape)}",
+    )
+    a_surface, a_lemma, a_form = attn_model(attn_context)
+    check(
+        "readout::attn_forward_shapes",
+        tuple(a_surface.shape) == (4, 10_624)
+        and tuple(a_lemma.shape) == (4, expected_rows)
+        and tuple(a_form.shape) == (4, len(FORM_CLASSES)),
+        f"surface={tuple(a_surface.shape)} lemma={tuple(a_lemma.shape)} "
+        f"form={tuple(a_form.shape)}",
+    )
+
+    round_trip = Config.from_dict(attn_cfg.to_dict())
+    check(
+        "readout::config_round_trip",
+        round_trip.morph_readout == "attn",
+        f"restored={round_trip.morph_readout!r}",
+    )
+    try:
+        DualHeadLM(vocab_size=10, lemma_size=1, cfg=Config(morph_readout="bogus"))
+        check("readout::invalid_value_rejected", False, "no exception raised")
+    except ValueError:
+        check("readout::invalid_value_rejected", True, "ValueError raised")
+
     print("=" * 78)
     if failures:
         print(f"MODEL TEST FAILED: {len(failures)} assertion(s): {failures}")

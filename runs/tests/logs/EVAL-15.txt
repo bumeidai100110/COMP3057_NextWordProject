@@ -1,0 +1,10 @@
+[Data] Vocabulary: 10,624 types (min_freq=3)
+[Data]   train: 983,219 tokens
+[Data]     val: 122,903 tokens, OOV 2,094 (1.70%)
+[Data] test_id: 122,906 tokens, OOV 2,032 (1.65%)
+[Data] test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+[Scan] val: best alpha=1.0 word NLL=4.8462
+[Scan] test_id: best alpha=1.0 word NLL=4.8457
+[Scan] test_ood: best alpha=1.0 word NLL=4.9658
+[Save] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-attn-morph\results\legacy_m2_flat_selfcheck_alpha_scan.json
+[Selection] alpha=1.0 | val word NLL=4.8462

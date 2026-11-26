@@ -1,0 +1,9 @@
+
+=== basic ===
+[Checkpoint] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-attn-morph\checkpoints\basic_seed44\basic.pt
+[Data] 10,624 types, vocabulary verified against checkpoint
+[Eval] Test-ID
+[Eval] Test-OOD
+[Eval] Early/late mention subsets
+[Result] Test-ID WORD ppl 132.54 | Top-1 0.1669 | Top-5 0.3785
+[Save] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-attn-morph\results\basic_seed44\basic_metrics.json

@@ -1,0 +1,34 @@
+[Thermal record]
+- Run: combined attn+morph, seed 42, train_morph.py --variant m2 --readout attn --epochs 22 --patience 8
+- Start temperature / power: not captured (GPU clock lock nvidia-smi -lgc 1600,1800 was applied after this run had started).
+- End temperature: 57 C; end power draw: 12.01 W (read immediately after the process exited).
+- Notes: serial single-process training; no second training process on the GPU; epochs were not reduced for time.
+[Data] Vocabulary: 10,624 types (min_freq=3)
+[Data]   train: 983,219 tokens
+[Data]     val: 122,903 tokens, OOV 2,094 (1.70%)
+[Data] test_id: 122,906 tokens, OOV 2,032 (1.65%)
+[Data] test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+Epoch 01/22 | train 4.3959 | val 4.4608 | word loss 4.9568 | lemma NLL 4.7331 | form CE 0.1433 | lambda 0.100
+Epoch 02/22 | train 4.1940 | val 4.4257 | word loss 4.9047 | lemma NLL 4.6729 | form CE 0.1272 | lambda 0.100
+Epoch 03/22 | train 4.1479 | val 4.4633 | word loss 4.9598 | lemma NLL 4.7019 | form CE 0.1207 | lambda 0.100
+Epoch 04/22 | train 4.1146 | val 4.4117 | word loss 4.8850 | lemma NLL 4.6407 | form CE 0.1185 | lambda 0.100
+Epoch 05/22 | train 4.0841 | val 4.4261 | word loss 4.9116 | lemma NLL 4.6508 | form CE 0.1159 | lambda 0.250
+Epoch 06/22 | train 4.0554 | val 4.4055 | word loss 4.8738 | lemma NLL 4.6268 | form CE 0.1145 | lambda 0.400
+Epoch 07/22 | train 4.0330 | val 4.3877 | word loss 4.8506 | lemma NLL 4.6082 | form CE 0.1127 | lambda 0.550
+Epoch 08/22 | train 4.0148 | val 4.3923 | word loss 4.8638 | lemma NLL 4.6078 | form CE 0.1124 | lambda 0.700
+Epoch 09/22 | train 3.9965 | val 4.4006 | word loss 4.8762 | lemma NLL 4.6166 | form CE 0.1125 | lambda 0.850
+Epoch 10/22 | train 3.9808 | val 4.4053 | word loss 4.8771 | lemma NLL 4.6183 | form CE 0.1127 | lambda 1.000
+Epoch 11/22 | train 3.9665 | val 4.3895 | word loss 4.8466 | lemma NLL 4.6013 | form CE 0.1119 | lambda 1.000
+Epoch 12/22 | train 3.9500 | val 4.3927 | word loss 4.8611 | lemma NLL 4.6065 | form CE 0.1124 | lambda 1.000
+Epoch 13/22 | train 3.9375 | val 4.4036 | word loss 4.8739 | lemma NLL 4.6127 | form CE 0.1126 | lambda 1.000
+Epoch 14/22 | train 3.9232 | val 4.4160 | word loss 4.8897 | lemma NLL 4.6279 | form CE 0.1137 | lambda 1.000
+Epoch 15/22 | train 3.9101 | val 4.4266 | word loss 4.8951 | lemma NLL 4.6381 | form CE 0.1139 | lambda 1.000
+Epoch 16/22 | train 3.8991 | val 4.4176 | word loss 4.8830 | lemma NLL 4.6279 | form CE 0.1145 | lambda 1.000
+Epoch 17/22 | train 3.8894 | val 4.4223 | word loss 4.8887 | lemma NLL 4.6332 | form CE 0.1153 | lambda 1.000
+Epoch 18/22 | train 3.8756 | val 4.4301 | word loss 4.8993 | lemma NLL 4.6399 | form CE 0.1155 | lambda 1.000
+Epoch 19/22 | train 3.8658 | val 4.4392 | word loss 4.9131 | lemma NLL 4.6510 | form CE 0.1146 | lambda 1.000
+[Early stopping] No improvement for 8 epochs.
+[Save] Checkpoint: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-attn-morph\checkpoints\m2.pt
+[Save] Metrics: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-attn-morph\results\m2_metrics.json
+[Result] best epoch=11 | best val word loss=4.8466 | params=7,844,295 | runtime=2388.1s
+

@@ -107,6 +107,13 @@ class Config:
     use_copy: bool = False
     attention_view: str = "both"
 
+    # Readout applied between the LSTM backbone and the M2 heads. ``flat``
+    # keeps the original last-step hidden state; ``attn`` routes the hidden
+    # through the dual-view attention readout. ``flat`` is the default so the
+    # weight keys, parameter count and numeric behaviour of existing M2
+    # checkpoints are unchanged.
+    morph_readout: str = "flat"
+
     smoke_test: bool = False
     max_train_tokens: int | None = None
     max_eval_tokens: int | None = None
