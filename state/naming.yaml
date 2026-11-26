@@ -1,0 +1,45 @@
+{
+  "purpose": "Canonical label registry. Every document, run directory and metric file must use the canonical label for a variant; aliases are recorded only so that old artefacts stay traceable.",
+  "canonical_variants": {
+    "basic": {
+      "component": "nwlm.models.LSTMLanguageModel",
+      "flags": "use_attention=false, use_copy=false",
+      "run_labels": ["basic", "basic_seed42", "basic_seed43", "basic_seed44"],
+      "deprecated_aliases": ["baseline", "plain lm", "flat lm"]
+    },
+    "attn": {
+      "component": "nwlm.models.LSTMLanguageModel + nwlm.models.DualViewAttentionReadout",
+      "flags": "use_attention=true, use_copy=false",
+      "run_labels": ["attn"],
+      "deprecated_aliases": ["attention variant", "attn-only", "Module 1"]
+    },
+    "copy": {
+      "component": "nwlm.models.LSTMLanguageModel + nwlm.models.CopyHead",
+      "flags": "use_attention=false, use_copy=true",
+      "run_labels": ["copy"],
+      "deprecated_aliases": ["copy mechanism"]
+    },
+    "both": {
+      "component": "nwlm.models.LSTMLanguageModel + DualViewAttentionReadout + CopyHead",
+      "flags": "use_attention=true, use_copy=true",
+      "run_labels": ["both"],
+      "deprecated_aliases": ["attn+copy", "combo"]
+    },
+    "morph": {
+      "component": "nwlm.morph_model.DualHeadLM",
+      "flags": "lemma head + surface head over morph tables",
+      "run_labels": ["morph", "attn-morph"],
+      "deprecated_aliases": ["Module 2", "char-cnn module", "dual head"]
+    }
+  },
+  "run_directory_notes": {
+    "runs/2026-11-24-four-variant": "Four-variant baseline study; labels equal canonical variant names.",
+    "runs/2026-11-26-morph": "Morphology workstream. The file names m1_eval.json and m2_eval.json are legacy stage labels, not canonical variants; resolve them through decisions before quoting numbers.",
+    "runs/2026-11-26-attn-morph": "Attention plus morphology combination; the canonical label is attn-morph."
+  },
+  "rules": [
+    "A document may introduce a new label only together with a decision entry that maps it to a canonical variant.",
+    "Deprecated aliases must not appear in report prose or table headers.",
+    "Run directories are immutable; a rename means a new directory plus a superseding decision."
+  ]
+}

@@ -1,0 +1,28 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  gate-g0:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Identity for gate checks
+        run: |
+          git config user.email "ci@example.com"
+          git config user.name "ci"
+      - name: G0 gate
+        env:
+          AGENTOPS_GIT: git
+          AGENTOPS_PYTHON: python
+        run: python code/tools/agentops.py gate g0

@@ -5,6 +5,12 @@
 **Repository root:** `D:\Desktop\作业\COMP3057\3057Project`
 **Last updated:** 2026-11-26
 
+**freeze_status:** `frozen` | **owner:** main | **last_gate:** G0 pass, 2026-11-26 | **lease:** `state/locks/` | **naming_registry:** `state/naming.yaml`
+
+The header line above is machine-checked. A change to a frozen document is refused by
+the pre-commit gate unless an active decision supersedes a document-binding decision,
+which is the edit window; see `state/decisions/D-0005.md` and `D-0008.md`.
+
 This file is the entry point for any agent working in this repository. It defines the work zones,
 who owns each zone, what may be changed, and the invariants that hold everywhere. Zone-level detail
 lives in each zone's own `agent.md`; this file never duplicates it.
@@ -26,6 +32,81 @@ downloaded and audited but deliberately not wired into the primary corpus.
 
 > Naming caution: the repository carries three overlapping "M1 / M2" label sets at once. Always use the
 > neutral variant names in result tables; see §2.7 before writing any module or variant label.
+
+---
+
+## 0.5 Operating protocol
+
+Every action belongs to exactly one tier. The tier is decided by how much must be
+read, not by how large the task feels.
+
+| Tier | Trigger | Required artefacts |
+|---|---|---|
+| **L0** | touches one file, reads under ~2k tokens, edits at most a few lines, no training, no publication | the main agent edits directly; no task card; G0 if the change is committed |
+| **L1** | spans two to four files, or launches one training run | task card with owned globs, one worker, G0 before commit |
+| **L2** | spans zones, tags, pushes, deletions, or three or more parallel lines | task card, G0, G1, G2, and an explicit approval before the action |
+
+### Sequence
+
+1. `state/STATE.md` first. It says the phase, the gate, what is running and what is next.
+   An agent that skips it repeats work that is already on disk.
+2. A task card before any work: `state/tasks/T-####.md` with `scope`, `owned`,
+   `forbidden`, `acceptance`, `outputs`, `budget`, `expiry`, `base_commit`. No card, no
+   spawn. `state/agents.md` is generated from the cards; nobody writes it.
+3. Work only inside `owned`. The acceptance command is run before reporting done.
+4. `python code/tools/agentops.py task-audit T-00xx` intersects what was touched with
+   the owned globs; a violation is a failure even if the work looks correct.
+5. Close: update `STATE.md`, append the ledger row, then commit citing the decision id.
+
+### Gates
+
+| Gate | Runs | Refuses when |
+|---|---|---|
+| **G0** | pre-commit hook, and CI on every push | syntax error, placeholder token, staged checkpoint, a ledger table row that breaks its column count, a frozen document edited without an open window, a task card whose base commit does not exist, a stale GENERATED block |
+| **G1** | before any tag | G0 fails, report numbers do not resolve, or the document-consistency checker fails |
+| **G2** | before any push | G1 fails, the tree is dirty, or the remote is unreachable |
+
+Gates fail closed: a missing artefact is a failure, not a skip. `--no-verify` needs a
+decision record, because a gate that can be skipped quietly is worse than no gate.
+`code/tools/agentops.py gate g0|g1|g2` runs each one; the hook template lives at
+`code/tools/hooks/pre-commit`.
+
+### Numbers
+
+Figures in documents come from `<!-- BEGIN:GENERATED:name -->` blocks rendered by
+`agentops.py sync-facts` out of metrics JSON, declared in `state/facts.yaml`. Transcribing
+a number by hand is the defect this removes: 48 manual-review items and one
+idle-temperature reading both came from hand-copied figures.
+
+### Processes
+
+A run is registered before it starts:
+
+```powershell
+& 'D:\Anything\python\python.exe' code\tools\agentops.py pid register --pid $($p.Id) --task T-0002 --run-dir runs/2026-11-27-x
+```
+
+Cancellation is five steps, in order: freeze new actions, kill the registered process
+tree, confirm the GPU is idle, record `CANCELLED` in the ledger, update `STATE.md`.
+`pid sweep` lists repository Python processes that were never registered; killing an
+agent without killing its children is how roughly forty minutes of GPU time was lost
+in the previous workstream.
+
+### Workers
+
+Agents are kept by domain, not created per task: `code-worker` for code and training,
+`eval-worker` for evaluation and the ledger, `doc-worker` for documents. A second request
+goes to the same worker by message, because its context is already warm. An Organizer
+is added only when three or more lines run in parallel or the work exceeds two hours;
+below that it is an extra hop. One writer per zone at a time, leases in `state/locks/`.
+A brief that exceeds ~1.5k tokens means the split is wrong and the tasks should merge.
+
+### Naming
+
+Variant labels resolve through `state/naming.yaml`: canonical name, code symbols, run
+labels, deprecated aliases. A document may not introduce a label without a decision
+that maps it to a canonical variant. Three concurrent M1/M2 schemes cost a whole report
+section the last time this rule was absent.
 
 ---
 

@@ -22,6 +22,8 @@ Student: Wang Feiran (24262366). Topic 6, "What is the next word in this book?"
 | `data/` | `books/` (10 primary novels), `candidates/` (6 standby novels) | `data/agent.md` |
 | `runs/` | one directory per experiment: checkpoints, metrics, plots, logs | `runs/agent.md` |
 | `report/` | proposal, report source, course PDFs, document generator | `report/agent.md` |
+| `state/` | decision log, live state, task cards, naming registry, fact map | `state/README.md` |
+| `.github/workflows/` | CI gate that repeats G0 on every push | `agent.md` §0.5 |
 | `archive/` | superseded prototype, kept for provenance only | `archive/agent.md` |
 | root | `agent.md` (architecture map and invariants), this README, `requirements.txt` | — |
 

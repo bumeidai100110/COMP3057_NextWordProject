@@ -1,0 +1,51 @@
+{
+  "purpose": "Declares the GENERATED blocks that documents may contain. Each block is rendered from metrics JSON; prose around it is written by a human or an agent, figures inside it are never transcribed by hand.",
+  "blocks": {
+    "headline": {
+      "header": "| Variant | Parameters | Test perplexity | Top-1 | Top-5 |",
+      "rule": "|---|---|---|---|---|",
+      "rows": [
+        {
+          "file": "runs/2026-11-24-four-variant/results/comparison.json",
+          "values": [
+            {"path": "basic.variant"},
+            {"path": "basic.parameters", "format": "{}"},
+            {"path": "basic.test_id.perplexity", "format": "{:.4f}"},
+            {"path": "basic.test_id.top1", "format": "{:.4f}"},
+            {"path": "basic.test_id.top5", "format": "{:.4f}"}
+          ]
+        },
+        {
+          "file": "runs/2026-11-24-four-variant/results/comparison.json",
+          "values": [
+            {"path": "attn.variant"},
+            {"path": "attn.parameters", "format": "{}"},
+            {"path": "attn.test_id.perplexity", "format": "{:.4f}"},
+            {"path": "attn.test_id.top1", "format": "{:.4f}"},
+            {"path": "attn.test_id.top5", "format": "{:.4f}"}
+          ]
+        },
+        {
+          "file": "runs/2026-11-24-four-variant/results/comparison.json",
+          "values": [
+            {"path": "copy.variant"},
+            {"path": "copy.parameters", "format": "{}"},
+            {"path": "copy.test_id.perplexity", "format": "{:.4f}"},
+            {"path": "copy.test_id.top1", "format": "{:.4f}"},
+            {"path": "copy.test_id.top5", "format": "{:.4f}"}
+          ]
+        },
+        {
+          "file": "runs/2026-11-24-four-variant/results/comparison.json",
+          "values": [
+            {"path": "both.variant"},
+            {"path": "both.parameters", "format": "{}"},
+            {"path": "both.test_id.perplexity", "format": "{:.4f}"},
+            {"path": "both.test_id.top1", "format": "{:.4f}"},
+            {"path": "both.test_id.top5", "format": "{:.4f}"}
+          ]
+        }
+      ]
+    }
+  }
+}

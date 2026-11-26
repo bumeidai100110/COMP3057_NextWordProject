@@ -1,0 +1,9 @@
+#!/bin/sh
+# G0 gate for every commit.
+#
+# Install with:  cp code/tools/hooks/pre-commit .git/hooks/pre-commit   (chmod +x on POSIX)
+# Bypassing with --no-verify requires a decision record, because a gate that can be
+# skipped silently is worse than no gate.
+root=$(git rev-parse --show-toplevel)
+py="${AGENTOPS_PYTHON:-D:/Anything/python/python.exe}"
+exec "$py" "$root/code/tools/agentops.py" gate g0
