@@ -284,7 +284,11 @@ def train_variant(
             )
 
         if tracked_loss < best_val_loss:
-            best_val_loss = val_loss
+            # Record the tracked metric (word loss when early_stop_metric is
+            # "word", otherwise the full loss), not the full val_loss; the
+            # patience counter and best-state snapshot must both follow the
+            # same metric the early stop was configured on.
+            best_val_loss = tracked_loss
             best_state = copy.deepcopy(model.state_dict())
             patience_counter = 0
         else:
@@ -357,10 +361,11 @@ def train_variant(
             f"[Result] Test-OOD words-only PPL {word_ood.get('perplexity', 0):.2f} | "
             f"Top-1 {word_ood.get('top1', 0):.4f} | Top-5 {word_ood.get('top5', 0):.4f}"
         )
-        if generation_stats:
+        generation = evaluated.get("generation")
+        if generation:
             print(
-                f"[Result] Generated distinct-1 {generation_stats['distinct_1']:.4f} | "
-                f"repeated-4gram {generation_stats['repeated_4gram']:.4f}"
+                f"[Result] Generated distinct-1 {generation['distinct_1']:.4f} | "
+                f"repeated-4gram {generation['repeated_4gram']:.4f}"
             )
 
     return metrics
