@@ -1,0 +1,108 @@
+== TOOL-01 pid sweep acceptance ==
+commit: 0c3ecb9+dirty
+
+-- S1: sweep with no other python process --
+[PASS] orphan sweep - none via powershell-cim
+[INFO] register new runs with `pid register --pid N --task T-xxxx --run-dir PATH`
+exit=0
+
+-- S2: unregistered sentinel alive --
+sentinel pid=3040
+[FAIL] orphan sweep - unregistered via powershell-cim: ['3040']
+[INFO] register new runs with `pid register --pid N --task T-xxxx --run-dir PATH`
+exit=1
+
+-- S3: register that pid --
+[PASS] registered pid 3040 for task T-0002
+{
+  "entries": [
+    {
+      "pid": 3040,
+      "task": "T-0002",
+      "command": "",
+      "run_dir": "runs/sentinel-absent",
+      "registered": "2026-11-27T01:03+08:00"
+    }
+  ]
+}
+
+
+-- S4: sweep after registration --
+[PASS] orphan sweep - none via powershell-cim
+[INFO] register new runs with `pid register --pid N --task T-xxxx --run-dir PATH`
+exit=0
+
+-- S5: kill the registered tree --
+[PASS] terminated 1 process tree(s)
+
+-- S6: sweep after kill --
+[PASS] orphan sweep - none via powershell-cim
+[INFO] register new runs with `pid register --pid N --task T-xxxx --run-dir PATH`
+exit=0
+
+-- S7: thermal started_at --
+[Thermal] sampling started | idle before launch: {'temperature_c': 50.0, 'power_w': 27.63, 'clock_mhz': 1665.0, 'utilisation_pct': 0.0, 'memory_mib': 0.0}
+child ok
+[Thermal] in-run peak 50.0 C | mean 50.0 C | peak power 27.63 W | samples 1 | child exit 0
+[Thermal] record: C:\Users\ROG\AppData\Local\Temp\TOOL-01.thermal.json
+  "exit_code": 0,
+  "duration_s": 11.3,
+  "started_at": "2026-11-27T01:03+08:00",
+
+-- S8: G0 --
+[PASS] git identity - 24262366@life.hkbu.edu.hk
+[PASS] byte-compile - 48 files
+[PASS] placeholder scan - clean (1 exempt file(s))
+[PASS] no binaries staged - clean
+[PASS] ledger columns - 59 rows consistent
+[PASS] timestamp precision - 19 state file(s), live stamp 2026-11-27T01:05+08:00
+[PASS] freeze guard - no frozen document staged
+[PASS] T-0001 base commit - 9ad14b6
+[PASS] T-0002 base commit - 0c3ecb9
+[PASS] generated block headline - fresh
+[Gate G0] PASS
+exit=0
+
+-- S9: G1 --
+[PASS] git identity - 24262366@life.hkbu.edu.hk
+[PASS] byte-compile - 48 files
+[PASS] placeholder scan - clean (1 exempt file(s))
+[PASS] no binaries staged - clean
+[PASS] ledger columns - 59 rows consistent
+[PASS] timestamp precision - 19 state file(s), live stamp 2026-11-27T01:05+08:00
+[PASS] freeze guard - no frozen document staged
+[PASS] T-0001 base commit - 9ad14b6
+[PASS] T-0002 base commit - 0c3ecb9
+[PASS] generated block headline - fresh
+[PASS] report numbers - exit 0
+[PASS] document consistency - exit 0
+[Gate G1] PASS
+exit=0
+
+-- S10: G0 with a deliberately day-only decision (probe D-0099) --
+[PASS] git identity - 24262366@life.hkbu.edu.hk
+[PASS] byte-compile - 48 files
+[PASS] placeholder scan - clean (1 exempt file(s))
+[PASS] no binaries staged - clean
+[PASS] ledger columns - 60 rows consistent
+[FAIL] timestamp precision - 20 state file(s), live stamp 2026-11-27T01:05+08:00; day-only at or above D-0011: ['D-0099.md']
+[PASS] freeze guard - no frozen document staged
+[PASS] T-0001 base commit - 9ad14b6
+[PASS] T-0002 base commit - 0c3ecb9
+[PASS] generated block headline - fresh
+[Gate G0] FAIL
+exit=1
+
+-- S11: G0 after removing the probe --
+[PASS] git identity - 24262366@life.hkbu.edu.hk
+[PASS] byte-compile - 48 files
+[PASS] placeholder scan - clean (1 exempt file(s))
+[PASS] no binaries staged - clean
+[PASS] ledger columns - 60 rows consistent
+[PASS] timestamp precision - 19 state file(s), live stamp 2026-11-27T01:05+08:00
+[PASS] freeze guard - no frozen document staged
+[PASS] T-0001 base commit - 9ad14b6
+[PASS] T-0002 base commit - 0c3ecb9
+[PASS] generated block headline - fresh
+[Gate G0] PASS
+exit=0

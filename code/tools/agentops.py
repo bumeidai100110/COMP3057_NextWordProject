@@ -68,6 +68,14 @@ GENERATED = re.compile(
 )
 LEDGER_COLUMNS = 11
 CARD_FIELDS = ("scope", "owned", "forbidden", "acceptance", "outputs", "budget", "expiry", "status", "base_commit")
+TIMESTAMP_SECONDS = re.compile(r"\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}")
+TIMESTAMP_MINUTE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)?$")
+CIM_LISTING = (
+    "Get-CimInstance Win32_Process -Filter \"name='python.exe'\" | "
+    "Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress"
+)
+WMIC_LISTING = ["wmic", "process", "where", "name='python.exe'",
+                "get", "ProcessId,CommandLine", "/format:list"]
 
 
 # --------------------------------------------------------------------------- helpers
@@ -76,6 +84,17 @@ CARD_FIELDS = ("scope", "owned", "forbidden", "acceptance", "outputs", "budget",
 def run(cmd: list[str], cwd: Path = ROOT) -> subprocess.CompletedProcess[str]:
     """Run a command and capture its output."""
     return subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True)
+
+
+def stamp(value: datetime | None = None) -> str:
+    """Render a wall-clock stamp at minute precision in the local offset.
+
+    Seconds are dropped on purpose: they imply a measurement, and this is
+    bookkeeping. Any datetime is converted to local time first, so a stamp taken
+    in UTC and a stamp taken on the device compare as written.
+    """
+    moment = value if value is not None else datetime.now(timezone.utc)
+    return moment.astimezone().isoformat(timespec="minutes")
 
 
 def _coerce(value: str) -> Any:
@@ -397,6 +416,34 @@ def check_task_cards() -> bool:
     return ok
 
 
+def check_timestamps() -> bool:
+    """Wall-clock stamps are minute precision; the live state carries one."""
+    offenders: list[str] = []
+    files = sorted(STATE_DIR.rglob("*.md"))
+    for path in files:
+        rel = path.relative_to(ROOT).as_posix()
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if TIMESTAMP_SECONDS.search(line):
+                offenders.append(f"{rel}:{number}")
+    live = str(parse_record(STATE_FILE).get("updated", ""))
+    floor = str(load_config().get("timestamp_floor_decision", "none"))
+    coarse: list[str] = []
+    if floor.startswith("D-"):
+        floor_number = int(floor[2:])
+        for path in sorted(DECISIONS_DIR.glob("D-*.md")):
+            if int(path.stem[2:]) < floor_number:
+                continue
+            if "T" not in str(parse_record(path).get("date", "")):
+                coarse.append(path.name)
+    detail = f"{len(files)} state file(s), live stamp {live or 'missing'}"
+    if offenders:
+        detail += f"; {len(offenders)} with seconds: {offenders[:4]}"
+    if coarse:
+        detail += f"; day-only at or above {floor}: {coarse[:4]}"
+    ok = not offenders and not coarse and bool(TIMESTAMP_MINUTE.match(live))
+    return status(ok, "timestamp precision", detail)
+
+
 def gate_g0() -> bool:
     """Fast pre-commit gate."""
     checks = [
@@ -405,6 +452,7 @@ def gate_g0() -> bool:
         check_placeholders(),
         check_binaries(),
         check_ledger(),
+        check_timestamps(),
         check_freeze(),
         check_task_cards(),
         cmd_facts_check(),
@@ -491,6 +539,63 @@ def save_processes(entries: list[dict[str, Any]]) -> None:
     PROCESS_FILE.write_text(json.dumps({"entries": entries}, indent=2) + "\n", encoding="utf-8")
 
 
+def parse_process_listing(text: str, mode: str) -> list[dict[str, str]]:
+    """Turn a CIM JSON dump or a wmic key=value dump into pid/command records."""
+    text = text.strip()
+    if mode == "json":
+        if not text:
+            return []
+        payload = json.loads(text)
+        rows = payload if isinstance(payload, list) else [payload]
+        return [
+            {"pid": str(row.get("ProcessId")), "command": str(row.get("CommandLine") or "")}
+            for row in rows
+            if row.get("ProcessId")
+        ]
+    records: list[dict[str, str]] = []
+    current: dict[str, str] = {}
+    for line in text.splitlines():
+        if "=" in line:
+            key, value = line.split("=", 1)
+            current[key.strip().lower()] = value.strip()
+            continue
+        if current.get("processid"):
+            records.append({"pid": current["processid"], "command": current.get("commandline", "")})
+        current = {}
+    if current.get("processid"):
+        records.append({"pid": current["processid"], "command": current.get("commandline", "")})
+    return records
+
+
+def list_python_processes() -> tuple[list[dict[str, str]], str]:
+    """Enumerate live python processes, or raise when no backend can.
+
+    ``wmic`` is gone from Windows 11, so CIM through PowerShell is the primary
+    backend and wmic is kept only for older hosts. Raising matters: a sweep that
+    cannot see processes must not be able to answer "none".
+    """
+    backends = [
+        ("powershell-cim", ["powershell", "-NoProfile", "-NonInteractive", "-Command", CIM_LISTING], "json"),
+        ("pwsh-cim", ["pwsh", "-NoProfile", "-NonInteractive", "-Command", CIM_LISTING], "json"),
+        ("wmic", WMIC_LISTING, "list"),
+    ]
+    failures: list[str] = []
+    for name, cmd, mode in backends:
+        try:
+            result = run(cmd)
+        except OSError as error:
+            failures.append(f"{name}: {error}")
+            continue
+        if result.returncode != 0:
+            failures.append(f"{name}: exit {result.returncode}")
+            continue
+        try:
+            return parse_process_listing(result.stdout, mode), name
+        except (ValueError, AttributeError) as error:
+            failures.append(f"{name}: unparsable output ({error})")
+    raise RuntimeError("; ".join(failures) or "no enumeration backend")
+
+
 def cmd_pid(args: argparse.Namespace) -> int:
     """Register, list, kill or sweep processes."""
     entries = load_processes()
@@ -503,7 +608,7 @@ def cmd_pid(args: argparse.Namespace) -> int:
             "task": args.task,
             "command": args.command,
             "run_dir": args.run_dir,
-            "registered": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "registered": stamp(),
         })
         save_processes(entries)
         print(f"[PASS] registered pid {args.pid} for task {args.task or '-'}")
@@ -525,22 +630,20 @@ def cmd_pid(args: argparse.Namespace) -> int:
         print(f"[PASS] terminated {len(targets)} process tree(s)")
         return 0
     if args.action == "sweep":
-        known = {str(e["pid"]) for e in entries}
-        listing = run(["wmic", "process", "where", "name='python.exe'",
-                       "get", "ProcessId,CommandLine", "/format:list"])
-        orphans: list[str] = []
-        current: dict[str, str] = {}
-        for line in listing.stdout.splitlines():
-            if "=" in line:
-                key, value = line.split("=", 1)
-                current[key.strip()] = value.strip()
-                continue
-            if current.get("ProcessId") and str(ROOT).lower() in current.get("CommandLine", "").lower():
-                pid = current["ProcessId"]
-                if pid not in known:
-                    orphans.append(pid)
-            current = {}
-        ok = status(not orphans, "orphan sweep", "none" if not orphans else f"unregistered: {orphans[:5]}")
+        known = {str(e["pid"]) for e in entries} | {str(os.getpid())}
+        try:
+            processes, backend = list_python_processes()
+        except RuntimeError as error:
+            print(f"[FAIL] orphan sweep - cannot enumerate python processes ({error})")
+            return 1
+        repo = str(ROOT).lower()
+        orphans = [
+            process["pid"] for process in processes
+            if process["pid"] not in known and repo in process["command"].lower()
+        ]
+        ok = status(not orphans, "orphan sweep",
+                    f"none via {backend}" if not orphans
+                    else f"unregistered via {backend}: {orphans[:5]}")
         print("[INFO] register new runs with `pid register --pid N --task T-xxxx --run-dir PATH`")
         return 0 if ok else 1
     print(f"[FAIL] unknown action {args.action}")
@@ -559,10 +662,10 @@ def cmd_lock(args: argparse.Namespace) -> int:
         expires = datetime.now(timezone.utc) + timedelta(hours=args.hours)
         path.write_text(
             f"zone: {args.zone}\nagent: {args.agent}\ntask: {args.task}\n"
-            f"expires: {expires.isoformat(timespec='minutes')}\n",
+            f"expires: {stamp(expires)}\n",
             encoding="utf-8",
         )
-        print(f"[PASS] leased {args.zone} to {args.agent} until {expires.isoformat(timespec='minutes')}")
+        print(f"[PASS] leased {args.zone} to {args.agent} until {stamp(expires)}")
         return 0
     if args.action == "release":
         if not path.exists():

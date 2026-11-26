@@ -27,7 +27,7 @@ Example:
 zone: report/
 agent: doc-worker
 task: T-0001
-expires: 2026-11-27T12:00:00+08:00
+expires: 2026-11-27T12:00+08:00
 ```
 
 ## Commands

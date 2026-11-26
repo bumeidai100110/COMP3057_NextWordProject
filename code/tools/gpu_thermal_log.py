@@ -30,6 +30,7 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -158,7 +159,7 @@ def main() -> int:
         "exit_code": exit_code,
         "duration_s": round(time.time() - started, 1),
         "interval_s": args.interval,
-        "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(started)),
+        "started_at": datetime.fromtimestamp(started).astimezone().isoformat(timespec="minutes"),
         "idle_before": start_idle,
         "idle_after": end_idle,
         "in_run": summary,

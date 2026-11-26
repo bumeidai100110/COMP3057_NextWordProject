@@ -62,7 +62,7 @@ read, not by how large the task feels.
 
 | Gate | Runs | Refuses when |
 |---|---|---|
-| **G0** | pre-commit hook, and CI on every push | syntax error, placeholder token, staged checkpoint, a ledger table row that breaks its column count, a frozen document edited without an open window, a task card whose base commit does not exist, a stale GENERATED block |
+| **G0** | pre-commit hook, and CI on every push | syntax error, placeholder token, staged checkpoint, a ledger table row that breaks its column count, a stamp carrying seconds, a frozen document edited without an open window, a task card whose base commit does not exist, a stale GENERATED block |
 | **G1** | before any tag | G0 fails, report numbers do not resolve, or the document-consistency checker fails |
 | **G2** | before any push | G1 fails, the tree is dirty, or the remote is unreachable |
 
@@ -77,6 +77,16 @@ Figures in documents come from `<!-- BEGIN:GENERATED:name -->` blocks rendered b
 `agentops.py sync-facts` out of metrics JSON, declared in `state/facts.yaml`. Transcribing
 a number by hand is the defect this removes: 48 manual-review items and one
 idle-temperature reading both came from hand-copied figures.
+
+### Timestamps
+
+A recorded moment is written to the minute, with a local offset:
+`YYYY-MM-DDTHH:MM+08:00`. No seconds, because seconds imply a measurement that
+this field is not. Applies to the `updated` field of `STATE.md`, a decision
+`date`, `Last updated` and `last_gate` in a zone header, a lease `expires`, and
+the process registry. Durations and sample offsets stay in seconds. Historical
+day-only values (`D-0001` to `D-0009`, the frozen zone headers) are left
+coarse, because their minute was never captured. `D-0011`.
 
 ### Processes
 

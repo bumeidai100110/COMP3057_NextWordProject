@@ -25,12 +25,30 @@ Required fields:
 
 | Field | Meaning |
 |---|---|
-| `date` | ISO date the decision was taken |
+| `date` | ISO timestamp the decision was taken, minute precision with a local offset (`2026-11-27T00:56+08:00`) |
 | `by` | `main`, `organizer` or a worker id |
 | `status` | `active` or `superseded` |
 | `scope` | comma-separated zones the decision binds (`code`, `data`, `runs`, `report`, `docs`, `git`, `hardware`) |
 | `supersedes` | decision ids this entry replaces, or `none` |
 | `superseded_by` | decision ids that replace this entry, or `none` |
+
+## Timestamps
+
+A recorded moment is a stamp, not a measurement, so it carries no seconds:
+`YYYY-MM-DDTHH:MM+08:00`, local offset, minute precision. One rule for the
+`updated` field of `STATE.md`, the `date` of a decision, `Last updated` and
+`last_gate` in a zone header, a lease `expires`, and the process registry
+`registered`. See `D-0011`.
+
+Durations (`t_s`, `duration_s`) and due dates (`expiry`, a ledger `Date` cell)
+keep their own units: one is a measurement, the other names a day. `D-0001` to
+`D-0009` keep `date: YYYY-MM-DD` — the minute was never recorded and a derived
+value would be invention. `state/gate_config.json` names the first decision that
+must be minute-precise, so the exemption is visible rather than implied.
+
+G0 refuses a `HH:MM:SS` anywhere under `state/`, a `STATE.md` whose `updated`
+does not parse as a minute stamp, and a decision above the floor that carries a
+bare date.
 
 ## Rules
 

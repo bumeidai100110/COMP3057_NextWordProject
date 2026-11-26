@@ -1,5 +1,6 @@
 {
   "purpose": "Exemptions the gates honour. Every entry names the decision that justifies it, because an exemption without a record is indistinguishable from a blind spot.",
+  "timestamp_floor_decision": "D-0011",
   "placeholder_exempt": {
     "report/PROJECT_OVERVIEW.md": "Historical planning document, superseded by report/M2_IMPLEMENTATION_REPORT.md. Its TBD tables are retained as provenance and are not evidence. Justified by D-0009."
   }
