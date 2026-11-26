@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-27T01:32+08:00
+updated: 2026-11-27T01:54+08:00
 phase: agent-operations-live
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: the approved push follows this commit; once it lands, main is even with origin/main and no card is open
+next_action: one local commit (Node 24 action pins) waits for the next approved push; no card is open
 blocked_by: none
 ---
 
@@ -31,7 +31,7 @@ excludes its own interpreter, which used to count as an orphan.
 
 | Action | Tier | State |
 |---|---|---|
-| `git push origin main`, three commits | L3, effect outside the repository | approved by the user at 2026-11-27T01:32+08:00; the push follows this commit |
+| `git push origin main`, one commit | L3, effect outside the repository | awaiting approval; the commit is local and unpushed |
 
 ## Blockers
 
@@ -48,7 +48,9 @@ None held. `state/locks/` is empty apart from its README.
 | `v5-final` | `9ad14b6` | Report freeze, documentation closure, ledger closure |
 | protocol rollout | `0c3ecb9` | Protocol rollout under `D-0008` and `T-0001`: gates, task cards, process registry, leases, naming registry, fact injection |
 | hardening | `34a9637` | `T-0002` under `D-0010` and `D-0011`: sweep enumeration backend, minute-precision stamps, G0 timestamp check |
-| head | `git log -1 --format=%h` at read time | `T-0003` under `D-0012`: L3 for a training start, an external effect or an irreversible action; L2 keeps its triggers and loses its approval |
+| retier | `c6a3115` | `T-0003` under `D-0012`: L3 for a training start, an external effect or an irreversible action; L2 keeps its triggers and loses its approval |
+| approval and push | `5ea53c1` | The L3 approval recorded, then pushed; remote `main` matched local and the CI run went green |
+| local, unpushed | this commit | `actions/checkout` and `actions/setup-python` moved to their Node 24 majors, and this state file brought back in step |
 
 ## Verification
 
@@ -62,6 +64,19 @@ exercised deliberately rather than assumed, and the transcript is
 - The timestamp check rejected the live state while it still carried seconds, and
   rejected `D-0099`, a probe decision written day-only; deleting the probe turned
   G0 green again.
+
+Remote CI on `5ea53c1` (`verify` run #3): Success, 12s total, job `gate-g0` 8s. The
+run carried one annotation - Node 20 is deprecated, `actions/checkout@v4` and
+`actions/setup-python@v5` were forced onto Node 24 - which is why the local commit
+above exists. Until it is pushed, the remote still runs the old pins and that
+annotation stands.
+
+Tooling: `gh` 2.106.0 is installed at `C:\Program Files\GitHub CLI\gh.exe` and on
+the machine PATH, so the Actions page can be read from the shell. It is not yet
+usable for this repository: the ambient `GITHUB_TOKEN` belongs to another account
+and every API call against this private repo returns 404. `gh` prefers that
+environment variable over any stored login, so an owner login has to happen in a
+session where `GITHUB_TOKEN` is cleared first.
 
 ## Update rule
 
