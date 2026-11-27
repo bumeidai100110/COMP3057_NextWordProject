@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-27T21:19+08:00
+updated: 2026-11-28T00:35+08:00
 phase: model-improvement-batches
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: B0 and B1 are committed locally; B2 stays closed on the B1 evidence, B3 and B4 are unstarted, and every commit waits for one approved push
+next_action: B4 is closed negative (D-0016); B3 phase 1 has the data and phase 2 (frozen vocabulary, frequency buckets, leave-one-book-out) is the next unit of work; five local commits await one push approval
 blocked_by: none
 ---
 
@@ -33,6 +33,7 @@ excludes its own interpreter, which used to count as an orphan.
 |---|---|---|
 | `git push origin main`, local commits | L3, effect outside the repository | approved by the user at 2026-11-27T21:19+08:00; B0 and B1 go up in this push |
 | training runs for batches B0-B4 of the model-improvement plan | L3, starts a training run | granted by the user at 2026-11-27T18:53+08:00; each batch still records its own run in the ledger |
+| `git push origin main` for the B4, B3 and governance commits | L3, effect outside the repository | no approval recorded for these; the earlier approval covered `42ab471` only, so they wait for the next push word |
 
 ## Blockers
 
@@ -54,6 +55,10 @@ None held. `state/locks/` is empty apart from its README.
 | local, unpushed | this commit | `actions/checkout` and `actions/setup-python` moved to their Node 24 majors, and this state file brought back in step |
 | B0 | local, unpushed | `D-0014` and `T-0004`: per-target loss dumps, a paired bootstrap tool, and the interval now quoted next to the attention delta |
 | B1 | local, unpushed | `D-0015` and `T-0005`: three attention repairs behind switches, three runs, three intervals; none ships and B2 stays closed |
+| B3 phase 1 | `f8848d5` | `T-0007`: 57 titles resolved from the index, 56 verified, 40 selected; provenance restored after a regeneration overwrote it |
+| B4 | `9feaa2f` | `D-0016` and `T-0006`: two piece-level inventories, both lose; 16k +45.6626%, 3k +35.1385% on Test-ID |
+| analysis | `57c08d4`, `55f0cf9` | Loss by training frequency, vocabulary coverage and tokeniser behaviour; both feed the next experiment rather than a model change |
+| governance | this commit | `D-0016`, `D-0017`, `T-0006`, `T-0007` and ledger `TRAIN-12`, `TRAIN-13`, `EVAL-19`, `DATA-07`: the B3 and B4 results enter the tables they belong in |
 
 ## Verification
 
@@ -89,6 +94,23 @@ against canonical `attn` on Test-ID word targets: temperature only -0.0127%
 resolved worse; both together +0.4968% [+0.1526, +0.8348] resolved worse. Peak
 temperature 80.00 C, below the 85 C stop rule. Nothing ships, and B2 stays closed
 (`D-0015`).
+
+B4 (`runs/2026-11-27-b4-bpe/`, `runs/2026-11-27-b4-bpe3k/`, ledger `TRAIN-12`,
+`TRAIN-13`, `EVAL-19`): two piece-level inventories on seed 42, sequential, clocks
+locked at 1950 MHz and released after the second run. Against canonical `attn`
+on the same Test-ID word targets: 16k arm 182.1309 (+45.6626% Test-ID,
++223.7263% Test-OOD, parameters 7,674,368, train expansion 1.0176); 3k arm
+168.9719 (+35.1385%, +160.9696%, parameters 2,669,368, expansion 1.2040). Both
+arms take unknown pieces to 0.0001 and coverage to 1.0000, and both lose. In-run
+peaks 79.00 C and 78.00 C. Nothing ships (`D-0016`).
+
+B3 phase 1 (`data/candidates/`, ledger `DATA-07`): 57 canonical titles resolved
+from `GUTINDEX.ALL`, 56 verified against their own headers, 1 unavailable at
+source, 12,251,329 tokens; 40 books from 19 authors selected at 8,891,179 tokens.
+Format matches the corpus: no BOM, CRLF throughout, punctuation 0.1689 against
+0.1637, non-ASCII 0.0002 maximum in both sets, no duplicate fingerprints. Phase 2
+is not started: nothing is wired into `data/books`, the vocabulary is not frozen
+at the new size and the leave-one-book-out evaluation does not exist (`T-0007`).
 
 Tooling: `gh` 2.106.0 is installed at `C:\Program Files\GitHub CLI\gh.exe` and on
 the machine PATH, so the Actions page can be read from the shell. It is not yet
