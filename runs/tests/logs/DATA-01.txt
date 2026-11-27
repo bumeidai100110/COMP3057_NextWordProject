@@ -1,6 +1,115 @@
-[MorphData] Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\data\lemma_vocab.json
-[MorphData] Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\data\surface_map.json
-[MorphData] Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\data\form_table.json
-[MorphData] Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\data\morph_stats.json
-[MorphData] Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-26-morph\data\oov_analysis.json
-[MorphData] lemmas=6757 pairs=17259 word_tokens=820151
+B3 batch: candidate discovery. Raw transcript, 2026-11-27.
+
+== title resolution against GUTINDEX.ALL ==
+[Pick] selected 57 canonical novels
+     946  Jane Austen                    Lady Susan
+     917  Charles Dickens                Barnaby Rudge
+     507  George Eliot                   Adam Bede
+    4537  Elizabeth Gaskell              Sylvia's Lovers, Complete
+    2432  Anthony Trollope               Barchester Towers
+     969  Anne Bronte                    The Tenant of Wildfell Hall
+    3044  Thomas Hardy                   Desperate Remedies
+    1895  Wilkie Collins                 Armadale
+    7467  William Makepeace Thackeray    The Newcomes
+    2590  Walter Scott                   Guy Mannering
+    4470  George Meredith                Diana of the Crossways, Complete
+     432  Henry James                    The Ambassadors
+     589  Robert Louis Stevenson         Catriona
+     720  Joseph Conrad                  Almayer's Folly
+    4526  George Gissing                 Born In Exile
+    1424  Maria Edgeworth                Castle Rackrent
+   41286  Margaret Oliphant              Miss Marjoribanks
+   57685  Charles Reade                  Griffith Gaunt; or, Jealousy, All 3 Volumes
+    2664  Edward Bulwer Lytton           Zanoni
+   63569  Jane Austen                    The Watsons
+    1023  Charles Dickens                Bleak House
+    7469  George Eliot                   Daniel Deronda
+    3166  Anthony Trollope               Doctor Thorne
+      27  Thomas Hardy                   Far from the Madding Crowd
+    7893  Wilkie Collins                 Hide and Seek
+     599  William Makepeace Thackeray    Vanity Fair
+      82  Walter Scott                   Ivanhoe
+    4434  George Meredith                Evan Harrington, Complete
+    2870  Henry James                    Washington Square
+     421  Robert Louis Stevenson         Kidnapped
+     219  Joseph Conrad                  Heart of Darkness
+    1709  George Gissing                 New Grub Street
+    1473  Maria Edgeworth                The Absentee
+   28629  Margaret Oliphant              Phoebe, Junior
+    3067  Charles Reade                  Hard Cash
+     766  Charles Dickens                David Copperfield
+   40882  George Eliot                   Felix Holt, The Radical
+    2860  Anthony Trollope               Framley Parsonage
+     153  Thomas Hardy                   Jude the Obscure
+    1438  Wilkie Collins                 No Name
+    1606  Walter Scott                   Kenilworth
+    4412  George Meredith                The Ordeal of Richard Feverel, Complete
+    7118  Henry James                    What Maisie Knew
+     864  Robert Louis Stevenson         The Master of Ballantrae
+    5658  Joseph Conrad                  Lord Jim
+    4301  George Gissing                 The Nether World
+   29890  Margaret Oliphant              The Doctor's Family
+    1366  Charles Reade                  The Cloister and the Hearth
+     821  Charles Dickens                Dombey and Son
+     145  George Eliot                   Middlemarch
+    5140  Anthony Trollope               He Knew He Was Right
+     110  Thomas Hardy                   Tess of the d'Urbervilles
+   43092  Wilkie Collins                 The Dead Secret
+    6941  Walter Scott                   Old Mortality, Complete
+     120  Robert Louis Stevenson         Treasure Island
+    2021  Joseph Conrad                  Nostromo: A Tale of the Seaboard
+    4313  George Gissing                 The Odd Women
+[Save] D:\Desktop\作业\COMP3057\3057Project\data\candidates\manifest.csv
+
+== fetch and header verification ==
+[Fetch] 57 rows, 47 pending, 6 workers
+  [1/47]   4470 ok           0.91 MB Diana of the Crossways, Complete
+  [2/47]    589 ok           0.57 MB Catriona
+  [3/47]    720 ok           0.38 MB Almayer's Folly
+  [4/47]    432 ok           0.97 MB The Ambassadors
+  [5/47]   4526 ok           0.95 MB Born In Exile
+  [6/47]   1424 ok           0.27 MB Castle Rackrent
+  [7/47]  57685 ok           0.81 MB Griffith Gaunt; or, Jealousy, All 3 Volu
+  [8/47]   2664 ok           0.93 MB Zanoni
+  [9/47]  41286 ok           1.17 MB Miss Marjoribanks
+  [10/47]  63569 ok           0.22 MB The Watsons
+  [11/47]   7893 ok           0.93 MB Hide and Seek
+  [12/47]   7469 ok           1.82 MB Daniel Deronda
+  [13/47]   3166 ok           1.23 MB Doctor Thorne
+  [14/47]   1023 ok           2.04 MB Bleak House
+  [15/47]     27 ok           0.83 MB Far from the Madding Crowd
+  [16/47]    599 ok           1.77 MB Vanity Fair
+  [17/47]    219 ok           0.24 MB Heart of Darkness
+  [18/47]   4434 ok           1.04 MB Evan Harrington, Complete
+  [19/47]    421 ok           0.46 MB Kidnapped
+  [20/47]   2870 ok           0.39 MB Washington Square
+  [21/47]     82 ok           1.17 MB Ivanhoe
+  [22/47]   1709 ok           1.10 MB New Grub Street
+  [23/47]  28629 ok           0.89 MB Phoebe, Junior
+  [24/47]  40882 ok           1.06 MB Felix Holt, The Radical
+  [25/47]    766 ok           2.03 MB David Copperfield
+  [26/47]   3067 ok           1.52 MB Hard Cash
+  [27/47]   1438 ok           1.57 MB No Name
+  [28/47]   4412 ok           1.00 MB The Ordeal of Richard Feverel, Complete
+  [29/47]   1606 ok           1.13 MB Kenilworth
+  [30/47]    153 ok           0.86 MB Jude the Obscure
+  [31/47]   2860 ok           1.20 MB Framley Parsonage
+  [32/47]    864 ok           0.50 MB The Master of Ballantrae
+  [33/47]   7118 ok           0.55 MB What Maisie Knew
+  [34/47]   5658 ok           0.75 MB Lord Jim
+  [35/47]   4301 ok           0.95 MB The Nether World
+  [36/47]  29890 ok           0.33 MB The Doctor's Family
+  [37/47]    821 ok           2.10 MB Dombey and Son
+  [38/47]   1366 ok           1.60 MB The Cloister and the Hearth
+  [39/47]    145 ok           1.87 MB Middlemarch
+  [40/47]   5140 ok           1.91 MB He Knew He Was Right
+  [41/47]    110 ok           0.90 MB Tess of the d'Urbervilles
+  [42/47]    120 ok           0.40 MB Treasure Island
+  [43/47]  43092 ok           0.85 MB The Dead Secret
+  [44/47]   4313 ok           0.83 MB The Odd Women
+  [45/47]   6941 ok           1.10 MB Old Mortality, Complete
+  [46/47]   2021 ok           1.02 MB Nostromo: A Tale of the Seaboard
+    retry 1 for https://gutenberg.pglaf.org/cache/epub/1473/pg1473.txt: HTTP Error 404: Not Found
+    retry 2 for https://gutenberg.pglaf.org/cache/epub/1473/pg1473.txt: HTTP Error 404: Not Found
+  [47/47]   1473 fetch-failed 0.00 MB The Absentee
+[Fetch] done in 17s | ok 56 / 57

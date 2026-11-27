@@ -1,0 +1,191 @@
+{
+  "variant": "bpe",
+  "parameters": 7674368,
+  "config": {
+    "data_dir": "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\data\\books",
+    "output_dir": "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\current\\checkpoints",
+    "results_dir": "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\current\\results",
+    "context_len": 32,
+    "min_freq": 3,
+    "embed_dim": 128,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "attention_heads": 4,
+    "batch_size": 128,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "epochs": 30,
+    "patience": 4,
+    "grad_clip": 5.0,
+    "seed": 42,
+    "num_workers": 0,
+    "early_stop_metric": "word",
+    "copy_reads_readout": false,
+    "gen_max_len": 40,
+    "gen_temperature": 0.8,
+    "gen_top_k": 10,
+    "use_attention": true,
+    "use_copy": false,
+    "attention_view": "both",
+    "attn_temperature": false,
+    "attn_pos_encoding": false,
+    "attn_gate_l2": 0.0,
+    "morph_readout": "flat",
+    "smoke_test": false,
+    "max_train_tokens": null,
+    "max_eval_tokens": null
+  },
+  "bpe": {
+    "vocab_size": 16000,
+    "merges": 15939,
+    "learned_from_types": 20486,
+    "learned_from_tokens": 983219,
+    "train_words": 983219,
+    "train_pieces": 1000505,
+    "expansion_ratio": 1.0176,
+    "word_types_with_unknown_piece": 0,
+    "word_type_coverage": 1.0,
+    "unknown_piece_rate_train": 0.0002,
+    "context_len": 32,
+    "words_in_context": 28.0,
+    "words_per_window": 28.0
+  },
+  "best_epoch": 12,
+  "best_val_word_loss": 5.2245,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 5.3964,
+      "val_word_ppl": 284.6201,
+      "val_word_loss": 5.6512,
+      "seconds": 87
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.894,
+      "val_word_ppl": 233.4953,
+      "val_word_loss": 5.4532,
+      "seconds": 88
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.7098,
+      "val_word_ppl": 215.1324,
+      "val_word_loss": 5.3713,
+      "seconds": 88
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.5901,
+      "val_word_ppl": 200.1443,
+      "val_word_loss": 5.299,
+      "seconds": 90
+    },
+    {
+      "epoch": 5,
+      "train_loss": 4.5008,
+      "val_word_ppl": 192.354,
+      "val_word_loss": 5.2593,
+      "seconds": 92
+    },
+    {
+      "epoch": 6,
+      "train_loss": 4.4285,
+      "val_word_ppl": 187.702,
+      "val_word_loss": 5.2349,
+      "seconds": 93
+    },
+    {
+      "epoch": 7,
+      "train_loss": 4.3682,
+      "val_word_ppl": 189.4558,
+      "val_word_loss": 5.2442,
+      "seconds": 89
+    },
+    {
+      "epoch": 8,
+      "train_loss": 4.3155,
+      "val_word_ppl": 190.1657,
+      "val_word_loss": 5.2479,
+      "seconds": 89
+    },
+    {
+      "epoch": 9,
+      "train_loss": 4.2708,
+      "val_word_ppl": 186.7757,
+      "val_word_loss": 5.2299,
+      "seconds": 89
+    },
+    {
+      "epoch": 10,
+      "train_loss": 4.2302,
+      "val_word_ppl": 188.4482,
+      "val_word_loss": 5.2388,
+      "seconds": 88
+    },
+    {
+      "epoch": 11,
+      "train_loss": 4.194,
+      "val_word_ppl": 186.3695,
+      "val_word_loss": 5.2277,
+      "seconds": 89
+    },
+    {
+      "epoch": 12,
+      "train_loss": 4.1627,
+      "val_word_ppl": 185.7773,
+      "val_word_loss": 5.2245,
+      "seconds": 89
+    },
+    {
+      "epoch": 13,
+      "train_loss": 4.1354,
+      "val_word_ppl": 190.2636,
+      "val_word_loss": 5.2484,
+      "seconds": 89
+    },
+    {
+      "epoch": 14,
+      "train_loss": 4.1054,
+      "val_word_ppl": 189.318,
+      "val_word_loss": 5.2434,
+      "seconds": 88
+    },
+    {
+      "epoch": 15,
+      "train_loss": 4.0828,
+      "val_word_ppl": 193.485,
+      "val_word_loss": 5.2652,
+      "seconds": 88
+    },
+    {
+      "epoch": 16,
+      "train_loss": 4.0577,
+      "val_word_ppl": 189.3759,
+      "val_word_loss": 5.2437,
+      "seconds": 91
+    }
+  ],
+  "test_id": {
+    "word_targets": 102176,
+    "word_loss": 5.2047,
+    "word_ppl": 182.1309,
+    "piece_targets": 125372,
+    "piece_ppl": 96.2264,
+    "unknown_piece_rate": 0.0001
+  },
+  "test_ood": {
+    "word_targets": 270386,
+    "word_loss": 6.1068,
+    "word_ppl": 448.8869,
+    "piece_targets": 347146,
+    "piece_ppl": 160.6159,
+    "unknown_piece_rate": 0.0
+  },
+  "notes": [
+    "word ppl = exp(sum of piece losses per word / number of non-punctuation words)",
+    "a 32-piece window covers fewer words than a 32-word window; words_in_context is the trade",
+    "top-1 over words is not reported: it needs a trie decode over the word vocabulary"
+  ]
+}

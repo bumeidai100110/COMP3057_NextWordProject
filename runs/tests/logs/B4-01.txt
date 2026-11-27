@@ -1,0 +1,71 @@
+B4 batch: piece-level model. Raw transcript excerpts, 2026-11-27.
+
+== 16k arm: vocabulary and statistics ==
+[BPE] learning merges from 20,486 word types over 983,219 tokens
+[BPE] vocabulary 16000 pieces from 15,939 merges
+[BPE] vocab_size: 16000
+[BPE] merges: 15939
+[BPE] learned_from_types: 20486
+[BPE] learned_from_tokens: 983219
+[BPE] train_words: 983219
+[BPE] train_pieces: 1000505
+[BPE] expansion_ratio: 1.0176
+[BPE] word_types_with_unknown_piece: 0
+[BPE] word_type_coverage: 1.0
+[BPE] unknown_piece_rate_train: 0.0002
+[BPE] context_len: 32
+[BPE] words_in_context: 28.0
+
+== 16k arm: epochs ==
+Epoch 01/30 | train 5.3964 | val word ppl 284.62 | 87s
+Epoch 02/30 | train 4.8940 | val word ppl 233.50 | 88s
+Epoch 03/30 | train 4.7098 | val word ppl 215.13 | 88s
+Epoch 04/30 | train 4.5901 | val word ppl 200.14 | 90s
+Epoch 05/30 | train 4.5008 | val word ppl 192.35 | 92s
+Epoch 06/30 | train 4.4285 | val word ppl 187.70 | 93s
+Epoch 07/30 | train 4.3682 | val word ppl 189.46 | 89s
+Epoch 08/30 | train 4.3155 | val word ppl 190.17 | 89s
+Epoch 09/30 | train 4.2708 | val word ppl 186.78 | 89s
+Epoch 10/30 | train 4.2302 | val word ppl 188.45 | 88s
+Epoch 11/30 | train 4.1940 | val word ppl 186.37 | 89s
+Epoch 12/30 | train 4.1627 | val word ppl 185.78 | 89s
+Epoch 13/30 | train 4.1354 | val word ppl 190.26 | 89s
+Epoch 14/30 | train 4.1054 | val word ppl 189.32 | 88s
+Epoch 15/30 | train 4.0828 | val word ppl 193.49 | 88s
+Epoch 16/30 | train 4.0577 | val word ppl 189.38 | 91s
+[Early stopping] No improvement for 4 epochs.
+[Best] epoch 12 | val word loss 5.2245
+[Result] Test-ID word ppl 182.1309 | Test-OOD word ppl 448.8869 | expansion 1.0176
+
+== 3k arm: vocabulary and epochs ==
+[BPE] learning merges from 20,486 word types over 983,219 tokens
+[BPE] vocabulary 3000 pieces from 2,939 merges
+[BPE] vocab_size: 3000
+[BPE] merges: 2939
+[BPE] learned_from_types: 20486
+[BPE] learned_from_tokens: 983219
+[BPE] train_words: 983219
+[BPE] train_pieces: 1183782
+[BPE] expansion_ratio: 1.204
+[BPE] word_types_with_unknown_piece: 0
+[BPE] word_type_coverage: 1.0
+[BPE] unknown_piece_rate_train: 0.0001
+[BPE] context_len: 32
+[BPE] words_in_context: 18.0
+[BPE] words_per_window: 18.0
+[BPE] parameters 2,669,368 | pieces 3,000
+Epoch 01/30 | train 5.0707 | val word ppl 383.51 | 95s
+Epoch 02/30 | train 4.4298 | val word ppl 272.18 | 95s
+Epoch 03/30 | train 4.2448 | val word ppl 236.53 | 96s
+Epoch 04/30 | train 4.1409 | val word ppl 221.49 | 113s
+Epoch 05/30 | train 4.0679 | val word ppl 207.00 | 111s
+Epoch 06/30 | train 4.0134 | val word ppl 200.76 | 114s
+Epoch 07/30 | train 3.9711 | val word ppl 195.04 | 119s
+Epoch 08/30 | train 3.9366 | val word ppl 194.24 | 122s
+Epoch 09/30 | train 3.9069 | val word ppl 187.28 | 121s
+Epoch 10/30 | train 3.8813 | val word ppl 183.54 | 121s
+Epoch 11/30 | train 3.8594 | val word ppl 184.44 | 121s
+Epoch 12/30 | train 3.8411 | val word ppl 180.44 | 120s
+Epoch 13/30 | train 3.8218 | val word ppl 178.58 | 120s
+Epoch 14/30 | train 3.8049 | val word ppl 179.15 | 120s
+Epoch 15/30 | train 3.7908 | val word ppl 175.95 | 119s

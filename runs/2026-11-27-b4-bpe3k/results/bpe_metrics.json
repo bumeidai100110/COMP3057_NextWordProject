@@ -1,0 +1,261 @@
+{
+  "variant": "bpe",
+  "parameters": 2669368,
+  "config": {
+    "data_dir": "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\data\\books",
+    "output_dir": "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\current\\checkpoints",
+    "results_dir": "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\current\\results",
+    "context_len": 32,
+    "min_freq": 3,
+    "embed_dim": 128,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "attention_heads": 4,
+    "batch_size": 128,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "epochs": 30,
+    "patience": 4,
+    "grad_clip": 5.0,
+    "seed": 42,
+    "num_workers": 0,
+    "early_stop_metric": "word",
+    "copy_reads_readout": false,
+    "gen_max_len": 40,
+    "gen_temperature": 0.8,
+    "gen_top_k": 10,
+    "use_attention": true,
+    "use_copy": false,
+    "attention_view": "both",
+    "attn_temperature": false,
+    "attn_pos_encoding": false,
+    "attn_gate_l2": 0.0,
+    "morph_readout": "flat",
+    "smoke_test": false,
+    "max_train_tokens": null,
+    "max_eval_tokens": null
+  },
+  "bpe": {
+    "vocab_size": 3000,
+    "merges": 2939,
+    "learned_from_types": 20486,
+    "learned_from_tokens": 983219,
+    "train_words": 983219,
+    "train_pieces": 1183782,
+    "expansion_ratio": 1.204,
+    "word_types_with_unknown_piece": 0,
+    "word_type_coverage": 1.0,
+    "unknown_piece_rate_train": 0.0001,
+    "context_len": 32,
+    "words_in_context": 18.0,
+    "words_per_window": 18.0
+  },
+  "best_epoch": 22,
+  "best_val_word_loss": 5.146,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 5.0707,
+      "val_word_ppl": 383.5126,
+      "val_word_loss": 5.9494,
+      "seconds": 95
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.4298,
+      "val_word_ppl": 272.1785,
+      "val_word_loss": 5.6065,
+      "seconds": 95
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.2448,
+      "val_word_ppl": 236.5299,
+      "val_word_loss": 5.4661,
+      "seconds": 96
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.1409,
+      "val_word_ppl": 221.4863,
+      "val_word_loss": 5.4004,
+      "seconds": 113
+    },
+    {
+      "epoch": 5,
+      "train_loss": 4.0679,
+      "val_word_ppl": 206.9962,
+      "val_word_loss": 5.3327,
+      "seconds": 111
+    },
+    {
+      "epoch": 6,
+      "train_loss": 4.0134,
+      "val_word_ppl": 200.7646,
+      "val_word_loss": 5.3021,
+      "seconds": 114
+    },
+    {
+      "epoch": 7,
+      "train_loss": 3.9711,
+      "val_word_ppl": 195.0385,
+      "val_word_loss": 5.2732,
+      "seconds": 119
+    },
+    {
+      "epoch": 8,
+      "train_loss": 3.9366,
+      "val_word_ppl": 194.2435,
+      "val_word_loss": 5.2691,
+      "seconds": 122
+    },
+    {
+      "epoch": 9,
+      "train_loss": 3.9069,
+      "val_word_ppl": 187.2753,
+      "val_word_loss": 5.2326,
+      "seconds": 121
+    },
+    {
+      "epoch": 10,
+      "train_loss": 3.8813,
+      "val_word_ppl": 183.5448,
+      "val_word_loss": 5.2125,
+      "seconds": 121
+    },
+    {
+      "epoch": 11,
+      "train_loss": 3.8594,
+      "val_word_ppl": 184.4423,
+      "val_word_loss": 5.2173,
+      "seconds": 121
+    },
+    {
+      "epoch": 12,
+      "train_loss": 3.8411,
+      "val_word_ppl": 180.4402,
+      "val_word_loss": 5.1954,
+      "seconds": 120
+    },
+    {
+      "epoch": 13,
+      "train_loss": 3.8218,
+      "val_word_ppl": 178.5831,
+      "val_word_loss": 5.1851,
+      "seconds": 120
+    },
+    {
+      "epoch": 14,
+      "train_loss": 3.8049,
+      "val_word_ppl": 179.1546,
+      "val_word_loss": 5.1882,
+      "seconds": 120
+    },
+    {
+      "epoch": 15,
+      "train_loss": 3.7908,
+      "val_word_ppl": 175.9483,
+      "val_word_loss": 5.1702,
+      "seconds": 119
+    },
+    {
+      "epoch": 16,
+      "train_loss": 3.776,
+      "val_word_ppl": 179.8329,
+      "val_word_loss": 5.192,
+      "seconds": 121
+    },
+    {
+      "epoch": 17,
+      "train_loss": 3.7648,
+      "val_word_ppl": 175.2538,
+      "val_word_loss": 5.1662,
+      "seconds": 119
+    },
+    {
+      "epoch": 18,
+      "train_loss": 3.7539,
+      "val_word_ppl": 174.791,
+      "val_word_loss": 5.1636,
+      "seconds": 118
+    },
+    {
+      "epoch": 19,
+      "train_loss": 3.7421,
+      "val_word_ppl": 176.1718,
+      "val_word_loss": 5.1715,
+      "seconds": 119
+    },
+    {
+      "epoch": 20,
+      "train_loss": 3.7329,
+      "val_word_ppl": 172.8358,
+      "val_word_loss": 5.1523,
+      "seconds": 117
+    },
+    {
+      "epoch": 21,
+      "train_loss": 3.7223,
+      "val_word_ppl": 174.7149,
+      "val_word_loss": 5.1632,
+      "seconds": 119
+    },
+    {
+      "epoch": 22,
+      "train_loss": 3.7135,
+      "val_word_ppl": 171.7384,
+      "val_word_loss": 5.146,
+      "seconds": 120
+    },
+    {
+      "epoch": 23,
+      "train_loss": 3.7063,
+      "val_word_ppl": 175.575,
+      "val_word_loss": 5.1681,
+      "seconds": 119
+    },
+    {
+      "epoch": 24,
+      "train_loss": 3.6967,
+      "val_word_ppl": 175.9779,
+      "val_word_loss": 5.1704,
+      "seconds": 119
+    },
+    {
+      "epoch": 25,
+      "train_loss": 3.6897,
+      "val_word_ppl": 175.5617,
+      "val_word_loss": 5.168,
+      "seconds": 119
+    },
+    {
+      "epoch": 26,
+      "train_loss": 3.682,
+      "val_word_ppl": 172.9058,
+      "val_word_loss": 5.1527,
+      "seconds": 119
+    }
+  ],
+  "test_id": {
+    "word_targets": 102205,
+    "word_loss": 5.1297,
+    "word_ppl": 168.9719,
+    "piece_targets": 147413,
+    "piece_ppl": 46.1951,
+    "unknown_piece_rate": 0.0001
+  },
+  "test_ood": {
+    "word_targets": 270396,
+    "word_loss": 5.8913,
+    "word_ppl": 361.8669,
+    "piece_targets": 404256,
+    "piece_ppl": 67.5466,
+    "unknown_piece_rate": 0.0
+  },
+  "notes": [
+    "word ppl = exp(sum of piece losses per word / number of non-punctuation words)",
+    "a 32-piece window covers fewer words than a 32-word window; words_in_context is the trade",
+    "top-1 over words is not reported: it needs a trie decode over the word vocabulary"
+  ]
+}
