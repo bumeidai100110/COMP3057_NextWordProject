@@ -57,6 +57,14 @@ The corpus, tokeniser, splits, vocabulary rule and metrics are inherited from th
 
 Model configuration shared by the v0 variants: context length 32, `min_freq = 3`, embedding dim 128, hidden dim 256, 2 LSTM layers, dropout 0.3, AdamW lr 5e-4, weight decay 1e-4, batch 128, seed 42. The morph and combo checkpoints record their own epoch budget, patience and `morph_readout` in their respective `config` blocks (the combo run: 22 epochs, patience 8, `morph_readout = "attn"`).
 
+### 3.1 Metric calibers and the interval on the attention delta
+
+Two calibers are in play and they are never mixed in one table. The metric of record is the WORD-target perplexity, computed over the 102,174 targets whose id is not one of the eleven punctuation ids. The total figure over all 122,650 targets includes punctuation, and punctuation is both easy and large: its own perplexity is 7.45 and its top-1 is 0.4964, which supplies 37.20% of all top-1 hits (`runs/2026-11-26-morph/diagnostics/punct_word_split.json -> basic_test_id_punct`). A total that mixes those targets with lexical prediction therefore cannot serve as the headline, and the total rows appear only as an appendix.
+
+Every delta in this report carries a paired percentile bootstrap interval rather than a bare mean difference. One thousand replicates resample the same 102,174 window indices for both variants, so the interval measures the model difference on a fixed split instead of two independent samples. For `attn` against `basic`: 130.2244 to 125.0361, delta −3.9841%, 95% interval [−4.6003, −3.3730], replicate standard deviation 0.3152 points (`runs/2026-11-27-b0/results/bootstrap_attn_vs_basic.json`). The interval lies entirely below zero, so this delta is reported as a resolved result rather than a directional one.
+
+The interval is over test windows, not over training seeds. It answers whether another sample of the same books would reproduce the gap; it says nothing about seed variance, which remains unmeasured for `attn` (n = 1) and is bounded separately in Section 9.3 for `basic`. Deltas that do not clear their own interval are called directional and stay out of the claims (`D-0014`).
+
 ## 4. Controlled comparison
 
 All rows below are WORD-target metrics. The primary four-way comparison in Sections 4.1–4.2 puts `basic`, `attn`, `morph` (dual-head flat head) and `attn + morph` side by side; `copy`, `both` and `m1` are kept as reference rows. The `surface_composed` and `lemma` rows are diagnostic calibers of the same checkpoint, not separate trained variants. The four-way table quotes canonical seed 42 checkpoints; the `basic` seed 43 / 44 and combo seed 43 replication cells are reported in Section 9.3, and the seed coverage of each headline claim is bounded in Section 10.

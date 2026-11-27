@@ -3,6 +3,9 @@
 *.pth
 *.ckpt
 
+# Per-target loss dumps: large arrays, regenerated from a checkpoint on demand.
+*.npz
+
 # Python
 __pycache__/
 *.pyc

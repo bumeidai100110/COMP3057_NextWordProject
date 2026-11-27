@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-27T01:54+08:00
-phase: agent-operations-live
+updated: 2026-11-27T18:53+08:00
+phase: model-improvement-batches
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: one local commit (Node 24 action pins) waits for the next approved push; no card is open
+next_action: B1 attention repairs (probe run first); B0 is committed locally and unpushed
 blocked_by: none
 ---
 
@@ -31,7 +31,8 @@ excludes its own interpreter, which used to count as an orphan.
 
 | Action | Tier | State |
 |---|---|---|
-| `git push origin main`, one commit | L3, effect outside the repository | awaiting approval; the commit is local and unpushed |
+| `git push origin main`, local commits | L3, effect outside the repository | awaiting approval; commits are local and unpushed |
+| training runs for batches B0-B4 of the model-improvement plan | L3, starts a training run | granted by the user at 2026-11-27T18:53+08:00; each batch still records its own run in the ledger |
 
 ## Blockers
 
@@ -51,6 +52,7 @@ None held. `state/locks/` is empty apart from its README.
 | retier | `c6a3115` | `T-0003` under `D-0012`: L3 for a training start, an external effect or an irreversible action; L2 keeps its triggers and loses its approval |
 | approval and push | `5ea53c1` | The L3 approval recorded, then pushed; remote `main` matched local and the CI run went green |
 | local, unpushed | this commit | `actions/checkout` and `actions/setup-python` moved to their Node 24 majors, and this state file brought back in step |
+| B0 | local, unpushed | `D-0014` and `T-0004`: per-target loss dumps, a paired bootstrap tool, and the interval now quoted next to the attention delta |
 
 ## Verification
 
@@ -65,11 +67,18 @@ exercised deliberately rather than assumed, and the transcript is
   rejected `D-0099`, a probe decision written day-only; deleting the probe turned
   G0 green again.
 
-Remote CI on `5ea53c1` (`verify` run #3): Success, 12s total, job `gate-g0` 8s. The
-run carried one annotation - Node 20 is deprecated, `actions/checkout@v4` and
+Remote CI on `5ea53c1` (`verify` run #3): Success, 12s total, job `gate-g0` 8s. It
+carried one annotation - Node 20 is deprecated, `actions/checkout@v4` and
 `actions/setup-python@v5` were forced onto Node 24 - which is why the local commit
 above exists. Until it is pushed, the remote still runs the old pins and that
 annotation stands.
+
+B0 (`runs/2026-11-27-b0/`, ledger `EVAL-01`): both canonical checkpoints were
+replayed on Test-ID without retraining and reproduce their recorded word-target
+ppl to four decimals, 130.2244 and 125.0361. The paired bootstrap puts the
+attention delta at -3.9841% with a 95% interval of [-4.6003, -3.3730], replicate
+sd 0.3152, so the delta resolves above zero on this split. The interval is over
+test windows, not seeds: attention is still n = 1 seed.
 
 Tooling: `gh` 2.106.0 is installed at `C:\Program Files\GitHub CLI\gh.exe` and on
 the machine PATH, so the Actions page can be read from the shell. It is not yet

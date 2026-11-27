@@ -1,0 +1,65 @@
+TOOL-02  Per-target loss dump and paired bootstrap (B0 of the model-improvement plan)
+Date: 2026-11-27
+Base: f80a3dc
+Operator: main agent
+
+Purpose
+-------
+The evaluator stores only means, and a mean carries no interval. B0 replaces the
+single-seed claim "attn is 3.9841% better on word-target ppl" with a paired
+bootstrap interval over the fixed Test-ID split, and it persists the per-target
+losses that make any later interval cheap to compute.
+
+Note that the interval is over test windows, not over seeds: attn still has n = 1
+seed, so the interval answers "would another sample of the same split say the
+same thing", not "would another seed".
+
+Commands and observed output
+----------------------------
+1. First attempt, which failed and was fixed:
+
+   & 'D:\Anything\python\python.exe' code\tools\dump_token_losses.py
+     --checkpoint runs\2026-11-24-four-variant\checkpoints\basic.pt
+     --output runs\2026-11-27-b0\token_losses\basic_test_id.npz
+
+   FileNotFoundError: missing books. Cause: the checkpoint records data_dir as
+   ".", relative to the working directory of the original run. Fix: pass
+   --data-dir explicitly. The corpus lives in data\books, ten files, 7.1 MB.
+
+2. Second attempt stored the losses as float32 and read back 130.2243 against the
+   recorded 130.2244. The loss values are now stored as float64, and both
+   variants reproduce the recorded cell exactly:
+
+   basic: [Dump] test_id: 102,174 word targets, word ppl 130.2244
+   attn : [Dump] test_id: 102,174 word targets, word ppl 125.0361
+
+3. Paired bootstrap, 1000 replicates, seed 20261127, percentile interval:
+
+   [Bootstrap] attn vs basic, test_id word_target:
+     130.2244 -> 125.0361 (-3.9841%) 95% CI [-4.6003, -3.3730]
+   verdict: resolved: interval excludes zero
+   replicates: mean -3.9940, sd 0.3152, width 1.2273 percentage points
+
+4. Identity control (same dump on both sides) must centre on zero:
+
+   [Bootstrap] attn vs attn, identity control: 125.0361 -> 125.0361 (+0.0000%)
+     95% CI [+0.0000, +0.0000]
+   verdict: unresolved: interval touches or includes zero
+
+5. Misalignment control: the candidate dump was truncated by one row and its
+   target ids rolled by one. The tool refused instead of resampling garbage:
+
+   [FAIL] target ids are not aligned; the dumps are not paired
+   exit 1
+
+Artifacts
+---------
+runs/2026-11-27-b0/token_losses/basic_test_id.npz   (1.8 MB, .gitignored)
+runs/2026-11-27-b0/token_losses/attn_test_id.npz    (1.9 MB, .gitignored)
+runs/2026-11-27-b0/results/bootstrap_attn_vs_basic.json
+runs/2026-11-27-b0/results/bootstrap_identity_control.json
+
+Verdict
+-------
+PASS. Both dumps reproduce the recorded ppl to four decimals, the paired
+interval excludes zero, and both controls behave as specified.
