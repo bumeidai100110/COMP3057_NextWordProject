@@ -1,0 +1,48 @@
+{
+  "label": "b1-pos-only",
+  "command": [
+    "D:\\Anything\\python\\python.exe",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\code\\train.py",
+    "--variant",
+    "attn",
+    "--seed",
+    "42",
+    "--epochs",
+    "30",
+    "--patience",
+    "4",
+    "--attn-pos",
+    "--output-dir",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-11-27-b1\\pos_only\\checkpoints",
+    "--results-dir",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-11-27-b1\\pos_only\\results"
+  ],
+  "exit_code": 0,
+  "duration_s": 2043.0,
+  "interval_s": 10.0,
+  "started_at": "2026-11-27T19:27+08:00",
+  "idle_before": {
+    "temperature_c": 71.0,
+    "power_w": 53.71,
+    "clock_mhz": 1800.0,
+    "utilisation_pct": 39.0,
+    "memory_mib": 620.0
+  },
+  "idle_after": {
+    "temperature_c": 75.0,
+    "power_w": 57.1,
+    "clock_mhz": 1800.0,
+    "utilisation_pct": 45.0,
+    "memory_mib": 660.0
+  },
+  "in_run": {
+    "samples": 203,
+    "peak_temp_c": 80.0,
+    "mean_temp_c": 79.1,
+    "min_temp_c": 71.0,
+    "peak_power_w": 77.75,
+    "mean_power_w": 72.03,
+    "peak_clock_mhz": 1800.0
+  },
+  "warning": ""
+}

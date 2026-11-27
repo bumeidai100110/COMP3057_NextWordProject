@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-27T18:53+08:00
+updated: 2026-11-27T20:18+08:00
 phase: model-improvement-batches
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: B1 attention repairs (probe run first); B0 is committed locally and unpushed
+next_action: B0 and B1 are committed locally; B2 stays closed on the B1 evidence, B3 and B4 are unstarted, and every commit waits for one approved push
 blocked_by: none
 ---
 
@@ -53,6 +53,7 @@ None held. `state/locks/` is empty apart from its README.
 | approval and push | `5ea53c1` | The L3 approval recorded, then pushed; remote `main` matched local and the CI run went green |
 | local, unpushed | this commit | `actions/checkout` and `actions/setup-python` moved to their Node 24 majors, and this state file brought back in step |
 | B0 | local, unpushed | `D-0014` and `T-0004`: per-target loss dumps, a paired bootstrap tool, and the interval now quoted next to the attention delta |
+| B1 | local, unpushed | `D-0015` and `T-0005`: three attention repairs behind switches, three runs, three intervals; none ships and B2 stays closed |
 
 ## Verification
 
@@ -79,6 +80,15 @@ ppl to four decimals, 130.2244 and 125.0361. The paired bootstrap puts the
 attention delta at -3.9841% with a 95% interval of [-4.6003, -3.3730], replicate
 sd 0.3152, so the delta resolves above zero on this split. The interval is over
 test windows, not seeds: attention is still n = 1 seed.
+
+B1 (`runs/2026-11-27-b1/`, ledger `TRAIN-05` to `TRAIN-07` and `EVAL-02`): three
+runs of seed 42, each repair behind its own switch, all wrapped in the thermal
+logger with clocks locked at 1600-1800 MHz and released afterwards. Measured
+against canonical `attn` on Test-ID word targets: temperature only -0.0127%
+[-0.1161, +0.0875] unresolved; positional only +0.4093% [+0.0774, +0.7264]
+resolved worse; both together +0.4968% [+0.1526, +0.8348] resolved worse. Peak
+temperature 80.00 C, below the 85 C stop rule. Nothing ships, and B2 stays closed
+(`D-0015`).
 
 Tooling: `gh` 2.106.0 is installed at `C:\Program Files\GitHub CLI\gh.exe` and on
 the machine PATH, so the Actions page can be read from the shell. It is not yet

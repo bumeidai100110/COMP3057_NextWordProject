@@ -1,0 +1,85 @@
+B1  Attention repairs: three training runs, three bootstraps, mechanism readings
+Date: 2026-11-27
+Base: 279a8c5 (dirty tree)
+Operator: main agent
+
+Purpose
+-------
+The B1 batch of the model-improvement plan asks whether the readout diagnosis
+(temperature, key-side positional encoding, gate drift) can be repaired. Three
+runs are trained, each behind its own switch, and each is measured against the
+canonical `attn` checkpoint with the B0 bootstrap. The gate penalty was not
+trained: the plan puts it after the first step, and the first step failed.
+
+Hardware discipline
+-------------------
+Clocks locked with `nvidia-smi -lgc 1600,1800` before the first run and released
+with `nvidia-smi -rgc` after the last. Every run was wrapped in
+`code/tools/gpu_thermal_log.py --interval 10`.
+
+  probe     144 samples, mean 73.68 C, peak 75.00 C, peak 66.36 W
+  temp_only 221 samples, mean 78.46 C, peak 80.00 C, peak 75.47 W
+  pos_only  203 samples, mean 79.10 C, peak 80.00 C, peak 77.75 W
+
+Peak stayed 5 C below the 85 C stop rule.
+
+Runs
+----
+All three: `--variant attn --seed 42 --epochs 30 --patience 4`, identical data,
+vocabulary and split as the canonical run.
+
+1. probe, temperature plus positional
+   `python code/train.py --variant attn --seed 42 --epochs 30 --patience 4 \
+      --attn-temperature --attn-pos`
+   Early stop at epoch 15, best validation word ppl 124.75 at epoch 11 (1m 32s
+   per epoch). Final: Test-ID 125.6573, Test-OOD 138.6032, params 5,604,612.
+
+2. temp_only, temperature only
+   `python code/train.py ... --attn-temperature`
+   Early stop at epoch 15, best validation word ppl 124.27 at epoch 11 (1m 47s
+   to 2m 30s per epoch; two runs shared the GPU). Final: Test-ID 125.0202,
+   Test-OOD 138.5716, params 5,604,612.
+
+3. pos_only, positional only
+   `python code/train.py ... --attn-pos`
+   Early stop at epoch 15, best validation word ppl 124.70 at epoch 11 (2m 08s
+   per epoch). Final: Test-ID 125.5479, Test-OOD 138.6165, params 5,604,608.
+
+Deltas against canonical `attn` (125.0361), Test-ID word targets, 1000 paired
+replicates, seed 20261127:
+
+  temperature only       -0.0127%  95% CI [-0.1161, +0.0875]  unresolved
+  positional only        +0.4093%  95% CI [+0.0774, +0.7264]  resolved, worse
+  temperature+positional +0.4968%  95% CI [+0.1526, +0.8348]  resolved, worse
+
+Mechanism readings (`code/probe_readout.py`, 20 batches, k=32)
+--------------------------------------------------------------
+canonical: lexical entropy/uniform 0.9440, peak 0.0937; contextual 0.9364,
+peak 0.1095; gate mean 0.8893.
+probe:     lexical 0.9455, peak 0.0958; contextual 0.9412, peak 0.1068;
+gate mean 0.8772.
+
+The learned temperature engaged - `readout.head_log_tau` reached
+[-1.5523, -1.4408, -1.4710, -1.5353], i.e. scale 0.2118 to 0.2367 - yet the
+entropy ratio moved by 0.0015 and the peak by 0.0021. Sharpening the scores does
+not concentrate the distribution, because the readout's key vectors are nearly
+parallel: there is nothing to concentrate onto.
+
+Controls
+--------
+The default path was regression-tested twice: the canonical `attn` checkpoint
+still reads 125.0361 through both `dump_token_losses.py` and `probe_readout.py`
+after the batch's model changes. A smoke run with the new switches exits 0.
+
+Artifacts
+---------
+runs/2026-11-27-b1/{probe,temp_only,pos_only}/results/attn_metrics.json
+runs/2026-11-27-b1/results/bootstrap_*_vs_attn.json
+runs/2026-11-27-b1/results/summary.json
+runs/2026-11-27-b1/{probe,temp_only,pos_only}/thermal.json
+
+Verdict
+-------
+PASS as a measurement, negative as a repair: no candidate ships. Temperature is
+inert, positional encoding costs a resolved 0.41% on Test-ID, and the gate never
+moved far enough to justify the untrained penalty. B2 stays closed.

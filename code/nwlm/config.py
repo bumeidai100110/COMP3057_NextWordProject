@@ -107,6 +107,16 @@ class Config:
     use_copy: bool = False
     attention_view: str = "both"
 
+    # Batch B1 attention repairs. Each is a separate switch so a probe run can
+    # attribute the effect to one mechanism instead of a bundle. All default off,
+    # which keeps every existing checkpoint loadable and numerically unchanged.
+    #   attn_temperature : per-head learnable log temperature before the softmax
+    #   attn_pos_encoding: fixed sinusoidal term added to the keys only
+    #   attn_gate_l2     : weight of the penalty pulling the fusion gate to 0.5
+    attn_temperature: bool = False
+    attn_pos_encoding: bool = False
+    attn_gate_l2: float = 0.0
+
     # Readout applied between the LSTM backbone and the M2 heads. ``flat``
     # keeps the original last-step hidden state; ``attn`` routes the hidden
     # through the dual-view attention readout. ``flat`` is the default so the

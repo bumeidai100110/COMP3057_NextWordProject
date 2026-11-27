@@ -219,12 +219,15 @@ def train_variant(
             target = target.to(device, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
             log_probs = model(context)
-            loss = criterion(log_probs, target)
+            data_loss = criterion(log_probs, target)
+            loss = data_loss
+            if cfg.attn_gate_l2 > 0:
+                loss = loss + cfg.attn_gate_l2 * model.aux_loss()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
             optimizer.step()
 
-            train_loss_sum += loss.item() * context.size(0)
+            train_loss_sum += data_loss.item() * context.size(0)
             train_samples += context.size(0)
             if verbose and batch_index > 0 and batch_index % 200 == 0:
                 print(

@@ -54,6 +54,22 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Let M2 read the M1 readout instead of the raw LSTM state.",
     )
+    parser.add_argument(
+        "--attn-temperature",
+        action="store_true",
+        help="Learn a per-head temperature for the readout softmax (B1).",
+    )
+    parser.add_argument(
+        "--attn-pos",
+        action="store_true",
+        help="Add a fixed sinusoidal term to the readout keys (B1).",
+    )
+    parser.add_argument(
+        "--attn-gate-l2",
+        type=float,
+        default=None,
+        help="Penalty weight pulling the fusion gate towards 0.5 (B1).",
+    )
     return parser.parse_args()
 
 
@@ -87,6 +103,12 @@ def main() -> None:
         overrides["early_stop_metric"] = args.early_stop_metric
     if args.copy_readout:
         overrides["copy_reads_readout"] = True
+    if args.attn_temperature:
+        overrides["attn_temperature"] = True
+    if args.attn_pos:
+        overrides["attn_pos_encoding"] = True
+    if args.attn_gate_l2 is not None:
+        overrides["attn_gate_l2"] = args.attn_gate_l2
 
     if args.smoke_test:
         overrides.setdefault("epochs", 1)

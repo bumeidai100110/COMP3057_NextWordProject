@@ -1,0 +1,31 @@
+{
+  "label": "temperature plus positional vs attn, test_id word_target",
+  "metric": "word_target perplexity",
+  "point": {
+    "baseline_ppl": 125.0361,
+    "candidate_ppl": 125.6573,
+    "delta_pct": 0.4968
+  },
+  "interval": {
+    "method": "paired percentile bootstrap",
+    "iterations": 1000,
+    "seed": 20261127,
+    "low_pct": 0.1526,
+    "high_pct": 0.8348,
+    "crosses_zero": false,
+    "width_pct": 0.6823
+  },
+  "replicates": {
+    "mean_pct": 0.4995,
+    "sd_pct": 0.1753
+  },
+  "sample": {
+    "word_targets": 102174,
+    "split": "test_id"
+  },
+  "inputs": {
+    "baseline": "D:/Desktop/\u4f5c\u4e1a/COMP3057/3057Project/runs/2026-11-27-b0/token_losses/attn_test_id.npz",
+    "candidate": "D:/Desktop/\u4f5c\u4e1a/COMP3057/3057Project/runs/2026-11-27-b1/token_losses/probe_test_id.npz"
+  },
+  "verdict": "resolved: interval excludes zero"
+}
