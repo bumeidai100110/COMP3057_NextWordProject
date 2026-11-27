@@ -1,0 +1,16 @@
+== per-book test_ood ==
+[ByBook] split test_ood, candidate both, merged ppl 132.1327
+[ByBook] pg105  83,690 words  basic 149.4251  attn 128.1192  copy 132.1398  both 125.5159
+[ByBook] pg1400 186,695 words  basic 146.0872  attn 143.6662  copy 138.0262  both 135.2110
+[Save] runs\2026-11-28-both-intervals\results\test_ood_by_book.json
+== per-book test_id ==
+[ByBook] split test_id, candidate both, merged ppl 122.8137
+[ByBook] pg121   7,985 words  basic 146.6036  attn 141.9030  copy 144.1822  both 139.3755
+[ByBook] pg141  16,325 words  basic 130.0978  attn 125.1774  copy 126.1157  both 122.3767
+[ByBook] pg158  15,906 words  basic 97.8620  attn 93.8117  copy 96.0542  both 92.0825
+[ByBook] pg161  12,038 words  basic 127.6390  attn 120.9367  copy 124.6655  both 118.3867
+[ByBook] pg550   7,065 words  basic 144.6127  attn 137.9305  copy 143.6322  both 138.7310
+[ByBook] pg768  11,622 words  basic 156.7855  attn 153.2918  copy 159.0845  both 153.1784
+[ByBook] pg1260  18,608 words  basic 168.2253  attn 161.2504  copy 159.0514  both 155.1085
+[ByBook] pg1342  12,625 words  basic 96.3270  attn 92.1578  copy 97.2168  both 91.5994
+[Save] runs\2026-11-28-both-intervals\results\test_id_by_book.json

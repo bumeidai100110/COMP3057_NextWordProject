@@ -1,0 +1,31 @@
+{
+  "label": "both vs copy (test_id)",
+  "metric": "word_target perplexity",
+  "point": {
+    "baseline_ppl": 127.6663,
+    "candidate_ppl": 122.8137,
+    "delta_pct": -3.801
+  },
+  "interval": {
+    "method": "paired percentile bootstrap",
+    "iterations": 1000,
+    "seed": 20261127,
+    "low_pct": -4.3413,
+    "high_pct": -3.2314,
+    "crosses_zero": false,
+    "width_pct": 1.1099
+  },
+  "replicates": {
+    "mean_pct": -3.795,
+    "sd_pct": 0.2766
+  },
+  "sample": {
+    "word_targets": 102174,
+    "split": "test_id"
+  },
+  "inputs": {
+    "baseline": "runs/2026-11-28-both-intervals/token_losses/copy_test_id.npz",
+    "candidate": "runs/2026-11-28-both-intervals/token_losses/both_test_id.npz"
+  },
+  "verdict": "resolved: interval excludes zero"
+}

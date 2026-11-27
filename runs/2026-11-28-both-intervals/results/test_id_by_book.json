@@ -1,0 +1,234 @@
+{
+  "metric": "word_target perplexity, per book",
+  "split": "test_id",
+  "candidate": "both",
+  "note": "Perplexity is computed from the persisted target losses. Top-1 and top-5 are not reported per book because the dumps do not store prediction ranks; do not read a per-book accuracy into this table.",
+  "books": [
+    {
+      "book_id": 121,
+      "title": "Northanger Abbey",
+      "author": "Jane Austen",
+      "word_targets": 7985,
+      "variants": {
+        "basic": {
+          "mean_loss": 4.9877,
+          "perplexity": 146.6036,
+          "delta_vs_candidate_pct": -4.9304
+        },
+        "attn": {
+          "mean_loss": 4.9551,
+          "perplexity": 141.903,
+          "delta_vs_candidate_pct": -1.7811
+        },
+        "copy": {
+          "mean_loss": 4.9711,
+          "perplexity": 144.1822,
+          "delta_vs_candidate_pct": -3.3338
+        },
+        "both": {
+          "mean_loss": 4.9372,
+          "perplexity": 139.3755
+        }
+      }
+    },
+    {
+      "book_id": 141,
+      "title": "Mansfield Park",
+      "author": "Jane Austen",
+      "word_targets": 16325,
+      "variants": {
+        "basic": {
+          "mean_loss": 4.8683,
+          "perplexity": 130.0978,
+          "delta_vs_candidate_pct": -5.9348
+        },
+        "attn": {
+          "mean_loss": 4.8297,
+          "perplexity": 125.1774,
+          "delta_vs_candidate_pct": -2.2374
+        },
+        "copy": {
+          "mean_loss": 4.8372,
+          "perplexity": 126.1157,
+          "delta_vs_candidate_pct": -2.9647
+        },
+        "both": {
+          "mean_loss": 4.8071,
+          "perplexity": 122.3767
+        }
+      }
+    },
+    {
+      "book_id": 158,
+      "title": "Emma",
+      "author": "Jane Austen",
+      "word_targets": 15906,
+      "variants": {
+        "basic": {
+          "mean_loss": 4.5836,
+          "perplexity": 97.862,
+          "delta_vs_candidate_pct": -5.9058
+        },
+        "attn": {
+          "mean_loss": 4.5413,
+          "perplexity": 93.8117,
+          "delta_vs_candidate_pct": -1.8433
+        },
+        "copy": {
+          "mean_loss": 4.5649,
+          "perplexity": 96.0542,
+          "delta_vs_candidate_pct": -4.1349
+        },
+        "both": {
+          "mean_loss": 4.5227,
+          "perplexity": 92.0825
+        }
+      }
+    },
+    {
+      "book_id": 161,
+      "title": "Sense and Sensibility",
+      "author": "Jane Austen",
+      "word_targets": 12038,
+      "variants": {
+        "basic": {
+          "mean_loss": 4.8492,
+          "perplexity": 127.639,
+          "delta_vs_candidate_pct": -7.2488
+        },
+        "attn": {
+          "mean_loss": 4.7953,
+          "perplexity": 120.9367,
+          "delta_vs_candidate_pct": -2.1085
+        },
+        "copy": {
+          "mean_loss": 4.8256,
+          "perplexity": 124.6655,
+          "delta_vs_candidate_pct": -5.0365
+        },
+        "both": {
+          "mean_loss": 4.774,
+          "perplexity": 118.3867
+        }
+      }
+    },
+    {
+      "book_id": 550,
+      "title": "Silas Marner",
+      "author": "George Eliot",
+      "word_targets": 7065,
+      "variants": {
+        "basic": {
+          "mean_loss": 4.9741,
+          "perplexity": 144.6127,
+          "delta_vs_candidate_pct": -4.0672
+        },
+        "attn": {
+          "mean_loss": 4.9268,
+          "perplexity": 137.9305,
+          "delta_vs_candidate_pct": 0.5804
+        },
+        "copy": {
+          "mean_loss": 4.9673,
+          "perplexity": 143.6322,
+          "delta_vs_candidate_pct": -3.4123
+        },
+        "both": {
+          "mean_loss": 4.9325,
+          "perplexity": 138.731
+        }
+      }
+    },
+    {
+      "book_id": 768,
+      "title": "Wuthering Heights",
+      "author": "Emily Bronte",
+      "word_targets": 11622,
+      "variants": {
+        "basic": {
+          "mean_loss": 5.0549,
+          "perplexity": 156.7855,
+          "delta_vs_candidate_pct": -2.3007
+        },
+        "attn": {
+          "mean_loss": 5.0323,
+          "perplexity": 153.2918,
+          "delta_vs_candidate_pct": -0.074
+        },
+        "copy": {
+          "mean_loss": 5.0694,
+          "perplexity": 159.0845,
+          "delta_vs_candidate_pct": -3.7126
+        },
+        "both": {
+          "mean_loss": 5.0316,
+          "perplexity": 153.1784
+        }
+      }
+    },
+    {
+      "book_id": 1260,
+      "title": "Jane Eyre",
+      "author": "Charlotte Bronte",
+      "word_targets": 18608,
+      "variants": {
+        "basic": {
+          "mean_loss": 5.1253,
+          "perplexity": 168.2253,
+          "delta_vs_candidate_pct": -7.7972
+        },
+        "attn": {
+          "mean_loss": 5.083,
+          "perplexity": 161.2504,
+          "delta_vs_candidate_pct": -3.8089
+        },
+        "copy": {
+          "mean_loss": 5.0692,
+          "perplexity": 159.0514,
+          "delta_vs_candidate_pct": -2.479
+        },
+        "both": {
+          "mean_loss": 5.0441,
+          "perplexity": 155.1085
+        }
+      }
+    },
+    {
+      "book_id": 1342,
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "word_targets": 12625,
+      "variants": {
+        "basic": {
+          "mean_loss": 4.5677,
+          "perplexity": 96.327,
+          "delta_vs_candidate_pct": -4.9079
+        },
+        "attn": {
+          "mean_loss": 4.5235,
+          "perplexity": 92.1578,
+          "delta_vs_candidate_pct": -0.6059
+        },
+        "copy": {
+          "mean_loss": 4.5769,
+          "perplexity": 97.2168,
+          "delta_vs_candidate_pct": -5.7782
+        },
+        "both": {
+          "mean_loss": 4.5174,
+          "perplexity": 91.5994
+        }
+      }
+    }
+  ],
+  "merged": {
+    "word_targets": 102174,
+    "perplexity": 122.8137
+  },
+  "book_mean_of_perplexity": 126.3548,
+  "reading": "book_mean_of_perplexity averages each book's own perplexity and is not the merged figure; the merged value weights books by their word count.",
+  "inputs": {
+    "dumps_dir": "runs/2026-11-28-both-intervals/token_losses",
+    "titles_json": "runs\\2026-11-24-four-variant\\results\\comparison.json"
+  }
+}

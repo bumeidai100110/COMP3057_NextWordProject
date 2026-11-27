@@ -1,0 +1,74 @@
+[Dump] batch 0/959
+[Dump] batch 200/959
+[Dump] batch 400/959
+[Dump] batch 600/959
+[Dump] batch 800/959
+[Dump] test_id: 102,174 word targets, word ppl 122.8137, saved runs\2026-11-28-both-intervals\token_losses\both_test_id.npz
+== copy test_id ==
+[Dump] batch 0/959
+[Dump] batch 200/959
+[Dump] batch 400/959
+[Dump] batch 600/959
+[Dump] batch 800/959
+[Dump] test_id: 102,174 word targets, word ppl 127.6663, saved runs\2026-11-28-both-intervals\token_losses\copy_test_id.npz
+== basic test_ood ==
+[Dump] batch 0/2541
+[Dump] batch 200/2541
+[Dump] batch 400/2541
+[Dump] batch 600/2541
+[Dump] batch 800/2541
+[Dump] batch 1000/2541
+[Dump] batch 1200/2541
+[Dump] batch 1400/2541
+[Dump] batch 1600/2541
+[Dump] batch 1800/2541
+[Dump] batch 2000/2541
+[Dump] batch 2200/2541
+[Dump] batch 2400/2541
+[Dump] test_ood: 270,385 word targets, word ppl 147.1123, saved runs\2026-11-28-both-intervals\token_losses\basic_test_ood.npz
+== attn test_ood ==
+[Dump] batch 0/2541
+[Dump] batch 200/2541
+[Dump] batch 400/2541
+[Dump] batch 600/2541
+[Dump] batch 800/2541
+[Dump] batch 1000/2541
+[Dump] batch 1200/2541
+[Dump] batch 1400/2541
+[Dump] batch 1600/2541
+[Dump] batch 1800/2541
+[Dump] batch 2000/2541
+[Dump] batch 2200/2541
+[Dump] batch 2400/2541
+[Dump] test_ood: 270,385 word targets, word ppl 138.6625, saved runs\2026-11-28-both-intervals\token_losses\attn_test_ood.npz
+== copy test_ood ==
+[Dump] batch 0/2541
+[Dump] batch 200/2541
+[Dump] batch 400/2541
+[Dump] batch 600/2541
+[Dump] batch 800/2541
+[Dump] batch 1000/2541
+[Dump] batch 1200/2541
+[Dump] batch 1400/2541
+[Dump] batch 1600/2541
+[Dump] batch 1800/2541
+[Dump] batch 2000/2541
+[Dump] batch 2200/2541
+[Dump] batch 2400/2541
+[Dump] test_ood: 270,385 word targets, word ppl 136.1767, saved runs\2026-11-28-both-intervals\token_losses\copy_test_ood.npz
+== both test_ood ==
+[Dump] batch 0/2541
+[Dump] batch 200/2541
+[Dump] batch 400/2541
+[Dump] batch 600/2541
+[Dump] batch 800/2541
+[Dump] batch 1000/2541
+[Dump] batch 1200/2541
+[Dump] batch 1400/2541
+[Dump] batch 1600/2541
+[Dump] batch 1800/2541
+[Dump] batch 2000/2541
+[Dump] batch 2200/2541
+[Dump] batch 2400/2541
+[Dump] test_ood: 270,385 word targets, word ppl 132.1327, saved runs\2026-11-28-both-intervals\token_losses\both_test_ood.npz
+== copy B0 test_id dumps in ==

@@ -1,0 +1,72 @@
+{
+  "metric": "word_target perplexity, per book",
+  "split": "test_ood",
+  "candidate": "both",
+  "note": "Perplexity is computed from the persisted target losses. Top-1 and top-5 are not reported per book because the dumps do not store prediction ranks; do not read a per-book accuracy into this table.",
+  "books": [
+    {
+      "book_id": 105,
+      "title": "Persuasion",
+      "author": "Jane Austen",
+      "word_targets": 83690,
+      "variants": {
+        "basic": {
+          "mean_loss": 5.0068,
+          "perplexity": 149.4251,
+          "delta_vs_candidate_pct": -16.0008
+        },
+        "attn": {
+          "mean_loss": 4.853,
+          "perplexity": 128.1192,
+          "delta_vs_candidate_pct": -2.0319
+        },
+        "copy": {
+          "mean_loss": 4.8839,
+          "perplexity": 132.1398,
+          "delta_vs_candidate_pct": -5.0128
+        },
+        "both": {
+          "mean_loss": 4.8324,
+          "perplexity": 125.5159
+        }
+      }
+    },
+    {
+      "book_id": 1400,
+      "title": "Great Expectations",
+      "author": "Charles Dickens",
+      "word_targets": 186695,
+      "variants": {
+        "basic": {
+          "mean_loss": 4.9842,
+          "perplexity": 146.0872,
+          "delta_vs_candidate_pct": -7.445
+        },
+        "attn": {
+          "mean_loss": 4.9675,
+          "perplexity": 143.6662,
+          "delta_vs_candidate_pct": -5.8853
+        },
+        "copy": {
+          "mean_loss": 4.9274,
+          "perplexity": 138.0262,
+          "delta_vs_candidate_pct": -2.0396
+        },
+        "both": {
+          "mean_loss": 4.9068,
+          "perplexity": 135.211
+        }
+      }
+    }
+  ],
+  "merged": {
+    "word_targets": 270385,
+    "perplexity": 132.1327
+  },
+  "book_mean_of_perplexity": 130.3635,
+  "reading": "book_mean_of_perplexity averages each book's own perplexity and is not the merged figure; the merged value weights books by their word count.",
+  "inputs": {
+    "dumps_dir": "runs/2026-11-28-both-intervals/token_losses",
+    "titles_json": "runs\\2026-11-24-four-variant\\results\\comparison.json"
+  }
+}

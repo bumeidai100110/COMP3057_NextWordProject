@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-28T01:18+08:00
-phase: model-improvement-batches
+updated: 2026-11-28T02:02+08:00
+phase: delivered-evidence
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: D-0018 is implemented at df71330 and D-0019 closes its edit window; the next agent should start from the handoff and the report's P0 items, while B3 phase 2 and every new training run require fresh approval
+next_action: T-0009 is recorded at this commit and gives `both` paired intervals against `basic`, `attn` and `copy` on both splits plus a per-book Test-OOD split; the course report and video still need their own document decision, and B3 phase 2 or any training run still needs fresh approval
 blocked_by: none
 ---
 
@@ -34,10 +34,19 @@ excludes its own interpreter, which used to count as an orphan.
 | `git push origin main`, local commits | L3, effect outside the repository | approved by the user at 2026-11-27T21:19+08:00; B0 and B1 go up in this push |
 | training runs for batches B0-B4 of the model-improvement plan | L3, starts a training run | granted by the user at 2026-11-27T18:53+08:00; each batch still records its own run in the ledger |
 | `git push origin main` for the B4, B3, governance, operations and handoff commits | L3, effect outside the repository | granted by the user's "完成后push" and recorded in `D-0018`; one normal push after commit and G2, with no force push or history rewrite; no standing approval for later commits |
+| `git push origin main` for the T-0009 evidence commit | L3, effect outside the repository | not requested and not granted; the commit stays local until the user approves a push |
 
 ## Blockers
 
 None.
+
+## Open governance
+
+`T-0001` is still `open` with `expiry: 2026-11-27`. Its scope (protocol rollout)
+has since been implemented and superseded by later cards, but no disposition was
+given when the handoff raised it, so it is listed here instead of being closed,
+extended or quietly ignored. Closing it, extending its expiry or replacing it with
+a new card is a user call, not an agent edit.
 
 ## Leases
 
@@ -60,7 +69,8 @@ None held. `state/locks/` is empty apart from its README.
 | analysis | `57c08d4`, `55f0cf9` | Loss by training frequency, vocabulary coverage and tokeniser behaviour; both feed the next experiment rather than a model change |
 | governance | this commit | `D-0016`, `D-0017`, `T-0006`, `T-0007` and ledger `TRAIN-12`, `TRAIN-13`, `EVAL-19`, `DATA-07`: the B3 and B4 results enter the tables they belong in |
 | operations and handoff | `df71330` | `D-0018` and `T-0008`: strict 55 C cooldown with automatic clock cleanup, six unit tests, 68.6244% control-document byte reduction, the project recommendations and the standalone handoff |
-| governance closure | this commit | `D-0019` supersedes `D-0018` only to close its edit window, marks `T-0008` closed and records the implementation commit; no model or data change |
+| governance closure | `ce0df06` | `D-0019` supersedes `D-0018` only to close its edit window, marks `T-0008` closed and records the implementation commit; no model or data change |
+| delivered evidence | this commit | `D-0020` and `T-0009`: six paired bootstraps for `both`, a per-book Test-OOD split, `code/tools/loss_by_book.py` and ledger `EVAL-23` to `EVAL-25`; no training and no push |
 
 ## Verification
 
@@ -124,6 +134,19 @@ real clock mutation. `agent.md`, `README.md` and `state/README.md` fall from
 `both` (122.8137 / 132.1327), separates measured facts from interpretation, and
 `report/NEXT_AGENT_HANDOFF.md` is the standalone entry for the next context. No
 model training was run by this task.
+
+T-0009 (`D-0020`, ledger `EVAL-23` to `EVAL-25`, run
+`runs/2026-11-28-both-intervals/`): `both` now carries a paired window interval
+against every control. Test-ID `both` 122.8137 is −5.6907% against `basic`
+[−6.3266, −5.0760], −1.7775% against `attn` [−2.3068, −1.1934] and −3.8010% against
+`copy` [−4.3413, −3.2314]; Test-OOD `both` 132.1327 is −10.1824% / −4.7091% /
+−2.9697% with intervals [−10.7547, −9.5848], [−5.0803, −4.3401] and
+[−3.3239, −2.6255]. All six exclude zero, and all six are n = 1 training seed, so
+they bound window resampling only. Per book on Test-OOD: Persuasion 83,690 words
+`both` 125.5159 against `attn` 128.1192 and `copy` 132.1398; Great Expectations
+186,695 words `both` 135.2110 against `attn` 143.6662 and `copy` 138.0262; the merged
+−4.7091% against `attn` is a blend of −2.0319% and −5.8853%. No training, no clock
+lock, no checkpoint change, no push.
 
 Tooling: `gh` 2.106.0 is installed at `C:\Program Files\GitHub CLI\gh.exe` and on
 the machine PATH, so the Actions page can be read from the shell. It is not yet

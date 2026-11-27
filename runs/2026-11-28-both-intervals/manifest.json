@@ -1,0 +1,101 @@
+{
+  "run": "runs/2026-11-28-both-intervals",
+  "created": "2026-11-28T01:58+08:00",
+  "git_commit": "ce0df06",
+  "git_dirty": true,
+  "python_version": "3.13.0",
+  "torch_version": "2.7.1+cu118",
+  "device": "cuda",
+  "task_card": "state/tasks/T-0009.md",
+  "purpose": "Paired-bootstrap intervals for the delivered variant and a per-book Test-OOD split, using canonical checkpoints and no training.",
+  "dumps": [
+    {
+      "file": "runs/2026-11-28-both-intervals/token_losses/attn_test_id.npz",
+      "variant": "attn",
+      "split": "test_id",
+      "word_targets": 102174,
+      "word_perplexity": 125.0361,
+      "sha256": "5c55687a8ea63ad03a4e369b9b8da0a21bbeb5e8ffd997abb272ce09ba8ea50f",
+      "bytes": 733308
+    },
+    {
+      "file": "runs/2026-11-28-both-intervals/token_losses/attn_test_ood.npz",
+      "variant": "attn",
+      "split": "test_ood",
+      "word_targets": 270385,
+      "word_perplexity": 138.6625,
+      "sha256": "63e612e0ce8657aa06ebf2fc34fe325ee99f921b0a16427a422537df65ddf65c",
+      "bytes": 1915078
+    },
+    {
+      "file": "runs/2026-11-28-both-intervals/token_losses/basic_test_id.npz",
+      "variant": "basic",
+      "split": "test_id",
+      "word_targets": 102174,
+      "word_perplexity": 130.2244,
+      "sha256": "695a3643dffa0b37732ae9ed3336a939bbda32a87b70df598d9f6325265a4363",
+      "bytes": 732758
+    },
+    {
+      "file": "runs/2026-11-28-both-intervals/token_losses/basic_test_ood.npz",
+      "variant": "basic",
+      "split": "test_ood",
+      "word_targets": 270385,
+      "word_perplexity": 147.1123,
+      "sha256": "e05e81644b02eba88b95c38cf1755ab21c771198909b70e2854524e90bc3fffb",
+      "bytes": 1913579
+    },
+    {
+      "file": "runs/2026-11-28-both-intervals/token_losses/both_test_id.npz",
+      "variant": "both",
+      "split": "test_id",
+      "word_targets": 102174,
+      "word_perplexity": 122.8137,
+      "sha256": "5219ba0e17adbcae573faa117b5f02f17a2452ad1579aee8c33799e7d0a92fb1",
+      "bytes": 733434
+    },
+    {
+      "file": "runs/2026-11-28-both-intervals/token_losses/both_test_ood.npz",
+      "variant": "both",
+      "split": "test_ood",
+      "word_targets": 270385,
+      "word_perplexity": 132.1327,
+      "sha256": "5919fd369b117947b14bbfaf8e5c0cc932cadfee179d146500cabc878c5e4ade",
+      "bytes": 1915598
+    },
+    {
+      "file": "runs/2026-11-28-both-intervals/token_losses/copy_test_id.npz",
+      "variant": "copy",
+      "split": "test_id",
+      "word_targets": 102174,
+      "word_perplexity": 127.6663,
+      "sha256": "fdc07271503d8e845dea3f76c29e39b6295d9ea2889ad91f36e68b99628ad38d",
+      "bytes": 733483
+    },
+    {
+      "file": "runs/2026-11-28-both-intervals/token_losses/copy_test_ood.npz",
+      "variant": "copy",
+      "split": "test_ood",
+      "word_targets": 270385,
+      "word_perplexity": 136.1767,
+      "sha256": "7c3877b517960dd834adeb0a7604370731c7108ab74f38876992543ea4ddc4aa",
+      "bytes": 1915758
+    }
+  ],
+  "results": [
+    "runs/2026-11-28-both-intervals/results/bootstrap_both_vs_attn_test_id.json",
+    "runs/2026-11-28-both-intervals/results/bootstrap_both_vs_attn_test_ood.json",
+    "runs/2026-11-28-both-intervals/results/bootstrap_both_vs_basic_test_id.json",
+    "runs/2026-11-28-both-intervals/results/bootstrap_both_vs_basic_test_ood.json",
+    "runs/2026-11-28-both-intervals/results/bootstrap_both_vs_copy_test_id.json",
+    "runs/2026-11-28-both-intervals/results/bootstrap_both_vs_copy_test_ood.json",
+    "runs/2026-11-28-both-intervals/results/test_id_by_book.json",
+    "runs/2026-11-28-both-intervals/results/test_ood_by_book.json"
+  ],
+  "commands": {
+    "dump": "D:\\Anything\\python\\python.exe code\\tools\\dump_token_losses.py --checkpoint runs\\2026-11-24-four-variant\\checkpoints\\<variant>.pt --data-dir data\\books --output runs\\2026-11-28-both-intervals\\token_losses\\<variant>_<split>.npz --split <split>",
+    "bootstrap": "D:\\Anything\\python\\python.exe code\\tools\\bootstrap_delta.py --baseline <control>_<split>.npz --candidate both_<split>.npz --output runs\\2026-11-28-both-intervals\\results\\bootstrap_both_vs_<control>_<split>.json",
+    "by_book": "D:\\Anything\\python\\python.exe code\\tools\\loss_by_book.py --dumps-dir runs\\2026-11-28-both-intervals\\token_losses --split <split> --variants basic attn copy both --candidate both --titles-json runs\\2026-11-24-four-variant\\results\\comparison.json --output runs\\2026-11-28-both-intervals\\results\\<split>_by_book.json"
+  },
+  "note": "*.npz is git-ignored; the dumps are regenerated from the canonical checkpoints with the recorded command, and the committed JSON results carry the numbers."
+}

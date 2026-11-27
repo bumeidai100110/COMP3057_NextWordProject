@@ -1,0 +1,26 @@
+== both vs basic (test_id) ==
+[Bootstrap] both vs basic (test_id): 130.2244 -> 122.8137 (-5.6907%) 95% CI [-6.3266, -5.0760]
+[Bootstrap] verdict: resolved: interval excludes zero
+[Save] runs\2026-11-28-both-intervals\results\bootstrap_both_vs_basic_test_id.json
+== both vs attn (test_id) ==
+[Bootstrap] both vs attn (test_id): 125.0361 -> 122.8137 (-1.7775%) 95% CI [-2.3068, -1.1934]
+[Bootstrap] verdict: resolved: interval excludes zero
+[Save] runs\2026-11-28-both-intervals\results\bootstrap_both_vs_attn_test_id.json
+== both vs copy (test_id) ==
+[Bootstrap] both vs copy (test_id): 127.6663 -> 122.8137 (-3.8010%) 95% CI [-4.3413, -3.2314]
+[Bootstrap] verdict: resolved: interval excludes zero
+[Save] runs\2026-11-28-both-intervals\results\bootstrap_both_vs_copy_test_id.json
+== both vs basic (test_ood) ==
+[Bootstrap] both vs basic (test_ood): 147.1123 -> 132.1327 (-10.1824%) 95% CI [-10.7547, -9.5848]
+[Bootstrap] verdict: resolved: interval excludes zero
+[Save] runs\2026-11-28-both-intervals\results\bootstrap_both_vs_basic_test_ood.json
+== both vs attn (test_ood) ==
+[Bootstrap] both vs attn (test_ood): 138.6625 -> 132.1327 (-4.7091%) 95% CI [-5.0803, -4.3401]
+[Bootstrap] verdict: resolved: interval excludes zero
+[Save] runs\2026-11-28-both-intervals\results\bootstrap_both_vs_attn_test_ood.json
+== both vs copy (test_ood) ==
+[Bootstrap] both vs copy (test_ood): 136.1767 -> 132.1327 (-2.9697%) 95% CI [-3.3239, -2.6255]
+[Bootstrap] verdict: resolved: interval excludes zero
+[Save] runs\2026-11-28-both-intervals\results\bootstrap_both_vs_copy_test_ood.json
+== negative control: misaligned pair ==
+[FAIL] row count differs: 270385 vs 102174
