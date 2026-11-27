@@ -1,0 +1,16 @@
+[Thermal] sampling started | idle before launch: {'temperature_c': 50.0}
+[Thermal] in-run peak None C | mean None C | peak power None W | samples 0 | child exit 7
+[Thermal] record: C:\Users\ROG\AppData\Local\Temp\tmpaqul7rni\clock.json
+[Thermal] cooldown check: 55.0 C at 0.0 s
+[Thermal] cooldown check: 55.0 C at 60.0 s
+[Thermal] cooldown check: 54.9 C at 120.0 s
+[Thermal] cooldown check: 54.9 C at 0.0 s
+[Thermal] cooldown timed out; training child was not started | record: C:\Users\ROG\AppData\Local\Temp\tmp2yjx9svj\cooldown.json
+[Thermal] cooldown check: 70.0 C at 0.0 s
+[Thermal] cooldown check: 70.0 C at 60.0 s
+[Thermal] cooldown check: 70.0 C at 120.0 s
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.020s
+
+OK

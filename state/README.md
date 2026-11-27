@@ -1,71 +1,58 @@
 # State layer
 
-Two files answer two different questions. Keep them apart.
+The state layer answers four questions without replaying chat history.
 
-| File | Question | Write mode |
+| Path | Question | Write rule |
 |---|---|---|
-| `state/DECISIONS.md` | What has been decided, and what supersedes what | generated from `decisions/*.md` by `gen_decision_index.py`; never edited by hand |
-| `state/STATE.md` | What is running right now, and what comes next | rewritten in place by the orchestrator |
-| `state/agents.md` | Which task cards exist, with which globs and budgets | generated from `tasks/*.md` by `agentops.py state-index` |
-| `state/naming.yaml` | Which label is canonical for a variant | edited only together with a decision |
-| `state/facts.yaml` | Which document blocks are rendered from metrics JSON | edited only together with a decision |
-| `state/gate_config.json` | Which exemptions the gates honour, and why | one entry, one decision reference |
+| `STATE.md` | What is running and what comes next? | Main agent updates on every observable change |
+| `decisions/D-####.md` | What was decided, by whom and with what boundary? | One decision per file; new course changes use a new id |
+| `tasks/T-####.md` | What may this unit touch and how is it accepted? | Created before non-trivial work |
+| `DECISIONS.md`, `agents.md` | What are the current indexes? | Generated only; never hand-edit |
+| `naming.yaml` | Which variant label is canonical? | Change with a naming decision |
+| `facts.yaml` | Which metrics feed GENERATED document blocks? | Change with the relevant evidence |
+| `gate_config.json` | Which narrow gate exemptions exist? | Every exemption cites a decision |
 
-One entry point runs everything: `python code/tools/agentops.py`
-(`state-index`, `sync-facts`, `gate g0|g1|g2`, `task-audit T-00xx`, `pid ...`).
-The protocol itself is `D-0008` and `agent.md` §0.5.
+## Minimal workflow
 
-## Decision records
+1. Read `STATE.md` and the relevant decision/task card.
+2. Stay inside the card's `owned` globs and honour `forbidden`.
+3. Register training processes and write each run to the ledger.
+4. Regenerate indexes and run the required gates.
+5. Update `STATE.md`, close the task, commit with the decision id.
 
-One decision per file: `state/decisions/D-0001.md`. Append-only. A decision is
-never edited after it is written; to change course, write a new decision and set
-`supersedes: D-000x` on the new one and `superseded_by: D-000y` on the old one.
-
-Required fields:
-
-| Field | Meaning |
-|---|---|
-| `date` | ISO timestamp the decision was taken, minute precision with a local offset (`2026-11-27T00:56+08:00`) |
-| `by` | `main`, `organizer` or a worker id |
-| `status` | `active` or `superseded` |
-| `scope` | comma-separated zones the decision binds (`code`, `data`, `runs`, `report`, `docs`, `git`, `hardware`) |
-| `supersedes` | decision ids this entry replaces, or `none` |
-| `superseded_by` | decision ids that replace this entry, or `none` |
-
-## Timestamps
-
-A recorded moment is a stamp, not a measurement, so it carries no seconds:
-`YYYY-MM-DDTHH:MM+08:00`, local offset, minute precision. One rule for the
-`updated` field of `STATE.md`, the `date` of a decision, `Last updated` and
-`last_gate` in a zone header, a lease `expires`, and the process registry
-`registered`. See `D-0011`.
-
-Durations (`t_s`, `duration_s`) and due dates (`expiry`, a ledger `Date` cell)
-keep their own units: one is a measurement, the other names a day. `D-0001` to
-`D-0009` keep `date: YYYY-MM-DD` — the minute was never recorded and a derived
-value would be invention. `state/gate_config.json` names the first decision that
-must be minute-precise, so the exemption is visible rather than implied.
-
-G0 refuses a `HH:MM:SS` anywhere under `state/`, a `STATE.md` whose `updated`
-does not parse as a minute stamp, and a decision above the floor that carries a
-bare date.
-
-## Rules
-
-1. Only the main agent and the orchestrator may write decision files. Workers read.
-2. Every commit message and every ledger row cites the decision id it executes.
-3. An agent that cannot find a decision covering its action must stop and ask.
-4. The index is generated: run `code/tools/gen_decision_index.py`. It fails on
-   duplicate ids, missing fields, or a dangling `supersedes` reference.
-5. Absence of a decision is denial for L3 actions: starting a training run, anything
-   that takes effect outside this repository (push, publish, release), and anything
-   irreversible beyond a plain deletion (history rewrite, force push, data purge).
-   L2 actions - cross-zone work, deletion, three or more parallel lines - need a
-   card and the gates, not an approval. `D-0012`.
-
-## Adding one
-
-```text
-state/decisions/D-0008.md   # new file, next free number
-python code/tools/gen_decision_index.py
+```powershell
+& "D:\Anything\python\python.exe" code\tools\agentops.py state-index
+& "D:\Anything\python\python.exe" code\tools\agentops.py sync-facts --check
+& "D:\Anything\python\python.exe" code\tools\agentops.py task-audit T-0008
+& "D:\Anything\python\python.exe" code\tools\agentops.py gate g0
 ```
+
+## Decisions and approvals
+
+Decision metadata includes `date`, `by`, `status`, `scope`, `supersedes` and
+`superseded_by`. Use `state-index` after adding or changing decision metadata.
+The active protocol is `D-0008`; L3 retiering is `D-0012`.
+
+Training, push/publish/release and irreversible actions are L3: absence of an
+explicit prior approval is denial. Cross-zone L2 work needs a card and gates but
+not a separate user approval. A push approval covers only the commits and action
+named in its record.
+
+## Gates
+
+- G0: pre-commit and CI structural checks.
+- G1: G0 plus report-number and document-consistency checks.
+- G2: G1 plus clean tree and reachable remote; required before push.
+
+All gates fail closed. Skipping the pre-commit hook needs a decision. The shared
+rules are in `agent.md`; this file does not duplicate their full rationale.
+
+## Time and numbers
+
+Recorded moments use minute precision with local offset:
+`YYYY-MM-DDTHH:MM+08:00`. Durations and sample offsets keep seconds. Historical
+coarse dates remain unchanged when their exact minute was never captured.
+
+Figures in GENERATED blocks come from metrics JSON through `sync-facts`; live
+status belongs in `STATE.md`, while experimental evidence belongs in `runs/`.
+Do not turn this layer into a second experiment report.
