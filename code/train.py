@@ -70,6 +70,16 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Penalty weight pulling the fusion gate towards 0.5 (B1).",
     )
+    parser.add_argument(
+        "--extra-train-ids",
+        default=None,
+        help="Comma-separated Gutenberg ids appended to the training split only (B3 data arm).",
+    )
+    parser.add_argument(
+        "--extra-data-dir",
+        default=None,
+        help="Directory holding pg<id>.txt for --extra-train-ids.",
+    )
     return parser.parse_args()
 
 
@@ -109,6 +119,12 @@ def main() -> None:
         overrides["attn_pos_encoding"] = True
     if args.attn_gate_l2 is not None:
         overrides["attn_gate_l2"] = args.attn_gate_l2
+    if args.extra_train_ids:
+        overrides["extra_train_ids"] = [
+            int(part) for part in args.extra_train_ids.split(",") if part.strip()
+        ]
+    if args.extra_data_dir:
+        overrides["extra_data_dir"] = Path(args.extra_data_dir)
 
     if args.smoke_test:
         overrides.setdefault("epochs", 1)

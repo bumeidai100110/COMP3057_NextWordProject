@@ -128,6 +128,15 @@ class Config:
     max_train_tokens: int | None = None
     max_eval_tokens: int | None = None
 
+    # B3 data arm. Extra Gutenberg ids are appended to the training split only,
+    # after the canonical 80/10/10 split of the eight training books. The
+    # validation and both test splits stay exactly as they are, and the
+    # vocabulary is still built from the eight base training books, so the run
+    # isolates "more text" from "a different label space". None keeps the
+    # canonical corpus, and every existing checkpoint still loads unchanged.
+    extra_train_ids: list[int] | None = None
+    extra_data_dir: Path | None = None
+
     @property
     def variant_name(self) -> str:
         if self.use_attention and self.use_copy:
@@ -140,14 +149,15 @@ class Config:
 
     def to_dict(self) -> dict:
         data = asdict(self)
-        for key in ("data_dir", "output_dir", "results_dir"):
-            data[key] = str(data[key])
+        for key in ("data_dir", "output_dir", "results_dir", "extra_data_dir"):
+            if data.get(key) is not None:
+                data[key] = str(data[key])
         return data
 
     @classmethod
     def from_dict(cls, data: dict) -> "Config":
         copied = dict(data)
-        for key in ("data_dir", "output_dir", "results_dir"):
+        for key in ("data_dir", "output_dir", "results_dir", "extra_data_dir"):
             if key in copied and copied[key] is not None:
                 copied[key] = Path(copied[key])
         known = {f.name for f in cls.__dataclass_fields__.values()}

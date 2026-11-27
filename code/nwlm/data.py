@@ -288,6 +288,37 @@ def _build_segments(cfg: Config, data_dir: str | Path) -> tuple[list[Segment], .
     return train_segments, val_segments, test_id_segments, test_ood_segments
 
 
+def _extra_train_segments(cfg: Config, data_dir: str | Path) -> list[Segment]:
+    """Training-only segments for the B3 data arm.
+
+    The canonical split of the eight base books is untouched: this function only
+    appends the first 80 % of each extra book to the training stream, and never
+    contributes validation or test material. The vocabulary is built elsewhere
+    from the base books alone, so an extra book brings text, not new labels.
+    """
+    if not cfg.extra_train_ids:
+        return []
+    extra_dir = Path(cfg.extra_data_dir) if cfg.extra_data_dir else Path(data_dir)
+    train_limit = (cfg.max_train_tokens or 20_000) if cfg.smoke_test else cfg.max_train_tokens
+    segments: list[Segment] = []
+    for book_id in cfg.extra_train_ids:
+        path = extra_dir / f"pg{book_id}.txt"
+        if not path.exists():
+            raise FileNotFoundError(
+                f"[Data] extra training book pg{book_id}.txt is not in {extra_dir.as_posix()}"
+            )
+        cleaned = clean_gutenberg_text(path.read_text(encoding="utf-8", errors="replace"))
+        tokens = tokenize(cleaned)
+        train_end = int(len(tokens) * TRAIN_RATIO)
+        segments.append(
+            _truncate(
+                Segment(int(book_id), f"extra pg{book_id}", tokens[:train_end]),
+                train_limit,
+            )
+        )
+    return segments
+
+
 def _collect_proper_nouns(data_dir: str | Path) -> set[str]:
     """Types that are capitalised in at least 90% of their occurrences.
 
@@ -338,12 +369,14 @@ def prepare_data(cfg: Config, download: bool = False, verbose: bool = True) -> D
         lines.append("Run with --download or download these files into the data directory.")
         raise FileNotFoundError("\n".join(lines))
 
-    train_segments, val_segments, test_id_segments, test_ood_segments = _build_segments(
+    base_train_segments, val_segments, test_id_segments, test_ood_segments = _build_segments(
         cfg, cfg.data_dir
     )
+    extra_segments = _extra_train_segments(cfg, cfg.data_dir)
+    train_segments = base_train_segments + extra_segments
 
-    train_tokens = [token for segment in train_segments for token in segment.raw]
-    vocab = Vocabulary(train_tokens, min_freq=cfg.min_freq)
+    base_train_tokens = [token for segment in base_train_segments for token in segment.raw]
+    vocab = Vocabulary(base_train_tokens, min_freq=cfg.min_freq)
 
     for segments in (train_segments, val_segments, test_id_segments, test_ood_segments):
         for segment in segments:
@@ -378,6 +411,11 @@ def prepare_data(cfg: Config, download: bool = False, verbose: bool = True) -> D
             "val": _oov_stats(val_segments, vocab),
             "test_id": _oov_stats(test_id_segments, vocab),
             "test_ood": _oov_stats(test_ood_segments, vocab),
+        },
+        "extra_train": {
+            "books": len(extra_segments),
+            "tokens": sum(len(s.raw) for s in extra_segments),
+            "ids": [int(book_id) for book_id in (cfg.extra_train_ids or [])],
         },
     }
 

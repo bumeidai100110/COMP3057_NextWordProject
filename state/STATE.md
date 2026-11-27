@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-28T02:02+08:00
-phase: delivered-evidence
+updated: 2026-11-28T02:20+08:00
+phase: b3-data-arms
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: T-0009 is recorded at this commit and gives `both` paired intervals against `basic`, `attn` and `copy` on both splits plus a per-book Test-OOD split; the course report and video still need their own document decision, and B3 phase 2 or any training run still needs fresh approval
+next_action: T-0010 is prepared and a scheduled task will start the queue at 03:00: `both` seeds 43 and 44, then the 20-book data arm, then the 40-book arm only if the pre-declared gate in D-0021 passes; progress and verdicts live in runs/2026-11-28-b3-queue/status.json, and the results are committed and pushed at the end of the queue
 blocked_by: none
 ---
 
