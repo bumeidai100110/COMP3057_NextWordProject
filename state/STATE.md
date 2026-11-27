@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-27T20:18+08:00
+updated: 2026-11-27T21:19+08:00
 phase: model-improvement-batches
 owner: main
 gate: G2
@@ -31,7 +31,7 @@ excludes its own interpreter, which used to count as an orphan.
 
 | Action | Tier | State |
 |---|---|---|
-| `git push origin main`, local commits | L3, effect outside the repository | awaiting approval; commits are local and unpushed |
+| `git push origin main`, local commits | L3, effect outside the repository | approved by the user at 2026-11-27T21:19+08:00; B0 and B1 go up in this push |
 | training runs for batches B0-B4 of the model-improvement plan | L3, starts a training run | granted by the user at 2026-11-27T18:53+08:00; each batch still records its own run in the ledger |
 
 ## Blockers
