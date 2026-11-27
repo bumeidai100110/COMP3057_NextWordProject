@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-28T01:10+08:00
+updated: 2026-11-28T01:18+08:00
 phase: model-improvement-batches
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: D-0018 implementation and handoff are ready for commit and the approved push; B3 phase 2 and all new training remain unapproved, and future model work starts from both rather than attn alone
+next_action: D-0018 is implemented at df71330 and D-0019 closes its edit window; the next agent should start from the handoff and the report's P0 items, while B3 phase 2 and every new training run require fresh approval
 blocked_by: none
 ---
 
@@ -33,7 +33,7 @@ excludes its own interpreter, which used to count as an orphan.
 |---|---|---|
 | `git push origin main`, local commits | L3, effect outside the repository | approved by the user at 2026-11-27T21:19+08:00; B0 and B1 go up in this push |
 | training runs for batches B0-B4 of the model-improvement plan | L3, starts a training run | granted by the user at 2026-11-27T18:53+08:00; each batch still records its own run in the ledger |
-| `git push origin main` for the B4, B3, governance, operations and handoff commits | L3, effect outside the repository | granted by the user's "完成后push" and recorded in `D-0018`; one normal push after commit and G2, with no force push or history rewrite |
+| `git push origin main` for the B4, B3, governance, operations and handoff commits | L3, effect outside the repository | granted by the user's "完成后push" and recorded in `D-0018`; one normal push after commit and G2, with no force push or history rewrite; no standing approval for later commits |
 
 ## Blockers
 
@@ -59,7 +59,8 @@ None held. `state/locks/` is empty apart from its README.
 | B4 | `9feaa2f` | `D-0016` and `T-0006`: two piece-level inventories, both lose; 16k +45.6626%, 3k +35.1385% on Test-ID |
 | analysis | `57c08d4`, `55f0cf9` | Loss by training frequency, vocabulary coverage and tokeniser behaviour; both feed the next experiment rather than a model change |
 | governance | this commit | `D-0016`, `D-0017`, `T-0006`, `T-0007` and ledger `TRAIN-12`, `TRAIN-13`, `EVAL-19`, `DATA-07`: the B3 and B4 results enter the tables they belong in |
-| operations and handoff | this commit | `D-0018` and `T-0008`: strict 55 C cooldown with automatic clock cleanup, six unit tests, 68.6244% control-document byte reduction, the project recommendations and the standalone handoff |
+| operations and handoff | `df71330` | `D-0018` and `T-0008`: strict 55 C cooldown with automatic clock cleanup, six unit tests, 68.6244% control-document byte reduction, the project recommendations and the standalone handoff |
+| governance closure | this commit | `D-0019` supersedes `D-0018` only to close its edit window, marks `T-0008` closed and records the implementation commit; no model or data change |
 
 ## Verification
 

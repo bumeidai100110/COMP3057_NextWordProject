@@ -219,7 +219,7 @@ G2 检查 clean tree，所以要在提交后运行；如果门禁要求的内容
 
 ## 9. 本次交接新增内容
 
-- `D-0018` / `T-0008`：温控与文档整理边界。
+- `D-0018` / `T-0008`：温控与文档整理边界；实现提交为 `df71330`。`D-0019` 随后关闭临时文档编辑窗口，温控纪律继续有效。
 - `code/tools/gpu_thermal_log.py`：55 °C 冷却、1950 MHz 自动锁频、异常自动解锁。
 - `code/tests/test_gpu_thermal_log.py`：6 项无训练单测。
 - `agent.md`、`README.md`、`state/README.md`：合计字节数减少 **68.6244%**。
