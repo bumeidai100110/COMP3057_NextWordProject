@@ -3,8 +3,8 @@
 [PASS] placeholder scan - clean (1 exempt file(s))
 [PASS] no binaries staged - clean
 [PASS] ledger columns - 88 rows consistent
-[PASS] timestamp precision - 45 state file(s), live stamp 2026-11-28T13:27+08:00
-[PASS] freeze guard - 2 frozen file(s); window=D-0019
+[PASS] timestamp precision - 46 state file(s), live stamp 2026-11-28T13:27+08:00
+[PASS] freeze guard - no frozen document staged
 [PASS] T-0001 base commit - 9ad14b6
 [PASS] T-0002 base commit - 0c3ecb9
 [PASS] T-0003 base commit - 34a9637
