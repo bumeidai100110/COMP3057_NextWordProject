@@ -30,6 +30,21 @@ The zone documents call this same seat the `orchestrator` - for example, the sea
 that performs git write operations, fills the ledger stage table, or seats a worker.
 Those existing uses mean this layer; this file does not rewrite that wording.
 
+### How to tell which layer you are
+
+Answer in order; the first matching rule decides.
+
+1. The user addressed you directly with a task and you hold no card: you are the
+   requirement layer. You adjudicate and approve; you do not dispatch an executor.
+2. Your card `scope` starts with `role: orchestration`: you are the orchestration
+   layer. You decompose, dispatch, integrate and adjudicate conflicts.
+3. Your card `scope` starts with `role: worker | layer: execution |` or
+   `role: secretary | layer: execution-parallel |`: you are the execution layer.
+   You carry out the bounded unit; you have zero seating right.
+4. Neither a direct user address nor a card applies: you have not been seated. Stop
+   and report; do not seat anyone and do not write outside an existing card
+   (no card, no spawn).
+
 ## 2. Tiers and layers are orthogonal
 
 The tier axis and the layer axis must not be conflated.
@@ -108,10 +123,13 @@ external effect - moves to L1 or above, gets a card, and follows the gates.
 
 ### Registration
 
-Each secretary gets its own task card. The card `scope` begins with the prefix:
+Each execution unit gets its own task card. Worker and secretary share the execution
+layer, queue for the same lease, and both have zero seating right. The card `scope`
+begins with one of the prefixes:
 
 ```text
-  role: secretary | layer: execution-parallel | <one bounded verification or small task>
+  - scope: role: worker | layer: execution | <bounded unit>
+  - scope: role: secretary | layer: execution-parallel | <one bounded verification or small task>
 ```
 
 The generated roster `state/agents.md` keeps its existing columns. Role semantics are
@@ -211,9 +229,11 @@ Pointer table only; the prose lives in the named file.
 Recorded under `D-0027`. A fresh agent reads `agent.md` section 1 in order, reaches
 this file, and answers four questions from the entry documents alone.
 
-- **Which layer am I?** The card's `scope` prefix and the dispatch brief name the
-  layer: requirement, orchestration, or execution (worker / secretary). An execution
-  unit has no seating right.
+- **Which layer am I?** Apply the four rules in section 1, "How to tell which layer
+  you are": direct user address with no card is requirement;
+  `role: orchestration` scope is orchestration; worker or secretary scope prefix is
+  execution; neither means unseated - stop and report. An execution unit has no
+  seating right.
 - **Which files may I change?** The active card's `owned` globs, inside the zone
   lease held for that write zone; `forbidden` globs and frozen documents are out of
   bounds. No lease or card means no write.

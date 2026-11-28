@@ -1,0 +1,2 @@
+[FAIL] T-0012 ownership - 12 violation(s): ['code/tools/b3_queue.ps1', 'code/tools/b3_resume.ps1', 'code/tools/gpu_thermal_log.py', 'runs/tests/logs/DIAG-10.txt', 'runs/tests/logs/DIAG-11.txt', 'runs/tests/logs/DIAG-12.txt']
+[INFO] 20 file(s) touched since 9f4e708

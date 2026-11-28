@@ -11,6 +11,7 @@ The state layer answers four questions without replaying chat history.
 | `naming.yaml` | Which variant label is canonical? | Change with a naming decision |
 | `facts.yaml` | Which metrics feed GENERATED document blocks? | Change with the relevant evidence |
 | `gate_config.json` | Which narrow gate exemptions exist? | Every exemption cites a decision |
+| `ORCHESTRATION.md` | Who may seat, how dispatch and handoff work, the correction protocol and the three vetoes? | Rule text; a change needs a decision and the matching pointer in `agent.md` |
 
 ## Minimal workflow
 
