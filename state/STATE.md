@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-28T12:49+08:00
+updated: 2026-11-28T13:27+08:00
 phase: b3-data-arms-stopped
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: the 20-book arm has no result: TRAIN-21, TRAIN-23 and TRAIN-24 were killed externally (0xC000013A, scheduled-task Last Result -1073741510) after the D-0023 65 C launch gate took effect, with no metrics, dump, bootstrap or gate record; the 40-book arm never started. Per D-0024 the queue is stopped under the two-extra-retry limit; TRAIN-16, TRAIN-18 and TRAIN-20 were earlier external kills on the same arm. The user must decide whether and how to run again; any future run needs a fresh run id and a new launch route.
+next_action: the 20-book arm has no result (D-0024); the current launch gate is strictly below 70 C (D-0025), and the 85 C sustained ten-minute stop still applies. The diagnosis of the killed training processes and four ranked survival routes are recorded in D-0026: no training is approved this round, and the user must decide which route to adopt before any rerun.
 blocked_by: none
 ---
 
@@ -42,15 +42,23 @@ None.
 
 ## Open governance
 
-`T-0001` is still `open` with `expiry: 2026-11-27`. Its scope (protocol rollout)
-has since been implemented and superseded by later cards, but no disposition was
-given when the handoff raised it, so it is listed here instead of being closed,
-extended or quietly ignored. Closing it, extending its expiry or replacing it with
-a new card is a user call, not an agent edit.
+`T-0001` was closed under `D-0027` / `T-0011`: its `D-0008` rollout was completed
+long ago, its `2026-11-27` expiry lapsed without renewal, and the governance paths
+transfer to `T-0011`. No open governance item remains from that card.
+
+Open defect card: `T-0014` tracks the freeze-guard window detection defect - a
+closure decision is counted as opening a window, so the guard never blocks a
+frozen-document edit. It stays open until the shared gate tool is fixed under
+separate approval; see `D-0030`. The remaining uncommitted work after this round is
+the deferred push and `T-0014`.
 
 ## Leases
 
-None held. `state/locks/` is empty apart from its README.
+The `state` zone was leased to `orch-rules` under `T-0011` from
+2026-11-28T13:27+08:00 until 2026-11-28T21:29+08:00, leased again under
+`T-0012` from 2026-11-28T13:57+08:00 until 2026-11-28T17:57+08:00, and leased
+again under `T-0013` from 2026-11-28T14:14+08:00 until 2026-11-28T18:14+08:00;
+all three leases have been released. No lease is held.
 
 ## Recent commits
 
@@ -73,6 +81,9 @@ None held. `state/locks/` is empty apart from its README.
 | delivered evidence | `ab15b90` | `D-0020` and `T-0009`: six paired bootstraps for `both`, a per-book Test-OOD split, `code/tools/loss_by_book.py` and ledger `EVAL-23` to `EVAL-25`; no training and no push |
 | seed replication | this commit | `D-0022` and `T-0010` stages 1-2: `both` seeds 43 and 44 completed under the 1950 MHz lock, ledger `TRAIN-14` and `TRAIN-15`; the 20-book arm was killed at 04:21:46 and records an interruption, not a result |
 | interruption record | this commit | `D-0023` and `D-0024`, `b3_resume.ps1`, ledger `TRAIN-16`, `TRAIN-18`, `TRAIN-20`, `TRAIN-21`, `TRAIN-23`, `TRAIN-24`: six externally killed 20-book attempts (0xC000013A); no 20-book result, 40-book arm never started; governance and evidence only, no experiment data |
+| forensics record | local, unpushed | `D-0026` and ledger `DIAG-10` to `DIAG-12`: read-only diagnosis of the six external kills, excluded causes, evidence gaps, timeline alignment and four ranked survival routes; no training started. This round's changes are not committed; a push remains an unapproved L3 action |
+| governance rules | this commit | `D-0027` and `T-0011`: the three-layer model, secretary role, seating and depth limits, L0 whitelist, seven-field handoff package, correction protocol and vetoes are written into `state/ORCHESTRATION.md` with thin `agent.md` pointers; `T-0001` closed. No training, no push |
+| governance follow-up | this commit | `D-0030` and `T-0013`: missing G1 log citation, reconciled state snapshot and regenerated decision index enter the commit; protocol note refreshed; `T-0014` registered for the freeze-guard defect. No training, no push |
 
 ## Verification
 
@@ -127,7 +138,7 @@ is not started: nothing is wired into `data/books`, the vocabulary is not frozen
 at the new size and the leave-one-book-out evaluation does not exist (`T-0007`).
 
 T-0008 (`D-0018`, ledger `THERMAL-02`): the thermal wrapper now fails closed unless
-the GPU is strictly below 65 C (D-0023), polling at 0 and 60-second intervals with a
+the GPU is strictly below 70 C (D-0025), polling at 0 and 60-second intervals with a
 60-minute timeout. After a pass it locks 1950 MHz and releases in `finally`,
 including a non-zero child exit. Six mocked unit tests pass without training or
 real clock mutation. `agent.md`, `README.md` and `state/README.md` fall from

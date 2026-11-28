@@ -32,7 +32,11 @@ The state layer answers four questions without replaying chat history.
 
 Decision metadata includes `date`, `by`, `status`, `scope`, `supersedes` and
 `superseded_by`. Use `state-index` after adding or changing decision metadata.
-The active protocol is `D-0008`; L3 retiering is `D-0012`.
+The protocol base is `D-0008` (gates, cards, live state, process and naming
+registry); L3 retiering is `D-0012`. The layer model, seating rules, dispatch
+defaults, handoff package, correction protocol and vetoes are recorded by
+`D-0027` and `D-0029` in `state/ORCHESTRATION.md`. `D-0008` remains the protocol
+base; it is not obsolete.
 
 Training, push/publish/release and irreversible actions are L3: absence of an
 explicit prior approval is denial. Cross-zone L2 work needs a card and gates but
