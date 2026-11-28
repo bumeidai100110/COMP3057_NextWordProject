@@ -1,0 +1,24 @@
+{
+    "queue":  "B3 seed replication and data arms",
+    "decision":  "D-0021",
+    "start_at":  "2026-11-28T03:00",
+    "started":  true,
+    "stages":  [
+                   {
+                       "name":  "both seed 43",
+                       "result":  "pass",
+                       "exit_code":  0,
+                       "detail":  "runs/2026-11-28-both-seed43",
+                       "at":  "2026-11-28T03:23"
+                   },
+                   {
+                       "name":  "both seed 44",
+                       "result":  "pass",
+                       "exit_code":  0,
+                       "detail":  "runs/2026-11-28-both-seed44",
+                       "at":  "2026-11-28T03:50"
+                   }
+               ],
+    "verdict":  "not started",
+    "finished_at":  "2026-11-28T03:50"
+}

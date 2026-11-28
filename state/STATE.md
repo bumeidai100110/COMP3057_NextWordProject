@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-28T02:20+08:00
+updated: 2026-11-28T10:58+08:00
 phase: b3-data-arms
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: T-0010 is prepared and a scheduled task will start the queue at 03:00: `both` seeds 43 and 44, then the 20-book data arm, then the 40-book arm only if the pre-declared gate in D-0021 passes; progress and verdicts live in runs/2026-11-28-b3-queue/status.json, and the results are committed and pushed at the end of the queue
+next_action: seeds 43 and 44 are recorded and pushed; the 20-book arm was killed externally at 04:21:46 inside epoch 4 and is retried from scratch as runs/2026-11-28-b3-20books-retry, after which the D-0021 gate decides whether the 40-book arm starts
 blocked_by: none
 ---
 
@@ -70,7 +70,8 @@ None held. `state/locks/` is empty apart from its README.
 | governance | this commit | `D-0016`, `D-0017`, `T-0006`, `T-0007` and ledger `TRAIN-12`, `TRAIN-13`, `EVAL-19`, `DATA-07`: the B3 and B4 results enter the tables they belong in |
 | operations and handoff | `df71330` | `D-0018` and `T-0008`: strict 55 C cooldown with automatic clock cleanup, six unit tests, 68.6244% control-document byte reduction, the project recommendations and the standalone handoff |
 | governance closure | `ce0df06` | `D-0019` supersedes `D-0018` only to close its edit window, marks `T-0008` closed and records the implementation commit; no model or data change |
-| delivered evidence | this commit | `D-0020` and `T-0009`: six paired bootstraps for `both`, a per-book Test-OOD split, `code/tools/loss_by_book.py` and ledger `EVAL-23` to `EVAL-25`; no training and no push |
+| delivered evidence | `ab15b90` | `D-0020` and `T-0009`: six paired bootstraps for `both`, a per-book Test-OOD split, `code/tools/loss_by_book.py` and ledger `EVAL-23` to `EVAL-25`; no training and no push |
+| seed replication | this commit | `D-0022` and `T-0010` stages 1-2: `both` seeds 43 and 44 completed under the 1950 MHz lock, ledger `TRAIN-14` and `TRAIN-15`; the 20-book arm was killed at 04:21:46 and records an interruption, not a result |
 
 ## Verification
 

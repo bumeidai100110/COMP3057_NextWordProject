@@ -1,0 +1,64 @@
+{
+  "label": "TRAIN-14",
+  "command": [
+    "D:\\Anything\\python\\python.exe",
+    "code\\train.py",
+    "--variant",
+    "both",
+    "--seed",
+    "43",
+    "--early-stop-metric",
+    "all",
+    "--output-dir",
+    "runs\\2026-11-28-both-seed43\\checkpoints",
+    "--results-dir",
+    "runs\\2026-11-28-both-seed43\\results"
+  ],
+  "exit_code": 0,
+  "duration_s": 1376.4,
+  "total_duration_s": 1376.6,
+  "interval_s": 10.0,
+  "started_at": "2026-11-28T03:00+08:00",
+  "idle_before": {
+    "temperature_c": 48.0,
+    "power_w": 1.82,
+    "clock_mhz": 210.0,
+    "utilisation_pct": 0.0,
+    "memory_mib": 130.0
+  },
+  "idle_after": {
+    "temperature_c": 73.0,
+    "power_w": 25.9,
+    "clock_mhz": 1950.0,
+    "utilisation_pct": 0.0,
+    "memory_mib": 130.0
+  },
+  "cooldown": {
+    "threshold_c": 55.0,
+    "interval_s": 60.0,
+    "timeout_s": 3600.0,
+    "wait_s": 0.0,
+    "passed": true,
+    "samples": [
+      {
+        "t_s": 0.0,
+        "temperature_c": 48.0
+      }
+    ]
+  },
+  "clock_lock": {
+    "requested_mhz": 1950,
+    "acquired": true,
+    "released": true
+  },
+  "in_run": {
+    "samples": 137,
+    "peak_temp_c": 84.0,
+    "mean_temp_c": 81.01,
+    "min_temp_c": 48.0,
+    "peak_power_w": 78.49,
+    "mean_power_w": 70.32,
+    "peak_clock_mhz": 1950.0
+  },
+  "warning": ""
+}
