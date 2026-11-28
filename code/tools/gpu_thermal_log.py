@@ -1,6 +1,6 @@
 """Thermal sidecar for training runs.
 
-The wrapper first waits for an idle GPU reading strictly below 55 C, checking
+The wrapper first waits for an idle GPU reading strictly below 65 C, checking
 immediately and then once per minute. It launches the training command only after
 that check passes, locks the SM clock at 1950 MHz, samples the GPU on a fixed
 interval for the child's whole lifetime, releases the clock in ``finally``, and
@@ -95,7 +95,7 @@ def read_gpu(smi: str | None) -> dict[str, Any] | None:
 
 def wait_for_cooldown(
     smi: str | None,
-    threshold_c: float = 55.0,
+    threshold_c: float = 65.0,
     interval_s: float = 60.0,
     timeout_s: float = 3600.0,
     sampler=read_gpu,
@@ -188,8 +188,8 @@ def main() -> int:
     parser.add_argument("--interval", type=float, default=10.0,
                         help="Sampling interval in seconds (default: 10)")
     parser.add_argument("--label", default="", help="Human-readable run label")
-    parser.add_argument("--cooldown-below", type=float, default=55.0,
-                        help="Start only below this GPU temperature in C (default: 55)")
+    parser.add_argument("--cooldown-below", type=float, default=65.0,
+                        help="Start only below this GPU temperature in C (default: 65)")
     parser.add_argument("--cooldown-interval", type=float, default=60.0,
                         help="Seconds between failed cooldown checks (default: 60)")
     parser.add_argument("--cooldown-timeout", type=float, default=3600.0,

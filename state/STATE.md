@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-28T10:58+08:00
-phase: b3-data-arms
+updated: 2026-11-28T12:49+08:00
+phase: b3-data-arms-stopped
 owner: main
 gate: G2
 gate_status: pass
 freeze_status: frozen
-next_action: seeds 43 and 44 are recorded and pushed; the 20-book arm was killed externally at 04:21:46 inside epoch 4 and is retried from scratch as runs/2026-11-28-b3-20books-retry, after which the D-0021 gate decides whether the 40-book arm starts
+next_action: the 20-book arm has no result: TRAIN-21, TRAIN-23 and TRAIN-24 were killed externally (0xC000013A, scheduled-task Last Result -1073741510) after the D-0023 65 C launch gate took effect, with no metrics, dump, bootstrap or gate record; the 40-book arm never started. Per D-0024 the queue is stopped under the two-extra-retry limit; TRAIN-16, TRAIN-18 and TRAIN-20 were earlier external kills on the same arm. The user must decide whether and how to run again; any future run needs a fresh run id and a new launch route.
 blocked_by: none
 ---
 
@@ -34,7 +34,7 @@ excludes its own interpreter, which used to count as an orphan.
 | `git push origin main`, local commits | L3, effect outside the repository | approved by the user at 2026-11-27T21:19+08:00; B0 and B1 go up in this push |
 | training runs for batches B0-B4 of the model-improvement plan | L3, starts a training run | granted by the user at 2026-11-27T18:53+08:00; each batch still records its own run in the ledger |
 | `git push origin main` for the B4, B3, governance, operations and handoff commits | L3, effect outside the repository | granted by the user's "完成后push" and recorded in `D-0018`; one normal push after commit and G2, with no force push or history rewrite; no standing approval for later commits |
-| `git push origin main` for the T-0009 evidence commit | L3, effect outside the repository | not requested and not granted; the commit stays local until the user approves a push |
+| `git push origin main` for this round's governance and interruption-evidence commit | L3, effect outside the repository | approved by the user for the 2026-11-28 round; the push carries governance records and killed-run evidence only — the 20-book arm produced no result, so no experiment metrics, dump, bootstrap or gate output is included; no standing approval for later commits |
 
 ## Blockers
 
@@ -72,6 +72,7 @@ None held. `state/locks/` is empty apart from its README.
 | governance closure | `ce0df06` | `D-0019` supersedes `D-0018` only to close its edit window, marks `T-0008` closed and records the implementation commit; no model or data change |
 | delivered evidence | `ab15b90` | `D-0020` and `T-0009`: six paired bootstraps for `both`, a per-book Test-OOD split, `code/tools/loss_by_book.py` and ledger `EVAL-23` to `EVAL-25`; no training and no push |
 | seed replication | this commit | `D-0022` and `T-0010` stages 1-2: `both` seeds 43 and 44 completed under the 1950 MHz lock, ledger `TRAIN-14` and `TRAIN-15`; the 20-book arm was killed at 04:21:46 and records an interruption, not a result |
+| interruption record | this commit | `D-0023` and `D-0024`, `b3_resume.ps1`, ledger `TRAIN-16`, `TRAIN-18`, `TRAIN-20`, `TRAIN-21`, `TRAIN-23`, `TRAIN-24`: six externally killed 20-book attempts (0xC000013A); no 20-book result, 40-book arm never started; governance and evidence only, no experiment data |
 
 ## Verification
 
@@ -126,7 +127,7 @@ is not started: nothing is wired into `data/books`, the vocabulary is not frozen
 at the new size and the leave-one-book-out evaluation does not exist (`T-0007`).
 
 T-0008 (`D-0018`, ledger `THERMAL-02`): the thermal wrapper now fails closed unless
-the GPU is strictly below 55 C, polling at 0 and 60-second intervals with a
+the GPU is strictly below 65 C (D-0023), polling at 0 and 60-second intervals with a
 60-minute timeout. After a pass it locks 1950 MHz and releases in `finally`,
 including a non-zero child exit. Six mocked unit tests pass without training or
 real clock mutation. `agent.md`, `README.md` and `state/README.md` fall from
@@ -148,6 +149,26 @@ they bound window resampling only. Per book on Test-OOD: Persuasion 83,690 words
 186,695 words `both` 135.2110 against `attn` 143.6662 and `copy` 138.0262; the merged
 −4.7091% against `attn` is a blend of −2.0319% and −5.8853%. No training, no clock
 lock, no checkpoint change, no push.
+
+B3 data arm (`runs/2026-11-28-b3-20books*`, ledger `TRAIN-16`, `TRAIN-18`,
+`TRAIN-20`, `TRAIN-21`, `TRAIN-23`, `TRAIN-24`): the 20-book arm was killed
+externally six times, each scheduled task ending with Last Result -1073741510
+(0xC000013A, console closed). The three afternoon attempts under the `D-0023`
+65 C gate: `TRAIN-21` started 11:58:49, completed epoch 01 (train 4.7028 /
+val 4.4851 / val ppl 88.68 / word ppl 142.78 / 11m 0s), epoch 02 truncated at
+batch 33,200/35,244 loss 4.5911, and the process was gone at 12:30; `TRAIN-23`
+started 12:32:56 and died around 12:35, the log stopping at `[Thermal]
+sampling started` (idle 56.0 C); `TRAIN-24` started 12:38:20 and died around
+12:38, the log stopping at `[Thermal] sampling started` (idle 54.0 C). No
+traceback, no `[exit] 0`, no thermal end record, no checkpoint, metrics, dump,
+bootstrap or gate file was written; the B3 gate never ran and the 40-book arm
+never started (`runs/2026-11-28-b3-40books` absent). Because the kills skipped
+`finally`, the 1950 MHz lock was released manually with `nvidia-smi -rgc` after
+each attempt; terminal GPU state was 1665 MHz, 54 C, 0% utilisation, 0 MiB.
+Reserved ids that produced no artifacts and remain unused: `TRAIN-17`,
+`TRAIN-22`, `EVAL-26`, `EVAL-27`, `EVAL-31`, `EVAL-32`, `EVAL-33`, `EVAL-34`.
+`D-0024` stops the queue; this push contains governance and interruption
+evidence only.
 
 Tooling: `gh` 2.106.0 is installed at `C:\Program Files\GitHub CLI\gh.exe` and on
 the machine PATH, so the Actions page can be read from the shell. It is not yet

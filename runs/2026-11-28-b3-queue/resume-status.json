@@ -1,0 +1,30 @@
+{
+    "queue":  "B3 20-book retry and conditional 40-book arm",
+    "decision":  "D-0022",
+    "started":  "2026-11-28T12:38",
+    "stages":  [
+                   {
+                       "name":  "20-book retry retry3 (TRAIN-21)",
+                       "result":  "fail",
+                       "exit_code":  -1073741510,
+                       "detail":  "runs/2026-11-28-b3-20books-retry3",
+                       "at":  "2026-11-28T12:30"
+                   },
+                   {
+                       "name":  "20-book retry retry4 (TRAIN-23)",
+                       "result":  "fail",
+                       "exit_code":  -1073741510,
+                       "detail":  "runs/2026-11-28-b3-20books-retry4",
+                       "at":  "2026-11-28T12:35"
+                   },
+                   {
+                       "name":  "20-book retry retry5 (TRAIN-24)",
+                       "result":  "fail",
+                       "exit_code":  -1073741510,
+                       "detail":  "runs/2026-11-28-b3-20books-retry5",
+                       "at":  "2026-11-28T12:38"
+                   }
+               ],
+    "verdict":  "stopped: all three attempts killed externally (0xC000013A); no 20-book result; 40-book arm not started",
+    "finished_at":  "2026-11-28T12:38"
+}
