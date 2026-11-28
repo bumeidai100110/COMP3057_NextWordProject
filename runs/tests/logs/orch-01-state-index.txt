@@ -1,0 +1,22 @@
+[PASS] decision index - 27 records
+[PASS] task card T-0001 - complete
+[PASS] task card T-0002 - complete
+[PASS] task card T-0003 - complete
+[PASS] task card T-0004 - complete
+[PASS] task card T-0005 - complete
+[PASS] task card T-0006 - complete
+[PASS] task card T-0007 - complete
+[PASS] task card T-0008 - complete
+[PASS] task card T-0009 - complete
+[PASS] task card T-0010 - complete
+[PASS] task card T-0011 - complete
+[PASS] agent roster - 11 task card(s); no card, no spawn
+[PASS] STATE.md field updated - 2026-11-28T13:27+08:00
+[PASS] STATE.md field phase - b3-data-arms-stopped
+[PASS] STATE.md field owner - main
+[PASS] STATE.md field gate - G2
+[PASS] STATE.md field gate_status - pass
+[PASS] STATE.md field freeze_status - frozen
+[PASS] freeze flag - frozen
+[PASS] naming registry - state/naming.yaml present
+[PASS] naming registry parses - valid

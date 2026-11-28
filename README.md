@@ -84,7 +84,9 @@ later analyses are linked from `state/STATE.md` and `report/B4_B3_LANDING.md`.
 ## Training hardware guard
 
 Use `code/tools/gpu_thermal_log.py` for every training run. It checks immediately
-and then once per minute until GPU temperature is strictly below 55 C, locks the
+and then once per minute until the GPU passes the launch threshold, which follows
+the most recent active decision: currently strictly below 70 C (`D-0025`,
+superseding `D-0023`); a reading equal to the threshold does not pass. It locks the
 SM clock at 1950 MHz, samples every 10 seconds, and releases the lock in
 `finally`. A 60-minute cooldown timeout prevents the child from starting.
 Training is serial; stop on 85 C sustained for ten minutes and record the event.
