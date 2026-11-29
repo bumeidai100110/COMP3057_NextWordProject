@@ -21,3 +21,11 @@ Thumbs.db
 
 # Raw candidate downloads: sources and checksums live in data/candidates/manifest.csv.
 data/candidates/_cache/
+
+# KenLM ARPA language models: renewable model artefacts rebuildable from the
+# source training text with kenlm build; excluded to keep the repo readable.
+*.arpa
+
+# KenLM per-book training dumps: renewable text artefacts regenerated from the
+# source corpus when the KN baseline is rebuilt; excluded as large intermediates.
+train_KN-*.txt

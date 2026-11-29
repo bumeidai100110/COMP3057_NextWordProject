@@ -1,11 +1,11 @@
 ---
-updated: 2026-11-28T13:27+08:00
-phase: b3-data-arms-stopped
+updated: 2026-11-29T21:13+08:00
+phase: b3-40books-done-stop-at-20
 owner: main
-gate: G2
+gate: G1
 gate_status: pass
 freeze_status: frozen
-next_action: the 20-book arm has no result (D-0024); the current launch gate is strictly below 70 C (D-0025), and the 85 C sustained ten-minute stop still applies. The diagnosis of the killed training processes and four ranked survival routes are recorded in D-0026: no training is approved this round, and the user must decide which route to adopt before any rerun.
+next_action: this round's completed work is being split into themed commits under `D-0033` / `T-0023`: R2 code and unit test, metrics and baseline tools with their small artifacts, the data-arm evidence and ledger, and governance closure; the report group lands in the stage-2 commit once the final report path is supplied. The push to `origin/main` is approved by the user for this round only (`D-0033`): one normal push after G2, no force push and no history rewrite. A concurrent seat (`T-0019`) trains the ext20 continuation into `runs/2026-11-29-b3-40books-ext20/`; that untracked evidence directory must not be staged, ignored, deleted or moved, and it makes the G2 clean-tree check fail as a known concurrency window recorded in `D-0033`. Prior state kept below the fold: the B3 40-book arm finished 30/30 on `runs/2026-11-29-b3-40books` as `TRAIN-27` with `EVAL-41`; against canonical all three gate conditions pass, against the 20-book arm two fail, so the plan stops at 20 books (`D-0032`). R2 landed as `D-0031` and `R2-01`; `T-0017` landed the quality-metric suite, KN baseline, KN-judge audit, beam audit, epoch timing, cost ladder and Colab assessment from existing checkpoints with no training. The 20-book arm stays single-seed and screening grade; no seed was trained and no arm was queued by this seat.
 blocked_by: none
 ---
 
@@ -21,6 +21,42 @@ record what was settled; this file records what is true right now.
 |---|---|---|---|---|
 | - | - | none | - | - |
 
+The B3 40-book arm finished on 2026-11-29 as `TRAIN-27` / `EVAL-41` on
+`runs/2026-11-29-b3-40books`: 30 of 30 epochs, early stop never fired, best val
+4.145556447611837 at epoch 30, Test-ID word ppl 100.4825, Test-OOD 79.2477, 21,792.0 s
+(6.05 h), full-run peak 79.0 C and mean 78.2 C, clock lock released. It resumed once,
+at 05:50, from `epoch_01.pt`. Against canonical all three gate conditions pass
+(-18.1830% Test-ID, -40.0242% Test-OOD, -4.4183% validation); against the 20-book
+arm two fail (Test-ID -0.1109% with an interval crossing zero, validation only
++0.1895% against the 4.111894 requirement), so the plan stops at 20 books
+(`D-0032`, `gate_40books_verdict.json`). Nothing is running and the GPU sits at
+1665 MHz, 0% and 0 MiB.
+
+The arm resumed from `checkpoints/epoch_01.pt` at 2026-11-29T05:50+08:00 and ran
+epoch 02 onward, which is R2 doing its intended job in production. Its first
+attempt ended at 05:43 on a self-inflicted false positive, not on standby throttling:
+the supervisor's rate watchdog read the raw per-epoch batch index, the epoch
+boundary fell between its two window-B samples, and the delta came out at
+-7352.9651 batches/min. Epoch 01 had already finished cleanly at 05:40 with val
+4.424406801577225 (train 4.5832, word ppl 134.64) and `epoch_01.pt` at 94,479,017 B.
+The watchdog now tracks cumulative progress `(epoch-1)*batches_per_epoch + batch`,
+ignores non-positive rates, and the abort paths release the clock lock themselves
+after killing the wrapper, because a forced kill skips the wrapper's `finally`.
+
+The 40-book arm runs on the fresh id `runs/2026-11-29-b3-40books` with ledger ids
+`TRAIN-27` and `EVAL-41`. `EVAL-36` was unavailable: the quality-metric round took
+`EVAL-36` to `EVAL-40`, and two stray header lines that the first launch attempt of
+this script appended to `EVAL-36.txt` were removed from that file. The first launch
+attempt (2026-11-29T04:44 and 05:25) died before training started on two defects
+now fixed in `code/tools/b3_run_40books.ps1`: Windows PowerShell 5.1 decodes a
+`-File` argument as ANSI, so a non-ASCII repository path was mangled, and
+`Add-Train` was called before its definition. The child is now started with an
+ASCII-only `-Command` that reads the script path from the environment block, and
+the helpers are defined before first use. Its log is preserved as
+`runs/tests/logs/TRAIN-27-aborted-0525.txt`. Under the cuDNN backend a resumed leg
+continues from the newest `epoch_<nn>.pt` but is not bit-identical to a never-died
+run (`D-0031`); each resume epoch goes into the `TRAIN-27` row.
+
 `python code/tools/agentops.py pid list` prints the registry, `pid sweep` reports
 Python processes that touch this repository but were never registered. The sweep
 enumerates through PowerShell CIM (`wmic` is gone from Windows 11), names the
@@ -35,6 +71,7 @@ excludes its own interpreter, which used to count as an orphan.
 | training runs for batches B0-B4 of the model-improvement plan | L3, starts a training run | granted by the user at 2026-11-27T18:53+08:00; each batch still records its own run in the ledger |
 | `git push origin main` for the B4, B3, governance, operations and handoff commits | L3, effect outside the repository | granted by the user's "完成后push" and recorded in `D-0018`; one normal push after commit and G2, with no force push or history rewrite; no standing approval for later commits |
 | `git push origin main` for this round's governance and interruption-evidence commit | L3, effect outside the repository | approved by the user for the 2026-11-28 round; the push carries governance records and killed-run evidence only — the 20-book arm produced no result, so no experiment metrics, dump, bootstrap or gate output is included; no standing approval for later commits |
+| `git push origin main` for the 2026-11-29 grouped commits | L3, effect outside the repository | approved by the user in the 2026-11-29 dispatch brief, recorded in `D-0033`; scope is this round's commits to `origin/main` only, no force push, no history rewrite, no approval for later commits |
 
 ## Blockers
 
@@ -52,13 +89,39 @@ frozen-document edit. It stays open until the shared gate tool is fixed under
 separate approval; see `D-0030`. The remaining uncommitted work after this round is
 the deferred push and `T-0014`.
 
+Two further open defect cards were registered this round under `D-0033`:
+`T-0020` records that the lease `agent` field is written as the generic
+`orchestrator`, so holders cannot be told apart from the lease file; `T-0021`
+records that leases are claimed by the hour and left to lapse instead of being
+released after the write. Both stay open until the shared lease tool is fixed
+under separate approval. `T-0022` (report composition) and `T-0023` (grouped
+commits and push) are this round's dispatch cards; `T-0023` remains open until
+the stage-2 push completes and the remote sha matches local `HEAD`.
+
 ## Leases
 
 The `state` zone was leased to `orch-rules` under `T-0011` from
 2026-11-28T13:27+08:00 until 2026-11-28T21:29+08:00, leased again under
 `T-0012` from 2026-11-28T13:57+08:00 until 2026-11-28T17:57+08:00, and leased
 again under `T-0013` from 2026-11-28T14:14+08:00 until 2026-11-28T18:14+08:00;
-all three leases have been released. No lease is held.
+all three leases have been released.
+
+The `state`, `runs` and `code` zones were leased to `orchestrator` under `T-0015`
+from 2026-11-28T14:22+08:00 until 2026-11-28T20:22+08:00 and lapsed unclaimed.
+`state` and `runs` were leased again to `orchestrator` under `T-0015` at
+2026-11-29T00:46+08:00 until 2026-11-29T04:46+08:00 to record the cancelled arm;
+both were released at the end of that write. All three zones were leased again to
+`orchestrator` under `T-0016` between 2026-11-29T04:48+08:00 and 04:50+08:00, with
+expiries at 08:48+08:00 and 08:50+08:00, to cover the R2 work and the 40-book arm;
+those leases lapsed unclaimed, and the release at 2026-11-29T12:10+08:00 confirmed
+nothing else held them. No lease is held now. `T-0015`, `T-0016` and `T-0018` are
+closed.
+
+This round, the `state` zone was leased to `exec-push-20261129` under `T-0023` at
+2026-11-29T21:13+08:00 for the governance write (defect cards, dispatch cards and
+`D-0033`), and released immediately after the write; no lease is held now. The
+`code` and `runs` writes for the themed commits claim their own named leases per
+group and release them in the same action; `--force-set` was not used.
 
 ## Recent commits
 
@@ -181,12 +244,70 @@ Reserved ids that produced no artifacts and remain unused: `TRAIN-17`,
 `D-0024` stops the queue; this push contains governance and interruption
 evidence only.
 
+B3 data arm, seventh attempt (`runs/2026-11-28-b3-20books-retry6/`, ledger
+`TRAIN-25` and `EVAL-35`): the detached-console launcher held. `b3_resume.ps1`
+started a hidden console through `CREATE_NEW_CONSOLE|CREATE_NEW_PROCESS_GROUP`,
+powershell 12276 parented conhost 2772, wrapper 11320 and `train.py` 31140, and the
+arm ran far past the 31-minute death point of the six killed attempts, exiting 0
+after 34,697.2 s (9h38m17s). It ran 29 epochs with the early stop firing four
+epochs after the epoch-25 best; epoch time 19m41s-19m54s against 7m20s-7m29s in
+the night runs, with GPU utilisation 20-27%, which points at the CPU-bound
+loader rather than at a thermal limit. In-run peak 73.0 C, mean 70.45 C, peak
+power 54.56 W; the 70 C cooldown passed at 43.0 C and the lock released in
+`finally`. Best val 4.153429 against the canonical 4.337187 (-4.2368%,
+parameters 5,900,289). Test-ID word ppl 100.5940 over 102,174 targets, -18.0922%
+[-18.7165, -17.4835]; Test-OOD 84.9374 over 270,385 targets, -35.7181%
+[-36.0451, -35.3894]; both intervals exclude zero and both are `n = 1` training
+seed, so they bound window resampling only. All three pre-registered conditions
+are true, so `gate_20books.json` reads "proceed to 40 books".
+
+B3 40-book arm (`runs/2026-11-28-b3-40books/`, ledger `TRAIN-26`, verdict
+`CANCELLED`): started 2026-11-29T00:15 on that verdict with 40 additional books
+(7,112,931 extra tokens, train stream 8,096,150, 63,240 batches per epoch). The
+user cancelled it at 00:45:10; wrapper 20344, `train.py` 5956 and host powershell
+12276 were terminated and no other Python process on the machine was touched. The
+last flushed line is `epoch 01 | batch 33000/63240 | loss 4.4272` at 00:34:16 and
+nothing after it was recorded, so the stop point sits inside epoch 01 after about
+30 minutes of runtime. Leftovers are `results/data_stats.json` alone (3,773 B):
+no checkpoint, no metrics, no token dumps, no thermal record, and `train.py` has
+no resume path, so the run is not resumable. The abrupt stop skipped the
+wrapper's `finally`, so the lock was released by hand with `nvidia-smi -rgc` and
+the idle clock verified at 1665 MHz, 0% utilisation, 0 MiB, 67 C. `pid sweep`
+reports no orphan.
+
 Tooling: `gh` 2.106.0 is installed at `C:\Program Files\GitHub CLI\gh.exe` and on
 the machine PATH, so the Actions page can be read from the shell. It is not yet
 usable for this repository: the ambient `GITHUB_TOKEN` belongs to another account
 and every API call against this private repo returns 404. `gh` prefers that
 environment variable over any stored login, so an owner login has to happen in a
 session where `GITHUB_TOKEN` is cleared first.
+
+## Quality metrics round (`T-0017`)
+
+Nine metrics ran on existing checkpoints only (`EVAL-36` to `EVAL-40`, `DIAG-14`),
+with no training, no clock lock and no push. Report: `report/METRICS_QUALITY_ROUND.md`;
+artifacts under `runs/2026-11-29-metrics-suite/`, `-prefix-ppl/`, `-kn-baseline/`,
+`-kn-judge/`, `-beam/` and `-cost-colab/`; tools `code/tools/metric_suite.py`,
+`prefix_conditioned.py`, `kn_baseline.py`, `kn_judge.py`, `beam_search_eval.py`,
+`epoch_timing.py` and `verify_metrics.py`.
+
+The four recorded word perplexities reproduce to four decimals (100.5940 and
+84.9374 on the 20-book arm, 122.8137 and 132.1327 canonical), which is the
+precondition rather than a result. The 20-book arm is single-seed and is quoted as
+screening grade; canonical seeds 42 to 44 give relative sd 0.1476% on Test-ID and
+0.9208% on Test-OOD, and the 20- and 40-book arms have no measured sd yet. Two
+metrics are recorded as negative findings: the 5-gram judge prefers high-frequency
+function-word sequences, with accuracy 0.0680 to 0.2120 and below the shuffled
+floor at k = 3 and 5, so it cannot referee quality; beam=5 raises joint
+log-likelihood by 1.3123 [1.1734, 1.4539] but changes the teacher-forced match by
+-0.0160 [-0.0700, 0.0360] and cannot see the future, so it buys search thoroughness
+rather than fidelity. KenLM compiled under `D:\Desktop\作业\C++` from the existing
+TDM-GCC toolchain with no pip install and no system-Python change.
+
+Leases: `code`, `runs` and `state` were held by `T-0016` (R2) until 04:48-04:50, so
+`T-0017` wrote new files only and did not use `--force-set`; `report/` was leased to
+`T-0017` at 02:11 for three hours and released after the report write. The round
+leaves no running process and no locked clock.
 
 ## Update rule
 
