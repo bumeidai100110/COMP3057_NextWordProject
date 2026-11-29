@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from dataclasses import replace
 from pathlib import Path
 
@@ -13,7 +14,11 @@ from nwlm.config import (
     Config,
 )
 from nwlm.data import prepare_data
-from nwlm.training import train_variant, run_all_variants
+from nwlm.training import (
+    ResumeCheckpointError,
+    train_variant,
+    run_all_variants,
+)
 from nwlm.utils import ensure_dir, save_json
 
 
@@ -80,6 +85,11 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Directory holding pg<id>.txt for --extra-train-ids.",
     )
+    parser.add_argument(
+        "--resume",
+        default=None,
+        help="Epoch checkpoint to resume training from; continues at epoch+1.",
+    )
     return parser.parse_args()
 
 
@@ -133,6 +143,14 @@ def main() -> None:
         overrides.setdefault("max_eval_tokens", 5_000)
         overrides.setdefault("patience", 1)
 
+    if args.resume and args.variant == "all":
+        print(
+            "[Error] --resume requires an explicit --variant; refusing to resume "
+            "all variants.",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+
     cfg = replace(cfg, **overrides)
     ensure_dir(cfg.output_dir)
     ensure_dir(cfg.results_dir)
@@ -140,10 +158,20 @@ def main() -> None:
     data = prepare_data(cfg, download=args.download, verbose=True)
     save_json(data.stats, Path(cfg.results_dir) / "data_stats.json")
 
-    if args.variant == "all":
-        run_all_variants(cfg, data, verbose=True)
-    else:
-        train_variant(cfg, data, args.variant, verbose=True)
+    try:
+        if args.variant == "all":
+            run_all_variants(cfg, data, verbose=True)
+        else:
+            train_variant(
+                cfg,
+                data,
+                args.variant,
+                verbose=True,
+                resume_path=args.resume,
+            )
+    except ResumeCheckpointError as error:
+        print(f"[Error] Resume failed closed: {error}", file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == "__main__":

@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import copy
+import os
+import random
 import time
 from dataclasses import replace
 from pathlib import Path
 
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -51,6 +54,139 @@ def apply_variant(cfg: Config, variant: str) -> Config:
         raise ValueError(f"Unknown variant: {variant}")
     use_attention, use_copy = VARIANT_FLAGS[variant]
     return replace(cfg, use_attention=use_attention, use_copy=use_copy)
+
+
+# Output-only locations are excluded from the resume configuration check: a
+# continued run may write into a fresh results/checkpoint directory while the
+# training hyper-parameters stay identical. Every other field must match.
+_RESUME_PATH_KEYS = {"output_dir", "results_dir"}
+
+# cuDNN keeps the between-layer RNN dropout mask in a process-global static
+# cache that is neither part of the model ``state_dict`` nor of the CUDA
+# generator state. A resumed process rebuilds that cache from a freshly drawn
+# seed, so continued training cannot match an uninterrupted run bit-for-bit.
+# The native CUDA RNN backend draws its dropout masks from the restorable
+# default CUDA generator, so restoring the saved RNG state reproduces the same
+# masks. ``NWLM_RNN_BACKEND=native`` selects that backend; the default stays
+# cuDNN, which leaves the canonical training path untouched.
+_RNN_BACKEND_ENV = "NWLM_RNN_BACKEND"
+_RNN_BACKENDS = ("cudnn", "native")
+
+
+class ResumeCheckpointError(RuntimeError):
+    """Raised when a resume checkpoint is missing, corrupt or mismatched."""
+
+
+def _resolve_rnn_backend() -> str:
+    """Resolve the RNN kernel backend from the ``NWLM_RNN_BACKEND`` env var."""
+    backend = os.environ.get(_RNN_BACKEND_ENV, "cudnn").strip().lower()
+    if backend not in _RNN_BACKENDS:
+        raise ValueError(
+            f"Invalid {_RNN_BACKEND_ENV}={backend!r}: expected one of {_RNN_BACKENDS}"
+        )
+    return backend
+
+
+def _capture_rng_state() -> dict:
+    """Snapshot torch CPU/CUDA, Python and NumPy RNG states for round-trip."""
+    state: dict = {
+        "torch": torch.get_rng_state(),
+        "numpy": np.random.get_state(),
+        "random": random.getstate(),
+    }
+    if torch.cuda.is_available():
+        state["torch_cuda"] = torch.cuda.get_rng_state_all()
+    return state
+
+
+def _restore_rng_state(state: dict) -> None:
+    torch.set_rng_state(state["torch"])
+    np.random.set_state(state["numpy"])
+    random.setstate(state["random"])
+    if "torch_cuda" in state and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(state["torch_cuda"])
+
+
+def _config_mismatches(saved: dict, current: dict) -> list[str]:
+    keys = set(saved) | set(current)
+    mismatches: list[str] = []
+    for key in sorted(keys):
+        if key in _RESUME_PATH_KEYS:
+            continue
+        if saved.get(key) != current.get(key):
+            mismatches.append(key)
+    return mismatches
+
+
+def _atomic_torch_save(payload: dict, target: Path) -> None:
+    """Serialise to a sibling temporary file, then rename into place.
+
+    The rename is atomic on the same filesystem, so an interruption during
+    serialisation can never expose a half-written ``.pt`` file: only a stale
+    ``.tmp`` sibling may remain, and the previous complete checkpoint stands.
+    """
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target.with_name(target.name + ".tmp")
+    if tmp_path.exists():
+        tmp_path.unlink()
+    torch.save(payload, tmp_path)
+    os.replace(tmp_path, target)
+
+
+def _epoch_checkpoint_name(epoch: int) -> str:
+    return f"epoch_{epoch:02d}.pt"
+
+
+def _load_resume_payload(
+    path: Path,
+    cfg: Config,
+    variant: str,
+    rnn_backend: str = "cudnn",
+) -> dict:
+    if not path.exists():
+        raise ResumeCheckpointError(f"Resume checkpoint not found: {path}")
+    try:
+        payload = torch.load(path, map_location="cpu", weights_only=False)
+    except Exception as error:
+        raise ResumeCheckpointError(
+            f"Cannot load resume checkpoint {path}: {error}"
+        ) from error
+    if not isinstance(payload, dict):
+        raise ResumeCheckpointError(f"Resume checkpoint is not a state dict: {path}")
+
+    required = {
+        "epoch",
+        "model_state_dict",
+        "optimizer_state_dict",
+        "best_val_loss",
+        "patience_counter",
+        "history",
+        "config",
+        "rng",
+    }
+    missing = sorted(required - set(payload))
+    if missing:
+        raise ResumeCheckpointError(
+            f"Resume checkpoint {path} missing keys: {missing}"
+        )
+    if payload.get("variant") != variant:
+        raise ResumeCheckpointError(
+            f"Resume checkpoint variant {payload.get('variant')!r} does not match "
+            f"requested variant {variant!r}"
+        )
+    saved_backend = payload.get("rnn_backend", "cudnn")
+    if saved_backend != rnn_backend:
+        raise ResumeCheckpointError(
+            f"Resume checkpoint RNN backend {saved_backend!r} does not match "
+            f"current backend {rnn_backend!r}"
+        )
+    mismatches = _config_mismatches(payload["config"], cfg.to_dict())
+    if mismatches:
+        raise ResumeCheckpointError(
+            "Resume checkpoint configuration does not match the current run: "
+            f"{mismatches}"
+        )
+    return payload
 
 
 def _build_loaders(data: DataBundle, cfg: Config, device: torch.device):
@@ -167,9 +303,13 @@ def train_variant(
     data: DataBundle,
     variant: str,
     verbose: bool = True,
+    resume_path: str | Path | None = None,
 ) -> dict:
     cfg = apply_variant(cfg, variant)
+    rnn_backend = _resolve_rnn_backend()
     set_seed(cfg.seed)
+    if torch.cuda.is_available():
+        torch.backends.cudnn.enabled = rnn_backend == "cudnn"
     device = get_device()
     ensure_dir(cfg.output_dir)
     ensure_dir(cfg.results_dir)
@@ -207,8 +347,30 @@ def train_variant(
     best_state = None
     patience_counter = 0
     history: list[dict] = []
+    start_epoch = 1
 
-    for epoch in range(1, cfg.epochs + 1):
+    if resume_path is not None:
+        resume_file = Path(resume_path)
+        payload = _load_resume_payload(resume_file, cfg, variant, rnn_backend)
+        model.load_state_dict(payload["model_state_dict"])
+        optimizer.load_state_dict(payload["optimizer_state_dict"])
+        if payload.get("best_state_dict") is not None:
+            best_state = copy.deepcopy(payload["best_state_dict"])
+        best_val_loss = float(payload["best_val_loss"])
+        patience_counter = int(payload["patience_counter"])
+        history = list(payload["history"])
+        _restore_rng_state(payload["rng"])
+        if payload.get("shuffle_generator") is not None:
+            train_loader.generator.set_state(payload["shuffle_generator"])
+        start_epoch = int(payload["epoch"]) + 1
+        if verbose:
+            print(
+                f"[Resume] {resume_file} | restored epoch {payload['epoch']} | "
+                f"continue at epoch {start_epoch:02d} | "
+                f"best_val_loss {best_val_loss:.4f} | patience {patience_counter}"
+            )
+
+    for epoch in range(start_epoch, cfg.epochs + 1):
         epoch_start = time.perf_counter()
         model.train()
         train_loss_sum = 0.0
@@ -300,6 +462,24 @@ def train_variant(
                 if verbose:
                     print(f"[Early stopping] No improvement for {cfg.patience} epochs.")
                 break
+
+        epoch_payload = {
+            "version": 1,
+            "variant": variant,
+            "epoch": epoch,
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "best_state_dict": best_state,
+            "best_val_loss": best_val_loss,
+            "patience_counter": patience_counter,
+            "history": history,
+            "config": cfg.to_dict(),
+            "rng": _capture_rng_state(),
+            "shuffle_generator": train_loader.generator.get_state(),
+            "rnn_backend": rnn_backend,
+        }
+        epoch_checkpoint = Path(cfg.output_dir) / _epoch_checkpoint_name(epoch)
+        _atomic_torch_save(epoch_payload, epoch_checkpoint)
 
     if best_state is not None:
         model.load_state_dict(best_state)
