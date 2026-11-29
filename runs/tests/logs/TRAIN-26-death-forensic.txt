@@ -1,0 +1,75 @@
+TRAIN-26 / EVAL-36  40-book arm death forensic note
+Captured: 2026-11-29 ~00:48 (HKT). Read-only observations; no result dirs modified.
+
+=== Stage context ===
+- 20-book arm TRAIN-25/EVAL-35 finished cleanly 2026-11-29 00:13:53 ([exit] 0); gate gate_20books.json proceed=true at 00:15.
+- 40-book arm auto-started inside the same detached supervisor chain at 00:15:21.
+
+=== Process chain observed at launch ===
+- supervisor powershell.exe PID 12276 (parent 8740 = launcher python, already exited)
+- wrapper  python.exe PID 20344 (code\tools\gpu_thermal_log.py --interval 10 --cooldown-below 70 --cooldown-interval 60 --cooldown-timeout 3600 --lock-mhz 1950 --label TRAIN-26)
+- train    python.exe PID 5956 (code\train.py --variant both --seed 42 --early-stop-metric all, 40 extra ids, output runs\2026-11-28-b3-40books)
+
+=== Last alive observation ===
+- Poll 00:42:51: GPU 70 C / 20% util / 514 MiB / 1950 MHz. Log buffered at 16,724 B.
+- CPU train 5956 = 1137.3 s at 00:40:48 (was 870.9 s at 00:34:45; busy ~73%).
+
+=== Dead observation ===
+- Poll 00:46:52: GPU 58 C / 0% / 0 MiB / 1665 MHz (idle).
+- CIM query 00:48:10: PIDs 12276, 20344, 5956 all ABSENT. No other train.py / b3_resume / gpu_thermal / b3_launch process remains.
+
+=== Log evidence (TRAIN-26.txt) ===
+- Size 16,724 B; CreationTime 2026-11-29 00:15:21; LastWriteTime 2026-11-29 00:34:16.
+- Last line: "epoch 01 | batch 33000/63240 | loss 4.4272"
+- No epoch summary line for epoch 01; no "[exit]" marker; no Python traceback.
+- EVAL-36.txt was never created.
+
+=== Exit code: UNKNOWN (未查明) ===
+- No [exit] line in TRAIN-26.txt; TEMP final file comp3057_b3_resume_final.txt empty/absent.
+- No WER report under %LOCALAPPDATA%\Microsoft\Windows\WER after 00:00.
+- Application log window 23:00-01:00: no Event ID 1000 (Application Error), 1001 (WER), 1026 (.NET Runtime) matching python/powershell.
+- System log 00:10-00:50: no Error/Warning/Critical events.
+- Task COMP3057_B3_Resume: Status Ready, Last Run 2026-11-28 14:35:33, Last Result 0 (that is the launcher task instance's own handoff exit; it does NOT report child arm death).
+- NOTE: prior five 20-book deaths were 0xC000013A console-control tree kill; this round exit code is NOT asserted here - evidence insufficient.
+
+=== Missing 40-book products (runs\2026-11-28-b3-40books) ===
+- Only results\data_stats.json (3,773 B, written 00:15:36).
+- No checkpoints\both.pt, no both_metrics.json, no token_losses npz, no bootstrap json, no gate json, no thermal.json.
+
+=== GPU state after death / cleanup ===
+- Postmortem SM 1665 MHz, 0 MiB, 0% util, P0.
+- Ran `nvidia-smi -rgc`; re-verified 1665 MHz / 0 MiB / 0% / 55 C. No residual clock lock observed.
+
+=== Diff vs the 14:35 surviving detached run ===
+- Same R1 launcher flags (CREATE_NEW_CONSOLE|CREATE_NEW_PROCESS_GROUP, STARTF_USESHOWWINDOW SW_HIDE), same supervisor 12276.
+- 20-book segment survived 14:35:33 -> 00:13:53 (wall ~9h38m; 29 epochs + dumps + bootstraps + gate), clean exit 0.
+- 40-book segment died ~31-35 min after 00:15:21, mid epoch 1 (batch 33,000/63,240).
+- Changed factors: train tokens 8,096,150 (48 books) vs 4,512,115 (28 books); 63,240 batches/epoch vs 35,244; night hour. No observed thermal trip: logged GPU temps last seen 68-72 C.
+
+=== Open gaps (do not guess) ===
+1. Exact death time unknown: between alive poll 00:42:51 and dead poll 00:46:52.
+2. First PID to die not observed; postmortem chain all absent, cannot state supervisor/wrapper/train order.
+3. conhost.exe parent relationship for the 40-book segment was not captured before death.
+4. Console-control event delivery is not visible from this user session; no kernel ProcessExit record accessible here.
+5. EcoQoS / CPU power-throttle hypothesis (record-only observation from earlier) remains untested; host RAM usage during run was not sampled - OOM cannot be ruled out or confirmed.
+6. No checkpoint/resume existed for this arm; on any rerun this segment restarts epoch 0 from scratch.
+
+=== Actions taken this round ===
+- Did NOT open retry7; did NOT implement R2/R3/R4; did NOT touch state/, ledger, git, hyperparameters, splits, vocabulary, or any earlier run dir.
+- GPU clock lock released via -rgc; confirmed idle.
+
+[CORRECTION 2026-11-29T00:53+08:00, orchestrator]
+The disappearance recorded above was not an external kill. The user approved an
+immediate stop of the 40-book arm, and the orchestrator terminated the chain at
+2026-11-29T00:45:10 with Stop-Process on 5956, then 20344, then 12276; no other
+Python process on the machine was touched. The 00:46:52 snapshot already showing
+an idle GPU (58 C, 0%, 0 MiB, 1665 MHz) and the 00:48:10 CIM query showing all
+three pids gone are consistent with that order and with the seat having no view of
+it. The 1950 MHz lock was released by hand with `nvidia-smi -rgc` because the
+abrupt termination skipped the wrapper's `finally`.
+Consequence for this file: the "cause not established" section does not describe a
+fault and needs no follow-up. The ledger records TRAIN-26 as CANCELLED, not killed,
+and the missing checkpoint is explained by the stop happening inside epoch 01
+before any snapshot existed, not by a crash. The gaps listed above stay as
+observations only: no conclusion is drawn from them, and none of them is a live
+open question.

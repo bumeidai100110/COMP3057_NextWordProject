@@ -1,0 +1,16 @@
+[2026-11-29T05:25:40] Hardware: RTX 4080 Laptop, VRAM 12,282 MiB (12 GB), default power cap 80 W (hardware max 175 W; -pl unsupported on vBIOS)
+[2026-11-29T05:25:40] RNN backend: cudnn (default, env unset)
+[2026-11-29T05:25:40] Resume caveat: under cuDNN a resumed leg is not bit-identical to an uninterrupted counterfactual (the between-layer dropout mask cache rebuilds each process); resume guarantees continue-from-checkpoint only, not equivalence to a never-died run.
+[2026-11-29T05:25:40] Pre-launch GPU check
+[2026-11-29T05:25:41] idle check: util 0% memory 0 MiB temp 41 C clock 1665 MHz
+[2026-11-29T05:25:41] Keep-awake companion pid 19740 started
+[2026-11-29T05:25:44] keep-awake command line: "D:\Anything\python\python.exe" code\tools\keep_awake.py --log runs\2026-11-29-b3-40books\keep_awake\keep_awake.log --requests-dir runs\2026-11-29-b3-40books\keep_awake --interval 60 
+[2026-11-29T05:25:44] powercfg SYSTEM holder (start): SYSTEM:
+[2026-11-29T05:25:44] powercfg SYSTEM holder (post-start): SYSTEM:
+[2026-11-29T05:25:44] powercfg SYSTEM process: [PROCESS] \Device\HarddiskVolume5\Anything\python\python.exe
+[2026-11-29T05:25:44] [Train] fresh start attempt 1
+[2026-11-29T05:25:44] [Backend] rnn_backend=cudnn (default, env unset)
+[2026-11-29T05:25:44] [Command] python code/train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 969,2432,766,1366,2664,4537,145,1709,4412,432,946,219,28629,1424,120,27,82,1438,599,2860,821,3067,507,4301,4434,2870,63569,720,29890,421,110,1606,1895,7467,3166,917,57685,7469,4313,4470 --extra-data-dir D:\Desktop\ื๗าต\COMP3057\3057Project\data\candidates\_cache --output-dir runs\2026-11-29-b3-40books\checkpoints --results-dir runs\2026-11-29-b3-40books\results
+[2026-11-29T05:25:44] Wrapper pid 2228 launched (attempt 1)
+[2026-11-29T05:25:54] [Priority] pid 27712 (train.py) Normal -> High
+[2026-11-29T05:25:54] [Priority] pid 2228 (thermal wrapper) Normal -> High

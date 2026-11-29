@@ -1,0 +1,112 @@
+DIAG-10 scheduled task definition and process-chain reconstruction (read-only forensic pass)
+
+$ schtasks /query /tn COMP3057_B3_Resume /v /fo LIST
+
+Folder: \
+HostName:                             ROG没带
+TaskName:                             \COMP3057_B3_Resume
+Next Run Time:                        N/A
+Status:                               Ready
+Logon Mode:                           Interactive only
+Last Run Time:                        2026/11/28 12:38:20
+Last Result:                          -1073741510
+Author:                               N/A
+Task To Run:                          C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\Desktop\作业\COMP3057\3057Project\code\tools\b3_resume.ps1"
+Start In:                             D:\Desktop\作业\COMP3057\3057Project
+Comment:                              N/A
+Scheduled Task State:                 Enabled
+Idle Time:                            Disabled
+Power Management:                     
+Run As User:                          ROG
+Delete Task If Not Rescheduled:       Disabled
+Stop Task If Runs X Hours and X Mins: 12:00:00
+Schedule:                             Scheduling data is not available in this format.
+Schedule Type:                        On demand only
+Start Time:                           N/A
+Start Date:                           N/A
+End Date:                             N/A
+Days:                                 N/A
+Months:                               N/A
+Repeat: Every:                        N/A
+Repeat: Until: Time:                  N/A
+Repeat: Until: Duration:              N/A
+Repeat: Stop If Still Running:        N/A
+
+$ schtasks /query /tn COMP3057_B3_Resume /xml
+<?xml version="1.0" encoding="UTF-16"?>
+
+<Task version="1.3" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+
+  <RegistrationInfo>
+
+    <URI>\COMP3057_B3_Resume</URI>
+
+  </RegistrationInfo>
+
+  <Principals>
+
+    <Principal id="Author">
+
+      <UserId>S-1-5-21-2264938992-1887560312-871021677-1001</UserId>
+
+      <LogonType>InteractiveToken</LogonType>
+
+    </Principal>
+
+  </Principals>
+
+  <Settings>
+
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+
+    <ExecutionTimeLimit>PT12H</ExecutionTimeLimit>
+
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+
+    <IdleSettings>
+
+      <Duration>PT10M</Duration>
+
+      <WaitTimeout>PT1H</WaitTimeout>
+
+      <StopOnIdleEnd>true</StopOnIdleEnd>
+
+      <RestartOnIdle>false</RestartOnIdle>
+
+    </IdleSettings>
+
+    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>
+
+  </Settings>
+
+  <Triggers />
+
+  <Actions Context="Author">
+
+    <Exec>
+
+      <Command>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Command>
+
+      <Arguments>-NoProfile -ExecutionPolicy Bypass -File "D:\Desktop\作业\COMP3057\3057Project\code\tools\b3_resume.ps1"</Arguments>
+
+      <WorkingDirectory>D:\Desktop\作业\COMP3057\3057Project</WorkingDirectory>
+
+    </Exec>
+
+  </Actions>
+
+</Task>
+
+Live CIM snapshot captured during TRAIN-21 (retry3, 11:58 window):
+  ProcessId 18584  ParentProcessId 652   python.exe  code\tools\gpu_thermal_log.py --interval 10 --cooldown-below 65 --cooldown-interval 60 --cooldown-timeout 3600 --lock-mhz 1950 --label TRAIN-21 --out runs\2026-11-28-b3-20books-retry3\thermal.json -- python.exe code\train.py ...
+  ProcessId 2344   ParentProcessId 18584  python.exe  code\train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 969,2432,...
+
+$ Get-CimInstance Win32_Process -Filter "ProcessId=652"  (post-mortem)
+pid 652: no matching process alive. Parent cannot be re-enumerated from the live table.
+
+$ Get-WinEvent -FilterHashtable @{LogName="Security"; StartTime="2026-11-28 11:56:00"; EndTime="2026-11-28 12:40:00"; Id=4688}
+4688: no records in window (process-creation audit disabled). Chain evidence: task XML action; live parent-child CIM snapshot; gpu_thermal_log.py L281 child = subprocess.Popen(command).
+
+Evidence gap: the powershell.exe host of the task action has exited; 4688 is off; TaskScheduler Operational is off (see DIAG-11). The exact launching parent and task-instance PID for the five prior runs are not recoverable from logs.

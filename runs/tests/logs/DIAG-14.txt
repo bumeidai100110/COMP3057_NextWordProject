@@ -1,0 +1,54 @@
+# Command: & 'D:\Anything\python\python.exe' code\tools\epoch_timing.py --run runs\2026-11-28-b3-20books-retry6 --out runs\2026-11-29-cost-colab\epoch_timing.json
+# Exit code: 0
+# Time range: 2026-11-29T01:18:34+08:00 - 2026-11-29T01:27:16+08:00 (script creation to final artifact write; invocation wall-clock was not separately persisted)
+NOTE: original stdout not retained; reconstructed from epoch_timing.json + recorded command
+
+# --- captured stdout (single line, recorded in session transcript) ---
+Wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-cost-colab\epoch_timing.json
+exit=0
+
+# --- reconstructed key fields (source: runs/2026-11-29-cost-colab/epoch_timing.json) ---
+# Input run: runs/2026-11-28-b3-20books-retry6 (read-only); sample size n=29 epochs
+# Epoch duration stats (seconds / minutes):
+#   mean      1188.9124 s / 19.8152 min
+#   median    1182.5233 s / 19.7087 min
+#   min       1172.3390 s / 19.5390 min (epoch 10, TRAIN-25.txt L1782)
+#   max       1256.3805 s / 20.9397 min (epoch 28, TRAIN-25.txt L4968)
+#   stdev       18.3787 s /  0.3063 min
+#   sum window 34478.4586 s
+# Gap / overhead:
+#   total_duration_s 34697.9000; process_duration_s 34697.2000
+#   residual_s 219.4414; residual_share_pct 0.6324; amortized_per_epoch_s 7.5669
+#   Per-epoch wall-clock boundaries and inter-epoch gaps are not observable in the
+#   persisted artifacts (batch log has no timestamps; thermal.json stores aggregates only).
+# Throughput derived from measured windows:
+#   mixed_batches_per_s 29.6439; train_tokens_per_s 3795.1619
+#   num_workers=0, pin_memory=False (code/nwlm/data.py L478-L495), main-thread loader.
+# Comparison arms:
+#   night TRAIN-16 (same 35244 batches, 3 epochs): mean 445.6667 s / 7.4278 min;
+#     afternoon/night ratio 2.6677; evidence TRAIN-16.txt L191/L368/L545.
+#   canonical 8-book seed43: 100.1218 s/epoch (13 epochs), 7680 batches;
+#   canonical 8-book seed44: 100.7589 s/epoch (14 epochs), 7680 batches.
+# 40-book extrapolation (NOT measured; cancelled arm, no checkpoint):
+#   batch_ratio 1.7943; token_ratio 1.7943
+#   projected_epoch_mean 2133.3226 s / 35.5554 min; range 35.0597-37.5731 min.
+
+# --- Q2 cost ladder: analysis-only, no command stdout ---
+# This block is a pure analysis artifact; it was not produced by a runnable command
+# and has no stdout. Evidence: runs/2026-11-29-cost-colab/cost_ladder.json.
+# Ladder items: L1 SmoothedUnigram, L2 InterpolatedBigram, L3 5-gram KN,
+#   L4 existing 5.90M LSTM (measured), L5 AWD-LSTM ~24M (proposed, not trained),
+#   L6 25M Transformer (proposed, not trained).
+# Tier A (metric suite, zero new training): wall 1.5000-5.0000 min, GPU 0.6500-1.7000 min,
+#   CPU 1.0000-3.0000 min; eval windows 447772, forward batches 3498.2188.
+# Tier B (conditional extra seed, approval required): 574.6410 GPU-min = 9.5774 GPU-h
+#   per 20-book seed plus one Tier A evaluation; pending seeds 43, 44.
+# Minimum set: L1 + L2 + L3 + L4 (single-seed screening); L5/L6 optional references only.
+
+# --- Q6 Colab plan: analysis-only, no command stdout ---
+# This block is a pure analysis artifact; it has no stdout.
+# Evidence: runs/2026-11-29-cost-colab/colab_plan.md.
+# Upload volumes measured locally: 20-book arm 28,761,555 B (27.4292 MiB),
+#   40-book arm 50,351,065 B (48.0185 MiB), whole data/ 84,791,439 B (80.8634 MiB).
+# No Colab session was started and no account was logged in by this analysis.
+# end of DIAG-14

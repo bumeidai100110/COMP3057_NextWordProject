@@ -1,0 +1,21 @@
+COMMAND: python code\tools\kn_baseline.py --sweep
+EXIT CODE: main process 0; lmplz.exe 0; query.exe 1 (Windows error 109 / broken pipe at stdin EOF, benign: all per-token entries are emitted before the pipe closes; the parser reconstructs entries by fixed count and does not require exit 0).
+TIME RANGE: 2026-11-29 01:43:12 - 01:46:04 local (artifact timestamps; per-entry wall/CPU minutes are recorded in kn_metrics.json).
+
+=== retained raw stdout (runs\2026-11-29-kn-baseline\run_sweep.log) ===
+[KN] wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-kn-baseline\kn_metrics.json
+[KN] wrote D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-kn-baseline\ladder.json
+
+NOTE: original per-entry sweep stdout was not retained; the key fields below are reconstructed verbatim from kn_metrics.json (ppl, CI, n, OOV, timing, model size). Numbers keep four decimal places.
+
+=== reconstructed entries (arm / split / history) ===
+- KN-8books test_id h32: ppl 225.1092 CI [219.9881, 229.7408] n=102174 target_oov_rate=0.0199 split_oov_rate=0.0165 | train wall=0.5614 min cpu=0.1070 min peak_rss=77623296 B model=101043610 B | score wall=0.0341 min cpu=0.0333 min peak_rss=65884160 B score_exit=1
+- KN-8books test_id h4: ppl 225.1092 CI [219.9881, 229.7408] n=102174 target_oov_rate=0.0199 split_oov_rate=0.0165 | train wall=0.5614 min cpu=0.1070 min peak_rss=77623296 B model=101043610 B | score wall=0.0170 min cpu=0.0138 min peak_rss=65921024 B score_exit=1
+- KN-8books test_ood h32: ppl 316.8526 CI [312.6318, 320.9383] n=270385 target_oov_rate=0.0544 split_oov_rate=0.0452 | train wall=0.5614 min cpu=0.1070 min peak_rss=77623296 B model=101043610 B | score wall=0.0408 min cpu=0.0464 min peak_rss=65884160 B score_exit=1
+- KN-8books test_ood h4: ppl 316.8526 CI [312.6318, 320.9383] n=270385 target_oov_rate=0.0544 split_oov_rate=0.0452 | train wall=0.5614 min cpu=0.1070 min peak_rss=77623296 B model=101043610 B | score wall=0.0203 min cpu=0.0187 min peak_rss=65871872 B score_exit=1
+- KN-28books test_id h32: ppl 211.2233 CI [206.2972, 215.7528] n=102174 target_oov_rate=0.0199 split_oov_rate=0.0165 | train wall=0.7953 min cpu=0.3211 min peak_rss=256241664 B model=380902679 B | score wall=0.0672 min cpu=0.0656 min peak_rss=227676160 B score_exit=1
+- KN-28books test_id h4: ppl 211.2233 CI [206.2972, 215.7528] n=102174 target_oov_rate=0.0199 split_oov_rate=0.0165 | train wall=0.7953 min cpu=0.3211 min peak_rss=256241664 B model=380902679 B | score wall=0.0570 min cpu=0.0542 min peak_rss=227680256 B score_exit=1
+- KN-28books test_ood h32: ppl 267.1334 CI [263.4472, 270.8370] n=270385 target_oov_rate=0.0544 split_oov_rate=0.0452 | train wall=0.7953 min cpu=0.3211 min peak_rss=256241664 B model=380902679 B | score wall=0.1190 min cpu=0.1289 min peak_rss=227696640 B score_exit=1
+- KN-28books test_ood h4: ppl 267.1334 CI [263.4472, 270.8370] n=270385 target_oov_rate=0.0544 split_oov_rate=0.0452 | train wall=0.7953 min cpu=0.3211 min peak_rss=256241664 B model=380902679 B | score wall=0.0607 min cpu=0.0573 min peak_rss=227676160 B score_exit=1
+
+Ladder (h32, word_target ppl): see ladder.json; unigram/bigram/KN/LSTM side-by-side for both arms and both splits.

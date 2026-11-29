@@ -1,0 +1,150 @@
+DIAG-11 event-log forensics, three windows (read-only)
+
+$ wevtutil get-log "Microsoft-Windows-TaskScheduler/Operational"
+name: Microsoft-Windows-TaskScheduler/Operational
+enabled: false
+type: Operational
+owningPublisher: Microsoft-Windows-TaskScheduler
+isolation: Application
+channelAccess: O:BAG:SYD:(A;;0x2;;;S-1-15-2-1)(A;;0x2;;;S-1-15-3-1024-3153509613-960666767-3724611135-2725662640-12138253-543910227-1950414635-4190290187)(A;;0xf0007;;;SY)(A;;0x7;;;BA)(A;;0x7;;;SO)(A;;0x3;;;IU)(A;;0x3;;;SU)(A;;0x3;;;S-1-5-3)(A;;0x3;;;S-1-5-33)(A;;0x1;;;S-1-5-32-573)
+logging:
+  logFileName: %SystemRoot%\System32\Winevt\Logs\Microsoft-Windows-TaskScheduler%4Operational.evtx
+  retention: false
+  autoBackup: false
+  maxSize: 10485760
+publishing:
+  fileMax: 1
+=> enabled: false; Task Scheduler 100/102/103/107/111/201/203 termination-reason text is evidence-unavailable.
+
+===== A 03:53-04:22 (TRAIN-16 killed 04:21:46) =====
+--- System ---
+(no events)
+--- Application ---
+(no events)
+
+===== B 11:20-11:30 (TRAIN-18 11:21:37, TRAIN-20 11:28:35) =====
+--- System ---
+(no events)
+--- Application ---
+   2  SecurityCenter, 15
+   1  Microsoft-Windows-AppModel-State, 4
+
+===== C 11:56-12:40 (TRAIN-21/23/24) =====
+--- System ---
+   1  EventLog, 6013
+--- Application ---
+   1  Microsoft-Windows-AppModel-State, 4
+   1  Microsoft-Windows-Security-SPP, 16384
+   1  Microsoft-Windows-Security-SPP, 16394
+
+===== Morning Security logon/logoff around TRAIN-16 =====
+04:15:01  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:15:06  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:15:06  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:25:42  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:29:10  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:29:17  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:29:17  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:29:19  Id=4634  已注销账户。  使用者: 	安全 ID:		S-1-5-21-2264938992-1887560312-871021677-1001 	账户名:		ROG 	账户域:		ROG没
+04:29:20  Id=4647  用户启动的注销:  使用者: 	安全 ID:		S-1-5-21-2264938992-1887560312-871021677-1001 	账户名称:		ROG 	账户域:		R
+04:29:21  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:29:21  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:29:21  Id=4634  已注销账户。  使用者: 	安全 ID:		S-1-5-96-0-6 	账户名:		UMFD-6 	账户域:		Font Driver Host 	登录 ID:		0x2A743C
+04:29:24  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:29:35  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:29:37  Id=4647  用户启动的注销:  使用者: 	安全 ID:		S-1-5-21-2264938992-1887560312-871021677-1001 	账户名称:		ROG 	账户域:		R
+04:30:25  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-0-0 	账户名称:		- 	账户域:		- 	登录 ID:		0x0  登录信息: 	登录类型:		0 	受限制的管理员模
+04:30:25  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:25  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:25  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:25  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:25  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:26  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:27  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:27  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:28  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:28  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:28  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:28  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:28  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:28  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:28  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:28  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:29  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:30  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:30  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:30  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:31  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:31  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:31  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:31  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:31  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:31  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:32  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:32  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:32  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:33  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:34  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:35  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:42  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:45  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:46  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:30:50  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:31:15  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+04:31:35  Id=4624  已成功登录账户。  使用者: 	安全 ID:		S-1-5-18 	账户名称:		ROG没带$ 	账户域:		WORKGROUP 	登录 ID:		0x3E7  登录信息: 	登录
+
+===== All-day power / shutdown / crash events =====
+02:45:54  Id=42  Microsoft-Windows-Kernel-Power  系统正在进入睡眠状态。  睡眠原因: Button or Lid
+02:45:55  Id=107  Microsoft-Windows-Kernel-Power  系统已从睡眠状态恢复。
+04:30:02  Id=109  Microsoft-Windows-Kernel-Power  内核电源管理器已启动关闭转换。  Action： Power Action Reboot  事件代码： 0x0  原因： Kernel API
+User32 1074 shutdown-initiated events all day: 0
+Application Error 1000 / WER 1001 all day: 13 total; python.exe entries: 0
+02:46:24  Id=1000  出错应用程序名称： LightingService.exe，版本： 3.11.8.0，时间戳： 0x6ab23c2f 出错模块名称： ntdll.dll， 版本： 10.0.26100.9974，时间戳： 0x17782
+02:46:27  Id=1001  故障存储段 ，类型 0 事件名称: APPCRASH 响应: 不可用 Cab ID: 0  问题签名: P1: LightingService.exe P2: 3.11.8.0 P3: 6ab23c2f P4: Stac
+02:46:35  Id=1001  故障存储段 1189974352351911118，类型 1 事件名称: APPCRASH 响应: 不可用 Cab ID: 0  问题签名: P1: LightingService.exe P2: 3.11.8.0 P3
+04:29:35  Id=1000  出错应用程序名称： LightingService.exe，版本： 3.11.8.0，时间戳： 0x6ab23c2f 出错模块名称： ntdll.dll， 版本： 10.0.26100.9974，时间戳： 0x17782
+04:29:37  Id=1001  故障存储段 ，类型 0 事件名称: APPCRASH 响应: 不可用 Cab ID: 0  问题签名: P1: LightingService.exe P2: 3.11.8.0 P3: 6ab23c2f P4: Stac
+04:29:42  Id=1001  故障存储段 ，类型 0 事件名称: StoreAgentInstallFailure1 响应: 不可用 Cab ID: 0  问题签名: P1: Update;MoUpdateOrchestratorDeviceScan
+04:29:42  Id=1001  故障存储段 ，类型 0 事件名称: StoreAgentDownloadFailure1 响应: 不可用 Cab ID: 0  问题签名: P1: Update;MoUpdateOrchestratorDeviceSca
+04:30:34  Id=1001  故障存储段 ，类型 0 事件名称: APPCRASH 响应: 不可用 Cab ID: 0  问题签名: P1: LightingService.exe P2: 3.11.8.0 P3: 6ab23c2f P4: Stac
+04:30:38  Id=1001  故障存储段 1836503190547148041，类型 5 事件名称: StoreAgentInstallFailure1 响应: 不可用 Cab ID: 0  问题签名: P1: Update;MoUpdateOrc
+04:30:40  Id=1001  故障存储段 1837636769674386163，类型 5 事件名称: StoreAgentDownloadFailure1 响应: 不可用 Cab ID: 0  问题签名: P1: Update;MoUpdateOr
+04:30:46  Id=1000  出错应用程序名称： LightingService.exe，版本： 3.11.8.0，时间戳： 0x6ab23c2f 出错模块名称： ntdll.dll， 版本： 10.0.26100.9974，时间戳： 0x17782
+04:30:49  Id=1001  故障存储段 1189974352351911118，类型 1 事件名称: APPCRASH 响应: 不可用 Cab ID: 0  问题签名: P1: LightingService.exe P2: 3.11.8.0 P3
+04:33:29  Id=1001  故障存储段 1189974352351911118，类型 1 事件名称: APPCRASH 响应: 不可用 Cab ID: 0  问题签名: P1: LightingService.exe P2: 3.11.8.0 P3

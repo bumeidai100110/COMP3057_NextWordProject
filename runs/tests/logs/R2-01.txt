@@ -1,0 +1,160 @@
+R2 acceptance: per-epoch atomic checkpoints and --resume continuation
+======================================================================
+Task: T-0016
+Interpreter: D:\Anything\python\python.exe
+Corpus: 8 base training books + 2 registry test books copied under books8/ (data/** untouched)
+Variant: basic | epochs: 2 | seed: 42 | num-workers: 0 (acceptance-only setting to rule out
+  dataloader multiprocessing nondeterminism; it is not a hyper-parameter change to the arm)
+GPU: RTX 4080 Laptop; clock locked to 1950 MHz before training, released after.
+
+Owned code changes
+------------------
+- code/nwlm/training.py : per-epoch atomic checkpoint, --resume continuation, RNG/shuffle
+  snapshot and restore, fail-closed validation, opt-in RNN backend selection.
+- code/train.py         : optional --resume CLI flag; guard against --resume with --variant all;
+  ResumeCheckpointError mapped to exit 2.
+- code/tests/test_resume_training.py : 12 unit cases.
+
+1. Root cause of the pre-fix A/B fork (cuDNN)
+---------------------------------------------
+The between-layer dropout inside ``nn.LSTM`` under cuDNN keeps its dropout mask in a
+process-global static per-GPU cache (``dropout_state_cache`` in ATen cudnn/RNN.cpp). The
+buffer is built lazily at the first training forward from a seed drawn from the default
+CUDA generator; neither the mask buffer nor its seed is part of the model ``state_dict`` or
+of the serialized CUDA generator RNG state. A fresh process builds the buffer once and reuses
+it; a resumed process starts with an empty cache, rebuilds the buffer from a freshly drawn
+seed, and therefore trains epoch 2 under different dropout masks.
+
+Isolation micro repro (diag_native_parity.py, tiny 2-layer LSTM, dropout 0.3, own
+snapshot/restore mirroring training.py):
+
+  backend  fresh-fresh loss / weight diff   fresh-resume loss / weight diff
+  cuDNN    0.000e+00 / 0.000e+00            1.156e-02 / 3.127e-03
+  native   0.000e+00 / 0.000e+00            0.000e+00 / 0.000e+00
+
+Ablation in diag_micro.py: external ``nn.Dropout`` restores correctly (bit-identical); the
+fork is the LSTM internal (cuDNN) dropout only. Persisted model weights, optimizer state,
+epoch index, best_val_loss, patience counter, history, torch/numpy/python/CUDA RNG and the
+shuffle generator all matched at the boundary (see section 5).
+
+2. Fix
+------
+- The epoch checkpoint already carries model state, optimizer state, best-state snapshot,
+  best_val_loss, patience counter, history, config, torch/numpy/python/CUDA RNG and the
+  shuffle generator state.
+- Added opt-in RNN kernel selection through environment variable ``NWLM_RNN_BACKEND``
+  (``cudnn`` | ``native``; default ``cudnn``). ``native`` routes the LSTM to the ATen native
+  CUDA RNN, whose between-layer dropout draws masks from the restorable default CUDA
+  generator; restoring the saved RNG state reproduces the same masks exactly.
+- The payload records ``rnn_backend``; resume fails closed if the checkpoint backend does
+  not match the current run backend.
+- No public PyTorch 2.7.1 Python API exposes the cuDNN dropout mask buffer or its seed, so
+  persisting/restoring the cuDNN mask itself was not achievable from the owned Python layer.
+- Default behavior is unchanged: with the env var unset the run keeps cuDNN, the same
+  numerics, the same artifact names/paths and the same log format; the only visible addition
+  per run is the extra ``epoch_<nn>.pt`` files.
+
+3. Unit tests
+-------------
+- code/tests/test_resume_training.py: 12 passed (state round-trip, filename zero-padding,
+  path-field exclusion, hyperparameter mismatch reporting, variant/seed/backend/key
+  fail-closed probes, atomic write, stale-tmp removal, backend env validation).
+- Full suite code/tests: 18 passed.
+
+4. Pre-fix acceptance (cuDNN; original bug evidence, A/B/C/D)
+-------------------------------------------------------------
+All runs: books8, basic, 2 epochs, seed 42, num-workers 0.
+
+  Run  Role                       best_val_loss  Test-ID PPL  Test-ID word  Test-OOD PPL  Test-OOD word
+  A    uninterrupted fresh         5.1696929466   107.5473943648 177.2675969851 107.5361491057 178.7144823112
+  B    killed after epoch 1,resume 5.1667038003  107.5231301371 176.7948919313 107.4449804498 178.4388284743
+  C    resume-resume repetition   5.1667038003   107.5231301371 176.7948919313 107.4449804498 178.4388284743
+  D    fresh-fresh repetition    5.1696929466   107.5473943648 177.2675969851 107.5361491057 178.7144823112
+
+A = D bit-equal; B = C bit-equal; A != B. A-to-B deltas: best_val_loss 2.9891e-03,
+Test-ID word 0.4727, Test-OOD word 0.2757. The fork is the resume path itself, not
+measurement noise.
+
+5. Post-fix acceptance (native backend; E/F)
+--------------------------------------------
+Setup identical to section 4; ``NWLM_RNN_BACKEND=native`` for both processes.
+
+  E : uninterrupted fresh run, PID 20256.
+  F : stage 1 PID 30428; ``epoch_01.pt`` written 2026-11-29T02:17:20+08:00; process killed
+      2026-11-29T02:17:51.241+08:00; resumed PID 716 from ``epoch_01.pt``
+      ("restored epoch 1 | continue at epoch 02 | best_val_loss 5.4029 | patience 0").
+
+  Metric            E (fresh)        F (resumed)      diff        equal
+  best_val_loss     5.164317716344823 5.164317716344823 0.000e+00  True
+  Test-ID PPL      107.2693363190846 107.2693363190846 0.000e+00  True
+  Test-ID word     176.31510174269752 176.31510174269752 0.000e+00 True
+  Test-OOD PPL     107.47138277844593 107.47138277844593 0.000e+00 True
+  Test-OOD word    178.2021067495585 178.2021067495585 0.000e+00  True
+
+Comparison criterion: exact equality (bit-identical); no floating-point tolerance is
+applied. Final ``basic.pt`` E vs F: model weight max abs diff 0.000e+00.
+
+Boundary checkpoint comparison, E ``epoch_01.pt`` vs F ``epoch_01.pt``:
+  model max abs diff 0.0; optimizer state max abs diff 0.0; best_val_loss equal
+  (5.40290696913555); patience equal; history equal (excluding wall-clock seconds);
+  torch RNG equal; CUDA RNG equal; numpy RNG equal; shuffle generator equal;
+  rnn_backend = native on both. Only ``output_dir`` / ``results_dir`` differ, which are the
+  excluded output-only path keys.
+
+History continuity: F records epochs [1, 2]. Epoch metrics match E excluding ``seconds``:
+  epoch 1: train 5.375247, val 4.896302, word 5.402907
+  epoch 2: train 4.841136, val 4.678518, word 5.164318
+
+6. Atom-kill probe
+------------------
+- Unit test ``test_serialization_failure_keeps_previous_checkpoint``: monkeypatched
+  ``torch.save`` writes a partial ``.tmp`` sibling then raises; the formal ``.pt`` still
+  holds the previous complete payload, only a ``.tmp`` sibling remains.
+- Unit test ``test_stale_tmp_is_removed_on_next_successful_save``: a stale ``.tmp`` is
+  unlinked by the next successful atomic save.
+- Real kill (F): after ``Stop-Process`` the F checkpoint directory contains only
+  ``epoch_01.pt``; no ``.tmp`` and no partial ``.pt`` exists anywhere under the acceptance
+  tree (E/F/probe).
+
+7. Fail-closed CLI probes (all exit 2)
+--------------------------------------
+  P1 missing checkpoint file       -> "Resume checkpoint not found: ..."
+  P2 variant mismatch              -> "variant 'basic' does not match requested variant 'attn'"
+  P3 seed mismatch                 -> "configuration does not match the current run: ['seed']"
+  P4 corrupt checkpoint bytes      -> "Cannot load resume checkpoint ... invalid load key, 'n'."
+  P5 --resume with --variant all   -> guard: "--resume requires an explicit --variant"
+
+8. Default-behavior preservation
+--------------------------------
+- git diff of training.py: the only changed existing line is
+  ``range(1, cfg.epochs + 1)`` -> ``range(start_epoch, cfg.epochs + 1)``; without a resume
+  ``start_epoch`` stays 1, so the loop range is unchanged. No log string, artifact name,
+  hyper-parameter, loss, vocabulary or split was edited.
+- train.py changes are additive: the optional ``--resume`` flag and the
+  ``ResumeCheckpointError`` -> exit 2 handler. Non-resume invocation calls the same path as
+  before.
+- Artifact contract per run is unchanged: ``basic.pt``, ``basic_history.json``,
+  ``basic_metrics.json``, ``basic_training.png``, ``data_stats.json``; the only added files
+  are ``epoch_01.pt`` / ``epoch_02.pt``.
+
+9. Gate g0
+----------
+``python code/tools/agentops.py gate g0`` -> [Gate G0] PASS, exit 0
+(identity, byte-compile 72 files, placeholder scan, staged binaries, ledger columns,
+timestamp precision, freeze guard, task-card base commits, generated block headline all
+PASS).
+
+10. Deviations and notes
+------------------------
+- ``num_workers 0`` is an acceptance-only setting to exclude dataloader multiprocessing; it
+  is not an arm hyper-parameter change.
+- Native vs cuDNN fresh kernel-level delta (E native vs A cuDNN, same seed/data/hyper-
+  parameters): best_val_loss 5.3752e-03, Test-ID word 0.9525, Test-OOD word 0.5124. This is
+  implementation-kernel drift only; model structure, loss, LR, batch, context, schedule,
+  vocabulary and split are identical. The real 20/40-book arms keep the cuDNN default (env
+  var unset).
+- GPU: locked ``-lgc 1950,1950`` before training; after both runs exited, ``-rgc`` released the
+  lock and the clock fell back to 1665 MHz, util 0%, memory 0 MiB; no training process left
+  running.
+- Diagnostics kept in the acceptance tree: diag_micro.py, diag_native_parity.py,
+  run_ef.ps1; original A/B/C/D evidence was not overwritten.

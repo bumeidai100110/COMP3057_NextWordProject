@@ -1,0 +1,70 @@
+{
+  "rule": "D-0021 data-arm gate, 40-book arm, corrected top-level verdict",
+  "note": "gate_40books.json as written copied the canonical comparison proceed flag into the top-level proceed, so a run that failed two of three merged conditions still read proceed true. This file records the operative verdict.",
+  "sources": {
+    "vs_canonical": "results/gate_40books_vs_canonical.json",
+    "vs_20": "results/gate_40books_vs_20.json"
+  },
+  "conditions_by_source": {
+    "test_id_ppl_improves_with_interval": {
+      "vs_canonical": true,
+      "vs_20": false
+    },
+    "test_ood_ppl_improves_with_interval": {
+      "vs_canonical": true,
+      "vs_20": true
+    },
+    "validation_improves_relative": {
+      "vs_canonical": true,
+      "vs_20": false
+    }
+  },
+  "conditions": {
+    "test_id_ppl_improves_with_interval": false,
+    "test_ood_ppl_improves_with_interval": true,
+    "validation_improves_relative": false
+  },
+  "proceed": false,
+  "verdict": "stop at the 20-book arm",
+  "numbers": {
+    "best_val_loss": 4.145556447611837,
+    "vs_canonical": {
+      "val_baseline": 4.337187,
+      "required_below": 4.293815,
+      "relative_pct": 4.4183,
+      "test_id": {
+        "candidate": 100.4825,
+        "baseline": 122.8137,
+        "delta_pct": -18.183,
+        "low_pct": -18.8669,
+        "high_pct": -17.5202
+      },
+      "test_ood": {
+        "candidate": 79.2477,
+        "baseline": 132.1327,
+        "delta_pct": -40.0242,
+        "low_pct": -40.3356,
+        "high_pct": -39.7003
+      }
+    },
+    "vs_20": {
+      "val_baseline": 4.153429,
+      "required_below": 4.111894,
+      "relative_pct": 0.1895,
+      "test_id": {
+        "candidate": 100.4825,
+        "baseline": 100.594,
+        "delta_pct": -0.1109,
+        "low_pct": -0.6433,
+        "high_pct": 0.417
+      },
+      "test_ood": {
+        "candidate": 79.2477,
+        "baseline": 84.9374,
+        "delta_pct": -6.6987,
+        "low_pct": -6.9887,
+        "high_pct": -6.3985
+      }
+    }
+  }
+}

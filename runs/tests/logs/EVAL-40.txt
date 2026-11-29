@@ -1,0 +1,28 @@
+COMMAND: D:\Anything\python\python.exe code\tools\beam_search_eval.py --checkpoint runs\2026-11-28-b3-20books-retry6\checkpoints\both.pt --beam 5 --max-new 5 --num-prompts 500 --control-max-new 10 --out runs\2026-11-29-beam\beam_eval.json --cases-out runs\2026-11-29-beam\beam_cases.json --report-out runs\2026-11-29-beam\section_beam.md
+EXIT_CODE: 0
+TIMING: 2026-11-29; outer wall-clock 29.83 s; decode 7.9810 s; in-process total 18.7201 s; CUDA peak memory 122,336,768 B (~116.67 MiB); device cuda; interpreter Python 3.13.0, torch 2.7.1+cu118
+NOTE: original stdout not retained; reconstructed from beam_eval.json + recorded command
+RAW_STDOUT: no (reconstructed. The console lines below follow the tool's actual print format; every numeric field was verified against runs\2026-11-29-beam\beam_eval.json. This is not a captured raw stdout dump.)
+
+--- reconstructed console output ---
+[Data] 500 prompts: {'test_id': 250, 'test_ood': 250}
+[Model] variant=both params=5,900,289
+[Save] runs\2026-11-29-beam\beam_eval.json
+[Save] runs\2026-11-29-beam\beam_cases.json
+[Save] runs\2026-11-29-beam\section_beam.md
+[Result] n=500 beam=5 ll delta=1.3123 exact=0.26 cases=122 wall=18.7s
+exit=0 wall=29.83s
+
+--- key fields reconstructed from beam_eval.json ---
+prompt_source.n_prompts: 500 (test_id 250, test_ood 250)
+model.variant: both; parameters: 5,900,289; vocab_size: 10,624; context_len: 32; use_attention: true; use_copy: true
+log_likelihood.greedy_mean_joint_logp: -8.8596
+log_likelihood.beam_mean_joint_logp: -7.5473
+log_likelihood.delta_beam_minus_greedy: 1.3123
+log_likelihood.delta_bootstrap_ci95: mean 1.3123, se 0.0676, 95% CI [1.1734, 1.4539], iterations 1000, seed 20261129
+agreement.sum: exact_match 0.2600 (130/500), first_token_match 0.5980 (299/500), first_3_match 0.3220 (161/500)
+teacher_forced: greedy_mean_matches 0.5460 (rate 0.1092), beam_mean_matches 0.5300 (rate 0.1060), delta -0.0160, 95% CI [-0.0700, 0.0360]
+case_family.qualifying_cases: 122 (test_id 77, test_ood 45); delta mean 1.9334, min 0.0070, max 6.5367; w2_pruned_before_final_count 330
+control_max_new (max_new=10, n=500): greedy_mean_joint_logp -17.2091, beam_mean_joint_logp -14.2729, delta 2.9362; exact 0.1520, first 0.5940, first_3 0.3280; teacher greedy 0.8400 vs beam 0.8420
+first_step_proof: beam_seed_top1_eq_greedy_first_token 1.0000 (500/500)
+timing: wall_decode_seconds 7.9810, wall_total_seconds 18.7201, cuda_max_memory_bytes 122336768

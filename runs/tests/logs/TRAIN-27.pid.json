@@ -1,0 +1,12 @@
+{
+  "pid": 12552,
+  "started_at": "2026-11-29T05:50:09+08:00",
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-Command",
+    "& $env:COMP3057_SCRIPT"
+  ]
+}

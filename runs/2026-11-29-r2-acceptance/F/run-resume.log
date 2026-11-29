@@ -1,0 +1,60 @@
+[Data] Vocabulary: 10,624 types (min_freq=3)
+[Data]   train: 983,219 tokens
+[Data]     val: 122,903 tokens, OOV 2,094 (1.70%)
+[Data] test_id: 122,906 tokens, OOV 2,032 (1.65%)
+[Data] test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+==============================================================================
+Variant: basic | device: cuda
+Model parameters: 5,011,840 | context: 32 | vocab: 10,624
+Train windows: 982,963 | Val windows: 122,647 | Test-ID: 122,650 | Test-OOD: 325,122
+==============================================================================
+[Resume] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-r2-acceptance\F\checkpoints\epoch_01.pt | restored epoch 1 | continue at epoch 02 | best_val_loss 5.4029 | patience 0
+  epoch 02 | batch   200/ 7680 | loss 4.5044
+  epoch 02 | batch   400/ 7680 | loss 5.1262
+  epoch 02 | batch   600/ 7680 | loss 5.0788
+  epoch 02 | batch   800/ 7680 | loss 4.7807
+  epoch 02 | batch  1000/ 7680 | loss 4.7015
+  epoch 02 | batch  1200/ 7680 | loss 5.6060
+  epoch 02 | batch  1400/ 7680 | loss 4.8726
+  epoch 02 | batch  1600/ 7680 | loss 4.8259
+  epoch 02 | batch  1800/ 7680 | loss 4.9762
+  epoch 02 | batch  2000/ 7680 | loss 5.1482
+  epoch 02 | batch  2200/ 7680 | loss 4.8067
+  epoch 02 | batch  2400/ 7680 | loss 4.8864
+  epoch 02 | batch  2600/ 7680 | loss 4.9206
+  epoch 02 | batch  2800/ 7680 | loss 5.5279
+  epoch 02 | batch  3000/ 7680 | loss 4.6459
+  epoch 02 | batch  3200/ 7680 | loss 4.9835
+  epoch 02 | batch  3400/ 7680 | loss 4.7612
+  epoch 02 | batch  3600/ 7680 | loss 4.9688
+  epoch 02 | batch  3800/ 7680 | loss 5.0066
+  epoch 02 | batch  4000/ 7680 | loss 4.5161
+  epoch 02 | batch  4200/ 7680 | loss 5.1060
+  epoch 02 | batch  4400/ 7680 | loss 4.7913
+  epoch 02 | batch  4600/ 7680 | loss 4.9145
+  epoch 02 | batch  4800/ 7680 | loss 4.8296
+  epoch 02 | batch  5000/ 7680 | loss 4.7944
+  epoch 02 | batch  5200/ 7680 | loss 4.8091
+  epoch 02 | batch  5400/ 7680 | loss 4.6151
+  epoch 02 | batch  5600/ 7680 | loss 4.5911
+  epoch 02 | batch  5800/ 7680 | loss 4.7617
+  epoch 02 | batch  6000/ 7680 | loss 4.6198
+  epoch 02 | batch  6200/ 7680 | loss 4.6135
+  epoch 02 | batch  6400/ 7680 | loss 4.9727
+  epoch 02 | batch  6600/ 7680 | loss 4.6272
+  epoch 02 | batch  6800/ 7680 | loss 4.6601
+  epoch 02 | batch  7000/ 7680 | loss 4.4849
+  epoch 02 | batch  7200/ 7680 | loss 4.6956
+  epoch 02 | batch  7400/ 7680 | loss 4.7656
+  epoch 02 | batch  7600/ 7680 | loss 4.7067
+Epoch 02/02 | train 4.8411 | val 4.6785 | val ppl 107.61 | word ppl 174.92 | 2m 29s
+[Eval] Test-ID
+[Eval] Test-OOD
+[Eval] Early/late mention subsets
+[Save] Checkpoint: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-r2-acceptance\F\checkpoints\basic.pt
+[Save] Metrics:    D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-r2-acceptance\F\results\basic_metrics.json
+[Result] Test-ID  PPL 107.27 | Top-1 0.1929 | Top-5 0.4089
+[Result] Test-ID  words-only PPL 176.32 | Top-1 0.1341 | Top-5 0.3254
+[Result] Test-OOD PPL 107.47 | Top-1 0.2053 | Top-5 0.4157
+[Result] Test-OOD words-only PPL 178.20 | Top-1 0.1402 | Top-5 0.3270
+[Result] Generated distinct-1 0.6875 | repeated-4gram 0.0000

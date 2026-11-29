@@ -1,0 +1,31 @@
+NOTE: standalone raw stdout was NOT retained to a file. The snapshot block below is the verbatim tool-result captured in the session trace for the final delivered run (third forward pass; JSON timestamp 2026-11-29T02:17:44.422448+08:00). Remaining provenance and key fields are reconstructed from runs\2026-11-29-prefix-ppl\prefix_conditioned.json and the recorded command; this file is NOT a redirected raw stdout log.
+COMMAND: D:\Anything\python\python.exe code\tools\prefix_conditioned.py --checkpoint runs\2026-11-28-b3-20books-retry6\checkpoints\both.pt --split test_id,test_ood --gen-len 32 --decoder greedy,sample --batch-size 64 --gen-batch 64 --out runs\2026-11-29-prefix-ppl\prefix_conditioned.json
+EXIT_CODE: 0 (FULL_EXIT=0; COMPILE_EXIT=0)
+TIME_RANGE: completed 2026-11-29 02:17:44 HKT (Asia/Hong_Kong); wall 28.11s, model forward 17.1793s; separate start timestamp not recorded
+
+--- verbatim trace stdout snapshot ---
+COMPILE_EXIT=0
+[Data] 500 prompts: {'test_id': 250, 'test_ood': 250}
+[Model] variant=both params=5,900,289
+[Save] runs\2026-11-29-prefix-ppl\prefix_conditioned.json
+[Save] runs\2026-11-29-prefix-ppl\section_prefix.md
+[Result] n=500 wall=17.2s
+FULL_EXIT=0 WALL_SEC=28.11
+
+--- key fields reconstructed from prefix_conditioned.json ---
+checkpoint: D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-28-b3-20books-retry6\checkpoints\both.pt
+checkpoint_sha256: 73195dc4248a9c2392b7b181e1fa864d8fc9ae8e353968e4bb72dccfc074db5e
+seed: 42 | variant: both | vocab_size: 10624 | parameters: 5900289
+git_commit: 680574f88c8b970f93374387caa068a79911d032 | git_dirty: True
+timestamp_utc: 2026-11-29T02:17:44.422448+08:00
+device: cuda | batch_size: 64 | gen_batch: 64
+bootstrap: iterations=1000 seed=20261127 method=percentile bootstrap over sample-level rows; 2.5/97.5 percentile; point estimate is the full sample
+generation: gen_len=32 decoders=['greedy', 'sample'] sample_temperature=0.8 sample_top_k=10 sample_seed=20261127
+n_total: 500 | splits: {'test_id': 250, 'test_ood': 250}
+floor_audit: {'floor_len': 32, 'floor_nonoverlap_count': 500, 'floor_nonoverlap_ratio': 1.0, 'min_window_gap_tokens': 7579}
+baseline mean NLL: 4.1514
+floor mean NLL: 4.5259 | delta_floor_minus_baseline: {'n': 500, 'point': 0.3745, 'ci_low': 0.3578, 'ci_high': 0.3915}
+greedy: baseline=4.1514 polluted=4.4444 delta_polluted_minus_baseline={'n': 500, 'point': 0.293, 'ci_low': 0.2777, 'ci_high': 0.3089} delta_polluted_minus_floor={'n': 500, 'point': -0.0815, 'ci_low': -0.1024, 'ci_high': -0.0618} positive_share=0.974 positive_count=487 quantiles={'p50': 0.2773, 'p75': 0.3911, 'p90': 0.5322, 'p95': 0.6013, 'min': -0.1749, 'max': 0.9288}
+sample: baseline=4.1514 polluted=4.4621 delta_polluted_minus_baseline={'n': 500, 'point': 0.3107, 'ci_low': 0.2956, 'ci_high': 0.3277} delta_polluted_minus_floor={'n': 500, 'point': -0.0639, 'ci_low': -0.0829, 'ci_high': -0.0451} positive_share=0.982 positive_count=491 quantiles={'p50': 0.2957, 'p75': 0.4241, 'p90': 0.5338, 'p95': 0.5993, 'min': -0.0858, 'max': 0.8828}
+decoder_contrast delta_sample_minus_greedy: {'n': 500, 'point': 0.0177, 'ci_low': -0.0012, 'ci_high': 0.0355}
+elapsed_seconds (model forward): 17.1793

@@ -1,0 +1,70 @@
+{
+  "label": "TRAIN-27",
+  "command": [
+    "D:\\Anything\\python\\python.exe",
+    "code\\train.py",
+    "--variant",
+    "both",
+    "--seed",
+    "42",
+    "--early-stop-metric",
+    "all",
+    "--extra-train-ids",
+    "969,2432,766,1366,2664,4537,145,1709,4412,432,946,219,28629,1424,120,27,82,1438,599,2860,821,3067,507,4301,4434,2870,63569,720,29890,421,110,1606,1895,7467,3166,917,57685,7469,4313,4470",
+    "--extra-data-dir",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\data\\candidates\\_cache",
+    "--output-dir",
+    "runs\\2026-11-29-b3-40books\\checkpoints",
+    "--results-dir",
+    "runs\\2026-11-29-b3-40books\\results",
+    "--resume",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-11-29-b3-40books\\checkpoints\\epoch_30.pt"
+  ],
+  "exit_code": 0,
+  "duration_s": 81.1,
+  "total_duration_s": 81.3,
+  "interval_s": 10.0,
+  "started_at": "2026-11-29T11:56+08:00",
+  "idle_before": {
+    "temperature_c": 64.0,
+    "power_w": 29.54,
+    "clock_mhz": 1665.0,
+    "utilisation_pct": 0.0,
+    "memory_mib": 0.0
+  },
+  "idle_after": {
+    "temperature_c": 66.0,
+    "power_w": 31.51,
+    "clock_mhz": 1950.0,
+    "utilisation_pct": 0.0,
+    "memory_mib": 0.0
+  },
+  "cooldown": {
+    "threshold_c": 70.0,
+    "interval_s": 60.0,
+    "timeout_s": 3600.0,
+    "wait_s": 0.0,
+    "passed": true,
+    "samples": [
+      {
+        "t_s": 0.0,
+        "temperature_c": 64.0
+      }
+    ]
+  },
+  "clock_lock": {
+    "requested_mhz": 1950,
+    "acquired": true,
+    "released": true
+  },
+  "in_run": {
+    "samples": 8,
+    "peak_temp_c": 73.0,
+    "mean_temp_c": 69.25,
+    "min_temp_c": 64.0,
+    "peak_power_w": 59.99,
+    "mean_power_w": 49.39,
+    "peak_clock_mhz": 1950.0
+  },
+  "warning": ""
+}

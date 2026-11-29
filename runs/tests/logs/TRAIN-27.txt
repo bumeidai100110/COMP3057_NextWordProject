@@ -1,0 +1,72 @@
+﻿[2026-11-29T05:27:43] Hardware: RTX 4080 Laptop, VRAM 12,282 MiB (12 GB), default power cap 80 W (hardware max 175 W; -pl unsupported on vBIOS)
+[2026-11-29T05:27:43] RNN backend: cudnn (default, env unset)
+[2026-11-29T05:27:43] Resume caveat: under cuDNN a resumed leg is not bit-identical to an uninterrupted counterfactual (the between-layer dropout mask cache rebuilds each process); resume guarantees continue-from-checkpoint only, not equivalence to a never-died run.
+[2026-11-29T05:27:43] Pre-launch GPU check
+[2026-11-29T05:27:45] idle check: util 0% memory 0 MiB temp 51 C clock 1665 MHz
+[2026-11-29T05:27:45] Keep-awake companion pid 15788 started
+[2026-11-29T05:27:47] keep-awake command line: "D:\Anything\python\python.exe" code\tools\keep_awake.py --log runs\2026-11-29-b3-40books\keep_awake\keep_awake.log --requests-dir runs\2026-11-29-b3-40books\keep_awake --interval 60 
+[2026-11-29T05:27:47] powercfg SYSTEM holder (start): SYSTEM:
+[2026-11-29T05:27:47] powercfg SYSTEM holder (post-start): SYSTEM:
+[2026-11-29T05:27:47] powercfg SYSTEM process: [PROCESS] \Device\HarddiskVolume5\Anything\python\python.exe
+[2026-11-29T05:27:47] [Train] fresh start attempt 1
+[2026-11-29T05:27:47] [Backend] rnn_backend=cudnn (default, env unset)
+[2026-11-29T05:27:47] [Command] python code/train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 969,2432,766,1366,2664,4537,145,1709,4412,432,946,219,28629,1424,120,27,82,1438,599,2860,821,3067,507,4301,4434,2870,63569,720,29890,421,110,1606,1895,7467,3166,917,57685,7469,4313,4470 --extra-data-dir D:\Desktop\作业\COMP3057\3057Project\data\candidates\_cache --output-dir runs\2026-11-29-b3-40books\checkpoints --results-dir runs\2026-11-29-b3-40books\results
+[2026-11-29T05:27:47] Wrapper pid 10160 launched (attempt 1)
+[2026-11-29T05:27:57] [Priority] pid 16768 (train.py) Normal -> High
+[2026-11-29T05:27:57] [Priority] pid 10160 (thermal wrapper) Normal -> High
+[2026-11-29T05:32:59] [Rate] window A (first 5 min): 5346.9313 batches/min
+[2026-11-29T05:43:03] [Rate] window B (10-15 min): -7352.9651 batches/min
+[2026-11-29T05:43:03] Abort: possible S0 standby throttle, rate drop 237.5175% (A=5346.9313, B=-7352.9651)
+[2026-11-29T05:43:03] Wrapper exited code  (attempt 1)
+[2026-11-29T05:43:03] Keep-awake companion stopped
+[2026-11-29T05:43:03] Training chain did not finish cleanly; exit 
+[2026-11-29T05:50:10] Hardware: RTX 4080 Laptop, VRAM 12,282 MiB (12 GB), default power cap 80 W (hardware max 175 W; -pl unsupported on vBIOS)
+[2026-11-29T05:50:10] RNN backend: cudnn (default, env unset)
+[2026-11-29T05:50:10] Resume caveat: under cuDNN a resumed leg is not bit-identical to an uninterrupted counterfactual (the between-layer dropout mask cache rebuilds each process); resume guarantees continue-from-checkpoint only, not equivalence to a never-died run.
+[2026-11-29T05:50:10] Pre-launch GPU check
+[2026-11-29T05:50:11] idle check: util 0% memory 0 MiB temp 50 C clock 1665 MHz
+[2026-11-29T05:50:11] Keep-awake companion pid 4428 started
+[2026-11-29T05:50:13] keep-awake command line: "D:\Anything\python\python.exe" code\tools\keep_awake.py --log runs\2026-11-29-b3-40books\keep_awake\keep_awake.log --requests-dir runs\2026-11-29-b3-40books\keep_awake --interval 60 
+[2026-11-29T05:50:13] powercfg SYSTEM holder (start): SYSTEM:
+[2026-11-29T05:50:13] powercfg SYSTEM holder (post-start): SYSTEM:
+[2026-11-29T05:50:13] powercfg SYSTEM process: [PROCESS] \Device\HarddiskVolume5\Anything\python\python.exe
+[2026-11-29T05:50:13] [Resume] from epoch_01 attempt 1
+[2026-11-29T05:50:13] [Backend] rnn_backend=cudnn (default, env unset)
+[2026-11-29T05:50:13] [Command] python code/train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 969,2432,766,1366,2664,4537,145,1709,4412,432,946,219,28629,1424,120,27,82,1438,599,2860,821,3067,507,4301,4434,2870,63569,720,29890,421,110,1606,1895,7467,3166,917,57685,7469,4313,4470 --extra-data-dir D:\Desktop\作业\COMP3057\3057Project\data\candidates\_cache --output-dir runs\2026-11-29-b3-40books\checkpoints --results-dir runs\2026-11-29-b3-40books\results --resume D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-b3-40books\checkpoints\epoch_01.pt
+[2026-11-29T05:50:13] Wrapper pid 29384 launched (attempt 1)
+[2026-11-29T05:50:24] [Priority] pid 30732 (train.py) Normal -> High
+[2026-11-29T05:50:24] [Priority] pid 29384 (thermal wrapper) Normal -> High
+[2026-11-29T05:55:26] [Rate] window A (first 5 min): 5262.7682 batches/min
+[2026-11-29T06:05:29] [Rate] window B (10-15 min): 5055.6683 batches/min
+[2026-11-29T11:53:35] Wrapper exited code none (attempt 1)
+[2026-11-29T11:53:35] Death detected; will resume from epoch_30.pt on next attempt
+[2026-11-29T11:53:35] [Resume] from epoch_30 attempt 2
+[2026-11-29T11:53:35] [Backend] rnn_backend=cudnn (default, env unset)
+[2026-11-29T11:53:35] [Command] python code/train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 969,2432,766,1366,2664,4537,145,1709,4412,432,946,219,28629,1424,120,27,82,1438,599,2860,821,3067,507,4301,4434,2870,63569,720,29890,421,110,1606,1895,7467,3166,917,57685,7469,4313,4470 --extra-data-dir D:\Desktop\作业\COMP3057\3057Project\data\candidates\_cache --output-dir runs\2026-11-29-b3-40books\checkpoints --results-dir runs\2026-11-29-b3-40books\results --resume D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-b3-40books\checkpoints\epoch_30.pt
+[2026-11-29T11:53:35] Wrapper pid 19780 launched (attempt 2)
+[2026-11-29T11:53:45] [Priority] pid 25840 (train.py) Normal -> High
+[2026-11-29T11:53:45] [Priority] pid 19780 (thermal wrapper) Normal -> High
+[2026-11-29T11:55:08] Wrapper exited code none (attempt 2)
+[2026-11-29T11:55:08] Death detected; will resume from epoch_30.pt on next attempt
+[2026-11-29T11:55:08] [Resume] from epoch_30 attempt 3
+[2026-11-29T11:55:08] [Backend] rnn_backend=cudnn (default, env unset)
+[2026-11-29T11:55:08] [Command] python code/train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 969,2432,766,1366,2664,4537,145,1709,4412,432,946,219,28629,1424,120,27,82,1438,599,2860,821,3067,507,4301,4434,2870,63569,720,29890,421,110,1606,1895,7467,3166,917,57685,7469,4313,4470 --extra-data-dir D:\Desktop\作业\COMP3057\3057Project\data\candidates\_cache --output-dir runs\2026-11-29-b3-40books\checkpoints --results-dir runs\2026-11-29-b3-40books\results --resume D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-b3-40books\checkpoints\epoch_30.pt
+[2026-11-29T11:55:08] Wrapper pid 30552 launched (attempt 3)
+[2026-11-29T11:55:18] [Priority] pid 14520 (train.py) Normal -> High
+[2026-11-29T11:55:18] [Priority] pid 30552 (thermal wrapper) Normal -> High
+[2026-11-29T11:56:39] Wrapper exited code none (attempt 3)
+[2026-11-29T11:56:39] Death detected; will resume from epoch_30.pt on next attempt
+[2026-11-29T11:56:39] [Resume] from epoch_30 attempt 4
+[2026-11-29T11:56:39] [Backend] rnn_backend=cudnn (default, env unset)
+[2026-11-29T11:56:39] [Command] python code/train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 969,2432,766,1366,2664,4537,145,1709,4412,432,946,219,28629,1424,120,27,82,1438,599,2860,821,3067,507,4301,4434,2870,63569,720,29890,421,110,1606,1895,7467,3166,917,57685,7469,4313,4470 --extra-data-dir D:\Desktop\作业\COMP3057\3057Project\data\candidates\_cache --output-dir runs\2026-11-29-b3-40books\checkpoints --results-dir runs\2026-11-29-b3-40books\results --resume D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-b3-40books\checkpoints\epoch_30.pt
+[2026-11-29T11:56:39] Wrapper pid 6724 launched (attempt 4)
+[2026-11-29T11:56:50] [Priority] pid 20140 (train.py) Normal -> High
+[2026-11-29T11:56:50] [Priority] pid 6724 (thermal wrapper) Normal -> High
+[2026-11-29T11:58:11] Wrapper exited code none (attempt 4)
+[2026-11-29T11:58:11] Death detected; will resume from epoch_30.pt on next attempt
+[2026-11-29T11:58:11] [Resume] from epoch_30 attempt 5
+[2026-11-29T11:58:11] [Backend] rnn_backend=cudnn (default, env unset)
+[2026-11-29T11:58:11] [Command] python code/train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 969,2432,766,1366,2664,4537,145,1709,4412,432,946,219,28629,1424,120,27,82,1438,599,2860,821,3067,507,4301,4434,2870,63569,720,29890,421,110,1606,1895,7467,3166,917,57685,7469,4313,4470 --extra-data-dir D:\Desktop\作业\COMP3057\3057Project\data\candidates\_cache --output-dir runs\2026-11-29-b3-40books\checkpoints --results-dir runs\2026-11-29-b3-40books\results --resume D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-b3-40books\checkpoints\epoch_30.pt
+[2026-11-29T11:58:11] Wrapper pid 17308 launched (attempt 5)
+[2026-11-29T11:58:21] [Priority] pid 31320 (train.py) Normal -> High
+[2026-11-29T11:58:21] [Priority] pid 17308 (thermal wrapper) Normal -> High

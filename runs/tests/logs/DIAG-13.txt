@@ -1,0 +1,10 @@
+# DIAG-13 creation-flag matrix @ 2026-11-28T14:34:14+08:00
+# host: powershell 5.1 (C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe); marker: Set-Content to TEMP one-shot command
+# columns: variant | flags_hex | pid | rc | alive_after_3s | marker_written | log_bytes
+1_none | 0x00000000 | pid=3948 | rc=None | alive=True | marker=True | logbytes=0
+2_detached | 0x00000008 | pid=4852 | rc=None | alive=True | marker=False | logbytes=0
+3_new_group | 0x00000200 | pid=6432 | rc=None | alive=True | marker=True | logbytes=0
+4_detached_new_group | 0x00000208 | pid=17372 | rc=None | alive=True | marker=False | logbytes=0
+5_no_window_new_group | 0x08000200 | pid=21740 | rc=None | alive=True | marker=True | logbytes=0
+6_new_console_new_group | 0x00000210 | pid=17124 | rc=None | alive=True | marker=True | logbytes=0
+# end of matrix

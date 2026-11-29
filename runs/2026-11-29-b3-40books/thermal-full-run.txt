@@ -1,0 +1,31 @@
+TRAIN-27 / EVAL-41 — 40-books arm, FULL TRAINING LEG thermal record
+=====================================================================
+
+Source: gpu_thermal_log.py wrapper around code/train.py (attempt 1 resumed leg).
+Captured before the on-disk thermal.json was overwritten by a short eval-only
+resume leg; this file is authoritative for the full training leg.
+
+Exit code            : 0
+Duration (in-run)    : 21,791.3 s
+Total duration       : 21,792.0 s
+Started at           : 2026-11-29T05:50+08:00
+Sampling interval    : 10.0 s
+In-run samples       : 2,168
+
+Idle before launch:
+  temperature 51.0 C | power 27.97 W | clock 1665 MHz | utilisation 0.0% | memory 0 MiB
+
+In-run hardware extremes:
+  peak temperature    : 79.0 C
+  mean temperature     : 78.2 C
+  min temperature      : 51.0 C
+  peak power draw     : 73.19 W
+  mean power draw     : 70.46 W
+  peak clock          : 1950 MHz
+
+Clock lock           : acquired = true, released = true
+
+Note: the thermal.json file currently on disk has been overwritten by a short
+eval-only resume leg (duration 81.1 s, 8 samples, peak 73.0 C, mean 69.62 C,
+peak power 61.07 W, mean power 49.83 W). That record does NOT represent the
+training run; use the figures in this file for TRAIN-27.

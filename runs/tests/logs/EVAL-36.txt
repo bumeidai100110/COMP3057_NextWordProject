@@ -1,0 +1,48 @@
+COMMAND: pwsh -NoProfile -File <workspace>\rerun_suite.ps1 *> <workspace>\rerun.log ; the script loops 8 invocations of `D:\Anything\python\python.exe code\tools\metric_suite.py --checkpoint <cp> --splits <split> --out runs\2026-11-29-metrics-suite\metrics\<out> --bootstrap 1000 --batch-size 64`
+EXIT_CODE: 0 (background task finished with status completed, exit code 0; script throws on any non-zero exit; body ends with '=== ALL DONE ===')
+TIME_RANGE: 2026-11-29 01:45:53 - 02:02:30 (Asia/Hong_Kong, HKT); launch per session trace, completion per final log/JSON mtime
+
+SUITE_JOBS (checkpoint | split | output):
+  - runs\2026-11-28-b3-20books-retry6\checkpoints\both.pt | test_id | b3_20books_retry6_seed42_test_id.json
+  - runs\2026-11-28-b3-20books-retry6\checkpoints\both.pt | test_ood | b3_20books_retry6_seed42_test_ood.json
+  - runs\2026-11-24-four-variant\checkpoints\both.pt | test_id | canonical_both_seed42_test_id.json
+  - runs\2026-11-24-four-variant\checkpoints\both.pt | test_ood | canonical_both_seed42_test_ood.json
+  - runs\2026-11-28-both-seed43\checkpoints\both.pt | test_id | canonical_both_seed43_test_id.json
+  - runs\2026-11-28-both-seed43\checkpoints\both.pt | test_ood | canonical_both_seed43_test_ood.json
+  - runs\2026-11-28-both-seed44\checkpoints\both.pt | test_id | canonical_both_seed44_test_id.json
+  - runs\2026-11-28-both-seed44\checkpoints\both.pt | test_ood | canonical_both_seed44_test_ood.json
+
+--- raw stdout (verbatim from rerun.log) ---
+=== b3_20books_retry6_seed42_test_id.json [test_id] ===
+[Suite] test_id: 122650 windows, vocab 10624
+[Suite] test_id: word ppl 100.594 in 41.4s
+[Suite] saved D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-metrics-suite\metrics\b3_20books_retry6_seed42_test_id.json
+=== b3_20books_retry6_seed42_test_ood.json [test_ood] ===
+[Suite] test_ood: 325122 windows, vocab 10624
+[Suite] test_ood: word ppl 84.9374 in 196.7s
+[Suite] saved D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-metrics-suite\metrics\b3_20books_retry6_seed42_test_ood.json
+=== canonical_both_seed42_test_id.json [test_id] ===
+[Suite] test_id: 122650 windows, vocab 10624
+[Suite] test_id: word ppl 122.8137 in 61.6s
+[Suite] saved D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-metrics-suite\metrics\canonical_both_seed42_test_id.json
+=== canonical_both_seed42_test_ood.json [test_ood] ===
+[Suite] test_ood: 325122 windows, vocab 10624
+[Suite] test_ood: word ppl 132.1327 in 181.9s
+[Suite] saved D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-metrics-suite\metrics\canonical_both_seed42_test_ood.json
+=== canonical_both_seed43_test_id.json [test_id] ===
+[Suite] test_id: 122650 windows, vocab 10624
+[Suite] test_id: word ppl 122.5815 in 64.9s
+[Suite] saved D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-metrics-suite\metrics\canonical_both_seed43_test_id.json
+=== canonical_both_seed43_test_ood.json [test_ood] ===
+[Suite] test_ood: 325122 windows, vocab 10624
+[Suite] test_ood: word ppl 130.2869 in 160.2s
+[Suite] saved D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-metrics-suite\metrics\canonical_both_seed43_test_ood.json
+=== canonical_both_seed44_test_id.json [test_id] ===
+[Suite] test_id: 122650 windows, vocab 10624
+[Suite] test_id: word ppl 122.457 in 51.8s
+[Suite] saved D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-metrics-suite\metrics\canonical_both_seed44_test_id.json
+=== canonical_both_seed44_test_ood.json [test_ood] ===
+[Suite] test_ood: 325122 windows, vocab 10624
+[Suite] test_ood: word ppl 132.5714 in 179.2s
+[Suite] saved D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-metrics-suite\metrics\canonical_both_seed44_test_ood.json
+=== ALL DONE ===

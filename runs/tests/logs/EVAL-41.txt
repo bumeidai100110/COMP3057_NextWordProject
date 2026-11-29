@@ -1,0 +1,51 @@
+﻿=== T-0018 B3 40-books arm EVAL-41: dumps / paired bootstraps / gate (11/29/2026 05:27:43.ToString('yyyy-MM-ddTHH:mm:ss')) ===
+=== T-0018 B3 40-books arm EVAL-41: dumps / paired bootstraps / gate (2026-11-29T05:50:10) ===
+--- dump_token_losses test_id ---
+[Dump] batch 0/959
+[Dump] batch 200/959
+[Dump] batch 400/959
+[Dump] batch 600/959
+[Dump] batch 800/959
+[Dump] test_id: 102,174 word targets, word ppl 100.4825, saved runs\2026-11-29-b3-40books\token_losses\both_test_id.npz
+--- dump_token_losses test_ood ---
+[Dump] batch 0/2541
+[Dump] batch 200/2541
+[Dump] batch 400/2541
+[Dump] batch 600/2541
+[Dump] batch 800/2541
+[Dump] batch 1000/2541
+[Dump] batch 1200/2541
+[Dump] batch 1400/2541
+[Dump] batch 1600/2541
+[Dump] batch 1800/2541
+[Dump] batch 2000/2541
+[Dump] batch 2200/2541
+[Dump] batch 2400/2541
+[Dump] test_ood: 270,385 word targets, word ppl 79.2477, saved runs\2026-11-29-b3-40books\token_losses\both_test_ood.npz
+--- bootstrap 40 vs canonical test_id ---
+[Bootstrap] b3 40 books vs canonical both (test_id): 122.8137 -> 100.4825 (-18.1830%) 95% CI [-18.8669, -17.5202]
+[Bootstrap] verdict: resolved: interval excludes zero
+[Save] runs\2026-11-29-b3-40books\results\bootstrap_b3_40_vs_canonical_test_id.json
+--- bootstrap 40 vs canonical test_ood ---
+[Bootstrap] b3 40 books vs canonical both (test_ood): 132.1327 -> 79.2477 (-40.0242%) 95% CI [-40.3356, -39.7003]
+[Bootstrap] verdict: resolved: interval excludes zero
+[Save] runs\2026-11-29-b3-40books\results\bootstrap_b3_40_vs_canonical_test_ood.json
+--- bootstrap 40 vs 20 test_id ---
+[Bootstrap] b3 40 books vs 20 books both (test_id): 100.5940 -> 100.4825 (-0.1109%) 95% CI [-0.6433, +0.4170]
+[Bootstrap] verdict: unresolved: interval touches or includes zero
+[Save] runs\2026-11-29-b3-40books\results\bootstrap_b3_40_vs_20_test_id.json
+--- bootstrap 40 vs 20 test_ood ---
+[Bootstrap] b3 40 books vs 20 books both (test_ood): 84.9374 -> 79.2477 (-6.6987%) 95% CI [-6.9887, -6.3985]
+[Bootstrap] verdict: resolved: interval excludes zero
+[Save] runs\2026-11-29-b3-40books\results\bootstrap_b3_40_vs_20_test_ood.json
+--- gate vs canonical ---
+[Gate] Test-ID -18.1830% [-18.8669, -17.5202] pass=True
+[Gate] Test-OOD -40.0242% [-40.3356, -39.7003] pass=True
+[Gate] val best loss 4.145556 vs required < 4.293815 pass=True
+[Gate] verdict: proceed to 40 books
+--- gate vs 20 books ---
+[Gate] Test-ID -0.1109% [-0.6433, +0.4170] pass=False
+[Gate] Test-OOD -6.6987% [-6.9887, -6.3985] pass=True
+[Gate] val best loss 4.145556 vs required < 4.111894 pass=False
+[Gate] verdict: stop at 20 books
+Merged gate written: runs\2026-11-29-b3-40books\gate_40books.json

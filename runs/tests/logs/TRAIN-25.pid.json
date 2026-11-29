@@ -1,0 +1,12 @@
+{
+  "pid": 19540,
+  "started_at": "2026-11-28T14:26:12+08:00",
+  "command": [
+    "powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\code\\tools\\b3_resume.ps1"
+  ]
+}

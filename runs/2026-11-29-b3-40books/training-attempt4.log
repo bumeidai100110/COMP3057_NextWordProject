@@ -1,0 +1,26 @@
+[Thermal] cooldown check: 64.0 C at 0.0 s
+[Thermal] sampling started | idle before launch: {'temperature_c': 64.0, 'power_w': 29.54, 'clock_mhz': 1665.0, 'utilisation_pct': 0.0, 'memory_mib': 0.0}
+[Data] Vocabulary: 10,624 types (min_freq=3)
+[Data]   train: 8,096,150 tokens
+[Data]     val: 122,903 tokens, OOV 2,094 (1.70%)
+[Data] test_id: 122,906 tokens, OOV 2,032 (1.65%)
+[Data] test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+==============================================================================
+Variant: both | device: cuda
+Model parameters: 5,900,289 | context: 32 | vocab: 10,624
+Train windows: 8,094,614 | Val windows: 122,647 | Test-ID: 122,650 | Test-OOD: 325,122
+==============================================================================
+[Resume] D:\Desktop\作业\COMP3057\3057Project\runs\2026-11-29-b3-40books\checkpoints\epoch_30.pt | restored epoch 30 | continue at epoch 31 | best_val_loss 4.1456 | patience 0
+[Eval] Test-ID
+[Eval] Test-OOD
+[Eval] Early/late mention subsets
+[Eval] OOV copy subset
+[Save] Checkpoint: runs\2026-11-29-b3-40books\checkpoints\both.pt
+[Save] Metrics:    runs\2026-11-29-b3-40books\results\both_metrics.json
+[Result] Test-ID  PPL 63.34 | Top-1 0.2498 | Top-5 0.4925
+[Result] Test-ID  words-only PPL 100.48 | Top-1 0.1969 | Top-5 0.4201
+[Result] Test-OOD PPL 51.02 | Top-1 0.2714 | Top-5 0.5194
+[Result] Test-OOD words-only PPL 79.25 | Top-1 0.2162 | Top-5 0.4460
+[Result] Generated distinct-1 0.6500 | repeated-4gram 0.0270
+[Thermal] in-run peak 73.0 C | mean 69.25 C | peak power 59.99 W | samples 8 | child exit 0
+[Thermal] record: runs\2026-11-29-b3-40books\thermal.json

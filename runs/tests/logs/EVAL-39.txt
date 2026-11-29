@@ -1,0 +1,9 @@
+COMMAND: python code\tools\kn_judge.py --checkpoint runs\2026-11-28-b3-20books-retry6\checkpoints\both.pt --split test_id,test_ood --k 1,3,5 --judge runs\2026-11-29-kn-baseline\model_28 --out runs\2026-11-29-kn-judge\judge_eval.json
+EXIT CODE: main process 0; query.exe 1 (Windows error 109 / broken pipe at stdin EOF, benign: all per-token entries are emitted before the pipe closes; the parser reconstructs entries by fixed 4-context + k-continuation count and does not require exit 0).
+TIME RANGE: 2026-11-29 end 01:55:48 local (judge_eval.json / run_judge.log timestamp; start not stamped). wall_decode=4.8587s, wall_judge model_28=66.8168s / model_8=18.4570s, cuda_max_memory=122336768 B.
+
+=== copied raw stdout (runs\2026-11-29-kn-judge\run_judge.log) ===
+[Save] runs\2026-11-29-kn-judge\judge_eval.json
+[Result] n=500 splits={'test_id': 250, 'test_ood': 250} conditions=12
+
+NOTE: full per-pair KN scores are not in stdout; aggregated accuracy, CI, ceiling/floor and deltas are in judge_eval.json (12 conditions: 2 judges x 2 decoders x 3 k).

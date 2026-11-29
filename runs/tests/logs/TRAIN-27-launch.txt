@@ -1,0 +1,16 @@
+Set-Location : 找不到路径“D:\Desktop\浣滀笟\COMP3057\3057Project”，因为该路径不存在。
+所在位置 D:\Desktop\作业\COMP3057\3057Project\code\tools\b3_run_40books.ps1:37 字符: 1
++ Set-Location -LiteralPath $Repo
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\Desktop\浣滀笟\COMP3057\3057Project:String) [Set-Location], ItemNotFo
+un    dException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.SetLocationCommand
+ 
+Add-Train : 无法将“Add-Train”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确
+保路径正确，然后再试一次。
+所在位置 D:\Desktop\作业\COMP3057\3057Project\code\tools\b3_run_40books.ps1:60 字符: 1
++ Add-Train "Hardware: RTX 4080 Laptop, VRAM 12,282 MiB (12 GB), defaul ...
++ ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Add-Train:String) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
