@@ -1,0 +1,720 @@
+{
+  "schema_version": 1,
+  "run": "runs\\2026-11-28-b3-20books-retry6",
+  "generated_by": "code/tools/epoch_timing.py",
+  "sample_size": 29,
+  "config": {
+    "parameters": 5900289,
+    "vocab_size": 10624,
+    "context_len": 32,
+    "batch_size": 128,
+    "num_workers": 0,
+    "seed": 42,
+    "train_tokens": 4512115,
+    "train_windows": 4511219,
+    "train_batches_per_epoch": 35244,
+    "val_windows": 122903
+  },
+  "epoch_rows": [
+    {
+      "epoch": 1,
+      "train_loss": 4.7028,
+      "val_loss": 4.4851,
+      "val_ppl": 88.6836,
+      "word_ppl": 142.7845,
+      "seconds": 1181.9628,
+      "minutes": 19.6994,
+      "reconstructed_start_iso_estimated": "2026-11-28T14:35:00+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T14:54:41.962758+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 0,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 189,
+        "log_raw_line": "Epoch 01/30 | train 4.7028 | val 4.4851 | val ppl 88.68 | word ppl 142.78 | 19m 42s"
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.4041,
+      "val_loss": 4.3563,
+      "val_ppl": 77.9651,
+      "word_ppl": 123.3615,
+      "seconds": 1177.743,
+      "minutes": 19.629,
+      "reconstructed_start_iso_estimated": "2026-11-28T14:54:41.962758+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T15:14:19.705737+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 1,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 366,
+        "log_raw_line": "Epoch 02/30 | train 4.4041 | val 4.3563 | val ppl 77.97 | word ppl 123.36 | 19m 38s"
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.3187,
+      "val_loss": 4.2949,
+      "val_ppl": 73.3242,
+      "word_ppl": 114.9702,
+      "seconds": 1233.7795,
+      "minutes": 20.563,
+      "reconstructed_start_iso_estimated": "2026-11-28T15:14:19.705737+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T15:34:53.485229+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 2,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 543,
+        "log_raw_line": "Epoch 03/30 | train 4.3187 | val 4.2949 | val ppl 73.32 | word ppl 114.97 | 20m 34s"
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.2687,
+      "val_loss": 4.2572,
+      "val_ppl": 70.6153,
+      "word_ppl": 111.2258,
+      "seconds": 1189.0475,
+      "minutes": 19.8175,
+      "reconstructed_start_iso_estimated": "2026-11-28T15:34:53.485229+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T15:54:42.532772+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 3,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 720,
+        "log_raw_line": "Epoch 04/30 | train 4.2687 | val 4.2572 | val ppl 70.62 | word ppl 111.23 | 19m 49s"
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 4.2341,
+      "val_loss": 4.2351,
+      "val_ppl": 69.0691,
+      "word_ppl": 110.466,
+      "seconds": 1180.7579,
+      "minutes": 19.6793,
+      "reconstructed_start_iso_estimated": "2026-11-28T15:54:42.532772+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T16:14:23.290669+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 4,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 897,
+        "log_raw_line": "Epoch 05/30 | train 4.2341 | val 4.2351 | val ppl 69.07 | word ppl 110.47 | 19m 41s"
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 4.2074,
+      "val_loss": 4.2198,
+      "val_ppl": 68.0212,
+      "word_ppl": 105.3673,
+      "seconds": 1182.5233,
+      "minutes": 19.7087,
+      "reconstructed_start_iso_estimated": "2026-11-28T16:14:23.290669+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T16:34:05.813963+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 5,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 1074,
+        "log_raw_line": "Epoch 06/30 | train 4.2074 | val 4.2198 | val ppl 68.02 | word ppl 105.37 | 19m 43s"
+      }
+    },
+    {
+      "epoch": 7,
+      "train_loss": 4.1856,
+      "val_loss": 4.2117,
+      "val_ppl": 67.4703,
+      "word_ppl": 105.8236,
+      "seconds": 1182.551,
+      "minutes": 19.7092,
+      "reconstructed_start_iso_estimated": "2026-11-28T16:34:05.813963+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T16:53:48.364921+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 6,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 1251,
+        "log_raw_line": "Epoch 07/30 | train 4.1856 | val 4.2117 | val ppl 67.47 | word ppl 105.82 | 19m 43s"
+      }
+    },
+    {
+      "epoch": 8,
+      "train_loss": 4.1675,
+      "val_loss": 4.1978,
+      "val_ppl": 66.5392,
+      "word_ppl": 104.1936,
+      "seconds": 1184.8973,
+      "minutes": 19.7483,
+      "reconstructed_start_iso_estimated": "2026-11-28T16:53:48.364921+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T17:13:33.262214+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 7,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 1428,
+        "log_raw_line": "Epoch 08/30 | train 4.1675 | val 4.1978 | val ppl 66.54 | word ppl 104.19 | 19m 45s"
+      }
+    },
+    {
+      "epoch": 9,
+      "train_loss": 4.1533,
+      "val_loss": 4.1894,
+      "val_ppl": 65.98,
+      "word_ppl": 102.8154,
+      "seconds": 1180.1856,
+      "minutes": 19.6698,
+      "reconstructed_start_iso_estimated": "2026-11-28T17:13:33.262214+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T17:33:13.447792+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 8,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 1605,
+        "log_raw_line": "Epoch 09/30 | train 4.1533 | val 4.1894 | val ppl 65.98 | word ppl 102.82 | 19m 40s"
+      }
+    },
+    {
+      "epoch": 10,
+      "train_loss": 4.1413,
+      "val_loss": 4.179,
+      "val_ppl": 65.2973,
+      "word_ppl": 101.8823,
+      "seconds": 1172.339,
+      "minutes": 19.539,
+      "reconstructed_start_iso_estimated": "2026-11-28T17:33:13.447792+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T17:52:45.786782+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 9,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 1782,
+        "log_raw_line": "Epoch 10/30 | train 4.1413 | val 4.1790 | val ppl 65.30 | word ppl 101.88 | 19m 32s"
+      }
+    },
+    {
+      "epoch": 11,
+      "train_loss": 4.131,
+      "val_loss": 4.1783,
+      "val_ppl": 65.2533,
+      "word_ppl": 102.4101,
+      "seconds": 1174.6646,
+      "minutes": 19.5777,
+      "reconstructed_start_iso_estimated": "2026-11-28T17:52:45.786782+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T18:12:20.451379+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 10,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 1959,
+        "log_raw_line": "Epoch 11/30 | train 4.1310 | val 4.1783 | val ppl 65.25 | word ppl 102.41 | 19m 35s"
+      }
+    },
+    {
+      "epoch": 12,
+      "train_loss": 4.1232,
+      "val_loss": 4.1773,
+      "val_ppl": 65.1911,
+      "word_ppl": 101.4606,
+      "seconds": 1177.1211,
+      "minutes": 19.6187,
+      "reconstructed_start_iso_estimated": "2026-11-28T18:12:20.451379+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T18:31:57.572468+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 11,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 2136,
+        "log_raw_line": "Epoch 12/30 | train 4.1232 | val 4.1773 | val ppl 65.19 | word ppl 101.46 | 19m 37s"
+      }
+    },
+    {
+      "epoch": 13,
+      "train_loss": 4.1163,
+      "val_loss": 4.1774,
+      "val_ppl": 65.1981,
+      "word_ppl": 102.1826,
+      "seconds": 1177.4746,
+      "minutes": 19.6246,
+      "reconstructed_start_iso_estimated": "2026-11-28T18:31:57.572468+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T18:51:35.047114+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 12,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 2313,
+        "log_raw_line": "Epoch 13/30 | train 4.1163 | val 4.1774 | val ppl 65.20 | word ppl 102.18 | 19m 37s"
+      }
+    },
+    {
+      "epoch": 14,
+      "train_loss": 4.1103,
+      "val_loss": 4.1709,
+      "val_ppl": 64.7755,
+      "word_ppl": 99.7311,
+      "seconds": 1223.0832,
+      "minutes": 20.3847,
+      "reconstructed_start_iso_estimated": "2026-11-28T18:51:35.047114+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T19:11:58.130272+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 13,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 2490,
+        "log_raw_line": "Epoch 14/30 | train 4.1103 | val 4.1709 | val ppl 64.78 | word ppl 99.73 | 20m 23s"
+      }
+    },
+    {
+      "epoch": 15,
+      "train_loss": 4.1045,
+      "val_loss": 4.1678,
+      "val_ppl": 64.5722,
+      "word_ppl": 100.3031,
+      "seconds": 1182.554,
+      "minutes": 19.7092,
+      "reconstructed_start_iso_estimated": "2026-11-28T19:11:58.130272+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T19:31:40.684238+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 14,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 2667,
+        "log_raw_line": "Epoch 15/30 | train 4.1045 | val 4.1678 | val ppl 64.57 | word ppl 100.30 | 19m 43s"
+      }
+    },
+    {
+      "epoch": 16,
+      "train_loss": 4.1,
+      "val_loss": 4.1659,
+      "val_ppl": 64.4483,
+      "word_ppl": 100.5837,
+      "seconds": 1182.0698,
+      "minutes": 19.7012,
+      "reconstructed_start_iso_estimated": "2026-11-28T19:31:40.684238+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T19:51:22.754024+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 15,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 2844,
+        "log_raw_line": "Epoch 16/30 | train 4.1000 | val 4.1659 | val ppl 64.45 | word ppl 100.58 | 19m 42s"
+      }
+    },
+    {
+      "epoch": 17,
+      "train_loss": 4.0942,
+      "val_loss": 4.1672,
+      "val_ppl": 64.5333,
+      "word_ppl": 101.2478,
+      "seconds": 1181.8236,
+      "minutes": 19.6971,
+      "reconstructed_start_iso_estimated": "2026-11-28T19:51:22.754024+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T20:11:04.577628+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 16,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 3021,
+        "log_raw_line": "Epoch 17/30 | train 4.0942 | val 4.1672 | val ppl 64.53 | word ppl 101.25 | 19m 42s"
+      }
+    },
+    {
+      "epoch": 18,
+      "train_loss": 4.0895,
+      "val_loss": 4.1655,
+      "val_ppl": 64.4259,
+      "word_ppl": 100.3364,
+      "seconds": 1180.9221,
+      "minutes": 19.682,
+      "reconstructed_start_iso_estimated": "2026-11-28T20:11:04.577628+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T20:30:45.499720+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 17,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 3198,
+        "log_raw_line": "Epoch 18/30 | train 4.0895 | val 4.1655 | val ppl 64.43 | word ppl 100.34 | 19m 41s"
+      }
+    },
+    {
+      "epoch": 19,
+      "train_loss": 4.085,
+      "val_loss": 4.1597,
+      "val_ppl": 64.0548,
+      "word_ppl": 98.8231,
+      "seconds": 1182.3824,
+      "minutes": 19.7064,
+      "reconstructed_start_iso_estimated": "2026-11-28T20:30:45.499720+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T20:50:27.882086+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 18,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 3375,
+        "log_raw_line": "Epoch 19/30 | train 4.0850 | val 4.1597 | val ppl 64.05 | word ppl 98.82 | 19m 42s"
+      }
+    },
+    {
+      "epoch": 20,
+      "train_loss": 4.0812,
+      "val_loss": 4.1638,
+      "val_ppl": 64.3123,
+      "word_ppl": 99.3582,
+      "seconds": 1183.8331,
+      "minutes": 19.7306,
+      "reconstructed_start_iso_estimated": "2026-11-28T20:50:27.882086+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T21:10:11.715213+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 19,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 3552,
+        "log_raw_line": "Epoch 20/30 | train 4.0812 | val 4.1638 | val ppl 64.31 | word ppl 99.36 | 19m 44s"
+      }
+    },
+    {
+      "epoch": 21,
+      "train_loss": 4.0772,
+      "val_loss": 4.1543,
+      "val_ppl": 63.7052,
+      "word_ppl": 98.9014,
+      "seconds": 1189.5316,
+      "minutes": 19.8255,
+      "reconstructed_start_iso_estimated": "2026-11-28T21:10:11.715213+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T21:30:01.246852+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 20,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 3729,
+        "log_raw_line": "Epoch 21/30 | train 4.0772 | val 4.1543 | val ppl 63.71 | word ppl 98.90 | 19m 50s"
+      }
+    },
+    {
+      "epoch": 22,
+      "train_loss": 4.073,
+      "val_loss": 4.1571,
+      "val_ppl": 63.8852,
+      "word_ppl": 100.3595,
+      "seconds": 1186.5732,
+      "minutes": 19.7762,
+      "reconstructed_start_iso_estimated": "2026-11-28T21:30:01.246852+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T21:49:47.820077+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 21,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 3906,
+        "log_raw_line": "Epoch 22/30 | train 4.0730 | val 4.1571 | val ppl 63.89 | word ppl 100.36 | 19m 47s"
+      }
+    },
+    {
+      "epoch": 23,
+      "train_loss": 4.0681,
+      "val_loss": 4.1608,
+      "val_ppl": 64.1248,
+      "word_ppl": 99.6373,
+      "seconds": 1181.8328,
+      "minutes": 19.6972,
+      "reconstructed_start_iso_estimated": "2026-11-28T21:49:47.820077+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T22:09:29.652871+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 22,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 4083,
+        "log_raw_line": "Epoch 23/30 | train 4.0681 | val 4.1608 | val ppl 64.12 | word ppl 99.64 | 19m 42s"
+      }
+    },
+    {
+      "epoch": 24,
+      "train_loss": 4.0649,
+      "val_loss": 4.1566,
+      "val_ppl": 63.8523,
+      "word_ppl": 98.7058,
+      "seconds": 1193.8571,
+      "minutes": 19.8976,
+      "reconstructed_start_iso_estimated": "2026-11-28T22:09:29.652871+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T22:29:23.509926+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 23,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 4260,
+        "log_raw_line": "Epoch 24/30 | train 4.0649 | val 4.1566 | val ppl 63.85 | word ppl 98.71 | 19m 54s"
+      }
+    },
+    {
+      "epoch": 25,
+      "train_loss": 4.0617,
+      "val_loss": 4.1534,
+      "val_ppl": 63.6519,
+      "word_ppl": 99.4194,
+      "seconds": 1181.0766,
+      "minutes": 19.6846,
+      "reconstructed_start_iso_estimated": "2026-11-28T22:29:23.509926+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T22:49:04.586492+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 24,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 4437,
+        "log_raw_line": "Epoch 25/30 | train 4.0617 | val 4.1534 | val ppl 63.65 | word ppl 99.42 | 19m 41s"
+      }
+    },
+    {
+      "epoch": 26,
+      "train_loss": 4.0583,
+      "val_loss": 4.1545,
+      "val_ppl": 63.7182,
+      "word_ppl": 99.6699,
+      "seconds": 1184.8118,
+      "minutes": 19.7469,
+      "reconstructed_start_iso_estimated": "2026-11-28T22:49:04.586492+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T23:08:49.398337+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 25,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 4614,
+        "log_raw_line": "Epoch 26/30 | train 4.0583 | val 4.1545 | val ppl 63.72 | word ppl 99.67 | 19m 45s"
+      }
+    },
+    {
+      "epoch": 27,
+      "train_loss": 4.0555,
+      "val_loss": 4.156,
+      "val_ppl": 63.8181,
+      "word_ppl": 99.5649,
+      "seconds": 1192.7599,
+      "minutes": 19.8793,
+      "reconstructed_start_iso_estimated": "2026-11-28T23:08:49.398337+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T23:28:42.158254+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 26,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 4791,
+        "log_raw_line": "Epoch 27/30 | train 4.0555 | val 4.1560 | val ppl 63.82 | word ppl 99.56 | 19m 53s"
+      }
+    },
+    {
+      "epoch": 28,
+      "train_loss": 4.0514,
+      "val_loss": 4.1607,
+      "val_ppl": 64.1176,
+      "word_ppl": 100.8063,
+      "seconds": 1256.3805,
+      "minutes": 20.9397,
+      "reconstructed_start_iso_estimated": "2026-11-28T23:28:42.158254+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-28T23:49:38.538764+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 27,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 4968,
+        "log_raw_line": "Epoch 28/30 | train 4.0514 | val 4.1607 | val ppl 64.12 | word ppl 100.81 | 20m 56s"
+      }
+    },
+    {
+      "epoch": 29,
+      "train_loss": 4.0491,
+      "val_loss": 4.1625,
+      "val_ppl": 64.235,
+      "word_ppl": 99.4086,
+      "seconds": 1199.9198,
+      "minutes": 19.9987,
+      "reconstructed_start_iso_estimated": "2026-11-28T23:49:38.538764+08:00",
+      "reconstructed_end_iso_estimated": "2026-11-29T00:09:38.458554+08:00",
+      "source": {
+        "history_file": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+        "history_array_index": 28,
+        "history_key": "seconds",
+        "log_file": "runs\\tests\\logs\\TRAIN-25.txt",
+        "log_line": 5145,
+        "log_raw_line": "Epoch 29/30 | train 4.0491 | val 4.1625 | val ppl 64.24 | word ppl 99.41 | 19m 60s"
+      }
+    }
+  ],
+  "epoch_duration_stats": {
+    "n": 29,
+    "mean_s": 1188.9124,
+    "median_s": 1182.5233,
+    "min_s": 1172.339,
+    "max_s": 1256.3805,
+    "stdev_s": 18.3787,
+    "mean_min": 19.8152,
+    "median_min": 19.7087,
+    "min_min": 19.539,
+    "max_min": 20.9397,
+    "stdev_min": 0.3063,
+    "sum_s": 34478.4586
+  },
+  "gap_analysis": {
+    "observable_in_artifacts": false,
+    "reason": "Batch log lines carry no wall-clock timestamp; thermal.json stores aggregate samples only. history.seconds covers the train loop plus the validation forward pass (training.py L334-L391); the best-state deepcopy (L416-L417) and per-epoch checkpoint dump (L426-L441) run after the timer closes.",
+    "reconstructed_inter_epoch_gap_s": {
+      "mean": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "note": "Zero by cumulative construction; not a measured gap."
+    },
+    "run_level_non_window_overhead": {
+      "total_duration_s": 34697.9,
+      "process_duration_s": 34697.2,
+      "sum_of_measured_epoch_windows_s": 34478.4586,
+      "residual_s": 219.4414,
+      "residual_share_pct": 0.6324,
+      "amortized_per_epoch_s": 7.5669,
+      "composition": {
+        "pre_run_data_prep": "not separable from persisted artifacts",
+        "inter_epoch_checkpoint_dump_and_deepcopy": "not separable per epoch",
+        "post_run_evaluation_and_save": "not separable from persisted artifacts"
+      }
+    }
+  },
+  "throughput": {
+    "basis": "derived from measured epoch windows; train batches mixed with validation forward batches",
+    "mixed_batches_per_s": 29.6439,
+    "train_tokens_per_s": 3795.1619,
+    "note": "num_workers=0 and pin_memory=False (data.py L478-L495); the loader runs on the main thread."
+  },
+  "comparison_arms": {
+    "night_TRAIN-16_same_20book": {
+      "log": "runs\\tests\\logs\\TRAIN-16.txt",
+      "epochs_observed": 3,
+      "train_batches_per_epoch": 35244,
+      "train_windows": 4511219,
+      "epoch_seconds": [
+        440,
+        449,
+        448
+      ],
+      "epoch_stats": {
+        "n": 3,
+        "mean_s": 445.6667,
+        "median_s": 448,
+        "min_s": 440,
+        "max_s": 449,
+        "stdev_s": 4.9329,
+        "mean_min": 7.4278,
+        "median_min": 7.4667,
+        "min_min": 7.3333,
+        "max_min": 7.4833,
+        "stdev_min": 0.0822,
+        "sum_s": 1337
+      },
+      "afternoon_to_night_ratio": 2.6677,
+      "evidence_lines": {
+        "1": 191,
+        "2": 368,
+        "3": 545
+      },
+      "note": "Identical train loss on epoch 1 (4.7028) to the retry6 arm; same 35,244 batches."
+    },
+    "canonical_8book_seed43_44": {
+      "arms": [
+        {
+          "seed": 43,
+          "history": "runs\\2026-11-28-both-seed43\\results\\both_history.json",
+          "epochs": 13,
+          "epoch_stats": {
+            "n": 13,
+            "mean_s": 100.1218,
+            "median_s": 99.6306,
+            "min_s": 95.2092,
+            "max_s": 104.2723,
+            "stdev_s": 2.6624,
+            "mean_min": 1.6687,
+            "median_min": 1.6605,
+            "min_min": 1.5868,
+            "max_min": 1.7379,
+            "stdev_min": 0.0444,
+            "sum_s": 1301.5838
+          }
+        },
+        {
+          "seed": 44,
+          "history": "runs\\2026-11-28-both-seed44\\results\\both_history.json",
+          "epochs": 14,
+          "epoch_stats": {
+            "n": 14,
+            "mean_s": 100.7589,
+            "median_s": 100.8883,
+            "min_s": 96.3324,
+            "max_s": 105.1347,
+            "stdev_s": 2.6624,
+            "mean_min": 1.6793,
+            "median_min": 1.6815,
+            "min_min": 1.6055,
+            "max_min": 1.7522,
+            "stdev_min": 0.0444,
+            "sum_s": 1410.6245
+          }
+        }
+      ],
+      "train_batches_per_epoch": 7680,
+      "source_logs": [
+        "runs/tests/logs/TRAIN-14.txt",
+        "runs/tests/logs/TRAIN-15.txt"
+      ]
+    }
+  },
+  "extrapolation_40books": {
+    "status": "extrapolation_not_measured",
+    "source_data_stats": "runs\\2026-11-28-b3-40books\\results\\data_stats.json",
+    "train_tokens": 8096150,
+    "train_batches_per_epoch": 63240,
+    "batch_ratio": 1.7943,
+    "token_ratio": 1.7943,
+    "assumption": "Per-batch cost stays at the measured CPU-bound loader rate; no change in model, batch size or hardware.",
+    "projected_epoch_mean_s": 2133.3226,
+    "projected_epoch_mean_min": 35.5554,
+    "projected_epoch_min_s": 2103.5841,
+    "projected_epoch_max_s": 2254.3838,
+    "projected_epoch_range_min": [
+      35.0597,
+      37.5731
+    ],
+    "uncertainty": "Ratio carries no observed 40-book sample; observed 20-book epoch stdev is 0.3063 min."
+  },
+  "sources": {
+    "history": "runs\\2026-11-28-b3-20books-retry6\\results\\both_history.json",
+    "metrics": "runs\\2026-11-28-b3-20books-retry6\\results\\both_metrics.json",
+    "data_stats": "runs\\2026-11-28-b3-20books-retry6\\results\\data_stats.json",
+    "thermal": "runs\\2026-11-28-b3-20books-retry6\\thermal.json",
+    "log": "runs\\tests\\logs\\TRAIN-25.txt"
+  }
+}

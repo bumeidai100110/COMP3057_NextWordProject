@@ -1,0 +1,78 @@
+{
+  "metric": "word_target perplexity (non-punctuation targets)",
+  "history_note": "KN context is a token stream restricted to the most recent history tokens; the LSTM consumes a fixed 32-token window. Target positions and the target set are identical.",
+  "rows": [
+    {
+      "arm": "KN-8books",
+      "split": "test_id",
+      "history": 32,
+      "unigram_ppl": 735.7335,
+      "bigram_ppl": 279.6832,
+      "kn5gram_ppl": 225.1092,
+      "kn5gram_ci95": {
+        "method": "percentile bootstrap on word-target nats",
+        "iterations": 1000,
+        "seed": 20261127,
+        "ppl_low": 219.9881,
+        "ppl_high": 229.7408
+      },
+      "lstm_ppl": 122.8137,
+      "n_word": 102174,
+      "kn_minus_lstm_ppl": 102.2955
+    },
+    {
+      "arm": "KN-8books",
+      "split": "test_ood",
+      "history": 32,
+      "unigram_ppl": 616.3123,
+      "bigram_ppl": 262.4537,
+      "kn5gram_ppl": 316.8526,
+      "kn5gram_ci95": {
+        "method": "percentile bootstrap on word-target nats",
+        "iterations": 1000,
+        "seed": 20261127,
+        "ppl_low": 312.6318,
+        "ppl_high": 320.9383
+      },
+      "lstm_ppl": 132.1327,
+      "n_word": 270385,
+      "kn_minus_lstm_ppl": 184.7199
+    },
+    {
+      "arm": "KN-28books",
+      "split": "test_id",
+      "history": 32,
+      "unigram_ppl": 787.5681,
+      "bigram_ppl": 281.2393,
+      "kn5gram_ppl": 211.2233,
+      "kn5gram_ci95": {
+        "method": "percentile bootstrap on word-target nats",
+        "iterations": 1000,
+        "seed": 20261127,
+        "ppl_low": 206.2972,
+        "ppl_high": 215.7528
+      },
+      "lstm_ppl": 100.594,
+      "n_word": 102174,
+      "kn_minus_lstm_ppl": 110.6293
+    },
+    {
+      "arm": "KN-28books",
+      "split": "test_ood",
+      "history": 32,
+      "unigram_ppl": 576.3113,
+      "bigram_ppl": 218.0338,
+      "kn5gram_ppl": 267.1334,
+      "kn5gram_ci95": {
+        "method": "percentile bootstrap on word-target nats",
+        "iterations": 1000,
+        "seed": 20261127,
+        "ppl_low": 263.4472,
+        "ppl_high": 270.837
+      },
+      "lstm_ppl": 84.9374,
+      "n_word": 270385,
+      "kn_minus_lstm_ppl": 182.196
+    }
+  ]
+}

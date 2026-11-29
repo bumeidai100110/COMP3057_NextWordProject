@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "note": "Cost ladder for the COMP3057 report. Measured figures come from persisted run artifacts; projections are labelled extrapolation or guess and must not be read as measurements. No AWD-LSTM or Transformer training was run for this estimate.",
+  "measured_anchors": {
+    "lstm_5_9M_20book_seed42": {
+      "source": "runs/2026-11-28-b3-20books-retry6/results/both_history.json; thermal.json; both_metrics.json",
+      "parameters": 5900289,
+      "vocab_size": 10624,
+      "context_len": 32,
+      "batch_size": 128,
+      "num_workers": 0,
+      "train_tokens_per_epoch": 4512115,
+      "train_batches_per_epoch": 35244,
+      "val_windows": 122647,
+      "epochs_completed": 29,
+      "in_loop_seconds": 34478.4586,
+      "in_loop_gpu_minutes": 574.6410,
+      "in_loop_gpu_hours": 9.5774,
+      "total_process_seconds": 34697.2,
+      "total_process_gpu_minutes": 578.2867,
+      "total_process_gpu_hours": 9.6381,
+      "residual_seconds": 219.4414,
+      "mean_epoch_min": 19.8152,
+      "median_epoch_min": 19.7087,
+      "min_epoch_min": 19.5390,
+      "max_epoch_min": 20.9397,
+      "epoch_stdev_min": 0.3063,
+      "mixed_batches_per_s": 29.6439,
+      "measured_ppl": {
+        "test_id_all": 63.5699,
+        "test_id_word_target": 100.5940,
+        "test_ood_all": 54.2425,
+        "test_ood_word_target": 84.9375
+      },
+      "gpu_utilization": "20-27% per runs/tests/TEST_LOG.md TRAIN-25 row; persisted thermal.json stores aggregates only, utilization series not recomputable from this arm",
+      "loader_basis": "code/nwlm/data.py L478-L495: num_workers=0, pin_memory=False, main-thread loading"
+    },
+    "canonical_8book_baselines_measured": {
+      "source": "runs/2026-11-24-four-variant/results/baselines.json; comparison.json",
+      "unigram": {"test_id_ppl": 439.0122, "test_ood_ppl": 371.9808},
+      "bigram": {"test_id_ppl": 174.1369, "test_ood_ppl": 163.7614},
+      "basic_lstm_5_01M": {"test_id_ppl": 80.7691, "test_ood_ppl": 89.5710},
+      "both_lstm_5_90M": {"test_id_ppl": 75.8610, "test_ood_ppl": 80.5277}
+    }
+  },
+  "seed_policy": {
+    "default": "single seed is the screening default; no three-seed completion is required by default",
+    "upgrade_rule": "A model may be reported as a claim-level ranking only when the effect is >= 3x the seed sd AND >= 1.00% relative; otherwise it stays screening-level",
+    "reference_seed_sd_canonical_both_n3": {
+      "source_seed42": "runs/2026-11-24-four-variant/results/comparison.json (both block)",
+      "source_seed43": "runs/2026-11-28-both-seed43/results/both_metrics.json",
+      "source_seed44": "runs/2026-11-28-both-seed44/results/both_metrics.json",
+      "test_id_word_target_ppl_rel_sd_pct": 0.1476,
+      "test_ood_word_target_ppl_rel_sd_pct": 0.9208,
+      "best_val_loss_rel_sd_pct": 0.0915,
+      "test_id_all_ppl_rel_sd_pct": 0.4930,
+      "test_ood_all_ppl_rel_sd_pct": 0.2547,
+      "note": "Sample sd, n=3, ddof=1; relative to the three-seed mean"
+    },
+    "unmeasured_sd_arms": ["20-book arm", "40-book arm"],
+    "unmeasured_sd_note": "Seed sd for the 20-book and 40-book arms has not been measured; any ranking statement on those arms must mark sd as not measured until extra seeds complete"
+  },
+  "ladder": [
+    {
+      "id": "L1",
+      "name": "SmoothedUnigram",
+      "family": "statistical",
+      "status": "existing_implemented_and_evaluated",
+      "params": "vocab counts only, no learned parameters",
+      "train_tokens_per_epoch": 4512115,
+      "train_batches_per_epoch": null,
+      "gpu_minutes": 0.0,
+      "cpu_minutes": {"low": 1.0, "high": 3.0, "basis": "One Counter pass over 4.51M train tokens plus one eval pass over 447,772 test windows; pure Python, existing code"},
+      "dependencies": "stdlib collections.Counter; no new package",
+      "new_code": "none; code/nwlm/baselines.py L11-L33, build_baselines L153-L156",
+      "code_size": 0,
+      "seeds_required": "deterministic, 1 run",
+      "evidence_level": "deterministic baseline, screening-level anchor",
+      "ppl_expected": {
+        "test_id": {"value": 439.0122, "comparability": "measured on canonical 8-book split; 20-book train stream changes counts only, val/test splits identical, 20-book number pending validation"},
+        "test_ood": {"value": 371.9808, "comparability": "measured canonical; 20-book number pending validation"}
+      },
+      "notes": "No GPU, no seed variance."
+    },
+    {
+      "id": "L2",
+      "name": "InterpolatedBigram (Jelinek-Mercer)",
+      "family": "statistical",
+      "status": "existing_implemented_and_evaluated",
+      "params": "bigram count dict, no learned parameters",
+      "train_tokens_per_epoch": 4512115,
+      "train_batches_per_epoch": null,
+      "gpu_minutes": 0.0,
+      "cpu_minutes": {"low": 3.0, "high": 10.0, "basis": "Bigram Counter dict over 4.51M tokens; top5 scored over observed successors unioned with 200 frequent unigrams; existing code"},
+      "dependencies": "stdlib only",
+      "new_code": "none; code/nwlm/baselines.py L35-L90, build_baselines L157-L159",
+      "code_size": 0,
+      "seeds_required": "deterministic, 1 run",
+      "evidence_level": "deterministic baseline, screening-level anchor",
+      "ppl_expected": {
+        "test_id": {"value": 174.1369, "comparability": "measured canonical; 20-book number pending validation"},
+        "test_ood": {"value": 163.7614, "comparability": "measured canonical; 20-book number pending validation"}
+      },
+      "notes": "No GPU, no seed variance; lookup capped to 200 frequent unigrams to avoid a VxV matrix."
+    },
+    {
+      "id": "L3",
+      "name": "5-gram Modified Kneser-Ney",
+      "family": "statistical",
+      "status": "new_not_implemented",
+      "params": "order-5 count table, no learned parameters",
+      "train_tokens_per_epoch": 4512115,
+      "train_batches_per_epoch": null,
+      "gpu_minutes": 0.0,
+      "cpu_minutes": {
+        "kenlm_route": {"low": 10.0, "high": 40.0, "basis": "Streaming disk-backed KN build on 4.51M tokens, vocab 10.6k; KenLM estimation scales with token count, not GPU"},
+        "pure_python_route": {"low": 30.0, "high": 120.0, "basis": "Pure Python count tables and KN discounts; slower and higher resident memory, no C++ toolchain"}
+      },
+      "dependencies": "KenLM: C++ build or a kenlm wheel (new external dependency); alternative: pure Python implementation only",
+      "new_code": "either KenLM command wrapper (~100 lines) or pure-Python KN estimator (~300-500 lines)",
+      "code_size": "100-500 lines depending on route",
+      "seeds_required": "deterministic, 1 run",
+      "evidence_level": "deterministic baseline, screening-level anchor",
+      "ppl_expected": {
+        "test_id": {"value": "120.00-165.00", "comparability": "guess, pending validation; no same-scale reference in this repo"},
+        "test_ood": {"value": "110.00-155.00", "comparability": "guess, pending validation"},
+        "public_reference": "KN-5 PTB test ppl 148.4/141.5 and WT103 145.2/152.7 (arXiv:1811.00942 Table 2); different corpus, vocabulary and split, not directly comparable"
+      },
+      "notes": "Memory estimate 1-4 GB RAM depending on route; pruning not applied by default."
+    },
+    {
+      "id": "L4",
+      "name": "Existing 5.90M LSTM (both variant, 20-book, seed 42)",
+      "family": "neural_lstm",
+      "status": "existing_trained_measured",
+      "params": 5900289,
+      "train_tokens_per_epoch": 4512115,
+      "train_batches_per_epoch": 35244,
+      "gpu_minutes": {"in_loop": 574.6410, "total_with_residual": 578.2867},
+      "cpu_minutes": {"note": "Not separable: num_workers=0 main-thread loader overlaps with GPU; the arm is loader-bound at 20-27% GPU utilization"},
+      "dependencies": "existing torch stack (requirements.txt); no new package",
+      "new_code": "none",
+      "code_size": 0,
+      "seeds_required": "current: 1 (seed 42); screening-level",
+      "evidence_level": "single-seed screening; 20-book seed sd not measured",
+      "ppl_expected": {
+        "test_id": {"value": 63.5699, "comparability": "measured 20-book seed 42, all-target"},
+        "test_id_word_target": {"value": 100.5940, "comparability": "measured 20-book seed 42"},
+        "test_ood": {"value": 54.2425, "comparability": "measured 20-book seed 42, all-target"},
+        "test_ood_word_target": {"value": 84.9375, "comparability": "measured 20-book seed 42"}
+      },
+      "notes": "29 epochs, early stop after 4 without improvement; per-epoch 19.8152 min mean."
+    },
+    {
+      "id": "L5",
+      "name": "AWD-LSTM (~24M, weight-drop + AWD regularization)",
+      "family": "neural_lstm",
+      "status": "proposed_not_trained_optional_upper_bound_reference",
+      "params": "~24M class; typical emsize 400, nhid 1150, 3 layers, tied embedding; exact count pending implementation",
+      "train_tokens_per_epoch": 4512115,
+      "train_batches_per_epoch": 35244,
+      "gpu_minutes": {
+        "per_epoch": {"low": 35.0, "high": 90.0, "basis": "Recurrent matmul scale vs current hidden 256/2 layers: hidden 1150/3 layers is roughly 27x recurrent FLOPs/token by weight shape, but this arm is loader-bound, so wall growth is expected to be smaller than the FLOP ratio; wide band, pending benchmark"},
+        "full_run": {"low": 700.0, "high": 2700.0, "basis": "20-30 epochs x per-epoch band; no run executed for this estimate"}
+      },
+      "cpu_minutes": {"note": "Main-thread loader portion persists per batch; CPU overlap not separable without a probe"},
+      "dependencies": "torch already present; no C++ dependency",
+      "new_code": "new model and regularization path: DropConnect weight mask, embedding/activation dropout, AR/TAR, NT-ASGD averaging, tied encoder-decoder; ~400-700 lines",
+      "code_size": "400-700 lines",
+      "seeds_required": "screening 1; claim-level >=3 seeds",
+      "evidence_level": "optional upper-bound reference; not in the minimum ranking set",
+      "ppl_expected": {
+        "test_id": {"value": "guess, pending validation", "comparability": "no same-scale reference in this repo"},
+        "test_ood": {"value": "guess, pending validation", "comparability": "no same-scale reference in this repo"},
+        "public_reference": "AWD-LSTM tied PTB test 57.3, WikiText-2 test 65.8 (Merity et al. 2017, arXiv:1708.02182); different corpus and vocabulary, not directly comparable"
+      },
+      "notes": "Do not schedule three seeds unless promoted to a claim; screening run alone is enough as a reference point."
+    },
+    {
+      "id": "L6",
+      "name": "25M Transformer causal LM",
+      "family": "neural_transformer",
+      "status": "proposed_not_trained_optional_upper_bound_reference",
+      "params": "~25M class; e.g. d_model 512, 6 layers, 8 heads, context 32; exact count pending implementation",
+      "train_tokens_per_epoch": 4512115,
+      "train_batches_per_epoch": 35244,
+      "gpu_minutes": {
+        "per_epoch": {"low": 25.0, "high": 60.0, "basis": "Attention over context 32 is short; FFN and softmax dominate; per-token cost estimated 1.5-3x the current LSTM, wide band, pending benchmark"},
+        "full_run": {"low": 500.0, "high": 1800.0, "basis": "20-30 epochs x per-epoch band; small 4.51M-token corpus raises overfit risk; no run executed"}
+      },
+      "cpu_minutes": {"note": "Main-thread loader portion persists; not separable without a probe"},
+      "dependencies": "torch already present; no new package",
+      "new_code": "causal mask, positional encoding, Transformer block, LR warmup schedule; ~300-500 lines",
+      "code_size": "300-500 lines",
+      "seeds_required": "screening 1; claim-level >=3 seeds",
+      "evidence_level": "optional upper-bound reference; not in the minimum ranking set",
+      "ppl_expected": {
+        "test_id": {"value": "guess, pending validation", "comparability": "no same-scale reference in this repo; small corpus likely underfits/overfits without regularization"},
+        "test_ood": {"value": "guess, pending validation", "comparability": "no same-scale reference"}
+      },
+      "notes": "Do not schedule three seeds unless promoted to a claim."
+    }
+  ],
+  "tier_A_metric_suite_no_new_training": {
+    "trigger": "default, metric definition completion only",
+    "scope": "Re-run the metric suite over the existing retry6 both.pt checkpoint: Test-ID 122,650 windows, Test-OOD 325,122 windows, subset breakdowns, generation sample; zero new training",
+    "eval_windows": 447772,
+    "eval_forward_batches": 3498.2188,
+    "forward_compute_seconds_derived": 38.9827,
+    "forward_compute_basis": "Validation batch cost derived from measured epoch mean assuming fwd:bwd compute ratio 1:2; loader-bound portion unchanged; assumption labelled",
+    "wall_clock_minutes": {"low": 1.5, "high": 5.0},
+    "gpu_minutes": {"low": 0.65, "high": 1.70},
+    "cpu_minutes": {"low": 1.0, "high": 3.0},
+    "anchors": "Canonical seed43/44 full residual after epoch windows: 74.8162 s and 86.4755 s (data prep + post-run eval + save), runs/2026-11-28-both-seed43/44",
+    "baseline_reeval": "Unigram/bigram/KN re-evaluation on the same split is CPU-only, minutes per model (see L1-L3)",
+    "new_training": false
+  },
+  "tier_B_extra_seed_conditional": {
+    "trigger": "Only when a report claim is drafted, or the effect boundary is thin (< 3x seed sd or < 1.00% relative); requires explicit user approval",
+    "scope_per_seed": "One full 20-book training plus one metric-suite evaluation",
+    "training_gpu_minutes": 574.6410,
+    "training_gpu_hours": 9.5774,
+    "training_basis": "29 epochs x 19.8152 min measured mean; in-loop only",
+    "overhead_minutes": 3.6574,
+    "estimated_wall_hours_per_seed": 9.64,
+    "eval_cost": "tier_A_metric_suite_no_new_training",
+    "pending_20book_seeds": ["seed 43", "seed 44"],
+    "note": "If both pending 20-book seeds are approved, that is two tier-B trainings plus two evaluations."
+  },
+  "minimum_set": {
+    "purpose": "Support a same-scale, same-data, same-split ranking at screening level",
+    "included": ["L1 SmoothedUnigram", "L2 InterpolatedBigram", "L3 5-gram KN", "L4 existing 5.90M LSTM (single seed)"],
+    "excluded": ["L5 AWD-LSTM", "L6 25M Transformer"],
+    "exclusion_reason": "Both are optional upper-bound references; they do not need three seeds for the screening ranking, and their three-seed completion is not part of the minimum set",
+    "ranking_caveat": "Single-seed L4 result is screening-level; promote to claim only under the seed_policy upgrade rule, with 20-book sd measured first"
+  },
+  "sources": [
+    "runs/2026-11-28-b3-20books-retry6/results/both_history.json",
+    "runs/2026-11-28-b3-20books-retry6/results/both_metrics.json",
+    "runs/2026-11-28-b3-20books-retry6/results/data_stats.json",
+    "runs/2026-11-28-b3-20books-retry6/thermal.json",
+    "runs/2026-11-24-four-variant/results/baselines.json",
+    "runs/2026-11-24-four-variant/results/comparison.json",
+    "runs/2026-11-28-both-seed43/results/both_metrics.json",
+    "runs/2026-11-28-both-seed44/results/both_metrics.json",
+    "code/nwlm/baselines.py",
+    "code/nwlm/data.py",
+    "code/nwlm/training.py",
+    "https://arxiv.org/pdf/1708.02182.pdf",
+    "https://arxiv.org/pdf/1811.00942"
+  ]
+}

@@ -1,0 +1,2 @@
+[Save] runs\2026-11-29-kn-judge\judge_eval.json
+[Result] n=500 splits={'test_id': 250, 'test_ood': 250} conditions=12

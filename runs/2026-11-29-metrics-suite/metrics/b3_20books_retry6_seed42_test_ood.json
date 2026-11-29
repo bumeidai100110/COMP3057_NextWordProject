@@ -1,0 +1,506 @@
+{
+  "metadata": {
+    "checkpoint": "D:/Desktop/作业/COMP3057/3057Project/runs/2026-11-28-b3-20books-retry6/checkpoints/both.pt",
+    "checkpoint_sha256": "73195dc4248a9c2392b7b181e1fa864d8fc9ae8e353968e4bb72dccfc074db5e",
+    "seed": 42,
+    "variant": "both",
+    "vocab_size": 10624,
+    "parameters": 5900289,
+    "git_commit": "680574f88c8b970f93374387caa068a79911d032",
+    "git_dirty": true,
+    "timestamp_utc": "2026-11-29T01:46:48.249390+08:00",
+    "command_line": [
+      "D:\\Anything\\python\\python.exe",
+      "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\tools\\metric_suite.py",
+      "--checkpoint",
+      "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-28-b3-20books-retry6\\checkpoints\\both.pt",
+      "--splits",
+      "test_ood",
+      "--out",
+      "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-29-metrics-suite\\metrics\\b3_20books_retry6_seed42_test_ood.json",
+      "--bootstrap",
+      "1000",
+      "--batch-size",
+      "64"
+    ],
+    "device": "cuda",
+    "batch_size": 64,
+    "bootstrap": {
+      "iterations": 1000,
+      "seed": 20261127,
+      "method": "percentile bootstrap over per-window rows; 2.5/97.5 percentile; point estimate is the full sample"
+    },
+    "splits": [
+      "test_ood"
+    ]
+  },
+  "splits": {
+    "test_ood": {
+      "n": {
+        "all": 325122,
+        "word_target": 270385
+      },
+      "headline_subset": "word_target",
+      "perplexity": {
+        "all_targets": {
+          "point": 54.2425,
+          "ci_low": 53.6944,
+          "ci_high": 54.8385,
+          "n": 325122
+        },
+        "word_target": {
+          "point": 84.9374,
+          "ci_low": 83.9572,
+          "ci_high": 85.8972,
+          "n": 270385
+        }
+      },
+      "nll": {
+        "all_targets": {
+          "point": 3.9935,
+          "ci_low": 3.9833,
+          "ci_high": 4.0044,
+          "n": 325122
+        },
+        "word_target": {
+          "point": 4.4419,
+          "ci_low": 4.4303,
+          "ci_high": 4.4532,
+          "n": 270385
+        }
+      },
+      "top1": {
+        "all_targets": {
+          "point": 0.2641,
+          "ci_low": 0.2625,
+          "ci_high": 0.2656,
+          "n": 325122
+        },
+        "word_target": {
+          "point": 0.2083,
+          "ci_low": 0.2066,
+          "ci_high": 0.2099,
+          "n": 270385
+        }
+      },
+      "top5": {
+        "all_targets": {
+          "point": 0.5116,
+          "ci_low": 0.5098,
+          "ci_high": 0.5133,
+          "n": 325122
+        },
+        "word_target": {
+          "point": 0.4382,
+          "ci_low": 0.4364,
+          "ci_high": 0.44,
+          "n": 270385
+        }
+      },
+      "gold_rank": {
+        "candidates": 10624,
+        "rank_rule": "rank = 1 + number of candidates with a strictly higher score; equal-score ties do not count above gold",
+        "mean": {
+          "point": 218.1667,
+          "ci_low": 214.7782,
+          "ci_high": 221.3375,
+          "n": 270385
+        },
+        "median": 8.0,
+        "quantiles": {
+          "p25": 2.0,
+          "p50": 8.0,
+          "p75": 46.0,
+          "p90": 332.0
+        },
+        "hit_at_1": {
+          "point": 0.2083,
+          "ci_low": 0.2066,
+          "ci_high": 0.2099,
+          "n": 270385
+        },
+        "hit_at_5": {
+          "point": 0.4382,
+          "ci_low": 0.4364,
+          "ci_high": 0.44,
+          "n": 270385
+        },
+        "hit_at_10": {
+          "point": 0.5485,
+          "ci_low": 0.5467,
+          "ci_high": 0.5504,
+          "n": 270385
+        }
+      },
+      "frequency_buckets": {
+        "definition": {
+          "ranking": "vocabulary ids ordered by checkpoint train token_counts descending; ties broken by vocabulary id ascending",
+          "high_top500": {
+            "rank_min": 1,
+            "rank_max": 500
+          },
+          "mid_501_2000": {
+            "rank_min": 501,
+            "rank_max": 2000
+          },
+          "longtail_over2000_oov": {
+            "rank_min": 2001,
+            "note": "vocabulary ranks above 2000, plus UNK_ID targets and any target with train count zero"
+          },
+          "vocab_size": 10624,
+          "n_total": 325122
+        },
+        "buckets": {
+          "high_top500": {
+            "n": 254995,
+            "share": 0.7843,
+            "nll": {
+              "point": 3.1756,
+              "ci_low": 3.1672,
+              "ci_high": 3.1841,
+              "n": 254995
+            },
+            "ppl": 23.9402
+          },
+          "mid_501_2000": {
+            "n": 30645,
+            "share": 0.0943,
+            "nll": {
+              "point": 7.0154,
+              "ci_low": 6.9894,
+              "ci_high": 7.042,
+              "n": 30645
+            },
+            "ppl": 1113.6609
+          },
+          "longtail_over2000_oov": {
+            "n": 39482,
+            "share": 0.1214,
+            "nll": {
+              "point": 6.9303,
+              "ci_low": 6.8901,
+              "ci_high": 6.9713,
+              "n": 39482
+            },
+            "ppl": 1022.8391
+          }
+        }
+      },
+      "ece": {
+        "n": 270385,
+        "bins": 15,
+        "bin_width": 0.0667,
+        "empty_bin_handling": "empty bins contribute zero weight to ECE/MCE and are reported with null confidence/accuracy; they are not imputed",
+        "ece": {
+          "point": 0.1187,
+          "ci_low": 0.1176,
+          "ci_high": 0.1198,
+          "n": 270385
+        },
+        "mce": {
+          "point": 0.6043,
+          "ci_low": 0.6003,
+          "ci_high": 0.6085,
+          "n": 270385
+        },
+        "reliability": [
+          {
+            "bin": 0,
+            "range": [
+              0.0,
+              0.0667
+            ],
+            "n": 182474,
+            "mean_confidence": 0.0136,
+            "accuracy": 0.0038
+          },
+          {
+            "bin": 1,
+            "range": [
+              0.0667,
+              0.1333
+            ],
+            "n": 27125,
+            "mean_confidence": 0.0961,
+            "accuracy": 0.2101
+          },
+          {
+            "bin": 2,
+            "range": [
+              0.1333,
+              0.2
+            ],
+            "n": 15414,
+            "mean_confidence": 0.1639,
+            "accuracy": 0.5282
+          },
+          {
+            "bin": 3,
+            "range": [
+              0.2,
+              0.2667
+            ],
+            "n": 10216,
+            "mean_confidence": 0.2318,
+            "accuracy": 0.7479
+          },
+          {
+            "bin": 4,
+            "range": [
+              0.2667,
+              0.3333
+            ],
+            "n": 7643,
+            "mean_confidence": 0.2985,
+            "accuracy": 0.894
+          },
+          {
+            "bin": 5,
+            "range": [
+              0.3333,
+              0.4
+            ],
+            "n": 5998,
+            "mean_confidence": 0.3655,
+            "accuracy": 0.9698
+          },
+          {
+            "bin": 6,
+            "range": [
+              0.4,
+              0.4667
+            ],
+            "n": 4605,
+            "mean_confidence": 0.4323,
+            "accuracy": 0.9961
+          },
+          {
+            "bin": 7,
+            "range": [
+              0.4667,
+              0.5333
+            ],
+            "n": 3739,
+            "mean_confidence": 0.4994,
+            "accuracy": 0.9997
+          },
+          {
+            "bin": 8,
+            "range": [
+              0.5333,
+              0.6
+            ],
+            "n": 3010,
+            "mean_confidence": 0.5655,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 9,
+            "range": [
+              0.6,
+              0.6667
+            ],
+            "n": 2535,
+            "mean_confidence": 0.6327,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 10,
+            "range": [
+              0.6667,
+              0.7333
+            ],
+            "n": 2129,
+            "mean_confidence": 0.6983,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 11,
+            "range": [
+              0.7333,
+              0.8
+            ],
+            "n": 1630,
+            "mean_confidence": 0.7656,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 12,
+            "range": [
+              0.8,
+              0.8667
+            ],
+            "n": 1438,
+            "mean_confidence": 0.8337,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 13,
+            "range": [
+              0.8667,
+              0.9333
+            ],
+            "n": 1409,
+            "mean_confidence": 0.9007,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 14,
+            "range": [
+              0.9333,
+              1.0
+            ],
+            "n": 1020,
+            "mean_confidence": 0.9616,
+            "accuracy": 1.0
+          }
+        ]
+      },
+      "context_curve": {
+        "definition": "rightmost k tokens of the 32-token window; the LSTM is re-run on the shortened window with no padding",
+        "lengths": [
+          {
+            "context_len": 4,
+            "nll": {
+              "point": 4.869,
+              "ci_low": 4.8576,
+              "ci_high": 4.88,
+              "n": 270385
+            },
+            "ppl": 130.1924
+          },
+          {
+            "context_len": 8,
+            "nll": {
+              "point": 4.6717,
+              "ci_low": 4.6602,
+              "ci_high": 4.6828,
+              "n": 270385
+            },
+            "ppl": 106.878
+          },
+          {
+            "context_len": 16,
+            "nll": {
+              "point": 4.5481,
+              "ci_low": 4.5368,
+              "ci_high": 4.5598,
+              "n": 270385
+            },
+            "ppl": 94.4542
+          },
+          {
+            "context_len": 32,
+            "nll": {
+              "point": 4.4419,
+              "ci_low": 4.4303,
+              "ci_high": 4.4532,
+              "n": 270385
+            },
+            "ppl": 84.9374
+          }
+        ]
+      },
+      "copy_test": {
+        "definition": "distance is the number of context tokens between the target and its nearest occurrence in the 32-token window; distance 1 is the immediately preceding token",
+        "groups": {
+          "present": {
+            "n": 73365,
+            "share": 0.2713,
+            "nll": {
+              "point": 2.5352,
+              "ci_low": 2.5231,
+              "ci_high": 2.5477,
+              "n": 73365
+            },
+            "ppl": 12.6189,
+            "top1": {
+              "point": 0.4118,
+              "ci_low": 0.4084,
+              "ci_high": 0.4154,
+              "n": 73365
+            }
+          },
+          "absent": {
+            "n": 197020,
+            "share": 0.7287,
+            "nll": {
+              "point": 5.1519,
+              "ci_low": 5.1383,
+              "ci_high": 5.1648,
+              "n": 197020
+            },
+            "ppl": 172.7638,
+            "top1": {
+              "point": 0.1325,
+              "ci_low": 0.1309,
+              "ci_high": 0.134,
+              "n": 197020
+            }
+          }
+        },
+        "delta_nll_present_minus_absent": {
+          "point": -2.6167,
+          "ci_low": -2.6355,
+          "ci_high": -2.599,
+          "n_present": 73365,
+          "n_absent": 197020,
+          "note": "unpaired percentile bootstrap; negative delta means present targets are easier"
+        },
+        "distance_buckets": {
+          "distance_1_4": {
+            "n": 5915,
+            "share": 0.0219,
+            "nll": {
+              "point": 2.7311,
+              "ci_low": 2.6866,
+              "ci_high": 2.7741,
+              "n": 5915
+            },
+            "ppl": 15.3497
+          },
+          "distance_5_16": {
+            "n": 22827,
+            "share": 0.0844,
+            "nll": {
+              "point": 2.6169,
+              "ci_low": 2.5961,
+              "ci_high": 2.6386,
+              "n": 22827
+            },
+            "ppl": 13.6926
+          },
+          "distance_17_32": {
+            "n": 43222,
+            "share": 0.1599,
+            "nll": {
+              "point": 2.4578,
+              "ci_low": 2.4424,
+              "ci_high": 2.4721,
+              "n": 43222
+            },
+            "ppl": 11.6785
+          },
+          "absent": {
+            "n": 197020,
+            "share": 0.7287,
+            "nll": {
+              "point": 5.1519,
+              "ci_low": 5.1383,
+              "ci_high": 5.1648,
+              "n": 197020
+            },
+            "ppl": 172.7638
+          }
+        }
+      },
+      "copy_diagnostics": {
+        "mean_p_generate": 0.8524,
+        "mean_max_copy_attention": 0.5118,
+        "mean_copy_entropy": 1.4523,
+        "batches_measured": 5081
+      },
+      "elapsed_seconds": 196.7162
+    }
+  }
+}

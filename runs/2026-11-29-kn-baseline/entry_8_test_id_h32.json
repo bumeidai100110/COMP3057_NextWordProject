@@ -1,0 +1,101 @@
+{
+  "arm": "KN-8books",
+  "books": 8,
+  "split": "test_id",
+  "history": 32,
+  "engine": "kenlm",
+  "order": 5,
+  "vocab_size": 10624,
+  "train_tokens": 983219,
+  "kn": {
+    "n_word": 102174,
+    "mean_loss": 5.416586,
+    "ppl": 225.1092,
+    "ci95": {
+      "method": "percentile bootstrap on word-target nats",
+      "iterations": 1000,
+      "seed": 20261127,
+      "ppl_low": 219.9881,
+      "ppl_high": 229.7408
+    }
+  },
+  "unigram": {
+    "n_word": 102174,
+    "mean_loss": 6.600868,
+    "ppl": 735.7335,
+    "ci95": {
+      "method": "percentile bootstrap on word-target nats",
+      "iterations": 1000,
+      "seed": 20261127,
+      "ppl_low": 723.9813,
+      "ppl_high": 746.0824
+    }
+  },
+  "bigram": {
+    "n_word": 102174,
+    "mean_loss": 5.633658,
+    "ppl": 279.6832,
+    "ci95": {
+      "method": "percentile bootstrap on word-target nats",
+      "iterations": 1000,
+      "seed": 20261127,
+      "ppl_low": 274.8146,
+      "ppl_high": 284.2691
+    }
+  },
+  "n_all": 122650,
+  "oov": {
+    "split_tokens": 122906,
+    "split_oov": 2032,
+    "split_oov_rate": 0.016533,
+    "target_oov": {
+      "n": 2029,
+      "rate": 0.019858
+    },
+    "context_oov_n": 44284
+  },
+  "train": {
+    "cpu_minutes": 0.0,
+    "wall_minutes": 0.4013,
+    "peak_rss_bytes": 98267136,
+    "command": [
+      "D:\\Desktop\\\u4f5c\u4e1a\\C++\\build\\kenlm\\bin\\lmplz.exe",
+      "-o",
+      "5",
+      "--text",
+      "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-11-29-kn-baseline\\model_8\\train_KN-8books.txt",
+      "--arpa",
+      "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-11-29-kn-baseline\\model_8\\model_KN-8books.arpa",
+      "-S",
+      "256M",
+      "-T",
+      "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-11-29-kn-baseline\\model_8\\tmp",
+      "--discount_fallback",
+      "0.5",
+      "1",
+      "1.5",
+      "--skip_symbols"
+    ],
+    "exit_code": 0,
+    "model_size_bytes": 101043610
+  },
+  "score": {
+    "score_wall_minutes": 0.0372,
+    "score_cpu_minutes": 0.0083,
+    "score_peak_rss_bytes": 65884160,
+    "score_command": [
+      "D:\\Desktop\\\u4f5c\u4e1a\\C++\\build\\kenlm\\bin\\query.exe",
+      "-n",
+      "-v",
+      "word",
+      "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-11-29-kn-baseline\\model_8\\model_KN-8books.arpa"
+    ],
+    "score_exit_code": 1
+  },
+  "lstm_reference": {
+    "ppl": 122.8137,
+    "n": 102174,
+    "loss": 4.810668,
+    "source": "D:/Desktop/\u4f5c\u4e1a/COMP3057/3057Project/runs/2026-11-24-four-variant/results/both_metrics.json"
+  }
+}

@@ -1,0 +1,1105 @@
+{
+  "checkpoint": "runs\\2026-11-28-b3-20books-retry6\\checkpoints\\both.pt",
+  "checkpoint_sha256": "73195dc4248a9c2392b7b181e1fa864d8fc9ae8e353968e4bb72dccfc074db5e",
+  "model": {
+    "variant": "both",
+    "parameters": 5900289,
+    "vocab_size": 10624,
+    "context_len": 32,
+    "decoder": {
+      "greedy": true,
+      "beam_width": 5
+    }
+  },
+  "sample": {
+    "rule": "Eligible word-target windows drawn round-robin from the requested splits, canonical NextWordDataset order (segment order then ascending start). Kept when the target is a non-punctuation word and a full reference continuation of length 5 remains.",
+    "n_prompts": 500,
+    "splits": {
+      "test_id": 250,
+      "test_ood": 250
+    },
+    "max_k": 5,
+    "seed": 20261127
+  },
+  "judge_protocol": {
+    "model": "KenLM 5-gram modified Kneser-Ney ARPA",
+    "context_words": 4,
+    "scored_tokens": "only the k continuation tokens, conditioned on the 4-word prompt history and the already generated continuation prefix",
+    "score_unit": "mean per-token log10 probability; nats = log10 * ln(10)",
+    "oov": "unseen surfaces map to <unk> by KenLM; candidate ids all come from the 10,624-token vocabulary",
+    "ceiling": "real continuation vs another real continuation from a different same-split position, scored under this prompt's context",
+    "floor": "real continuation vs a deterministic shuffle of the same real tokens",
+    "bootstrap": {
+      "iterations": 1000,
+      "seed": 20261127,
+      "method": "percentile 2.5/97.5 on paired sample level"
+    }
+  },
+  "timing": {
+    "wall_decode_seconds": 4.8587,
+    "wall_judge_seconds": {
+      "model_28": 66.8168,
+      "model_8": 18.457
+    },
+    "cuda_max_memory_bytes": 122336768,
+    "query_exit_code_note": "query.exe may exit 1 with Windows error 109 (broken pipe at stdin EOF); all per-token entries are printed before close, so this is benign and not treated as a failure."
+  },
+  "conditions": [
+    {
+      "judge": "model_28",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_28\\model_KN-28books.arpa",
+      "decoder": "greedy",
+      "k": 1,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.124,
+      "ci95": [
+        0.094,
+        0.154
+      ],
+      "delta_mean": -1.1907,
+      "delta_ci95": [
+        -1.3401,
+        -1.0433
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.192,
+      "model_wins_rate": 0.684,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.754,
+        "ci95": [
+          0.7139,
+          0.792
+        ],
+        "delta_mean": 1.4261,
+        "delta_ci95": [
+          1.2272,
+          1.6294
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.542,
+        "ci95": [
+          0.5,
+          0.584
+        ],
+        "delta_mean": 0.6377,
+        "delta_ci95": [
+          0.4673,
+          0.8303
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.12,
+          "ci95": [
+            0.08,
+            0.164
+          ],
+          "delta_mean": -0.8437,
+          "delta_ci95": [
+            -0.9917,
+            -0.6807
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.66,
+          "ties_rate": 0.22
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.128,
+          "ci95": [
+            0.088,
+            0.172
+          ],
+          "delta_mean": -1.5376,
+          "delta_ci95": [
+            -1.7852,
+            -1.3057
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.708,
+          "ties_rate": 0.164
+        }
+      }
+    },
+    {
+      "judge": "model_28",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_28\\model_KN-28books.arpa",
+      "decoder": "beam5",
+      "k": 1,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.212,
+      "ci95": [
+        0.178,
+        0.248
+      ],
+      "delta_mean": -0.9334,
+      "delta_ci95": [
+        -1.0795,
+        -0.7863
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.162,
+      "model_wins_rate": 0.626,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.754,
+        "ci95": [
+          0.7139,
+          0.792
+        ],
+        "delta_mean": 1.4261,
+        "delta_ci95": [
+          1.2272,
+          1.6294
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.542,
+        "ci95": [
+          0.5,
+          0.584
+        ],
+        "delta_mean": 0.6377,
+        "delta_ci95": [
+          0.4673,
+          0.8303
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.22,
+          "ci95": [
+            0.172,
+            0.272
+          ],
+          "delta_mean": -0.6774,
+          "delta_ci95": [
+            -0.8266,
+            -0.5282
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.608,
+          "ties_rate": 0.172
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.204,
+          "ci95": [
+            0.156,
+            0.256
+          ],
+          "delta_mean": -1.1893,
+          "delta_ci95": [
+            -1.4378,
+            -0.9625
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.644,
+          "ties_rate": 0.152
+        }
+      }
+    },
+    {
+      "judge": "model_28",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_28\\model_KN-28books.arpa",
+      "decoder": "greedy",
+      "k": 3,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.146,
+      "ci95": [
+        0.114,
+        0.176
+      ],
+      "delta_mean": -1.0022,
+      "delta_ci95": [
+        -1.0953,
+        -0.9167
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.014,
+      "model_wins_rate": 0.84,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.686,
+        "ci95": [
+          0.644,
+          0.724
+        ],
+        "delta_mean": 0.5917,
+        "delta_ci95": [
+          0.4729,
+          0.7065
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.82,
+        "ci95": [
+          0.786,
+          0.852
+        ],
+        "delta_mean": 0.8667,
+        "delta_ci95": [
+          0.7739,
+          0.9547
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.132,
+          "ci95": [
+            0.092,
+            0.172
+          ],
+          "delta_mean": -0.7764,
+          "delta_ci95": [
+            -0.8728,
+            -0.6792
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.848,
+          "ties_rate": 0.02
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.16,
+          "ci95": [
+            0.112,
+            0.208
+          ],
+          "delta_mean": -1.2281,
+          "delta_ci95": [
+            -1.379,
+            -1.0879
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.832,
+          "ties_rate": 0.008
+        }
+      }
+    },
+    {
+      "judge": "model_28",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_28\\model_KN-28books.arpa",
+      "decoder": "beam5",
+      "k": 3,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.134,
+      "ci95": [
+        0.104,
+        0.164
+      ],
+      "delta_mean": -1.0169,
+      "delta_ci95": [
+        -1.1142,
+        -0.9295
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.016,
+      "model_wins_rate": 0.85,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.686,
+        "ci95": [
+          0.644,
+          0.724
+        ],
+        "delta_mean": 0.5917,
+        "delta_ci95": [
+          0.4729,
+          0.7065
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.82,
+        "ci95": [
+          0.786,
+          0.852
+        ],
+        "delta_mean": 0.8667,
+        "delta_ci95": [
+          0.7739,
+          0.9547
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.104,
+          "ci95": [
+            0.068,
+            0.14
+          ],
+          "delta_mean": -0.801,
+          "delta_ci95": [
+            -0.8979,
+            -0.7047
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.872,
+          "ties_rate": 0.024
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.164,
+          "ci95": [
+            0.12,
+            0.212
+          ],
+          "delta_mean": -1.2328,
+          "delta_ci95": [
+            -1.3865,
+            -1.0894
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.828,
+          "ties_rate": 0.008
+        }
+      }
+    },
+    {
+      "judge": "model_28",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_28\\model_KN-28books.arpa",
+      "decoder": "greedy",
+      "k": 5,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.122,
+      "ci95": [
+        0.094,
+        0.15
+      ],
+      "delta_mean": -1.0108,
+      "delta_ci95": [
+        -1.0915,
+        -0.933
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.002,
+      "model_wins_rate": 0.876,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.628,
+        "ci95": [
+          0.584,
+          0.67
+        ],
+        "delta_mean": 0.3658,
+        "delta_ci95": [
+          0.2594,
+          0.4685
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.946,
+        "ci95": [
+          0.924,
+          0.964
+        ],
+        "delta_mean": 0.9108,
+        "delta_ci95": [
+          0.8561,
+          0.9635
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.1,
+          "ci95": [
+            0.064,
+            0.14
+          ],
+          "delta_mean": -0.785,
+          "delta_ci95": [
+            -0.8674,
+            -0.7065
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.896,
+          "ties_rate": 0.004
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.144,
+          "ci95": [
+            0.1,
+            0.192
+          ],
+          "delta_mean": -1.2367,
+          "delta_ci95": [
+            -1.3743,
+            -1.1088
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.856,
+          "ties_rate": 0.0
+        }
+      }
+    },
+    {
+      "judge": "model_28",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_28\\model_KN-28books.arpa",
+      "decoder": "beam5",
+      "k": 5,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.09,
+      "ci95": [
+        0.066,
+        0.114
+      ],
+      "delta_mean": -1.1046,
+      "delta_ci95": [
+        -1.1888,
+        -1.0248
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.004,
+      "model_wins_rate": 0.906,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.628,
+        "ci95": [
+          0.584,
+          0.67
+        ],
+        "delta_mean": 0.3658,
+        "delta_ci95": [
+          0.2594,
+          0.4685
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.946,
+        "ci95": [
+          0.924,
+          0.964
+        ],
+        "delta_mean": 0.9108,
+        "delta_ci95": [
+          0.8561,
+          0.9635
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.04,
+          "ci95": [
+            0.02,
+            0.064
+          ],
+          "delta_mean": -0.8946,
+          "delta_ci95": [
+            -0.9709,
+            -0.8178
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.952,
+          "ties_rate": 0.008
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.14,
+          "ci95": [
+            0.096,
+            0.188
+          ],
+          "delta_mean": -1.3146,
+          "delta_ci95": [
+            -1.4538,
+            -1.1839
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.86,
+          "ties_rate": 0.0
+        }
+      }
+    },
+    {
+      "judge": "model_8",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_8\\model_KN-8books.arpa",
+      "decoder": "greedy",
+      "k": 1,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.122,
+      "ci95": [
+        0.094,
+        0.15
+      ],
+      "delta_mean": -1.2462,
+      "delta_ci95": [
+        -1.3931,
+        -1.1067
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.192,
+      "model_wins_rate": 0.686,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.706,
+        "ci95": [
+          0.66,
+          0.746
+        ],
+        "delta_mean": 1.1756,
+        "delta_ci95": [
+          0.9898,
+          1.3658
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.54,
+        "ci95": [
+          0.496,
+          0.588
+        ],
+        "delta_mean": 0.5774,
+        "delta_ci95": [
+          0.4038,
+          0.7686
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.128,
+          "ci95": [
+            0.088,
+            0.172
+          ],
+          "delta_mean": -0.8848,
+          "delta_ci95": [
+            -1.0369,
+            -0.7154
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.652,
+          "ties_rate": 0.22
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.116,
+          "ci95": [
+            0.076,
+            0.16
+          ],
+          "delta_mean": -1.6077,
+          "delta_ci95": [
+            -1.8312,
+            -1.3957
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.72,
+          "ties_rate": 0.164
+        }
+      }
+    },
+    {
+      "judge": "model_8",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_8\\model_KN-8books.arpa",
+      "decoder": "beam5",
+      "k": 1,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.194,
+      "ci95": [
+        0.162,
+        0.228
+      ],
+      "delta_mean": -0.9892,
+      "delta_ci95": [
+        -1.1298,
+        -0.8453
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.162,
+      "model_wins_rate": 0.644,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.706,
+        "ci95": [
+          0.66,
+          0.746
+        ],
+        "delta_mean": 1.1756,
+        "delta_ci95": [
+          0.9898,
+          1.3658
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.54,
+        "ci95": [
+          0.496,
+          0.588
+        ],
+        "delta_mean": 0.5774,
+        "delta_ci95": [
+          0.4038,
+          0.7686
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.204,
+          "ci95": [
+            0.16,
+            0.256
+          ],
+          "delta_mean": -0.7168,
+          "delta_ci95": [
+            -0.8689,
+            -0.5424
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.624,
+          "ties_rate": 0.172
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.184,
+          "ci95": [
+            0.132,
+            0.232
+          ],
+          "delta_mean": -1.2616,
+          "delta_ci95": [
+            -1.5051,
+            -1.0397
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.664,
+          "ties_rate": 0.152
+        }
+      }
+    },
+    {
+      "judge": "model_8",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_8\\model_KN-8books.arpa",
+      "decoder": "greedy",
+      "k": 3,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.124,
+      "ci95": [
+        0.096,
+        0.156
+      ],
+      "delta_mean": -1.0744,
+      "delta_ci95": [
+        -1.1616,
+        -0.9919
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.014,
+      "model_wins_rate": 0.862,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.654,
+        "ci95": [
+          0.612,
+          0.698
+        ],
+        "delta_mean": 0.469,
+        "delta_ci95": [
+          0.3544,
+          0.5762
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.794,
+        "ci95": [
+          0.756,
+          0.828
+        ],
+        "delta_mean": 0.7617,
+        "delta_ci95": [
+          0.6739,
+          0.851
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.104,
+          "ci95": [
+            0.068,
+            0.14
+          ],
+          "delta_mean": -0.8556,
+          "delta_ci95": [
+            -0.9534,
+            -0.7591
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.876,
+          "ties_rate": 0.02
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.144,
+          "ci95": [
+            0.1,
+            0.192
+          ],
+          "delta_mean": -1.2932,
+          "delta_ci95": [
+            -1.4353,
+            -1.1565
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.848,
+          "ties_rate": 0.008
+        }
+      }
+    },
+    {
+      "judge": "model_8",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_8\\model_KN-8books.arpa",
+      "decoder": "beam5",
+      "k": 3,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.104,
+      "ci95": [
+        0.078,
+        0.132
+      ],
+      "delta_mean": -1.0913,
+      "delta_ci95": [
+        -1.1806,
+        -1.0073
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.016,
+      "model_wins_rate": 0.88,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.654,
+        "ci95": [
+          0.612,
+          0.698
+        ],
+        "delta_mean": 0.469,
+        "delta_ci95": [
+          0.3544,
+          0.5762
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.794,
+        "ci95": [
+          0.756,
+          0.828
+        ],
+        "delta_mean": 0.7617,
+        "delta_ci95": [
+          0.6739,
+          0.851
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.096,
+          "ci95": [
+            0.06,
+            0.132
+          ],
+          "delta_mean": -0.8666,
+          "delta_ci95": [
+            -0.9601,
+            -0.7713
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.88,
+          "ties_rate": 0.024
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.112,
+          "ci95": [
+            0.072,
+            0.156
+          ],
+          "delta_mean": -1.316,
+          "delta_ci95": [
+            -1.4624,
+            -1.1802
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.88,
+          "ties_rate": 0.008
+        }
+      }
+    },
+    {
+      "judge": "model_8",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_8\\model_KN-8books.arpa",
+      "decoder": "greedy",
+      "k": 5,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.092,
+      "ci95": [
+        0.07,
+        0.118
+      ],
+      "delta_mean": -1.0627,
+      "delta_ci95": [
+        -1.138,
+        -0.9925
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.002,
+      "model_wins_rate": 0.906,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.598,
+        "ci95": [
+          0.554,
+          0.642
+        ],
+        "delta_mean": 0.2883,
+        "delta_ci95": [
+          0.1915,
+          0.3804
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.928,
+        "ci95": [
+          0.906,
+          0.95
+        ],
+        "delta_mean": 0.7992,
+        "delta_ci95": [
+          0.7438,
+          0.8557
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.064,
+          "ci95": [
+            0.036,
+            0.0961
+          ],
+          "delta_mean": -0.8472,
+          "delta_ci95": [
+            -0.9255,
+            -0.7761
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.932,
+          "ties_rate": 0.004
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.12,
+          "ci95": [
+            0.08,
+            0.164
+          ],
+          "delta_mean": -1.2783,
+          "delta_ci95": [
+            -1.4032,
+            -1.1611
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.88,
+          "ties_rate": 0.0
+        }
+      }
+    },
+    {
+      "judge": "model_8",
+      "judge_arpa": "runs\\2026-11-29-kn-baseline\\model_8\\model_KN-8books.arpa",
+      "decoder": "beam5",
+      "k": 5,
+      "split": "all",
+      "n": 500,
+      "accuracy": 0.068,
+      "ci95": [
+        0.046,
+        0.092
+      ],
+      "delta_mean": -1.1687,
+      "delta_ci95": [
+        -1.2439,
+        -1.0917
+      ],
+      "iterations": 1000,
+      "seed": 20261127,
+      "ties_rate": 0.004,
+      "model_wins_rate": 0.928,
+      "ceiling": {
+        "n": 500,
+        "accuracy": 0.598,
+        "ci95": [
+          0.554,
+          0.642
+        ],
+        "delta_mean": 0.2883,
+        "delta_ci95": [
+          0.1915,
+          0.3804
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "floor": {
+        "n": 500,
+        "accuracy": 0.928,
+        "ci95": [
+          0.906,
+          0.95
+        ],
+        "delta_mean": 0.7992,
+        "delta_ci95": [
+          0.7438,
+          0.8557
+        ],
+        "iterations": 1000,
+        "seed": 20261127
+      },
+      "per_split": {
+        "test_id": {
+          "n": 250,
+          "accuracy": 0.024,
+          "ci95": [
+            0.008,
+            0.044
+          ],
+          "delta_mean": -0.9556,
+          "delta_ci95": [
+            -1.0327,
+            -0.8844
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.968,
+          "ties_rate": 0.008
+        },
+        "test_ood": {
+          "n": 250,
+          "accuracy": 0.112,
+          "ci95": [
+            0.072,
+            0.152
+          ],
+          "delta_mean": -1.3818,
+          "delta_ci95": [
+            -1.5071,
+            -1.2572
+          ],
+          "iterations": 1000,
+          "seed": 20261127,
+          "model_wins_rate": 0.888,
+          "ties_rate": 0.0
+        }
+      }
+    }
+  ]
+}

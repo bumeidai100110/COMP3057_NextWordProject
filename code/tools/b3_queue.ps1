@@ -1,7 +1,7 @@
 ﻿# B3 training queue: seed replication, then the 20-book data arm, then a conditional 40-book arm.
 #
 # Serial by construction: one wrapper call at a time, each waiting for the GPU to
-# fall strictly below 65 C, each locking 1950 MHz and releasing in finally. The
+# fall strictly below 70 C, each locking 1950 MHz and releasing in finally. The
 # 40-book arm only starts when the pre-declared gate (D-0021) passes.
 #
 # The queue starts at a fixed wall-clock time so the run can be prepared before
@@ -66,7 +66,7 @@ function Invoke-Training($label, $runDir, $trainArgs) {
     $cmdArgs = @(
         "code\tools\gpu_thermal_log.py",
         "--interval", "10",
-        "--cooldown-below", "65",
+        "--cooldown-below", "70",
         "--cooldown-interval", "60",
         "--cooldown-timeout", "3600",
         "--lock-mhz", "1950",
