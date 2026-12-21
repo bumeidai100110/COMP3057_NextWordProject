@@ -1,0 +1,17 @@
+正在进入调试模式。请使用 h 或 ? 获取帮助。 
+
+所在位置 D:\Desktop\作业\COMP3057\3057Project\code\tools\b3_token_arm.ps1:374 字符: 13
++         if (-not $trainPid) {
++             ~~~~~~~~~~~~~~
+[DBG]: PS D:\Desktop\作业\COMP3057\3057Project>> 所在位置 D:\Desktop\作业\COMP3057\3057Project\code\tools\b3_token_arm.ps1:374 字符: 13
++         if (-not $trainPid) {
++             ~~~~~~~~~~~~~~
+所在位置 D:\Desktop\作业\COMP3057\3057Project\code\tools\b3_token_arm.ps1:374 字符: 13
++         if (-not $trainPid) {
++             ~~~~~~~~~~~~~~
+所在位置 D:\Desktop\作业\COMP3057\3057Project\code\tools\b3_token_arm.ps1:374 字符: 13
++         if (-not $trainPid) {
++             ~~~~~~~~~~~~~~
+所在位置 D:\Desktop\作业\COMP3057\3057Project\code\tools\b3_token_arm.ps1:374 字符: 13
++         if (-not $trainPid) {
++             ~~~~~~~~~~~~~~

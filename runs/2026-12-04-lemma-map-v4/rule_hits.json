@@ -1,0 +1,820 @@
+{
+  "rules": {
+    "be_suppletive": [
+      {
+        "form": "irregular-present",
+        "lemma": "be",
+        "surface": "am",
+        "tokens": 9514
+      },
+      {
+        "form": "irregular-present",
+        "lemma": "be",
+        "surface": "are",
+        "tokens": 15637
+      }
+    ],
+    "dialect-contraction": [
+      {
+        "form": "contraction",
+        "lemma": "you",
+        "surface": "yo'll",
+        "tokens": 31
+      },
+      {
+        "form": "contraction",
+        "lemma": "you",
+        "surface": "yo'd",
+        "tokens": 28
+      },
+      {
+        "form": "contraction",
+        "lemma": "thou",
+        "surface": "thou'rt",
+        "tokens": 27
+      },
+      {
+        "form": "contraction",
+        "lemma": "thee",
+        "surface": "thee'st",
+        "tokens": 26
+      },
+      {
+        "form": "contraction",
+        "lemma": "only",
+        "surface": "on'y",
+        "tokens": 25
+      },
+      {
+        "form": "contraction",
+        "lemma": "you",
+        "surface": "yo've",
+        "tokens": 23
+      },
+      {
+        "form": "contraction",
+        "lemma": "mistress",
+        "surface": "mis'ess",
+        "tokens": 20
+      },
+      {
+        "form": "contraction",
+        "lemma": "give",
+        "surface": "gi'en",
+        "tokens": 20
+      },
+      {
+        "form": "contraction",
+        "lemma": "thee",
+        "surface": "thee'dst",
+        "tokens": 19
+      },
+      {
+        "form": "contraction",
+        "lemma": "take",
+        "surface": "ta'en",
+        "tokens": 18
+      },
+      {
+        "form": "contraction",
+        "lemma": "believe",
+        "surface": "b'lieve",
+        "tokens": 16
+      },
+      {
+        "form": "contraction",
+        "lemma": "know",
+        "surface": "know'd",
+        "tokens": 14
+      },
+      {
+        "form": "contraction",
+        "lemma": "parson",
+        "surface": "pa'son",
+        "tokens": 13
+      },
+      {
+        "form": "contraction",
+        "lemma": "suppose",
+        "surface": "s'pose",
+        "tokens": 13
+      },
+      {
+        "form": "contraction",
+        "lemma": "even",
+        "surface": "e'en",
+        "tokens": 13
+      },
+      {
+        "form": "contraction",
+        "lemma": "dare",
+        "surface": "dursn't",
+        "tokens": 13
+      },
+      {
+        "form": "contraction",
+        "lemma": "know",
+        "surface": "know'st",
+        "tokens": 12
+      },
+      {
+        "form": "contraction",
+        "lemma": "look",
+        "surface": "look'ee",
+        "tokens": 12
+      },
+      {
+        "form": "contraction",
+        "lemma": "instead",
+        "surface": "i'stead",
+        "tokens": 11
+      },
+      {
+        "form": "contraction",
+        "lemma": "natural",
+        "surface": "nat'ral",
+        "tokens": 10
+      },
+      {
+        "form": "contraction",
+        "lemma": "thou",
+        "surface": "thou'lt",
+        "tokens": 10
+      },
+      {
+        "form": "contraction",
+        "lemma": "regular",
+        "surface": "reg'lar",
+        "tokens": 9
+      },
+      {
+        "form": "contraction",
+        "lemma": "you",
+        "surface": "d'you",
+        "tokens": 9
+      },
+      {
+        "form": "contraction",
+        "lemma": "forward",
+        "surface": "for'ard",
+        "tokens": 8
+      },
+      {
+        "form": "contraction",
+        "lemma": "see",
+        "surface": "see'd",
+        "tokens": 8
+      },
+      {
+        "form": "contraction",
+        "lemma": "thou",
+        "surface": "thou'st",
+        "tokens": 8
+      },
+      {
+        "form": "contraction",
+        "lemma": "do",
+        "surface": "doan't",
+        "tokens": 7
+      },
+      {
+        "form": "contraction",
+        "lemma": "think",
+        "surface": "think'st",
+        "tokens": 6
+      },
+      {
+        "form": "contraction",
+        "lemma": "northward",
+        "surface": "north'ard",
+        "tokens": 6
+      },
+      {
+        "form": "contraction",
+        "lemma": "particular",
+        "surface": "partic'lar",
+        "tokens": 6
+      },
+      {
+        "form": "contraction",
+        "lemma": "like",
+        "surface": "lik'st",
+        "tokens": 5
+      },
+      {
+        "form": "contraction",
+        "lemma": "may",
+        "surface": "may'st",
+        "tokens": 5
+      },
+      {
+        "form": "contraction",
+        "lemma": "gentleman",
+        "surface": "gen'leman",
+        "tokens": 5
+      },
+      {
+        "form": "contraction",
+        "lemma": "against",
+        "surface": "ag'in",
+        "tokens": 5
+      },
+      {
+        "form": "contraction",
+        "lemma": "must",
+        "surface": "musn't",
+        "tokens": 5
+      },
+      {
+        "form": "contraction",
+        "lemma": "somewhat",
+        "surface": "some'at",
+        "tokens": 5
+      },
+      {
+        "form": "contraction",
+        "lemma": "come",
+        "surface": "com'd",
+        "tokens": 5
+      },
+      {
+        "form": "contraction",
+        "lemma": "say",
+        "surface": "say'st",
+        "tokens": 4
+      },
+      {
+        "form": "contraction",
+        "lemma": "mean",
+        "surface": "mean'st",
+        "tokens": 4
+      },
+      {
+        "form": "contraction",
+        "lemma": "forgive",
+        "surface": "forgi'e",
+        "tokens": 4
+      },
+      {
+        "form": "contraction",
+        "lemma": "southward",
+        "surface": "south'ard",
+        "tokens": 4
+      },
+      {
+        "form": "contraction",
+        "lemma": "perhaps",
+        "surface": "p'rhaps",
+        "tokens": 4
+      },
+      {
+        "form": "contraction",
+        "lemma": "devilish",
+        "surface": "dev'lish",
+        "tokens": 4
+      },
+      {
+        "form": "contraction",
+        "lemma": "mistaken",
+        "surface": "mista'en",
+        "tokens": 4
+      },
+      {
+        "form": "contraction",
+        "lemma": "thee",
+        "surface": "thee'll",
+        "tokens": 4
+      },
+      {
+        "form": "contraction",
+        "lemma": "give",
+        "surface": "gi'e",
+        "tokens": 4
+      },
+      {
+        "form": "contraction",
+        "lemma": "have",
+        "surface": "havn't",
+        "tokens": 4
+      },
+      {
+        "form": "contraction",
+        "lemma": "you",
+        "surface": "yo'r",
+        "tokens": 68
+      },
+      {
+        "form": "contraction",
+        "lemma": "you",
+        "surface": "d'ye",
+        "tokens": 57
+      },
+      {
+        "form": "contraction",
+        "lemma": "almost",
+        "surface": "a'most",
+        "tokens": 50
+      },
+      {
+        "form": "contraction",
+        "lemma": "thee",
+        "surface": "thee't",
+        "tokens": 44
+      },
+      {
+        "form": "contraction",
+        "lemma": "other",
+        "surface": "t'other",
+        "tokens": 36
+      },
+      {
+        "form": "contraction",
+        "lemma": "without",
+        "surface": "wi'out",
+        "tokens": 36
+      },
+      {
+        "form": "contraction",
+        "lemma": "you",
+        "surface": "yo're",
+        "tokens": 32
+      }
+    ],
+    "ed_regular": [
+      {
+        "form": "ed",
+        "lemma": "entrap",
+        "surface": "entrapped",
+        "tokens": 23
+      },
+      {
+        "form": "ed",
+        "lemma": "unfit",
+        "surface": "unfitted",
+        "tokens": 23
+      },
+      {
+        "form": "ed",
+        "lemma": "knit",
+        "surface": "knitted",
+        "tokens": 22
+      },
+      {
+        "form": "ed",
+        "lemma": "counsel",
+        "surface": "counselled",
+        "tokens": 21
+      },
+      {
+        "form": "ed",
+        "lemma": "deter",
+        "surface": "deterred",
+        "tokens": 21
+      },
+      {
+        "form": "ed",
+        "lemma": "rebel",
+        "surface": "rebelled",
+        "tokens": 20
+      },
+      {
+        "form": "ed",
+        "lemma": "dispel",
+        "surface": "dispelled",
+        "tokens": 14
+      },
+      {
+        "form": "ed",
+        "lemma": "demur",
+        "surface": "demurred",
+        "tokens": 13
+      },
+      {
+        "form": "ed",
+        "lemma": "marvel",
+        "surface": "marvelled",
+        "tokens": 13
+      },
+      {
+        "form": "ed",
+        "lemma": "concur",
+        "surface": "concurred",
+        "tokens": 13
+      },
+      {
+        "form": "ed",
+        "lemma": "expel",
+        "surface": "expelled",
+        "tokens": 11
+      },
+      {
+        "form": "ed",
+        "lemma": "revel",
+        "surface": "revelled",
+        "tokens": 10
+      },
+      {
+        "form": "ed",
+        "lemma": "excel",
+        "surface": "excelled",
+        "tokens": 9
+      },
+      {
+        "form": "ed",
+        "lemma": "label",
+        "surface": "labelled",
+        "tokens": 8
+      },
+      {
+        "form": "ed",
+        "lemma": "transmit",
+        "surface": "transmitted",
+        "tokens": 8
+      },
+      {
+        "form": "ed",
+        "lemma": "signal",
+        "surface": "signalled",
+        "tokens": 7
+      },
+      {
+        "form": "ed",
+        "lemma": "barrel",
+        "surface": "barrelled",
+        "tokens": 5
+      },
+      {
+        "form": "ed",
+        "lemma": "enamel",
+        "surface": "enamelled",
+        "tokens": 5
+      },
+      {
+        "form": "ed",
+        "lemma": "remit",
+        "surface": "remitted",
+        "tokens": 5
+      },
+      {
+        "form": "ed",
+        "lemma": "outwit",
+        "surface": "outwitted",
+        "tokens": 5
+      },
+      {
+        "form": "ed",
+        "lemma": "bestir",
+        "surface": "bestirred",
+        "tokens": 4
+      },
+      {
+        "form": "ed",
+        "lemma": "squat",
+        "surface": "squatted",
+        "tokens": 4
+      },
+      {
+        "form": "ed",
+        "lemma": "quiz",
+        "surface": "quizzed",
+        "tokens": 4
+      },
+      {
+        "form": "ed",
+        "lemma": "transfer",
+        "surface": "transferred",
+        "tokens": 54
+      }
+    ],
+    "er_agentive_noun": [
+      {
+        "form": "er",
+        "lemma": "grip",
+        "surface": "gripper",
+        "tokens": 10
+      },
+      {
+        "form": "er",
+        "lemma": "pin",
+        "surface": "pinner",
+        "tokens": 6
+      },
+      {
+        "form": "er",
+        "lemma": "skim",
+        "surface": "skimmer",
+        "tokens": 5
+      },
+      {
+        "form": "er",
+        "lemma": "stun",
+        "surface": "stunner",
+        "tokens": 4
+      },
+      {
+        "form": "er",
+        "lemma": "skin",
+        "surface": "skinner",
+        "tokens": 157
+      },
+      {
+        "form": "er",
+        "lemma": "den",
+        "surface": "denner",
+        "tokens": 52
+      }
+    ],
+    "est_regular": [
+      {
+        "form": "est",
+        "lemma": "cruel",
+        "surface": "cruellest",
+        "tokens": 6
+      },
+      {
+        "form": "est",
+        "lemma": "cheerful",
+        "surface": "cheerfullest",
+        "tokens": 4
+      }
+    ],
+    "ing_participle": [
+      {
+        "form": "ing",
+        "lemma": "incur",
+        "surface": "incurring",
+        "tokens": 20
+      },
+      {
+        "form": "ing",
+        "lemma": "omit",
+        "surface": "omitting",
+        "tokens": 14
+      },
+      {
+        "form": "ing",
+        "lemma": "quiz",
+        "surface": "quizzing",
+        "tokens": 12
+      },
+      {
+        "form": "ing",
+        "lemma": "worship",
+        "surface": "worshipping",
+        "tokens": 9
+      },
+      {
+        "form": "ing",
+        "lemma": "repel",
+        "surface": "repelling",
+        "tokens": 9
+      },
+      {
+        "form": "ing",
+        "lemma": "defer",
+        "surface": "deferring",
+        "tokens": 9
+      },
+      {
+        "form": "ing",
+        "lemma": "transfer",
+        "surface": "transferring",
+        "tokens": 9
+      },
+      {
+        "form": "ing",
+        "lemma": "unfit",
+        "surface": "unfitting",
+        "tokens": 7
+      },
+      {
+        "form": "ing",
+        "lemma": "snivel",
+        "surface": "snivelling",
+        "tokens": 7
+      },
+      {
+        "form": "ing",
+        "lemma": "acquit",
+        "surface": "acquitting",
+        "tokens": 6
+      },
+      {
+        "form": "ing",
+        "lemma": "duel",
+        "surface": "duelling",
+        "tokens": 6
+      },
+      {
+        "form": "ing",
+        "lemma": "revel",
+        "surface": "revelling",
+        "tokens": 6
+      },
+      {
+        "form": "ing",
+        "lemma": "marvel",
+        "surface": "marvelling",
+        "tokens": 6
+      },
+      {
+        "form": "ing",
+        "lemma": "entrap",
+        "surface": "entrapping",
+        "tokens": 5
+      },
+      {
+        "form": "ing",
+        "lemma": "rival",
+        "surface": "rivalling",
+        "tokens": 5
+      },
+      {
+        "form": "ing",
+        "lemma": "unravel",
+        "surface": "unravelling",
+        "tokens": 4
+      },
+      {
+        "form": "ing",
+        "lemma": "equal",
+        "surface": "equalling",
+        "tokens": 4
+      },
+      {
+        "form": "ing",
+        "lemma": "transmit",
+        "surface": "transmitting",
+        "tokens": 4
+      },
+      {
+        "form": "ing",
+        "lemma": "towel",
+        "surface": "towelling",
+        "tokens": 4
+      },
+      {
+        "form": "ing",
+        "lemma": "combat",
+        "surface": "combatting",
+        "tokens": 4
+      },
+      {
+        "form": "ing",
+        "lemma": "rebel",
+        "surface": "rebelling",
+        "tokens": 4
+      },
+      {
+        "form": "ing",
+        "lemma": "commit",
+        "surface": "committing",
+        "tokens": 43
+      },
+      {
+        "form": "ing",
+        "lemma": "submit",
+        "surface": "submitting",
+        "tokens": 33
+      }
+    ],
+    "irregular-supplemental": [
+      {
+        "form": "er",
+        "lemma": "far",
+        "surface": "farther",
+        "tokens": 373
+      },
+      {
+        "form": "est",
+        "lemma": "far",
+        "surface": "furthest",
+        "tokens": 32
+      }
+    ],
+    "ly_adverb": [
+      {
+        "form": "ly",
+        "lemma": "insensible",
+        "surface": "insensibly",
+        "tokens": 27
+      },
+      {
+        "form": "ly",
+        "lemma": "impenetrable",
+        "surface": "impenetrably",
+        "tokens": 18
+      },
+      {
+        "form": "ly",
+        "lemma": "unspeakable",
+        "surface": "unspeakably",
+        "tokens": 17
+      },
+      {
+        "form": "ly",
+        "lemma": "amiable",
+        "surface": "amiably",
+        "tokens": 17
+      },
+      {
+        "form": "ly",
+        "lemma": "pitiable",
+        "surface": "pitiably",
+        "tokens": 13
+      },
+      {
+        "form": "ly",
+        "lemma": "treble",
+        "surface": "trebly",
+        "tokens": 9
+      },
+      {
+        "form": "ly",
+        "lemma": "irrepressible",
+        "surface": "irrepressibly",
+        "tokens": 8
+      },
+      {
+        "form": "ly",
+        "lemma": "ignoble",
+        "surface": "ignobly",
+        "tokens": 7
+      },
+      {
+        "form": "ly",
+        "lemma": "excitable",
+        "surface": "excitably",
+        "tokens": 7
+      },
+      {
+        "form": "ly",
+        "lemma": "affable",
+        "surface": "affably",
+        "tokens": 7
+      },
+      {
+        "form": "ly",
+        "lemma": "imperturbable",
+        "surface": "imperturbably",
+        "tokens": 4
+      },
+      {
+        "form": "ly",
+        "lemma": "unpardonable",
+        "surface": "unpardonably",
+        "tokens": 4
+      },
+      {
+        "form": "ly",
+        "lemma": "despicable",
+        "surface": "despicably",
+        "tokens": 4
+      },
+      {
+        "form": "ly",
+        "lemma": "inscrutable",
+        "surface": "inscrutably",
+        "tokens": 4
+      },
+      {
+        "form": "ly",
+        "lemma": "unmanageable",
+        "surface": "unmanageably",
+        "tokens": 4
+      },
+      {
+        "form": "ly",
+        "lemma": "inexpressible",
+        "surface": "inexpressibly",
+        "tokens": 31
+      }
+    ],
+    "modal_link": [
+      {
+        "form": "modal-preterite",
+        "lemma": "may",
+        "surface": "might",
+        "tokens": 9772
+      },
+      {
+        "form": "modal-preterite",
+        "lemma": "will",
+        "surface": "would",
+        "tokens": 26260
+      },
+      {
+        "form": "modal-preterite",
+        "lemma": "can",
+        "surface": "could",
+        "tokens": 18979
+      },
+      {
+        "form": "modal-preterite",
+        "lemma": "shall",
+        "surface": "should",
+        "tokens": 12712
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "arm_id": "C0",
+  "recorded_at": "2026-12-03T19:43:32+08:00",
+  "env": {
+    "COMP3057_RUNDIR": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42",
+    "COMP3057_LABEL": "C0",
+    "COMP3057_IDS": "",
+    "COMP3057_SEED": "42",
+    "COMP3057_EXTRA": "--epochs 30 --num-workers 0 --embed-dim 256 --hidden-dim 256 --tied-output-init uniform_01 --subset-file D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json --corpus-manifest D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json --vocab-file D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json --min-freq 4 --resume D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\epoch_18.pt",
+    "COMP3057_LOCK_MHZ": "0"
+  },
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\tools\\arch_arm.ps1"
+  ],
+  "train_args": [
+    "--variant",
+    "both",
+    "--seed",
+    "42",
+    "--early-stop-metric",
+    "all",
+    "--epochs",
+    "30",
+    "--num-workers",
+    "0",
+    "--embed-dim",
+    "256",
+    "--hidden-dim",
+    "256",
+    "--tied-output-init",
+    "uniform_01",
+    "--subset-file",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+    "--corpus-manifest",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+    "--vocab-file",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+    "--min-freq",
+    "4",
+    "--output-dir",
+    "runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints",
+    "--results-dir",
+    "runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\results",
+    "--resume",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\epoch_18.pt"
+  ]
+}

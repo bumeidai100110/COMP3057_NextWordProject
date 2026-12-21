@@ -1,0 +1,1428 @@
+{
+  "split": "test_id",
+  "groups": 100,
+  "low_freq_cutoff": 5,
+  "device": "cuda",
+  "corpus": {
+    "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+    "vocab_size": 28181,
+    "min_freq": 4,
+    "selected_ids": [
+      27,
+      105,
+      121,
+      141,
+      507,
+      550,
+      599,
+      768,
+      1342,
+      1438,
+      2432,
+      2860,
+      2870,
+      3044,
+      3067,
+      4301,
+      4412,
+      4526,
+      5140,
+      29890,
+      41286
+    ],
+    "splits": {
+      "train": 3396125,
+      "val": 424514,
+      "test_id": 826139,
+      "test_ood": 554267
+    }
+  },
+  "arms": {
+    "C1": {
+      "checkpoint": "runs/2026-12-03-corpus-v2/c1-tied256/checkpoints/both.pt",
+      "head_kind": "tied, additive hidden-state MLP copy head",
+      "config": {
+        "seed": 42,
+        "tie_weights": true,
+        "hidden_dim": 256,
+        "resolved_embed_dim": 256,
+        "copy_embed_score": false,
+        "use_attention": true,
+        "use_copy": true,
+        "tied_output_init": "uniform_01",
+        "checkpoint_variant": "both"
+      },
+      "a_top1": {
+        "main": {
+          "n": 821891,
+          "hit": 123993,
+          "hit_rate": 0.1508630706504877,
+          "random_baseline_mean_1_over_K": 0.03125,
+          "mean_candidates_K": 32.0
+        },
+        "oov_target": {
+          "n": 3815,
+          "hit": 185,
+          "hit_rate": 0.04849279161205767
+        },
+        "low_frequency": {
+          "definition": "in-vocabulary target whose train token count <= cutoff",
+          "cutoff": 5,
+          "n": 1873,
+          "hit": 10,
+          "hit_rate": 0.005339028296849973
+        },
+        "not_in_context": {
+          "n": 3032
+        }
+      },
+      "b_distribution": {
+        "p_copy_target_all": {
+          "mean": 0.12996941804885864,
+          "p50": 0.0,
+          "p90": 0.6707251071929932,
+          "n": 824923
+        },
+        "p_copy_target_in_context": {
+          "mean": 0.1304488629102707,
+          "p50": 0.0,
+          "p90": 0.672960102558136,
+          "n": 821891
+        },
+        "copy_entropy_nats": {
+          "mean": 1.549352765083313,
+          "p50": 1.585952639579773,
+          "p90": 2.3125667572021484,
+          "n": 824923
+        },
+        "uniform_entropy_log_K": {
+          "mean": 3.465735902799732,
+          "p50": 3.4657359027997265,
+          "p90": 3.4657359027997265,
+          "n": 821891
+        },
+        "normalized_entropy_H_over_logK": {
+          "mean": 0.4470485746860504,
+          "p50": 0.4576092064380646,
+          "p90": 0.6672656536102295,
+          "n": 824923
+        },
+        "normalized_entropy_in_context": {
+          "mean": 0.44695475697517395,
+          "p50": 0.45748308300971985,
+          "p90": 0.6672164797782898,
+          "n": 821891
+        },
+        "mean_candidates_K": 32.0
+      },
+      "c_context_discrimination": {
+        "groups": 100,
+        "key_equal_within_tol": 1e-06,
+        "key_equal_groups": 0,
+        "key_diff": {
+          "mean": 2.6566901886463166,
+          "max": 5.542978286743164
+        },
+        "score_diff": {
+          "mean": 4.3116709268093105,
+          "max": 14.2877779006958
+        },
+        "pairs": [
+          {
+            "example_a": 536427,
+            "example_b": 536440,
+            "key_max_abs_diff": 1.8937464952468872,
+            "score_max_abs_diff": 8.463229179382324
+          },
+          {
+            "example_a": 820507,
+            "example_b": 821265,
+            "key_max_abs_diff": 2.922431707382202,
+            "score_max_abs_diff": 1.4651126861572266
+          },
+          {
+            "example_a": 33932,
+            "example_b": 33910,
+            "key_max_abs_diff": 2.397278308868408,
+            "score_max_abs_diff": 4.606893062591553
+          },
+          {
+            "example_a": 772357,
+            "example_b": 821195,
+            "key_max_abs_diff": 3.050597667694092,
+            "score_max_abs_diff": 3.1469345092773438
+          },
+          {
+            "example_a": 392555,
+            "example_b": 639777,
+            "key_max_abs_diff": 2.228764533996582,
+            "score_max_abs_diff": 5.531411170959473
+          },
+          {
+            "example_a": 279542,
+            "example_b": 24238,
+            "key_max_abs_diff": 1.6588207483291626,
+            "score_max_abs_diff": 9.20271110534668
+          },
+          {
+            "example_a": 798745,
+            "example_b": 293145,
+            "key_max_abs_diff": 1.9145269393920898,
+            "score_max_abs_diff": 4.19632625579834
+          },
+          {
+            "example_a": 81759,
+            "example_b": 93096,
+            "key_max_abs_diff": 2.420412063598633,
+            "score_max_abs_diff": 0.4784889221191406
+          },
+          {
+            "example_a": 266119,
+            "example_b": 673418,
+            "key_max_abs_diff": 1.0602086782455444,
+            "score_max_abs_diff": 0.45853710174560547
+          },
+          {
+            "example_a": 230037,
+            "example_b": 571392,
+            "key_max_abs_diff": 3.7675046920776367,
+            "score_max_abs_diff": 7.924566268920898
+          },
+          {
+            "example_a": 594078,
+            "example_b": 586482,
+            "key_max_abs_diff": 3.2799925804138184,
+            "score_max_abs_diff": 3.5355825424194336
+          },
+          {
+            "example_a": 304545,
+            "example_b": 304614,
+            "key_max_abs_diff": 2.0816102027893066,
+            "score_max_abs_diff": 1.4373466968536377
+          },
+          {
+            "example_a": 688648,
+            "example_b": 95247,
+            "key_max_abs_diff": 1.8484759330749512,
+            "score_max_abs_diff": 8.890732765197754
+          },
+          {
+            "example_a": 459518,
+            "example_b": 456609,
+            "key_max_abs_diff": 2.021012306213379,
+            "score_max_abs_diff": 0.7279233932495117
+          },
+          {
+            "example_a": 446506,
+            "example_b": 575925,
+            "key_max_abs_diff": 3.413888931274414,
+            "score_max_abs_diff": 12.245352745056152
+          },
+          {
+            "example_a": 453131,
+            "example_b": 284388,
+            "key_max_abs_diff": 2.301593780517578,
+            "score_max_abs_diff": 1.4846115112304688
+          },
+          {
+            "example_a": 416851,
+            "example_b": 238125,
+            "key_max_abs_diff": 3.4140079021453857,
+            "score_max_abs_diff": 8.812969207763672
+          },
+          {
+            "example_a": 631154,
+            "example_b": 521565,
+            "key_max_abs_diff": 3.0636420249938965,
+            "score_max_abs_diff": 0.3580760955810547
+          },
+          {
+            "example_a": 539814,
+            "example_b": 1479,
+            "key_max_abs_diff": 2.585422992706299,
+            "score_max_abs_diff": 0.517303466796875
+          },
+          {
+            "example_a": 608307,
+            "example_b": 95085,
+            "key_max_abs_diff": 3.4004645347595215,
+            "score_max_abs_diff": 3.5169053077697754
+          },
+          {
+            "example_a": 27119,
+            "example_b": 27122,
+            "key_max_abs_diff": 0.5753953456878662,
+            "score_max_abs_diff": 2.4283347129821777
+          },
+          {
+            "example_a": 810931,
+            "example_b": 370568,
+            "key_max_abs_diff": 2.5562212467193604,
+            "score_max_abs_diff": 1.4114770889282227
+          },
+          {
+            "example_a": 824870,
+            "example_b": 568204,
+            "key_max_abs_diff": 3.8923678398132324,
+            "score_max_abs_diff": 2.2975106239318848
+          },
+          {
+            "example_a": 270210,
+            "example_b": 90197,
+            "key_max_abs_diff": 2.6464107036590576,
+            "score_max_abs_diff": 1.0155258178710938
+          },
+          {
+            "example_a": 469234,
+            "example_b": 376959,
+            "key_max_abs_diff": 2.7438502311706543,
+            "score_max_abs_diff": 7.192377090454102
+          },
+          {
+            "example_a": 37446,
+            "example_b": 37448,
+            "key_max_abs_diff": 0.029904961585998535,
+            "score_max_abs_diff": 0.8616652488708496
+          },
+          {
+            "example_a": 346247,
+            "example_b": 407078,
+            "key_max_abs_diff": 2.8063149452209473,
+            "score_max_abs_diff": 5.299760818481445
+          },
+          {
+            "example_a": 589573,
+            "example_b": 589556,
+            "key_max_abs_diff": 0.9823521375656128,
+            "score_max_abs_diff": 2.2572474479675293
+          },
+          {
+            "example_a": 436692,
+            "example_b": 811718,
+            "key_max_abs_diff": 3.7221808433532715,
+            "score_max_abs_diff": 0.19063186645507812
+          },
+          {
+            "example_a": 654426,
+            "example_b": 537236,
+            "key_max_abs_diff": 2.708162307739258,
+            "score_max_abs_diff": 0.3535423278808594
+          },
+          {
+            "example_a": 577622,
+            "example_b": 722090,
+            "key_max_abs_diff": 2.9847874641418457,
+            "score_max_abs_diff": 4.171886444091797
+          },
+          {
+            "example_a": 486002,
+            "example_b": 121745,
+            "key_max_abs_diff": 2.5658352375030518,
+            "score_max_abs_diff": 5.768856525421143
+          },
+          {
+            "example_a": 118868,
+            "example_b": 657960,
+            "key_max_abs_diff": 1.6269302368164062,
+            "score_max_abs_diff": 3.5706043243408203
+          },
+          {
+            "example_a": 252872,
+            "example_b": 167570,
+            "key_max_abs_diff": 4.861261367797852,
+            "score_max_abs_diff": 10.528600692749023
+          },
+          {
+            "example_a": 373496,
+            "example_b": 149176,
+            "key_max_abs_diff": 5.530365943908691,
+            "score_max_abs_diff": 6.424402236938477
+          },
+          {
+            "example_a": 735743,
+            "example_b": 753229,
+            "key_max_abs_diff": 3.5179624557495117,
+            "score_max_abs_diff": 1.8545656204223633
+          },
+          {
+            "example_a": 378131,
+            "example_b": 379209,
+            "key_max_abs_diff": 2.863173484802246,
+            "score_max_abs_diff": 6.655540466308594
+          },
+          {
+            "example_a": 696214,
+            "example_b": 116128,
+            "key_max_abs_diff": 2.3405251502990723,
+            "score_max_abs_diff": 4.173859596252441
+          },
+          {
+            "example_a": 821264,
+            "example_b": 821369,
+            "key_max_abs_diff": 1.8972206115722656,
+            "score_max_abs_diff": 3.29547119140625
+          },
+          {
+            "example_a": 519235,
+            "example_b": 530715,
+            "key_max_abs_diff": 3.764087677001953,
+            "score_max_abs_diff": 5.683548450469971
+          },
+          {
+            "example_a": 536270,
+            "example_b": 537137,
+            "key_max_abs_diff": 3.679708480834961,
+            "score_max_abs_diff": 2.1998140811920166
+          },
+          {
+            "example_a": 414003,
+            "example_b": 729598,
+            "key_max_abs_diff": 2.1865854263305664,
+            "score_max_abs_diff": 1.1460356712341309
+          },
+          {
+            "example_a": 664007,
+            "example_b": 725668,
+            "key_max_abs_diff": 2.390866279602051,
+            "score_max_abs_diff": 12.947629928588867
+          },
+          {
+            "example_a": 505486,
+            "example_b": 505840,
+            "key_max_abs_diff": 2.062808036804199,
+            "score_max_abs_diff": 1.9374995231628418
+          },
+          {
+            "example_a": 652147,
+            "example_b": 665314,
+            "key_max_abs_diff": 3.541044235229492,
+            "score_max_abs_diff": 0.7328214645385742
+          },
+          {
+            "example_a": 90354,
+            "example_b": 79616,
+            "key_max_abs_diff": 3.0237233638763428,
+            "score_max_abs_diff": 5.516717910766602
+          },
+          {
+            "example_a": 155707,
+            "example_b": 28579,
+            "key_max_abs_diff": 2.25540828704834,
+            "score_max_abs_diff": 2.1910486221313477
+          },
+          {
+            "example_a": 374557,
+            "example_b": 117413,
+            "key_max_abs_diff": 2.2753400802612305,
+            "score_max_abs_diff": 7.170351505279541
+          },
+          {
+            "example_a": 662166,
+            "example_b": 669258,
+            "key_max_abs_diff": 5.003680229187012,
+            "score_max_abs_diff": 2.54319167137146
+          },
+          {
+            "example_a": 203310,
+            "example_b": 683683,
+            "key_max_abs_diff": 2.463764190673828,
+            "score_max_abs_diff": 0.4068174362182617
+          },
+          {
+            "example_a": 480509,
+            "example_b": 133650,
+            "key_max_abs_diff": 3.4114694595336914,
+            "score_max_abs_diff": 4.410120010375977
+          },
+          {
+            "example_a": 129118,
+            "example_b": 102359,
+            "key_max_abs_diff": 3.857645273208618,
+            "score_max_abs_diff": 3.618272304534912
+          },
+          {
+            "example_a": 390876,
+            "example_b": 387683,
+            "key_max_abs_diff": 1.3042383193969727,
+            "score_max_abs_diff": 13.249923706054688
+          },
+          {
+            "example_a": 304799,
+            "example_b": 526660,
+            "key_max_abs_diff": 4.875624656677246,
+            "score_max_abs_diff": 2.5787086486816406
+          },
+          {
+            "example_a": 334928,
+            "example_b": 303788,
+            "key_max_abs_diff": 2.905244827270508,
+            "score_max_abs_diff": 6.804922103881836
+          },
+          {
+            "example_a": 53927,
+            "example_b": 475019,
+            "key_max_abs_diff": 3.9758808612823486,
+            "score_max_abs_diff": 4.225630760192871
+          },
+          {
+            "example_a": 347052,
+            "example_b": 346278,
+            "key_max_abs_diff": 1.6060068607330322,
+            "score_max_abs_diff": 0.07608413696289062
+          },
+          {
+            "example_a": 706804,
+            "example_b": 708131,
+            "key_max_abs_diff": 1.4336700439453125,
+            "score_max_abs_diff": 4.392642974853516
+          },
+          {
+            "example_a": 613732,
+            "example_b": 399527,
+            "key_max_abs_diff": 3.81310772895813,
+            "score_max_abs_diff": 9.59172248840332
+          },
+          {
+            "example_a": 217796,
+            "example_b": 526956,
+            "key_max_abs_diff": 1.0573077201843262,
+            "score_max_abs_diff": 1.5826711654663086
+          },
+          {
+            "example_a": 490107,
+            "example_b": 490138,
+            "key_max_abs_diff": 2.06559681892395,
+            "score_max_abs_diff": 2.6961801052093506
+          },
+          {
+            "example_a": 582127,
+            "example_b": 581371,
+            "key_max_abs_diff": 2.613840103149414,
+            "score_max_abs_diff": 1.5582711696624756
+          },
+          {
+            "example_a": 426918,
+            "example_b": 273426,
+            "key_max_abs_diff": 5.542978286743164,
+            "score_max_abs_diff": 6.826537609100342
+          },
+          {
+            "example_a": 441303,
+            "example_b": 463507,
+            "key_max_abs_diff": 1.59348464012146,
+            "score_max_abs_diff": 2.721332550048828
+          },
+          {
+            "example_a": 93305,
+            "example_b": 437946,
+            "key_max_abs_diff": 2.330709457397461,
+            "score_max_abs_diff": 3.4331138134002686
+          },
+          {
+            "example_a": 212896,
+            "example_b": 275255,
+            "key_max_abs_diff": 2.4800045490264893,
+            "score_max_abs_diff": 5.648319721221924
+          },
+          {
+            "example_a": 122051,
+            "example_b": 126565,
+            "key_max_abs_diff": 3.0805108547210693,
+            "score_max_abs_diff": 14.2877779006958
+          },
+          {
+            "example_a": 433409,
+            "example_b": 433438,
+            "key_max_abs_diff": 1.6716935634613037,
+            "score_max_abs_diff": 10.1118745803833
+          },
+          {
+            "example_a": 321153,
+            "example_b": 319811,
+            "key_max_abs_diff": 3.848998785018921,
+            "score_max_abs_diff": 5.356508731842041
+          },
+          {
+            "example_a": 777016,
+            "example_b": 15857,
+            "key_max_abs_diff": 1.8279805183410645,
+            "score_max_abs_diff": 0.8763704299926758
+          },
+          {
+            "example_a": 819366,
+            "example_b": 821608,
+            "key_max_abs_diff": 1.666574239730835,
+            "score_max_abs_diff": 0.8618367910385132
+          },
+          {
+            "example_a": 141939,
+            "example_b": 357828,
+            "key_max_abs_diff": 2.02360200881958,
+            "score_max_abs_diff": 10.574694633483887
+          },
+          {
+            "example_a": 582397,
+            "example_b": 182786,
+            "key_max_abs_diff": 3.1538147926330566,
+            "score_max_abs_diff": 5.072821140289307
+          },
+          {
+            "example_a": 438264,
+            "example_b": 438167,
+            "key_max_abs_diff": 3.859102964401245,
+            "score_max_abs_diff": 7.160583019256592
+          },
+          {
+            "example_a": 168839,
+            "example_b": 531732,
+            "key_max_abs_diff": 3.189084768295288,
+            "score_max_abs_diff": 0.15239524841308594
+          },
+          {
+            "example_a": 512312,
+            "example_b": 445736,
+            "key_max_abs_diff": 5.27498197555542,
+            "score_max_abs_diff": 13.923341751098633
+          },
+          {
+            "example_a": 14789,
+            "example_b": 15287,
+            "key_max_abs_diff": 1.4564790725708008,
+            "score_max_abs_diff": 8.74984359741211
+          },
+          {
+            "example_a": 371193,
+            "example_b": 372989,
+            "key_max_abs_diff": 2.250622034072876,
+            "score_max_abs_diff": 1.0243749618530273
+          },
+          {
+            "example_a": 473084,
+            "example_b": 409582,
+            "key_max_abs_diff": 2.354921817779541,
+            "score_max_abs_diff": 1.9270973205566406
+          },
+          {
+            "example_a": 261766,
+            "example_b": 390658,
+            "key_max_abs_diff": 1.6262413263320923,
+            "score_max_abs_diff": 3.913398265838623
+          },
+          {
+            "example_a": 647011,
+            "example_b": 191386,
+            "key_max_abs_diff": 2.673233985900879,
+            "score_max_abs_diff": 3.8400888442993164
+          },
+          {
+            "example_a": 225318,
+            "example_b": 225332,
+            "key_max_abs_diff": 1.0914576053619385,
+            "score_max_abs_diff": 13.547471046447754
+          },
+          {
+            "example_a": 94689,
+            "example_b": 94697,
+            "key_max_abs_diff": 1.7558302879333496,
+            "score_max_abs_diff": 4.346182823181152
+          },
+          {
+            "example_a": 58539,
+            "example_b": 56480,
+            "key_max_abs_diff": 4.2732954025268555,
+            "score_max_abs_diff": 3.0048677921295166
+          },
+          {
+            "example_a": 11865,
+            "example_b": 269332,
+            "key_max_abs_diff": 2.8510100841522217,
+            "score_max_abs_diff": 2.5945940017700195
+          },
+          {
+            "example_a": 341340,
+            "example_b": 341322,
+            "key_max_abs_diff": 1.8048696517944336,
+            "score_max_abs_diff": 1.6341848373413086
+          },
+          {
+            "example_a": 629669,
+            "example_b": 629724,
+            "key_max_abs_diff": 2.4177708625793457,
+            "score_max_abs_diff": 3.5756378173828125
+          },
+          {
+            "example_a": 348953,
+            "example_b": 360979,
+            "key_max_abs_diff": 2.0497350692749023,
+            "score_max_abs_diff": 0.14701604843139648
+          },
+          {
+            "example_a": 624554,
+            "example_b": 399939,
+            "key_max_abs_diff": 2.375657796859741,
+            "score_max_abs_diff": 8.67046070098877
+          },
+          {
+            "example_a": 778131,
+            "example_b": 769678,
+            "key_max_abs_diff": 3.658085584640503,
+            "score_max_abs_diff": 2.2368760108947754
+          },
+          {
+            "example_a": 753882,
+            "example_b": 293032,
+            "key_max_abs_diff": 2.820420026779175,
+            "score_max_abs_diff": 5.492122650146484
+          },
+          {
+            "example_a": 485573,
+            "example_b": 472402,
+            "key_max_abs_diff": 3.6378700733184814,
+            "score_max_abs_diff": 2.499871253967285
+          },
+          {
+            "example_a": 42017,
+            "example_b": 272339,
+            "key_max_abs_diff": 3.7598304748535156,
+            "score_max_abs_diff": 1.251765251159668
+          },
+          {
+            "example_a": 127638,
+            "example_b": 778450,
+            "key_max_abs_diff": 1.406651258468628,
+            "score_max_abs_diff": 1.1216239929199219
+          },
+          {
+            "example_a": 280133,
+            "example_b": 280147,
+            "key_max_abs_diff": 1.2635754346847534,
+            "score_max_abs_diff": 0.5347805023193359
+          },
+          {
+            "example_a": 142587,
+            "example_b": 144644,
+            "key_max_abs_diff": 2.9150731563568115,
+            "score_max_abs_diff": 4.030825138092041
+          },
+          {
+            "example_a": 467999,
+            "example_b": 456664,
+            "key_max_abs_diff": 3.0274665355682373,
+            "score_max_abs_diff": 1.547224998474121
+          },
+          {
+            "example_a": 482171,
+            "example_b": 47726,
+            "key_max_abs_diff": 2.245401620864868,
+            "score_max_abs_diff": 0.6331214904785156
+          },
+          {
+            "example_a": 750158,
+            "example_b": 699667,
+            "key_max_abs_diff": 2.64370059967041,
+            "score_max_abs_diff": 11.903520584106445
+          },
+          {
+            "example_a": 117119,
+            "example_b": 355725,
+            "key_max_abs_diff": 0.6240231990814209,
+            "score_max_abs_diff": 1.9191348552703857
+          }
+        ]
+      }
+    },
+    "D1": {
+      "checkpoint": "runs/2026-12-03-corpus-v2/c1-copy-embed/checkpoints/both.pt",
+      "head_kind": "tied, shared-embedding dot-product copy head",
+      "config": {
+        "seed": 42,
+        "tie_weights": true,
+        "hidden_dim": 256,
+        "resolved_embed_dim": 256,
+        "copy_embed_score": true,
+        "use_attention": true,
+        "use_copy": true,
+        "tied_output_init": "uniform_01",
+        "checkpoint_variant": "both"
+      },
+      "a_top1": {
+        "main": {
+          "n": 821891,
+          "hit": 77606,
+          "hit_rate": 0.0944237131201096,
+          "random_baseline_mean_1_over_K": 0.03125,
+          "mean_candidates_K": 32.0
+        },
+        "oov_target": {
+          "n": 3815,
+          "hit": 11,
+          "hit_rate": 0.0028833551769331584
+        },
+        "low_frequency": {
+          "definition": "in-vocabulary target whose train token count <= cutoff",
+          "cutoff": 5,
+          "n": 1873,
+          "hit": 16,
+          "hit_rate": 0.008542445274959957
+        },
+        "not_in_context": {
+          "n": 3032
+        }
+      },
+      "b_distribution": {
+        "p_copy_target_all": {
+          "mean": 0.02908364310860634,
+          "p50": 0.0,
+          "p90": 0.10288979858160019,
+          "n": 824923
+        },
+        "p_copy_target_in_context": {
+          "mean": 0.02919093891978264,
+          "p50": 0.0,
+          "p90": 0.10313452780246735,
+          "n": 821891
+        },
+        "copy_entropy_nats": {
+          "mean": 3.3425493240356445,
+          "p50": 3.3757071495056152,
+          "p90": 3.4222846031188965,
+          "n": 824923
+        },
+        "uniform_entropy_log_K": {
+          "mean": 3.465735902799732,
+          "p50": 3.4657359027997265,
+          "p90": 3.4657359027997265,
+          "n": 821891
+        },
+        "normalized_entropy_H_over_logK": {
+          "mean": 0.964455783367157,
+          "p50": 0.974023163318634,
+          "p90": 0.98746258020401,
+          "n": 824923
+        },
+        "normalized_entropy_in_context": {
+          "mean": 0.9644614458084106,
+          "p50": 0.9740191102027893,
+          "p90": 0.9874587655067444,
+          "n": 821891
+        },
+        "mean_candidates_K": 32.0
+      },
+      "c_context_discrimination": {
+        "groups": 100,
+        "key_equal_within_tol": 1e-06,
+        "key_equal_groups": 100,
+        "key_diff": {
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "score_diff": {
+          "mean": 0.6464843527972698,
+          "max": 3.037868022918701
+        },
+        "pairs": [
+          {
+            "example_a": 536427,
+            "example_b": 536440,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.016122162342071533
+          },
+          {
+            "example_a": 820507,
+            "example_b": 821265,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.3944155275821686
+          },
+          {
+            "example_a": 33932,
+            "example_b": 33910,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.7914823293685913
+          },
+          {
+            "example_a": 772357,
+            "example_b": 821195,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.4445494413375854
+          },
+          {
+            "example_a": 392555,
+            "example_b": 639777,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.20885781943798065
+          },
+          {
+            "example_a": 279542,
+            "example_b": 24238,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.571039080619812
+          },
+          {
+            "example_a": 798745,
+            "example_b": 293145,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.3510313034057617
+          },
+          {
+            "example_a": 81759,
+            "example_b": 93096,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.008512139320373535
+          },
+          {
+            "example_a": 266119,
+            "example_b": 673418,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.004835188388824463
+          },
+          {
+            "example_a": 230037,
+            "example_b": 571392,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.5657320022583008
+          },
+          {
+            "example_a": 594078,
+            "example_b": 586482,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.27669328451156616
+          },
+          {
+            "example_a": 304545,
+            "example_b": 304614,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.046508610248565674
+          },
+          {
+            "example_a": 688648,
+            "example_b": 95247,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.3178856372833252
+          },
+          {
+            "example_a": 459518,
+            "example_b": 456609,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.1248586177825928
+          },
+          {
+            "example_a": 446506,
+            "example_b": 575925,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.538062334060669
+          },
+          {
+            "example_a": 453131,
+            "example_b": 284388,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.2387365698814392
+          },
+          {
+            "example_a": 416851,
+            "example_b": 238125,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.007253527641296387
+          },
+          {
+            "example_a": 631154,
+            "example_b": 521565,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.33414173126220703
+          },
+          {
+            "example_a": 539814,
+            "example_b": 1479,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.17210745811462402
+          },
+          {
+            "example_a": 608307,
+            "example_b": 95085,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.4223389625549316
+          },
+          {
+            "example_a": 27119,
+            "example_b": 27122,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.4393542408943176
+          },
+          {
+            "example_a": 810931,
+            "example_b": 370568,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.5605512857437134
+          },
+          {
+            "example_a": 824870,
+            "example_b": 568204,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.2934503555297852
+          },
+          {
+            "example_a": 270210,
+            "example_b": 90197,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.7968575954437256
+          },
+          {
+            "example_a": 469234,
+            "example_b": 376959,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.4973900318145752
+          },
+          {
+            "example_a": 37446,
+            "example_b": 37448,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.10282266139984131
+          },
+          {
+            "example_a": 346247,
+            "example_b": 407078,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.16450372338294983
+          },
+          {
+            "example_a": 589573,
+            "example_b": 589556,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.300305038690567
+          },
+          {
+            "example_a": 436692,
+            "example_b": 811718,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.6757711172103882
+          },
+          {
+            "example_a": 654426,
+            "example_b": 537236,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.6275956034660339
+          },
+          {
+            "example_a": 577622,
+            "example_b": 722090,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.03948569297790527
+          },
+          {
+            "example_a": 486002,
+            "example_b": 121745,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.09898531436920166
+          },
+          {
+            "example_a": 118868,
+            "example_b": 657960,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.5636308193206787
+          },
+          {
+            "example_a": 252872,
+            "example_b": 167570,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.2884240746498108
+          },
+          {
+            "example_a": 373496,
+            "example_b": 149176,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.2597918212413788
+          },
+          {
+            "example_a": 735743,
+            "example_b": 753229,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 3.037868022918701
+          },
+          {
+            "example_a": 378131,
+            "example_b": 379209,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.14335376024246216
+          },
+          {
+            "example_a": 696214,
+            "example_b": 116128,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.02840942144393921
+          },
+          {
+            "example_a": 821264,
+            "example_b": 821369,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 2.1142091751098633
+          },
+          {
+            "example_a": 519235,
+            "example_b": 530715,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.6041525602340698
+          },
+          {
+            "example_a": 536270,
+            "example_b": 537137,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.8734979629516602
+          },
+          {
+            "example_a": 414003,
+            "example_b": 729598,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.5513728260993958
+          },
+          {
+            "example_a": 664007,
+            "example_b": 725668,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.10737261176109314
+          },
+          {
+            "example_a": 505486,
+            "example_b": 505840,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.6691689491271973
+          },
+          {
+            "example_a": 652147,
+            "example_b": 665314,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.6638585329055786
+          },
+          {
+            "example_a": 90354,
+            "example_b": 79616,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 2.361088514328003
+          },
+          {
+            "example_a": 155707,
+            "example_b": 28579,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.34303832054138184
+          },
+          {
+            "example_a": 374557,
+            "example_b": 117413,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.5248243808746338
+          },
+          {
+            "example_a": 662166,
+            "example_b": 669258,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.0612943172454834
+          },
+          {
+            "example_a": 203310,
+            "example_b": 683683,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.14209461212158203
+          },
+          {
+            "example_a": 480509,
+            "example_b": 133650,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.3259337842464447
+          },
+          {
+            "example_a": 129118,
+            "example_b": 102359,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.06285619735717773
+          },
+          {
+            "example_a": 390876,
+            "example_b": 387683,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.21504586935043335
+          },
+          {
+            "example_a": 304799,
+            "example_b": 526660,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.6098089814186096
+          },
+          {
+            "example_a": 334928,
+            "example_b": 303788,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 2.5647056102752686
+          },
+          {
+            "example_a": 53927,
+            "example_b": 475019,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.952866792678833
+          },
+          {
+            "example_a": 347052,
+            "example_b": 346278,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.44617176055908203
+          },
+          {
+            "example_a": 706804,
+            "example_b": 708131,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 2.6006393432617188
+          },
+          {
+            "example_a": 613732,
+            "example_b": 399527,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.6821730136871338
+          },
+          {
+            "example_a": 217796,
+            "example_b": 526956,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.8054015040397644
+          },
+          {
+            "example_a": 490107,
+            "example_b": 490138,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.02886095643043518
+          },
+          {
+            "example_a": 582127,
+            "example_b": 581371,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.23317094147205353
+          },
+          {
+            "example_a": 426918,
+            "example_b": 273426,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.48580366373062134
+          },
+          {
+            "example_a": 441303,
+            "example_b": 463507,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.0719144344329834
+          },
+          {
+            "example_a": 93305,
+            "example_b": 437946,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.8035770058631897
+          },
+          {
+            "example_a": 212896,
+            "example_b": 275255,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 2.2578377723693848
+          },
+          {
+            "example_a": 122051,
+            "example_b": 126565,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.5401782989501953
+          },
+          {
+            "example_a": 433409,
+            "example_b": 433438,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.175277590751648
+          },
+          {
+            "example_a": 321153,
+            "example_b": 319811,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.16305196285247803
+          },
+          {
+            "example_a": 777016,
+            "example_b": 15857,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.2853494882583618
+          },
+          {
+            "example_a": 819366,
+            "example_b": 821608,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.3921017646789551
+          },
+          {
+            "example_a": 141939,
+            "example_b": 357828,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.0284552574157715
+          },
+          {
+            "example_a": 582397,
+            "example_b": 182786,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.9727902412414551
+          },
+          {
+            "example_a": 438264,
+            "example_b": 438167,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.1911311149597168
+          },
+          {
+            "example_a": 168839,
+            "example_b": 531732,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.034923553466796875
+          },
+          {
+            "example_a": 512312,
+            "example_b": 445736,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.34355801343917847
+          },
+          {
+            "example_a": 14789,
+            "example_b": 15287,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.3628945052623749
+          },
+          {
+            "example_a": 371193,
+            "example_b": 372989,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.6370860934257507
+          },
+          {
+            "example_a": 473084,
+            "example_b": 409582,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.2697805166244507
+          },
+          {
+            "example_a": 261766,
+            "example_b": 390658,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.14573828876018524
+          },
+          {
+            "example_a": 647011,
+            "example_b": 191386,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 2.5887327194213867
+          },
+          {
+            "example_a": 225318,
+            "example_b": 225332,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.19965481758117676
+          },
+          {
+            "example_a": 94689,
+            "example_b": 94697,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.2198808193206787
+          },
+          {
+            "example_a": 58539,
+            "example_b": 56480,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.010791897773742676
+          },
+          {
+            "example_a": 11865,
+            "example_b": 269332,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.21257680654525757
+          },
+          {
+            "example_a": 341340,
+            "example_b": 341322,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.10334360599517822
+          },
+          {
+            "example_a": 629669,
+            "example_b": 629724,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.013453006744384766
+          },
+          {
+            "example_a": 348953,
+            "example_b": 360979,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.6344923377037048
+          },
+          {
+            "example_a": 624554,
+            "example_b": 399939,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.39789217710494995
+          },
+          {
+            "example_a": 778131,
+            "example_b": 769678,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.577803373336792
+          },
+          {
+            "example_a": 753882,
+            "example_b": 293032,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 1.379006266593933
+          },
+          {
+            "example_a": 485573,
+            "example_b": 472402,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.3281327486038208
+          },
+          {
+            "example_a": 42017,
+            "example_b": 272339,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.002933502197265625
+          },
+          {
+            "example_a": 127638,
+            "example_b": 778450,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.7137681245803833
+          },
+          {
+            "example_a": 280133,
+            "example_b": 280147,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.972962498664856
+          },
+          {
+            "example_a": 142587,
+            "example_b": 144644,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.237579345703125
+          },
+          {
+            "example_a": 467999,
+            "example_b": 456664,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.18824928998947144
+          },
+          {
+            "example_a": 482171,
+            "example_b": 47726,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.09946727752685547
+          },
+          {
+            "example_a": 750158,
+            "example_b": 699667,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.7671511173248291
+          },
+          {
+            "example_a": 117119,
+            "example_b": 355725,
+            "key_max_abs_diff": 0.0,
+            "score_max_abs_diff": 0.5417921543121338
+          }
+        ]
+      }
+    }
+  }
+}

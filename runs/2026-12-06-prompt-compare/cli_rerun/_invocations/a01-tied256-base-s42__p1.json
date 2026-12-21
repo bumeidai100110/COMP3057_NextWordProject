@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "the",
+      "probability": 0.1517
+    },
+    {
+      "word": "mr",
+      "probability": 0.0792
+    },
+    {
+      "word": "it",
+      "probability": 0.0773
+    },
+    {
+      "word": "a",
+      "probability": 0.0654
+    },
+    {
+      "word": "she",
+      "probability": 0.0642
+    }
+  ],
+  "mean_p_generate": 0.8673228378097216,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.8474501371383667
+  },
+  "continuation": {
+    "text": "the admiral is not the most agreeable of the party . \" \" i am sure i am very glad to see you , \" said miss crawford , with",
+    "full_text": "it is a truth universally acknowledged that the admiral is not the most agreeable of the party . \" \" i am sure i am very glad to see you , \" said miss crawford , with",
+    "continuation_tokens": [
+      "the",
+      "admiral",
+      "is",
+      "not",
+      "the",
+      "most",
+      "agreeable",
+      "of",
+      "the",
+      "party",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "very",
+      "glad",
+      "to",
+      "see",
+      "you",
+      ",",
+      "\"",
+      "said",
+      "miss",
+      "crawford",
+      ",",
+      "with"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p1.json"
+  ]
+}

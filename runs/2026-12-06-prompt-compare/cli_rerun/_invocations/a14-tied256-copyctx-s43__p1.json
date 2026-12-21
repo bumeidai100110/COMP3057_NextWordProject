@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "the",
+      "probability": 0.1503
+    },
+    {
+      "word": "she",
+      "probability": 0.1376
+    },
+    {
+      "word": "it",
+      "probability": 0.0968
+    },
+    {
+      "word": "miss",
+      "probability": 0.0567
+    },
+    {
+      "word": "mrs",
+      "probability": 0.0497
+    }
+  ],
+  "mean_p_generate": 0.8441888332366944,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.7645304203033447
+  },
+  "continuation": {
+    "text": "the truth is that the truth is that the truth is that the truth is , that the truth is , that the truth is , that the truth is",
+    "full_text": "it is a truth universally acknowledged that the truth is that the truth is that the truth is that the truth is , that the truth is , that the truth is , that the truth is",
+    "continuation_tokens": [
+      "the",
+      "truth",
+      "is",
+      "that",
+      "the",
+      "truth",
+      "is",
+      "that",
+      "the",
+      "truth",
+      "is",
+      "that",
+      "the",
+      "truth",
+      "is",
+      ",",
+      "that",
+      "the",
+      "truth",
+      "is",
+      ",",
+      "that",
+      "the",
+      "truth",
+      "is",
+      ",",
+      "that",
+      "the",
+      "truth",
+      "is"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p1.json"
+  ]
+}

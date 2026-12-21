@@ -1,0 +1,20 @@
+{
+  "exit_code": 0,
+  "finished_at": "2026-12-05T16:31:35+08:00",
+  "finished_by": "eval_from_checkpoint",
+  "checkpoint": "epoch_08.pt",
+  "best_val_loss": 4.259528700692616,
+  "exit_reason": "training_completed_then_disconnected_during_eval",
+  "backfilled": true,
+  "clock_released": true,
+  "clock_released_by": "nvidia-smi -rgc",
+  "clock_action": "released",
+  "clock_check": {
+    "temperature_c": 83.59,
+    "power_w": 89.88,
+    "clock_mhz": 2475.0,
+    "utilisation_pct": 28.0,
+    "memory_mib": 1258.0
+  },
+  "note": "Backfilled after the post-training evaluation disconnect; this file was not written by the original training process."
+}

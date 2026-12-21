@@ -1,0 +1,355 @@
+{
+  "device": "cuda",
+  "elapsed_sec": 2.075048800004879,
+  "part1_prompt": "a reason for detesting each other . \" \" not when they are interesting and agreeable . i hear that mr . lydgate is both . \" \" oh , mr .",
+  "part1_stages": [
+    {
+      "key": "A15_basic",
+      "label": "1. A15 Basic Tied (256d, 21b, closed vocab)",
+      "params": 8295189,
+      "open_vocab": false,
+      "mean_p_generate": null,
+      "copy_diagnostic": null,
+      "top5": [
+        {
+          "word": "glascock",
+          "probability": 0.07330537587404251
+        },
+        {
+          "word": "burgess",
+          "probability": 0.06564612686634064
+        },
+        {
+          "word": "crawley",
+          "probability": 0.05652426555752754
+        },
+        {
+          "word": "robarts",
+          "probability": 0.04857352748513222
+        },
+        {
+          "word": "gibson",
+          "probability": 0.04649599269032478
+        }
+      ]
+    },
+    {
+      "key": "A16_attn",
+      "label": "2. A16 + M1 Dual-View Attention (256d, 21b)",
+      "params": 9150741,
+      "open_vocab": false,
+      "mean_p_generate": null,
+      "copy_diagnostic": null,
+      "top5": [
+        {
+          "word": "hardie",
+          "probability": 0.19586443901062012
+        },
+        {
+          "word": "gibson",
+          "probability": 0.07902379333972931
+        },
+        {
+          "word": "darcy",
+          "probability": 0.07072374224662781
+        },
+        {
+          "word": "glascock",
+          "probability": 0.06469780206680298
+        },
+        {
+          "word": "rushworth",
+          "probability": 0.0274818055331707
+        }
+      ]
+    },
+    {
+      "key": "A17_copy",
+      "label": "3. A17 + M2 Pointer-Copy Head (256d, 21b)",
+      "params": 8623638,
+      "open_vocab": false,
+      "mean_p_generate": 0.36685168743133545,
+      "copy_diagnostic": {
+        "argmax_position": 22,
+        "surface_token": "lydgate",
+        "decoded_token": "<unk>",
+        "weight": 0.9947807192802429
+      },
+      "top5": [
+        {
+          "word": "glascock",
+          "probability": 0.04337785765528679
+        },
+        {
+          "word": "robarts",
+          "probability": 0.02800588309764862
+        },
+        {
+          "word": "rushworth",
+          "probability": 0.02180483564734459
+        },
+        {
+          "word": "darcy",
+          "probability": 0.019626185297966003
+        },
+        {
+          "word": "collins",
+          "probability": 0.018672825768589973
+        }
+      ]
+    },
+    {
+      "key": "A01_both",
+      "label": "4. A01 Complete Core M1+M2 (256d, 21b)",
+      "params": 9479190,
+      "open_vocab": false,
+      "mean_p_generate": 0.7476376295089722,
+      "copy_diagnostic": {
+        "argmax_position": 22,
+        "surface_token": "lydgate",
+        "decoded_token": "<unk>",
+        "weight": 0.9896289706230164
+      },
+      "top5": [
+        {
+          "word": "thorpe",
+          "probability": 0.08235245943069458
+        },
+        {
+          "word": "morland",
+          "probability": 0.05625714734196663
+        },
+        {
+          "word": "darcy",
+          "probability": 0.03987186774611473
+        },
+        {
+          "word": "bingley",
+          "probability": 0.03491999953985214
+        },
+        {
+          "word": "gibson",
+          "probability": 0.032709553837776184
+        }
+      ]
+    },
+    {
+      "key": "A21v2_ov",
+      "label": "5. A21-v2 Full 38b 512d + Open-Vocab Copy",
+      "params": 23386646,
+      "open_vocab": true,
+      "mean_p_generate": 0.5634453892707825,
+      "copy_diagnostic": {
+        "argmax_position": 22,
+        "surface_token": "lydgate",
+        "decoded_token": "<unk>",
+        "weight": 0.9992417097091675
+      },
+      "top5": [
+        {
+          "word": "lydgate",
+          "probability": 0.436223566532135
+        },
+        {
+          "word": "knightley",
+          "probability": 0.06008626148104668
+        },
+        {
+          "word": "gibson",
+          "probability": 0.04609140381217003
+        },
+        {
+          "word": "elton",
+          "probability": 0.02583819068968296
+        },
+        {
+          "word": "weston",
+          "probability": 0.02033260464668274
+        }
+      ]
+    }
+  ],
+  "part2_prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+  "part2_generations": [
+    {
+      "key": "A15_greedy",
+      "label": "A15 Basic (Greedy w=1)",
+      "distinct_1": 0.5142857142857142,
+      "distinct_2": 0.7058823529411765,
+      "repeated_4gram": 0.15625,
+      "text": "the young lady was a little more than a man . she was not a very good man , and she was not a man of the same . she was not a man of",
+      "continuation": [
+        "the",
+        "young",
+        "lady",
+        "was",
+        "a",
+        "little",
+        "more",
+        "than",
+        "a",
+        "man",
+        ".",
+        "she",
+        "was",
+        "not",
+        "a",
+        "very",
+        "good",
+        "man",
+        ",",
+        "and",
+        "she",
+        "was",
+        "not",
+        "a",
+        "man",
+        "of",
+        "the",
+        "same",
+        ".",
+        "she",
+        "was",
+        "not",
+        "a",
+        "man",
+        "of"
+      ]
+    },
+    {
+      "key": "A01_greedy",
+      "label": "A01 M1+M2 Core (Greedy w=1)",
+      "distinct_1": 0.45714285714285713,
+      "distinct_2": 0.5882352941176471,
+      "repeated_4gram": 0.21875,
+      "text": "she was not at all a little in her own room . she was not a little surprised , but she was not a little surprised , and she was not a little surprised .",
+      "continuation": [
+        "she",
+        "was",
+        "not",
+        "at",
+        "all",
+        "a",
+        "little",
+        "in",
+        "her",
+        "own",
+        "room",
+        ".",
+        "she",
+        "was",
+        "not",
+        "a",
+        "little",
+        "surprised",
+        ",",
+        "but",
+        "she",
+        "was",
+        "not",
+        "a",
+        "little",
+        "surprised",
+        ",",
+        "and",
+        "she",
+        "was",
+        "not",
+        "a",
+        "little",
+        "surprised",
+        "."
+      ]
+    },
+    {
+      "key": "A21v2_greedy",
+      "label": "A21-v2 512d+OV (Greedy w=1)",
+      "distinct_1": 0.7142857142857143,
+      "distinct_2": 0.9117647058823529,
+      "repeated_4gram": 0.03125,
+      "text": "the old lady was not so much as to be seen in the room . \" i am sure you will not be so happy , \" said mrs . trevelyan . \" i am",
+      "continuation": [
+        "the",
+        "old",
+        "lady",
+        "was",
+        "not",
+        "so",
+        "much",
+        "as",
+        "to",
+        "be",
+        "seen",
+        "in",
+        "the",
+        "room",
+        ".",
+        "\"",
+        "i",
+        "am",
+        "sure",
+        "you",
+        "will",
+        "not",
+        "be",
+        "so",
+        "happy",
+        ",",
+        "\"",
+        "said",
+        "mrs",
+        ".",
+        "trevelyan",
+        ".",
+        "\"",
+        "i",
+        "am"
+      ]
+    },
+    {
+      "key": "A21v2_beam",
+      "label": "A21-v2 512d+OV (Beam w=5, a=0.7, norep=3)",
+      "distinct_1": 0.7142857142857143,
+      "distinct_2": 0.9411764705882353,
+      "repeated_4gram": 0.0,
+      "text": "he was not in the least afraid of her . \" i am not afraid , \" said mr . gibson , \" that i should be very glad to see you . \" \"",
+      "continuation": [
+        "he",
+        "was",
+        "not",
+        "in",
+        "the",
+        "least",
+        "afraid",
+        "of",
+        "her",
+        ".",
+        "\"",
+        "i",
+        "am",
+        "not",
+        "afraid",
+        ",",
+        "\"",
+        "said",
+        "mr",
+        ".",
+        "gibson",
+        ",",
+        "\"",
+        "that",
+        "i",
+        "should",
+        "be",
+        "very",
+        "glad",
+        "to",
+        "see",
+        "you",
+        ".",
+        "\"",
+        "\""
+      ]
+    }
+  ]
+}

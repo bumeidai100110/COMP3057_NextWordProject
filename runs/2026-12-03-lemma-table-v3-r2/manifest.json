@@ -1,0 +1,6740 @@
+{
+  "builder": "nwlm.lexicon_v3.build_lexicon_v3",
+  "determinism": {
+    "build_a_sha256": {
+      "form_table.json": "bcca8617bbf8f139931c11b354a5a0abb38ea6fea3c85dec4491bb8262ad1cdb",
+      "lemma_vocab.json": "d1f313944bb0395c7272bb0f8ff1d39f4b8f020f0194fe8860610daf824cc45a",
+      "surface_map.json": "8022990158815b50cdc99699f4ffa275153f1b792b93f00521478b7d51f541f0"
+    },
+    "build_b_sha256": {
+      "form_table.json": "bcca8617bbf8f139931c11b354a5a0abb38ea6fea3c85dec4491bb8262ad1cdb",
+      "lemma_vocab.json": "d1f313944bb0395c7272bb0f8ff1d39f4b8f020f0194fe8860610daf824cc45a",
+      "surface_map.json": "8022990158815b50cdc99699f4ffa275153f1b792b93f00521478b7d51f541f0"
+    },
+    "byte_identical": true
+  },
+  "files": {
+    "form_table.json": {
+      "bytes": 3197308,
+      "sha256": "bcca8617bbf8f139931c11b354a5a0abb38ea6fea3c85dec4491bb8262ad1cdb"
+    },
+    "lemma_vocab.json": {
+      "bytes": 1551368,
+      "sha256": "d1f313944bb0395c7272bb0f8ff1d39f4b8f020f0194fe8860610daf824cc45a"
+    },
+    "surface_map.json": {
+      "bytes": 1361563,
+      "sha256": "8022990158815b50cdc99699f4ffa275153f1b792b93f00521478b7d51f541f0"
+    }
+  },
+  "invariants": [
+    {
+      "detail": "mapped=10542 unmapped=0 duplicates=[]",
+      "name": "unique_surface_mapping",
+      "passed": true
+    },
+    {
+      "detail": "missing_base=[]",
+      "name": "every_lemma_has_base",
+      "passed": true
+    },
+    {
+      "detail": "errors=[]",
+      "name": "reverse_lookup_consistent",
+      "passed": true
+    },
+    {
+      "detail": "leaked=[]",
+      "name": "non_word_excluded",
+      "passed": true
+    },
+    {
+      "detail": "errors=[] count=0",
+      "name": "rows_reproducible",
+      "passed": true
+    },
+    {
+      "detail": "ids=7220 range=0..7219",
+      "name": "lemma_ids_contiguous",
+      "passed": true
+    },
+    {
+      "detail": "unattested_corroborated_lemmas=78 samples=['absorb', 'ache', 'afflict', 'ail', 'amaze', 'appall', 'ascend', 'assemble', 'attain', 'await']",
+      "name": "lemma_attested_or_corroborated",
+      "passed": true
+    }
+  ],
+  "output_dir": "runs/2026-12-03-lemma-table-v3-r2/data",
+  "realizer": "nwlm.realization.realize",
+  "schema_version": 1,
+  "stats": {
+    "ambiguities": [
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "much",
+        "freq": 2121,
+        "oracle_lemmas": [
+          "more",
+          "much"
+        ],
+        "surface": "more"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "be",
+        "freq": 1255,
+        "oracle_lemmas": [
+          "be",
+          "being"
+        ],
+        "surface": "being"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "think",
+        "freq": 968,
+        "oracle_lemmas": [
+          "think",
+          "thought"
+        ],
+        "surface": "thought"
+      },
+      {
+        "chosen_form": "est",
+        "chosen_lemma": "much",
+        "freq": 878,
+        "oracle_lemmas": [
+          "most",
+          "much"
+        ],
+        "surface": "most"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "well",
+        "freq": 653,
+        "oracle_lemmas": [
+          "better",
+          "good",
+          "well"
+        ],
+        "surface": "better"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "feel",
+        "freq": 632,
+        "oracle_lemmas": [
+          "feel",
+          "felt"
+        ],
+        "surface": "felt"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "see",
+        "freq": 626,
+        "oracle_lemmas": [
+          "saw",
+          "see"
+        ],
+        "surface": "saw"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "do",
+        "freq": 526,
+        "oracle_lemmas": [
+          "do",
+          "done"
+        ],
+        "surface": "done"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "go",
+        "freq": 492,
+        "oracle_lemmas": [
+          "go",
+          "going"
+        ],
+        "surface": "going"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "find",
+        "freq": 475,
+        "oracle_lemmas": [
+          "find",
+          "found"
+        ],
+        "surface": "found"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "leave",
+        "freq": 470,
+        "oracle_lemmas": [
+          "leave",
+          "left"
+        ],
+        "surface": "left"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "do",
+        "freq": 442,
+        "oracle_lemmas": [
+          "do",
+          "doe"
+        ],
+        "surface": "does"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "even",
+        "freq": 422,
+        "oracle_lemmas": [
+          "even",
+          "evening"
+        ],
+        "surface": "evening"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "feeling",
+        "freq": 405,
+        "oracle_lemmas": [
+          "feeling",
+          "feelings"
+        ],
+        "surface": "feelings"
+      },
+      {
+        "chosen_form": "est",
+        "chosen_lemma": "well",
+        "freq": 318,
+        "oracle_lemmas": [
+          "best",
+          "good",
+          "well"
+        ],
+        "surface": "best"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "thing",
+        "freq": 315,
+        "oracle_lemmas": [
+          "thing",
+          "things"
+        ],
+        "surface": "things"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "minute",
+        "freq": 303,
+        "oracle_lemmas": [
+          "minute",
+          "minutes"
+        ],
+        "surface": "minutes"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "come",
+        "freq": 300,
+        "oracle_lemmas": [
+          "come",
+          "coming"
+        ],
+        "surface": "coming"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "give",
+        "freq": 298,
+        "oracle_lemmas": [
+          "give",
+          "given"
+        ],
+        "surface": "given"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "know",
+        "freq": 263,
+        "oracle_lemmas": [
+          "know",
+          "known"
+        ],
+        "surface": "known"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "feel",
+        "freq": 259,
+        "oracle_lemmas": [
+          "feel",
+          "feeling"
+        ],
+        "surface": "feeling"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "want",
+        "freq": 239,
+        "oracle_lemmas": [
+          "want",
+          "wanted"
+        ],
+        "surface": "wanted"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "use",
+        "freq": 231,
+        "oracle_lemmas": [
+          "use",
+          "used"
+        ],
+        "surface": "used"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "mean",
+        "freq": 227,
+        "oracle_lemmas": [
+          "mean",
+          "means"
+        ],
+        "surface": "means"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "speak",
+        "freq": 224,
+        "oracle_lemmas": [
+          "speak",
+          "spoke"
+        ],
+        "surface": "spoke"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "say",
+        "freq": 203,
+        "oracle_lemmas": [
+          "say",
+          "saying"
+        ],
+        "surface": "saying"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "expect",
+        "freq": 198,
+        "oracle_lemmas": [
+          "expect",
+          "expected"
+        ],
+        "surface": "expected"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "marry",
+        "freq": 196,
+        "oracle_lemmas": [
+          "married",
+          "marry"
+        ],
+        "surface": "married"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "do",
+        "freq": 194,
+        "oracle_lemmas": [
+          "do",
+          "doing"
+        ],
+        "surface": "doing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "sit",
+        "freq": 184,
+        "oracle_lemmas": [
+          "sit",
+          "sitting"
+        ],
+        "surface": "sitting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "draw",
+        "freq": 183,
+        "oracle_lemmas": [
+          "draw",
+          "drawing"
+        ],
+        "surface": "drawing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "please",
+        "freq": 181,
+        "oracle_lemmas": [
+          "please",
+          "pleased"
+        ],
+        "surface": "pleased"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "settle",
+        "freq": 180,
+        "oracle_lemmas": [
+          "settle",
+          "settled"
+        ],
+        "surface": "settled"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "take",
+        "freq": 178,
+        "oracle_lemmas": [
+          "take",
+          "taking"
+        ],
+        "surface": "taking"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "real",
+        "freq": 177,
+        "oracle_lemmas": [
+          "real",
+          "rial"
+        ],
+        "surface": "real"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "determine",
+        "freq": 168,
+        "oracle_lemmas": [
+          "determine",
+          "determined"
+        ],
+        "surface": "determined"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "engage",
+        "freq": 159,
+        "oracle_lemmas": [
+          "engage",
+          "engaged"
+        ],
+        "surface": "engaged"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "live",
+        "freq": 151,
+        "oracle_lemmas": [
+          "live",
+          "living"
+        ],
+        "surface": "living"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "ill",
+        "freq": 150,
+        "oracle_lemmas": [
+          "bad",
+          "ill",
+          "worse",
+          "wrong"
+        ],
+        "surface": "worse"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "lie",
+        "freq": 147,
+        "oracle_lemmas": [
+          "lay",
+          "lie"
+        ],
+        "surface": "lay"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "convince",
+        "freq": 143,
+        "oracle_lemmas": [
+          "convince",
+          "convinced"
+        ],
+        "surface": "convinced"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "rise",
+        "freq": 141,
+        "oracle_lemmas": [
+          "rise",
+          "rose"
+        ],
+        "surface": "rose"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "turn",
+        "freq": 135,
+        "oracle_lemmas": [
+          "turn",
+          "turning"
+        ],
+        "surface": "turning"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "hear",
+        "freq": 134,
+        "oracle_lemmas": [
+          "hear",
+          "hearing"
+        ],
+        "surface": "hearing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "begin",
+        "freq": 132,
+        "oracle_lemmas": [
+          "begin",
+          "beginning"
+        ],
+        "surface": "beginning"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "circumstance",
+        "freq": 129,
+        "oracle_lemmas": [
+          "circumstance",
+          "circumstances"
+        ],
+        "surface": "circumstances"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "suppose",
+        "freq": 128,
+        "oracle_lemmas": [
+          "suppose",
+          "supposed"
+        ],
+        "surface": "supposed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "meet",
+        "freq": 123,
+        "oracle_lemmas": [
+          "meet",
+          "meeting"
+        ],
+        "surface": "meeting"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "consider",
+        "freq": 122,
+        "oracle_lemmas": [
+          "consider",
+          "considered"
+        ],
+        "surface": "considered"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "try",
+        "freq": 121,
+        "oracle_lemmas": [
+          "tried",
+          "try"
+        ],
+        "surface": "tried"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "repeat",
+        "freq": 119,
+        "oracle_lemmas": [
+          "repeat",
+          "repeated"
+        ],
+        "surface": "repeated"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "mean",
+        "freq": 115,
+        "oracle_lemmas": [
+          "mean",
+          "meaning"
+        ],
+        "surface": "meaning"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "fall",
+        "freq": 115,
+        "oracle_lemmas": [
+          "fall",
+          "fell"
+        ],
+        "surface": "fell"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "far",
+        "freq": 114,
+        "oracle_lemmas": [
+          "far",
+          "further"
+        ],
+        "surface": "further"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "stand",
+        "freq": 113,
+        "oracle_lemmas": [
+          "stand",
+          "standing"
+        ],
+        "surface": "standing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "fix",
+        "freq": 110,
+        "oracle_lemmas": [
+          "fix",
+          "fixed"
+        ],
+        "surface": "fixed"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "letter",
+        "freq": 103,
+        "oracle_lemmas": [
+          "letter",
+          "letters"
+        ],
+        "surface": "letters"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "come",
+        "freq": 101,
+        "oracle_lemmas": [
+          "come",
+          "comes"
+        ],
+        "surface": "comes"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "ground",
+        "freq": 99,
+        "oracle_lemmas": [
+          "grind",
+          "ground"
+        ],
+        "surface": "ground"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "find",
+        "freq": 97,
+        "oracle_lemmas": [
+          "find",
+          "finding"
+        ],
+        "surface": "finding"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "close",
+        "freq": 95,
+        "oracle_lemmas": [
+          "close",
+          "closed"
+        ],
+        "surface": "closed"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "tired",
+        "freq": 95,
+        "oracle_lemmas": [
+          "tire",
+          "tired"
+        ],
+        "surface": "tired"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "interest",
+        "freq": 91,
+        "oracle_lemmas": [
+          "interest",
+          "interesting"
+        ],
+        "surface": "interesting"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "mistake",
+        "freq": 91,
+        "oracle_lemmas": [
+          "mistake",
+          "mistaken"
+        ],
+        "surface": "mistaken"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "place",
+        "freq": 91,
+        "oracle_lemmas": [
+          "place",
+          "placed"
+        ],
+        "surface": "placed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "form",
+        "freq": 90,
+        "oracle_lemmas": [
+          "form",
+          "formed"
+        ],
+        "surface": "formed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "intend",
+        "freq": 84,
+        "oracle_lemmas": [
+          "intend",
+          "intended"
+        ],
+        "surface": "intended"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "pass",
+        "freq": 83,
+        "oracle_lemmas": [
+          "pass",
+          "passing"
+        ],
+        "surface": "passing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "read",
+        "freq": 82,
+        "oracle_lemmas": [
+          "read",
+          "reading"
+        ],
+        "surface": "reading"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "assure",
+        "freq": 81,
+        "oracle_lemmas": [
+          "assure",
+          "assured"
+        ],
+        "surface": "assured"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "bit",
+        "freq": 80,
+        "oracle_lemmas": [
+          "bit",
+          "bite"
+        ],
+        "surface": "bit"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "understand",
+        "freq": 80,
+        "oracle_lemmas": [
+          "understand",
+          "understanding"
+        ],
+        "surface": "understanding"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "write",
+        "freq": 79,
+        "oracle_lemmas": [
+          "write",
+          "writing"
+        ],
+        "surface": "writing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "follow",
+        "freq": 79,
+        "oracle_lemmas": [
+          "follow",
+          "following"
+        ],
+        "surface": "following"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "break",
+        "freq": 79,
+        "oracle_lemmas": [
+          "break",
+          "broken"
+        ],
+        "surface": "broken"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "want",
+        "freq": 78,
+        "oracle_lemmas": [
+          "want",
+          "wanting"
+        ],
+        "surface": "wanting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "please",
+        "freq": 76,
+        "oracle_lemmas": [
+          "please",
+          "pleasing"
+        ],
+        "surface": "pleasing"
+      },
+      {
+        "chosen_form": "est",
+        "chosen_lemma": "old",
+        "freq": 76,
+        "oracle_lemmas": [
+          "eldest",
+          "old"
+        ],
+        "surface": "eldest"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "prepare",
+        "freq": 73,
+        "oracle_lemmas": [
+          "prepare",
+          "prepared"
+        ],
+        "surface": "prepared"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "strange",
+        "freq": 71,
+        "oracle_lemmas": [
+          "strange",
+          "stranger"
+        ],
+        "surface": "stranger"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "disappoint",
+        "freq": 70,
+        "oracle_lemmas": [
+          "disappoint",
+          "disappointed"
+        ],
+        "surface": "disappointed"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "bend",
+        "freq": 68,
+        "oracle_lemmas": [
+          "bend",
+          "bent"
+        ],
+        "surface": "bent"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "open",
+        "freq": 65,
+        "oracle_lemmas": [
+          "open",
+          "opening"
+        ],
+        "surface": "opening"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "clothes",
+        "freq": 61,
+        "oracle_lemmas": [
+          "clothe",
+          "clothes"
+        ],
+        "surface": "clothes"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "ground",
+        "freq": 60,
+        "oracle_lemmas": [
+          "ground",
+          "grounds"
+        ],
+        "surface": "grounds"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "concern",
+        "freq": 60,
+        "oracle_lemmas": [
+          "concern",
+          "concerned"
+        ],
+        "surface": "concerned"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "act",
+        "freq": 59,
+        "oracle_lemmas": [
+          "act",
+          "acting"
+        ],
+        "surface": "acting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "part",
+        "freq": 58,
+        "oracle_lemmas": [
+          "part",
+          "parting"
+        ],
+        "surface": "parting"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "increase",
+        "freq": 58,
+        "oracle_lemmas": [
+          "increase",
+          "increased"
+        ],
+        "surface": "increased"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "put",
+        "freq": 57,
+        "oracle_lemmas": [
+          "put",
+          "putt"
+        ],
+        "surface": "putting"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "excite",
+        "freq": 57,
+        "oracle_lemmas": [
+          "excite",
+          "excited"
+        ],
+        "surface": "excited"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "draw",
+        "freq": 57,
+        "oracle_lemmas": [
+          "draw",
+          "drawn"
+        ],
+        "surface": "drawn"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "run",
+        "freq": 56,
+        "oracle_lemmas": [
+          "run",
+          "running"
+        ],
+        "surface": "running"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "interest",
+        "freq": 55,
+        "oracle_lemmas": [
+          "interest",
+          "interested"
+        ],
+        "surface": "interested"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "attach",
+        "freq": 54,
+        "oracle_lemmas": [
+          "attach",
+          "attached"
+        ],
+        "surface": "attached"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "break",
+        "freq": 54,
+        "oracle_lemmas": [
+          "break",
+          "broke"
+        ],
+        "surface": "broke"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "number",
+        "freq": 53,
+        "oracle_lemmas": [
+          "numb",
+          "number"
+        ],
+        "surface": "number"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "bear",
+        "freq": 53,
+        "oracle_lemmas": [
+          "bear",
+          "born"
+        ],
+        "surface": "born"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "oblige",
+        "freq": 53,
+        "oracle_lemmas": [
+          "oblige",
+          "obliging"
+        ],
+        "surface": "obliging"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "relation",
+        "freq": 53,
+        "oracle_lemmas": [
+          "relation",
+          "relations"
+        ],
+        "surface": "relations"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "willing",
+        "freq": 53,
+        "oracle_lemmas": [
+          "will",
+          "willing"
+        ],
+        "surface": "willing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "suffer",
+        "freq": 53,
+        "oracle_lemmas": [
+          "suffer",
+          "suffering"
+        ],
+        "surface": "suffering"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "accept",
+        "freq": 52,
+        "oracle_lemmas": [
+          "accept",
+          "accepted"
+        ],
+        "surface": "accepted"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "move",
+        "freq": 51,
+        "oracle_lemmas": [
+          "move",
+          "moving"
+        ],
+        "surface": "moving"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "advance",
+        "freq": 51,
+        "oracle_lemmas": [
+          "advance",
+          "advanced"
+        ],
+        "surface": "advanced"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "affect",
+        "freq": 50,
+        "oracle_lemmas": [
+          "affect",
+          "affected"
+        ],
+        "surface": "affected"
+      },
+      {
+        "chosen_form": "est",
+        "chosen_lemma": "ill",
+        "freq": 49,
+        "oracle_lemmas": [
+          "bad",
+          "ill",
+          "wrong"
+        ],
+        "surface": "worst"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "set",
+        "freq": 48,
+        "oracle_lemmas": [
+          "set",
+          "setting"
+        ],
+        "surface": "setting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "attend",
+        "freq": 48,
+        "oracle_lemmas": [
+          "attend",
+          "attending"
+        ],
+        "surface": "attending"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "connect",
+        "freq": 47,
+        "oracle_lemmas": [
+          "connect",
+          "connected"
+        ],
+        "surface": "connected"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "vex",
+        "freq": 46,
+        "oracle_lemmas": [
+          "vex",
+          "vexed"
+        ],
+        "surface": "vexed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "inform",
+        "freq": 45,
+        "oracle_lemmas": [
+          "inform",
+          "informed"
+        ],
+        "surface": "informed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "mark",
+        "freq": 45,
+        "oracle_lemmas": [
+          "mark",
+          "marked"
+        ],
+        "surface": "marked"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "relate",
+        "freq": 44,
+        "oracle_lemmas": [
+          "relate",
+          "related"
+        ],
+        "surface": "related"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "direct",
+        "freq": 44,
+        "oracle_lemmas": [
+          "direct",
+          "directed"
+        ],
+        "surface": "directed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "attempt",
+        "freq": 44,
+        "oracle_lemmas": [
+          "attempt",
+          "attempted"
+        ],
+        "surface": "attempted"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "fall",
+        "freq": 44,
+        "oracle_lemmas": [
+          "fall",
+          "fallen"
+        ],
+        "surface": "fallen"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "strike",
+        "freq": 44,
+        "oracle_lemmas": [
+          "strike",
+          "striking"
+        ],
+        "surface": "striking"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "low",
+        "freq": 43,
+        "oracle_lemmas": [
+          "low",
+          "lower"
+        ],
+        "surface": "lower"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "become",
+        "freq": 43,
+        "oracle_lemmas": [
+          "become",
+          "becoming"
+        ],
+        "surface": "becoming"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "wicked",
+        "freq": 43,
+        "oracle_lemmas": [
+          "wick",
+          "wicked"
+        ],
+        "surface": "wicked"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "admit",
+        "freq": 42,
+        "oracle_lemmas": [
+          "admit",
+          "admitted"
+        ],
+        "surface": "admitted"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "overcome",
+        "freq": 42,
+        "oracle_lemmas": [
+          "over-come",
+          "overcome"
+        ],
+        "surface": "overcome"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "alter",
+        "freq": 42,
+        "oracle_lemmas": [
+          "alter",
+          "altered"
+        ],
+        "surface": "altered"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "seem",
+        "freq": 41,
+        "oracle_lemmas": [
+          "seem",
+          "seeming"
+        ],
+        "surface": "seeming"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "die",
+        "freq": 41,
+        "oracle_lemmas": [
+          "die",
+          "dying"
+        ],
+        "surface": "dying"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "content",
+        "freq": 41,
+        "oracle_lemmas": [
+          "content",
+          "contents"
+        ],
+        "surface": "contents"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "wed",
+        "freq": 41,
+        "oracle_lemmas": [
+          "wed",
+          "wedding"
+        ],
+        "surface": "wedding"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "possess",
+        "freq": 41,
+        "oracle_lemmas": [
+          "possess",
+          "possessed"
+        ],
+        "surface": "possessed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "point",
+        "freq": 40,
+        "oracle_lemmas": [
+          "point",
+          "pointed"
+        ],
+        "surface": "pointed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "accomplish",
+        "freq": 39,
+        "oracle_lemmas": [
+          "accomplish",
+          "accomplished"
+        ],
+        "surface": "accomplished"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "life",
+        "freq": 39,
+        "oracle_lemmas": [
+          "life",
+          "live"
+        ],
+        "surface": "lives"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "apply",
+        "freq": 38,
+        "oracle_lemmas": [
+          "applied",
+          "apply"
+        ],
+        "surface": "applied"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "bind",
+        "freq": 38,
+        "oracle_lemmas": [
+          "bind",
+          "bound"
+        ],
+        "surface": "bound"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "drive",
+        "freq": 38,
+        "oracle_lemmas": [
+          "drive",
+          "driven"
+        ],
+        "surface": "driven"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "agitate",
+        "freq": 38,
+        "oracle_lemmas": [
+          "agitate",
+          "agitated"
+        ],
+        "surface": "agitated"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "folk",
+        "freq": 38,
+        "oracle_lemmas": [
+          "folk",
+          "folks"
+        ],
+        "surface": "folks"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "pronounce",
+        "freq": 37,
+        "oracle_lemmas": [
+          "pronounce",
+          "pronounced"
+        ],
+        "surface": "pronounced"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "order",
+        "freq": 37,
+        "oracle_lemmas": [
+          "order",
+          "ordered"
+        ],
+        "surface": "ordered"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "hold",
+        "freq": 37,
+        "oracle_lemmas": [
+          "hold",
+          "holding"
+        ],
+        "surface": "holding"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "drive",
+        "freq": 37,
+        "oracle_lemmas": [
+          "drive",
+          "drove"
+        ],
+        "surface": "drove"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "divide",
+        "freq": 36,
+        "oracle_lemmas": [
+          "divide",
+          "divided"
+        ],
+        "surface": "divided"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "dress",
+        "freq": 36,
+        "oracle_lemmas": [
+          "dress",
+          "dressing"
+        ],
+        "surface": "dressing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "increase",
+        "freq": 35,
+        "oracle_lemmas": [
+          "increase",
+          "increasing"
+        ],
+        "surface": "increasing"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "old",
+        "freq": 35,
+        "oracle_lemmas": [
+          "elder",
+          "old"
+        ],
+        "surface": "elder"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "prefer",
+        "freq": 34,
+        "oracle_lemmas": [
+          "prefer",
+          "preferred"
+        ],
+        "surface": "preferred"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "confine",
+        "freq": 34,
+        "oracle_lemmas": [
+          "confine",
+          "confined"
+        ],
+        "surface": "confined"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "build",
+        "freq": 34,
+        "oracle_lemmas": [
+          "build",
+          "building"
+        ],
+        "surface": "building"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "work",
+        "freq": 33,
+        "oracle_lemmas": [
+          "work",
+          "working"
+        ],
+        "surface": "working"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "flat",
+        "freq": 33,
+        "oracle_lemmas": [
+          "flat",
+          "flatter"
+        ],
+        "surface": "flatter"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "long",
+        "freq": 33,
+        "oracle_lemmas": [
+          "long",
+          "longing"
+        ],
+        "surface": "longing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "unite",
+        "freq": 32,
+        "oracle_lemmas": [
+          "unite",
+          "united"
+        ],
+        "surface": "united"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "retire",
+        "freq": 32,
+        "oracle_lemmas": [
+          "retire",
+          "retired"
+        ],
+        "surface": "retired"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "leave",
+        "freq": 32,
+        "oracle_lemmas": [
+          "leaf",
+          "leave"
+        ],
+        "surface": "leaves"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "bear",
+        "freq": 32,
+        "oracle_lemmas": [
+          "bear",
+          "bore"
+        ],
+        "surface": "bore"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "justify",
+        "freq": 32,
+        "oracle_lemmas": [
+          "justified",
+          "justify"
+        ],
+        "surface": "justified"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "distinguish",
+        "freq": 31,
+        "oracle_lemmas": [
+          "distinguish",
+          "distinguished"
+        ],
+        "surface": "distinguished"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "bless",
+        "freq": 31,
+        "oracle_lemmas": [
+          "bless",
+          "blessing"
+        ],
+        "surface": "blessing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "content",
+        "freq": 31,
+        "oracle_lemmas": [
+          "content",
+          "contented"
+        ],
+        "surface": "contented"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "dwell",
+        "freq": 30,
+        "oracle_lemmas": [
+          "dwell",
+          "dwelling"
+        ],
+        "surface": "dwelling"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "reserve",
+        "freq": 30,
+        "oracle_lemmas": [
+          "reserve",
+          "reserved"
+        ],
+        "surface": "reserved"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "deserve",
+        "freq": 30,
+        "oracle_lemmas": [
+          "deserve",
+          "deserved"
+        ],
+        "surface": "deserved"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "offer",
+        "freq": 30,
+        "oracle_lemmas": [
+          "offer",
+          "offering"
+        ],
+        "surface": "offering"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "experience",
+        "freq": 30,
+        "oracle_lemmas": [
+          "experience",
+          "experienced"
+        ],
+        "surface": "experienced"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "reflect",
+        "freq": 30,
+        "oracle_lemmas": [
+          "reflect",
+          "reflected"
+        ],
+        "surface": "reflected"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "burn",
+        "freq": 30,
+        "oracle_lemmas": [
+          "burn",
+          "burning"
+        ],
+        "surface": "burning"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "heading",
+        "freq": 29,
+        "oracle_lemmas": [
+          "head",
+          "heading"
+        ],
+        "surface": "heading"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "remain",
+        "freq": 29,
+        "oracle_lemmas": [
+          "remain",
+          "remains"
+        ],
+        "surface": "remains"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "injure",
+        "freq": 28,
+        "oracle_lemmas": [
+          "injure",
+          "injured"
+        ],
+        "surface": "injured"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "drive",
+        "freq": 28,
+        "oracle_lemmas": [
+          "drive",
+          "driving"
+        ],
+        "surface": "driving"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "proceed",
+        "freq": 28,
+        "oracle_lemmas": [
+          "proceed",
+          "proceeding"
+        ],
+        "surface": "proceeding"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "contain",
+        "freq": 28,
+        "oracle_lemmas": [
+          "contain",
+          "contained"
+        ],
+        "surface": "contained"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "expectation",
+        "freq": 27,
+        "oracle_lemmas": [
+          "expectation",
+          "expectations"
+        ],
+        "surface": "expectations"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "abide",
+        "freq": 27,
+        "oracle_lemmas": [
+          "abide",
+          "abode"
+        ],
+        "surface": "abode"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "fit",
+        "freq": 27,
+        "oracle_lemmas": [
+          "fit",
+          "fitted"
+        ],
+        "surface": "fitted"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "compose",
+        "freq": 27,
+        "oracle_lemmas": [
+          "compose",
+          "composed"
+        ],
+        "surface": "composed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "gather",
+        "freq": 27,
+        "oracle_lemmas": [
+          "gather",
+          "gathering"
+        ],
+        "surface": "gathering"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "colour",
+        "freq": 27,
+        "oracle_lemmas": [
+          "colour",
+          "coloured"
+        ],
+        "surface": "coloured"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "wind",
+        "freq": 27,
+        "oracle_lemmas": [
+          "wind",
+          "wound"
+        ],
+        "surface": "wound"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "descend",
+        "freq": 27,
+        "oracle_lemmas": [
+          "descend",
+          "descended"
+        ],
+        "surface": "descended"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "love",
+        "freq": 26,
+        "oracle_lemmas": [
+          "love",
+          "loving"
+        ],
+        "surface": "loving"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "principle",
+        "freq": 26,
+        "oracle_lemmas": [
+          "principle",
+          "principles"
+        ],
+        "surface": "principles"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "amuse",
+        "freq": 26,
+        "oracle_lemmas": [
+          "amuse",
+          "amusing"
+        ],
+        "surface": "amusing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "distress",
+        "freq": 26,
+        "oracle_lemmas": [
+          "distress",
+          "distressing"
+        ],
+        "surface": "distressing"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "prospect",
+        "freq": 26,
+        "oracle_lemmas": [
+          "prospect",
+          "prospects"
+        ],
+        "surface": "prospects"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "hang",
+        "freq": 26,
+        "oracle_lemmas": [
+          "hang",
+          "hanging"
+        ],
+        "surface": "hanging"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "late",
+        "freq": 25,
+        "oracle_lemmas": [
+          "late",
+          "later"
+        ],
+        "surface": "later"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "contrive",
+        "freq": 25,
+        "oracle_lemmas": [
+          "contrive",
+          "contrived"
+        ],
+        "surface": "contrived"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "value",
+        "freq": 25,
+        "oracle_lemmas": [
+          "value",
+          "valued"
+        ],
+        "surface": "valued"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "collect",
+        "freq": 25,
+        "oracle_lemmas": [
+          "collect",
+          "collected"
+        ],
+        "surface": "collected"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "temper",
+        "freq": 24,
+        "oracle_lemmas": [
+          "temper",
+          "tempered"
+        ],
+        "surface": "tempered"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "gratify",
+        "freq": 24,
+        "oracle_lemmas": [
+          "gratify",
+          "gratifying"
+        ],
+        "surface": "gratifying"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "learn",
+        "freq": 24,
+        "oracle_lemmas": [
+          "learn",
+          "learning"
+        ],
+        "surface": "learning"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "guard",
+        "freq": 22,
+        "oracle_lemmas": [
+          "guard",
+          "guarded"
+        ],
+        "surface": "guarded"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "provoke",
+        "freq": 22,
+        "oracle_lemmas": [
+          "provoke",
+          "provoking"
+        ],
+        "surface": "provoking"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "join",
+        "freq": 22,
+        "oracle_lemmas": [
+          "join",
+          "joining"
+        ],
+        "surface": "joining"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "suspended",
+        "freq": 22,
+        "oracle_lemmas": [
+          "suspend",
+          "suspended"
+        ],
+        "surface": "suspended"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "confused",
+        "freq": 22,
+        "oracle_lemmas": [
+          "confuse",
+          "confused"
+        ],
+        "surface": "confused"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "bury",
+        "freq": 22,
+        "oracle_lemmas": [
+          "buried",
+          "bury"
+        ],
+        "surface": "buried"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "breed",
+        "freq": 21,
+        "oracle_lemmas": [
+          "breed",
+          "breeding"
+        ],
+        "surface": "breeding"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "invite",
+        "freq": 21,
+        "oracle_lemmas": [
+          "invite",
+          "inviting"
+        ],
+        "surface": "inviting"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "respect",
+        "freq": 21,
+        "oracle_lemmas": [
+          "respect",
+          "respects"
+        ],
+        "surface": "respects"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "undertake",
+        "freq": 21,
+        "oracle_lemmas": [
+          "under-take",
+          "undertake"
+        ],
+        "surface": "undertake"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "advise",
+        "freq": 20,
+        "oracle_lemmas": [
+          "advise",
+          "advised"
+        ],
+        "surface": "advised"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "bear",
+        "freq": 20,
+        "oracle_lemmas": [
+          "bear",
+          "bearing"
+        ],
+        "surface": "bearing"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "stay",
+        "freq": 20,
+        "oracle_lemmas": [
+          "staid",
+          "stay"
+        ],
+        "surface": "staid"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "absorb",
+        "freq": 20,
+        "oracle_lemmas": [
+          "absorb",
+          "absorbed"
+        ],
+        "surface": "absorbed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "cut",
+        "freq": 19,
+        "oracle_lemmas": [
+          "cut",
+          "cutting"
+        ],
+        "surface": "cutting"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "charge",
+        "freq": 19,
+        "oracle_lemmas": [
+          "charge",
+          "charged"
+        ],
+        "surface": "charged"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "oppose",
+        "freq": 19,
+        "oracle_lemmas": [
+          "oppose",
+          "opposed"
+        ],
+        "surface": "opposed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "linger",
+        "freq": 19,
+        "oracle_lemmas": [
+          "linger",
+          "lingering"
+        ],
+        "surface": "lingering"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "scatter",
+        "freq": 19,
+        "oracle_lemmas": [
+          "scatter",
+          "scattered"
+        ],
+        "surface": "scattered"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "trouble",
+        "freq": 19,
+        "oracle_lemmas": [
+          "trouble",
+          "troubled"
+        ],
+        "surface": "troubled"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "blessed",
+        "freq": 18,
+        "oracle_lemmas": [
+          "bless",
+          "blessed"
+        ],
+        "surface": "blessed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "last",
+        "freq": 18,
+        "oracle_lemmas": [
+          "last",
+          "lasting"
+        ],
+        "surface": "lasting"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "vary",
+        "freq": 17,
+        "oracle_lemmas": [
+          "varied",
+          "vary"
+        ],
+        "surface": "varied"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "shoot",
+        "freq": 17,
+        "oracle_lemmas": [
+          "shoot",
+          "shot"
+        ],
+        "surface": "shot"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "cover",
+        "freq": 17,
+        "oracle_lemmas": [
+          "cover",
+          "covering"
+        ],
+        "surface": "covering"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "devote",
+        "freq": 17,
+        "oracle_lemmas": [
+          "devote",
+          "devoted"
+        ],
+        "surface": "devoted"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "soothe",
+        "freq": 17,
+        "oracle_lemmas": [
+          "soothe",
+          "soothing"
+        ],
+        "surface": "soothing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "warn",
+        "freq": 17,
+        "oracle_lemmas": [
+          "warn",
+          "warning"
+        ],
+        "surface": "warning"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "extend",
+        "freq": 16,
+        "oracle_lemmas": [
+          "extend",
+          "extended"
+        ],
+        "surface": "extended"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "include",
+        "freq": 16,
+        "oracle_lemmas": [
+          "include",
+          "included"
+        ],
+        "surface": "included"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "spirit",
+        "freq": 16,
+        "oracle_lemmas": [
+          "spirit",
+          "spirited"
+        ],
+        "surface": "spirited"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "excite",
+        "freq": 16,
+        "oracle_lemmas": [
+          "excite",
+          "exciting"
+        ],
+        "surface": "exciting"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "chamber",
+        "freq": 16,
+        "oracle_lemmas": [
+          "chamber",
+          "chambers"
+        ],
+        "surface": "chambers"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "wake",
+        "freq": 15,
+        "oracle_lemmas": [
+          "wake",
+          "waking"
+        ],
+        "surface": "waking"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "qualified",
+        "freq": 15,
+        "oracle_lemmas": [
+          "qualified",
+          "qualify"
+        ],
+        "surface": "qualified"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "head",
+        "freq": 15,
+        "oracle_lemmas": [
+          "head",
+          "headed"
+        ],
+        "surface": "headed"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "depressed",
+        "freq": 15,
+        "oracle_lemmas": [
+          "depress",
+          "depressed"
+        ],
+        "surface": "depressed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "study",
+        "freq": 15,
+        "oracle_lemmas": [
+          "studied",
+          "study"
+        ],
+        "surface": "studied"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "teach",
+        "freq": 15,
+        "oracle_lemmas": [
+          "teach",
+          "teaching"
+        ],
+        "surface": "teaching"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "complete",
+        "freq": 15,
+        "oracle_lemmas": [
+          "complete",
+          "completed"
+        ],
+        "surface": "completed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "measure",
+        "freq": 15,
+        "oracle_lemmas": [
+          "measure",
+          "measured"
+        ],
+        "surface": "measured"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "rest",
+        "freq": 15,
+        "oracle_lemmas": [
+          "rest",
+          "resting"
+        ],
+        "surface": "resting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "stir",
+        "freq": 14,
+        "oracle_lemmas": [
+          "stir",
+          "stirring"
+        ],
+        "surface": "stirring"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "acquire",
+        "freq": 14,
+        "oracle_lemmas": [
+          "acquire",
+          "acquired"
+        ],
+        "surface": "acquired"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "face",
+        "freq": 14,
+        "oracle_lemmas": [
+          "face",
+          "faced"
+        ],
+        "surface": "faced"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "breathe",
+        "freq": 14,
+        "oracle_lemmas": [
+          "breathe",
+          "breathing"
+        ],
+        "surface": "breathing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "resign",
+        "freq": 14,
+        "oracle_lemmas": [
+          "resign",
+          "resigned"
+        ],
+        "surface": "resigned"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "shelter",
+        "freq": 14,
+        "oracle_lemmas": [
+          "shelter",
+          "sheltered"
+        ],
+        "surface": "sheltered"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "forbid",
+        "freq": 14,
+        "oracle_lemmas": [
+          "forbid",
+          "forbidden"
+        ],
+        "surface": "forbidden"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "forward",
+        "freq": 14,
+        "oracle_lemmas": [
+          "forward",
+          "forwards"
+        ],
+        "surface": "forwards"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "feed",
+        "freq": 14,
+        "oracle_lemmas": [
+          "fee",
+          "feed"
+        ],
+        "surface": "feed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "fold",
+        "freq": 14,
+        "oracle_lemmas": [
+          "fold",
+          "folding"
+        ],
+        "surface": "folding"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "limit",
+        "freq": 13,
+        "oracle_lemmas": [
+          "limit",
+          "limited"
+        ],
+        "surface": "limited"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "unfolded",
+        "freq": 13,
+        "oracle_lemmas": [
+          "unfold",
+          "unfolded"
+        ],
+        "surface": "unfolded"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "lodging",
+        "freq": 13,
+        "oracle_lemmas": [
+          "lodging",
+          "lodgings"
+        ],
+        "surface": "lodgings"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "cross",
+        "freq": 13,
+        "oracle_lemmas": [
+          "cross",
+          "crossing"
+        ],
+        "surface": "crossing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "amaze",
+        "freq": 13,
+        "oracle_lemmas": [
+          "amaze",
+          "amazing"
+        ],
+        "surface": "amazing"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "summon",
+        "freq": 13,
+        "oracle_lemmas": [
+          "summon",
+          "summons"
+        ],
+        "surface": "summons"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "dignified",
+        "freq": 13,
+        "oracle_lemmas": [
+          "dignified",
+          "dignify"
+        ],
+        "surface": "dignified"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "design",
+        "freq": 13,
+        "oracle_lemmas": [
+          "design",
+          "designs"
+        ],
+        "surface": "designs"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "wind",
+        "freq": 13,
+        "oracle_lemmas": [
+          "wind",
+          "winding"
+        ],
+        "surface": "winding"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "rest",
+        "freq": 13,
+        "oracle_lemmas": [
+          "rest",
+          "rested"
+        ],
+        "surface": "rested"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "rend",
+        "freq": 13,
+        "oracle_lemmas": [
+          "rend",
+          "rent"
+        ],
+        "surface": "rent"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "twist",
+        "freq": 13,
+        "oracle_lemmas": [
+          "twist",
+          "twisted"
+        ],
+        "surface": "twisted"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "astonish",
+        "freq": 13,
+        "oracle_lemmas": [
+          "astonish",
+          "astonishing"
+        ],
+        "surface": "astonishing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "wash",
+        "freq": 13,
+        "oracle_lemmas": [
+          "wash",
+          "washing"
+        ],
+        "surface": "washing"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "commit",
+        "freq": 13,
+        "oracle_lemmas": [
+          "commit",
+          "committed"
+        ],
+        "surface": "committed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "assume",
+        "freq": 13,
+        "oracle_lemmas": [
+          "assume",
+          "assuming"
+        ],
+        "surface": "assuming"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "restrain",
+        "freq": 12,
+        "oracle_lemmas": [
+          "restrain",
+          "restrained"
+        ],
+        "surface": "restrained"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "yield",
+        "freq": 12,
+        "oracle_lemmas": [
+          "yield",
+          "yielding"
+        ],
+        "surface": "yielding"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "hunt",
+        "freq": 12,
+        "oracle_lemmas": [
+          "hunt",
+          "hunting"
+        ],
+        "surface": "hunting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "fail",
+        "freq": 12,
+        "oracle_lemmas": [
+          "fail",
+          "failing"
+        ],
+        "surface": "failing"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "destined",
+        "freq": 12,
+        "oracle_lemmas": [
+          "destine",
+          "destined"
+        ],
+        "surface": "destined"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "crowd",
+        "freq": 12,
+        "oracle_lemmas": [
+          "crowd",
+          "crowded"
+        ],
+        "surface": "crowded"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "foot",
+        "freq": 12,
+        "oracle_lemmas": [
+          "foot",
+          "footing"
+        ],
+        "surface": "footing"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "situated",
+        "freq": 12,
+        "oracle_lemmas": [
+          "situate",
+          "situated"
+        ],
+        "surface": "situated"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "fulfil",
+        "freq": 12,
+        "oracle_lemmas": [
+          "fulfil",
+          "fulfill"
+        ],
+        "surface": "fulfilled"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "scissors",
+        "freq": 12,
+        "oracle_lemmas": [
+          "scissor",
+          "scissors"
+        ],
+        "surface": "scissors"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "surprise",
+        "freq": 12,
+        "oracle_lemmas": [
+          "surprise",
+          "surprising"
+        ],
+        "surface": "surprising"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "manage",
+        "freq": 12,
+        "oracle_lemmas": [
+          "manage",
+          "managed"
+        ],
+        "surface": "managed"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "close",
+        "freq": 12,
+        "oracle_lemmas": [
+          "close",
+          "closer"
+        ],
+        "surface": "closer"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "refined",
+        "freq": 12,
+        "oracle_lemmas": [
+          "refine",
+          "refined"
+        ],
+        "surface": "refined"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "entertain",
+        "freq": 12,
+        "oracle_lemmas": [
+          "entertain",
+          "entertaining"
+        ],
+        "surface": "entertaining"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "muse",
+        "freq": 12,
+        "oracle_lemmas": [
+          "muse",
+          "musing"
+        ],
+        "surface": "musing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "prove",
+        "freq": 12,
+        "oracle_lemmas": [
+          "prove",
+          "proving"
+        ],
+        "surface": "proving"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "suckling",
+        "freq": 12,
+        "oracle_lemmas": [
+          "suckle",
+          "suckling"
+        ],
+        "surface": "suckling"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "mix",
+        "freq": 11,
+        "oracle_lemmas": [
+          "mix",
+          "mixed"
+        ],
+        "surface": "mixed"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "age",
+        "freq": 11,
+        "oracle_lemmas": [
+          "age",
+          "ages"
+        ],
+        "surface": "ages"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "disgust",
+        "freq": 11,
+        "oracle_lemmas": [
+          "disgust",
+          "disgusting"
+        ],
+        "surface": "disgusting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "fly",
+        "freq": 11,
+        "oracle_lemmas": [
+          "fly",
+          "flying"
+        ],
+        "surface": "flying"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "polished",
+        "freq": 11,
+        "oracle_lemmas": [
+          "polish",
+          "polished"
+        ],
+        "surface": "polished"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "blush",
+        "freq": 11,
+        "oracle_lemmas": [
+          "blush",
+          "blushing"
+        ],
+        "surface": "blushing"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "withdraw",
+        "freq": 11,
+        "oracle_lemmas": [
+          "withdraw",
+          "withdrawn"
+        ],
+        "surface": "withdrawn"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "adapted",
+        "freq": 11,
+        "oracle_lemmas": [
+          "adapt",
+          "adapted"
+        ],
+        "surface": "adapted"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "resent",
+        "freq": 11,
+        "oracle_lemmas": [
+          "re-send",
+          "resend",
+          "resent"
+        ],
+        "surface": "resent"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "happen",
+        "freq": 11,
+        "oracle_lemmas": [
+          "happen",
+          "happening"
+        ],
+        "surface": "happening"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "comprised",
+        "freq": 11,
+        "oracle_lemmas": [
+          "comprise",
+          "comprised"
+        ],
+        "surface": "comprised"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "appearance",
+        "freq": 11,
+        "oracle_lemmas": [
+          "appearance",
+          "appearances"
+        ],
+        "surface": "appearances"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "accuse",
+        "freq": 11,
+        "oracle_lemmas": [
+          "accuse",
+          "accused"
+        ],
+        "surface": "accused"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "proceeding",
+        "freq": 11,
+        "oracle_lemmas": [
+          "proceeding",
+          "proceedings"
+        ],
+        "surface": "proceedings"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "fulfil",
+        "freq": 11,
+        "oracle_lemmas": [
+          "fulfil",
+          "fulfill"
+        ],
+        "surface": "fulfil"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "blow",
+        "freq": 11,
+        "oracle_lemmas": [
+          "blow",
+          "blowing"
+        ],
+        "surface": "blowing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "beat",
+        "freq": 11,
+        "oracle_lemmas": [
+          "beat",
+          "beating"
+        ],
+        "surface": "beating"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "nurse",
+        "freq": 10,
+        "oracle_lemmas": [
+          "nurse",
+          "nursing"
+        ],
+        "surface": "nursing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "mount",
+        "freq": 10,
+        "oracle_lemmas": [
+          "mount",
+          "mounting"
+        ],
+        "surface": "mounting"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "advance",
+        "freq": 10,
+        "oracle_lemmas": [
+          "advance",
+          "advances"
+        ],
+        "surface": "advances"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "overcome",
+        "freq": 10,
+        "oracle_lemmas": [
+          "over-come",
+          "overcome"
+        ],
+        "surface": "overcame"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "strive",
+        "freq": 10,
+        "oracle_lemmas": [
+          "strive",
+          "striving"
+        ],
+        "surface": "striving"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "close",
+        "freq": 10,
+        "oracle_lemmas": [
+          "close",
+          "closing"
+        ],
+        "surface": "closing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "urge",
+        "freq": 10,
+        "oracle_lemmas": [
+          "urge",
+          "urging"
+        ],
+        "surface": "urging"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "warm",
+        "freq": 10,
+        "oracle_lemmas": [
+          "warm",
+          "warmer"
+        ],
+        "surface": "warmer"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "bound",
+        "freq": 10,
+        "oracle_lemmas": [
+          "bound",
+          "bounded"
+        ],
+        "surface": "bounded"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "prolong",
+        "freq": 10,
+        "oracle_lemmas": [
+          "prolong",
+          "prolonged"
+        ],
+        "surface": "prolonged"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "yearning",
+        "freq": 10,
+        "oracle_lemmas": [
+          "yearn",
+          "yearning"
+        ],
+        "surface": "yearning"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "question",
+        "freq": 10,
+        "oracle_lemmas": [
+          "question",
+          "questioning"
+        ],
+        "surface": "questioning"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "relax",
+        "freq": 10,
+        "oracle_lemmas": [
+          "relax",
+          "relaxed"
+        ],
+        "surface": "relaxed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "paint",
+        "freq": 9,
+        "oracle_lemmas": [
+          "paint",
+          "painting"
+        ],
+        "surface": "painting"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "educate",
+        "freq": 9,
+        "oracle_lemmas": [
+          "educate",
+          "educated"
+        ],
+        "surface": "educated"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "draught",
+        "freq": 9,
+        "oracle_lemmas": [
+          "draught",
+          "draughts"
+        ],
+        "surface": "draughts"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "impose",
+        "freq": 9,
+        "oracle_lemmas": [
+          "impose",
+          "imposing"
+        ],
+        "surface": "imposing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "sight",
+        "freq": 9,
+        "oracle_lemmas": [
+          "sight",
+          "sighted"
+        ],
+        "surface": "sighted"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "swell",
+        "freq": 9,
+        "oracle_lemmas": [
+          "swell",
+          "swelling"
+        ],
+        "surface": "swelling"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "miss",
+        "freq": 9,
+        "oracle_lemmas": [
+          "miss",
+          "missing"
+        ],
+        "surface": "missing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "prevail",
+        "freq": 9,
+        "oracle_lemmas": [
+          "prevail",
+          "prevailing"
+        ],
+        "surface": "prevailing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "discern",
+        "freq": 9,
+        "oracle_lemmas": [
+          "discern",
+          "discerning"
+        ],
+        "surface": "discerning"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "clear",
+        "freq": 9,
+        "oracle_lemmas": [
+          "clear",
+          "clearing"
+        ],
+        "surface": "clearing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "dry",
+        "freq": 9,
+        "oracle_lemmas": [
+          "dried",
+          "dry"
+        ],
+        "surface": "dried"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "shoot",
+        "freq": 9,
+        "oracle_lemmas": [
+          "shoot",
+          "shooting"
+        ],
+        "surface": "shooting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "mourn",
+        "freq": 9,
+        "oracle_lemmas": [
+          "mourn",
+          "mourning"
+        ],
+        "surface": "mourning"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "dissipated",
+        "freq": 9,
+        "oracle_lemmas": [
+          "dissipate",
+          "dissipated"
+        ],
+        "surface": "dissipated"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "accommodation",
+        "freq": 9,
+        "oracle_lemmas": [
+          "accommodation",
+          "accommodations"
+        ],
+        "surface": "accommodations"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "freeze",
+        "freq": 9,
+        "oracle_lemmas": [
+          "freeze",
+          "frozen"
+        ],
+        "surface": "frozen"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "pace",
+        "freq": 9,
+        "oracle_lemmas": [
+          "pace",
+          "pacing"
+        ],
+        "surface": "pacing"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "developed",
+        "freq": 9,
+        "oracle_lemmas": [
+          "develop",
+          "develope"
+        ],
+        "surface": "developed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "consist",
+        "freq": 8,
+        "oracle_lemmas": [
+          "consist",
+          "consisted"
+        ],
+        "surface": "consisted"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "plan",
+        "freq": 8,
+        "oracle_lemmas": [
+          "plan",
+          "planning"
+        ],
+        "surface": "planning"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "rejoice",
+        "freq": 8,
+        "oracle_lemmas": [
+          "rejoice",
+          "rejoicing"
+        ],
+        "surface": "rejoicing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "disappoint",
+        "freq": 8,
+        "oracle_lemmas": [
+          "disappoint",
+          "disappointing"
+        ],
+        "surface": "disappointing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "disgust",
+        "freq": 8,
+        "oracle_lemmas": [
+          "disgust",
+          "disgusted"
+        ],
+        "surface": "disgusted"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "blind",
+        "freq": 8,
+        "oracle_lemmas": [
+          "blind",
+          "blinded"
+        ],
+        "surface": "blinded"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "overpower",
+        "freq": 8,
+        "oracle_lemmas": [
+          "overpower",
+          "overpowering"
+        ],
+        "surface": "overpowering"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "bath",
+        "freq": 8,
+        "oracle_lemmas": [
+          "bath",
+          "bathe"
+        ],
+        "surface": "bathing"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "dimensions",
+        "freq": 8,
+        "oracle_lemmas": [
+          "dimension",
+          "dimensions"
+        ],
+        "surface": "dimensions"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "help",
+        "freq": 8,
+        "oracle_lemmas": [
+          "help",
+          "helping"
+        ],
+        "surface": "helping"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "convince",
+        "freq": 8,
+        "oracle_lemmas": [
+          "convince",
+          "convincing"
+        ],
+        "surface": "convincing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "fill",
+        "freq": 8,
+        "oracle_lemmas": [
+          "fill",
+          "filling"
+        ],
+        "surface": "filling"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "drink",
+        "freq": 8,
+        "oracle_lemmas": [
+          "drink",
+          "drunk"
+        ],
+        "surface": "drunk"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "cast",
+        "freq": 8,
+        "oracle_lemmas": [
+          "cast",
+          "casting"
+        ],
+        "surface": "casting"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "depth",
+        "freq": 8,
+        "oracle_lemmas": [
+          "depth",
+          "depths"
+        ],
+        "surface": "depths"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "adjusted",
+        "freq": 7,
+        "oracle_lemmas": [
+          "adjust",
+          "adjusted"
+        ],
+        "surface": "adjusted"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "endure",
+        "freq": 7,
+        "oracle_lemmas": [
+          "endure",
+          "enduring"
+        ],
+        "surface": "enduring"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "undone",
+        "freq": 7,
+        "oracle_lemmas": [
+          "undo",
+          "undone"
+        ],
+        "surface": "undone"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "refresh",
+        "freq": 7,
+        "oracle_lemmas": [
+          "refresh",
+          "refreshing"
+        ],
+        "surface": "refreshing"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "qualifications",
+        "freq": 7,
+        "oracle_lemmas": [
+          "qualification",
+          "qualifications"
+        ],
+        "surface": "qualifications"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "sustain",
+        "freq": 7,
+        "oracle_lemmas": [
+          "sustain",
+          "sustained"
+        ],
+        "surface": "sustained"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "privilege",
+        "freq": 7,
+        "oracle_lemmas": [
+          "privilege",
+          "privileged"
+        ],
+        "surface": "privileged"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "undertake",
+        "freq": 7,
+        "oracle_lemmas": [
+          "under-take",
+          "undertake",
+          "undertaking"
+        ],
+        "surface": "undertaking"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "dejected",
+        "freq": 7,
+        "oracle_lemmas": [
+          "deject",
+          "dejected"
+        ],
+        "surface": "dejected"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "mark",
+        "freq": 7,
+        "oracle_lemmas": [
+          "mark",
+          "marking"
+        ],
+        "surface": "marking"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "crooked",
+        "freq": 7,
+        "oracle_lemmas": [
+          "crook",
+          "crooked"
+        ],
+        "surface": "crooked"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "brood",
+        "freq": 7,
+        "oracle_lemmas": [
+          "brood",
+          "brooding"
+        ],
+        "surface": "brooding"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "soften",
+        "freq": 7,
+        "oracle_lemmas": [
+          "soften",
+          "softening"
+        ],
+        "surface": "softening"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "clothe",
+        "freq": 7,
+        "oracle_lemmas": [
+          "clothe",
+          "clothing"
+        ],
+        "surface": "clothing"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "unsettled",
+        "freq": 7,
+        "oracle_lemmas": [
+          "unsettle",
+          "unsettled"
+        ],
+        "surface": "unsettled"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "need",
+        "freq": 7,
+        "oracle_lemmas": [
+          "need",
+          "needs"
+        ],
+        "surface": "needs"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "fasten",
+        "freq": 7,
+        "oracle_lemmas": [
+          "fasten",
+          "fastening"
+        ],
+        "surface": "fastening"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "travel",
+        "freq": 7,
+        "oracle_lemmas": [
+          "travel",
+          "travels"
+        ],
+        "surface": "travels"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "overtake",
+        "freq": 7,
+        "oracle_lemmas": [
+          "over-take",
+          "overtake"
+        ],
+        "surface": "overtake"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "carve",
+        "freq": 7,
+        "oracle_lemmas": [
+          "carve",
+          "carving"
+        ],
+        "surface": "carving"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "dripping",
+        "freq": 7,
+        "oracle_lemmas": [
+          "drip",
+          "dripping"
+        ],
+        "surface": "dripping"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "craving",
+        "freq": 7,
+        "oracle_lemmas": [
+          "crave",
+          "craving"
+        ],
+        "surface": "craving"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "curse",
+        "freq": 7,
+        "oracle_lemmas": [
+          "curse",
+          "cursed"
+        ],
+        "surface": "cursed"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "rustling",
+        "freq": 7,
+        "oracle_lemmas": [
+          "rustle",
+          "rustling"
+        ],
+        "surface": "rustling"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "rub",
+        "freq": 7,
+        "oracle_lemmas": [
+          "rub",
+          "rubbing"
+        ],
+        "surface": "rubbing"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "forsake",
+        "freq": 7,
+        "oracle_lemmas": [
+          "forsake",
+          "forsaken"
+        ],
+        "surface": "forsaken"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "damn",
+        "freq": 7,
+        "oracle_lemmas": [
+          "damn",
+          "damned"
+        ],
+        "surface": "damned"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "aged",
+        "freq": 7,
+        "oracle_lemmas": [
+          "age",
+          "aged"
+        ],
+        "surface": "aged"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "greet",
+        "freq": 7,
+        "oracle_lemmas": [
+          "greet",
+          "greeting"
+        ],
+        "surface": "greeting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "prefer",
+        "freq": 6,
+        "oracle_lemmas": [
+          "prefer",
+          "preferring"
+        ],
+        "surface": "preferring"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "deal",
+        "freq": 6,
+        "oracle_lemmas": [
+          "deal",
+          "dealing"
+        ],
+        "surface": "dealing"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "fascinating",
+        "freq": 6,
+        "oracle_lemmas": [
+          "fascinate",
+          "fascinating"
+        ],
+        "surface": "fascinating"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "forbid",
+        "freq": 6,
+        "oracle_lemmas": [
+          "forbid",
+          "forbidding"
+        ],
+        "surface": "forbidding"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "net",
+        "freq": 6,
+        "oracle_lemmas": [
+          "net",
+          "netting"
+        ],
+        "surface": "netting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "deserve",
+        "freq": 6,
+        "oracle_lemmas": [
+          "deserve",
+          "deserving"
+        ],
+        "surface": "deserving"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "land",
+        "freq": 6,
+        "oracle_lemmas": [
+          "land",
+          "landing"
+        ],
+        "surface": "landing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "repress",
+        "freq": 6,
+        "oracle_lemmas": [
+          "repress",
+          "repressed"
+        ],
+        "surface": "repressed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "root",
+        "freq": 6,
+        "oracle_lemmas": [
+          "root",
+          "rooted"
+        ],
+        "surface": "rooted"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "date",
+        "freq": 6,
+        "oracle_lemmas": [
+          "date",
+          "dated"
+        ],
+        "surface": "dated"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "satisfy",
+        "freq": 6,
+        "oracle_lemmas": [
+          "satisfy",
+          "satisfying"
+        ],
+        "surface": "satisfying"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "forego",
+        "freq": 6,
+        "oracle_lemmas": [
+          "forego",
+          "forgo"
+        ],
+        "surface": "forego"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "feed",
+        "freq": 6,
+        "oracle_lemmas": [
+          "feed",
+          "feeding"
+        ],
+        "surface": "feeding"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "worry",
+        "freq": 6,
+        "oracle_lemmas": [
+          "worried",
+          "worry"
+        ],
+        "surface": "worried"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "rave",
+        "freq": 6,
+        "oracle_lemmas": [
+          "rave",
+          "raving"
+        ],
+        "surface": "raving"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "narrow",
+        "freq": 6,
+        "oracle_lemmas": [
+          "narrow",
+          "narrower"
+        ],
+        "surface": "narrower"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "undertake",
+        "freq": 6,
+        "oracle_lemmas": [
+          "under-take",
+          "undertake"
+        ],
+        "surface": "undertook"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "ramble",
+        "freq": 6,
+        "oracle_lemmas": [
+          "ramble",
+          "rambling"
+        ],
+        "surface": "rambling"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "disturb",
+        "freq": 6,
+        "oracle_lemmas": [
+          "disturb",
+          "disturbing"
+        ],
+        "surface": "disturbing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "appall",
+        "freq": 6,
+        "oracle_lemmas": [
+          "appall",
+          "appalling"
+        ],
+        "surface": "appalling"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "enlightened",
+        "freq": 6,
+        "oracle_lemmas": [
+          "enlighten",
+          "enlightened"
+        ],
+        "surface": "enlightened"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "millions",
+        "freq": 6,
+        "oracle_lemmas": [
+          "million",
+          "millions"
+        ],
+        "surface": "millions"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "glittering",
+        "freq": 6,
+        "oracle_lemmas": [
+          "glitter",
+          "glittering"
+        ],
+        "surface": "glittering"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "exact",
+        "freq": 6,
+        "oracle_lemmas": [
+          "exact",
+          "exacting"
+        ],
+        "surface": "exacting"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "opera",
+        "freq": 6,
+        "oracle_lemmas": [
+          "opera",
+          "opus"
+        ],
+        "surface": "opera"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "pierce",
+        "freq": 6,
+        "oracle_lemmas": [
+          "pierce",
+          "piercing"
+        ],
+        "surface": "piercing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "smoke",
+        "freq": 6,
+        "oracle_lemmas": [
+          "smoke",
+          "smoking"
+        ],
+        "surface": "smoking"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "instilled",
+        "freq": 6,
+        "oracle_lemmas": [
+          "instil",
+          "instill"
+        ],
+        "surface": "instilled"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "rattle",
+        "freq": 6,
+        "oracle_lemmas": [
+          "rattle",
+          "rattling"
+        ],
+        "surface": "rattling"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "wing",
+        "freq": 6,
+        "oracle_lemmas": [
+          "wing",
+          "winged"
+        ],
+        "surface": "winged"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "bleed",
+        "freq": 6,
+        "oracle_lemmas": [
+          "bleed",
+          "bleeding"
+        ],
+        "surface": "bleeding"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "centre",
+        "freq": 5,
+        "oracle_lemmas": [
+          "centre",
+          "centred"
+        ],
+        "surface": "centred"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "discontent",
+        "freq": 5,
+        "oracle_lemmas": [
+          "discontent",
+          "discontented"
+        ],
+        "surface": "discontented"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "trim",
+        "freq": 5,
+        "oracle_lemmas": [
+          "trim",
+          "trimming"
+        ],
+        "surface": "trimming"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "course",
+        "freq": 5,
+        "oracle_lemmas": [
+          "course",
+          "courses"
+        ],
+        "surface": "courses"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "elated",
+        "freq": 5,
+        "oracle_lemmas": [
+          "elate",
+          "elated"
+        ],
+        "surface": "elated"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "constrained",
+        "freq": 5,
+        "oracle_lemmas": [
+          "constrain",
+          "constrained"
+        ],
+        "surface": "constrained"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "bewitch",
+        "freq": 5,
+        "oracle_lemmas": [
+          "bewitch",
+          "bewitching"
+        ],
+        "surface": "bewitching"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "undertake",
+        "freq": 5,
+        "oracle_lemmas": [
+          "under-take",
+          "undertake"
+        ],
+        "surface": "undertaken"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "detach",
+        "freq": 5,
+        "oracle_lemmas": [
+          "detach",
+          "detached"
+        ],
+        "surface": "detached"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "render",
+        "freq": 5,
+        "oracle_lemmas": [
+          "render",
+          "rendering"
+        ],
+        "surface": "rendering"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "overcome",
+        "freq": 5,
+        "oracle_lemmas": [
+          "over-come",
+          "overcome"
+        ],
+        "surface": "overcoming"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "pack",
+        "freq": 5,
+        "oracle_lemmas": [
+          "pack",
+          "packing"
+        ],
+        "surface": "packing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "shift",
+        "freq": 5,
+        "oracle_lemmas": [
+          "shift",
+          "shifting"
+        ],
+        "surface": "shifting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "neighbour",
+        "freq": 5,
+        "oracle_lemmas": [
+          "neighbour",
+          "neighbouring"
+        ],
+        "surface": "neighbouring"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "abstract",
+        "freq": 5,
+        "oracle_lemmas": [
+          "abstract",
+          "abstracted"
+        ],
+        "surface": "abstracted"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "dive",
+        "freq": 5,
+        "oracle_lemmas": [
+          "dive",
+          "dove"
+        ],
+        "surface": "dove"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "perform",
+        "freq": 5,
+        "oracle_lemmas": [
+          "perform",
+          "performing"
+        ],
+        "surface": "performing"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "light",
+        "freq": 5,
+        "oracle_lemmas": [
+          "light",
+          "lighter"
+        ],
+        "surface": "lighter"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "spot",
+        "freq": 5,
+        "oracle_lemmas": [
+          "spot",
+          "spotted"
+        ],
+        "surface": "spotted"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "overtake",
+        "freq": 5,
+        "oracle_lemmas": [
+          "over-take",
+          "overtake"
+        ],
+        "surface": "overtaken"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "cool",
+        "freq": 5,
+        "oracle_lemmas": [
+          "cool",
+          "cooler"
+        ],
+        "surface": "cooler"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "glasses",
+        "freq": 5,
+        "oracle_lemmas": [
+          "glass",
+          "glasses"
+        ],
+        "surface": "glasses"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "ring",
+        "freq": 5,
+        "oracle_lemmas": [
+          "ring",
+          "rung"
+        ],
+        "surface": "rung"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "gift",
+        "freq": 5,
+        "oracle_lemmas": [
+          "gift",
+          "gifted"
+        ],
+        "surface": "gifted"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "fate",
+        "freq": 5,
+        "oracle_lemmas": [
+          "fate",
+          "fated"
+        ],
+        "surface": "fated"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "half",
+        "freq": 5,
+        "oracle_lemmas": [
+          "half",
+          "halve"
+        ],
+        "surface": "halves"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "memento",
+        "freq": 5,
+        "oracle_lemmas": [
+          "memento",
+          "momento"
+        ],
+        "surface": "memento"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "undergo",
+        "freq": 5,
+        "oracle_lemmas": [
+          "under-go",
+          "undergo"
+        ],
+        "surface": "undergone"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "breeches",
+        "freq": 5,
+        "oracle_lemmas": [
+          "breech",
+          "breeches"
+        ],
+        "surface": "breeches"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "strain",
+        "freq": 5,
+        "oracle_lemmas": [
+          "strain",
+          "strained"
+        ],
+        "surface": "strained"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "handle",
+        "freq": 5,
+        "oracle_lemmas": [
+          "handle",
+          "handling"
+        ],
+        "surface": "handling"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "reed",
+        "freq": 5,
+        "oracle_lemmas": [
+          "reed",
+          "reeds"
+        ],
+        "surface": "reeds"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "laden",
+        "freq": 5,
+        "oracle_lemmas": [
+          "lade",
+          "laden"
+        ],
+        "surface": "laden"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "sound",
+        "freq": 5,
+        "oracle_lemmas": [
+          "sound",
+          "sounding"
+        ],
+        "surface": "sounding"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "light",
+        "freq": 5,
+        "oracle_lemmas": [
+          "light",
+          "lighting"
+        ],
+        "surface": "lighting"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "rails",
+        "freq": 5,
+        "oracle_lemmas": [
+          "rail",
+          "rails"
+        ],
+        "surface": "rails"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "rear",
+        "freq": 5,
+        "oracle_lemmas": [
+          "rear",
+          "rearing"
+        ],
+        "surface": "rearing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "misunderstand",
+        "freq": 4,
+        "oracle_lemmas": [
+          "misunderstand",
+          "misunderstanding"
+        ],
+        "surface": "misunderstanding"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "restricted",
+        "freq": 4,
+        "oracle_lemmas": [
+          "restrict",
+          "restricted"
+        ],
+        "surface": "restricted"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "christen",
+        "freq": 4,
+        "oracle_lemmas": [
+          "christen",
+          "christening"
+        ],
+        "surface": "christening"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "confide",
+        "freq": 4,
+        "oracle_lemmas": [
+          "confide",
+          "confiding"
+        ],
+        "surface": "confiding"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "design",
+        "freq": 4,
+        "oracle_lemmas": [
+          "design",
+          "designing"
+        ],
+        "surface": "designing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "ensue",
+        "freq": 4,
+        "oracle_lemmas": [
+          "ensue",
+          "ensuing"
+        ],
+        "surface": "ensuing"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "proportion",
+        "freq": 4,
+        "oracle_lemmas": [
+          "proportion",
+          "proportions"
+        ],
+        "surface": "proportions"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "installed",
+        "freq": 4,
+        "oracle_lemmas": [
+          "instal",
+          "install"
+        ],
+        "surface": "installed"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "provision",
+        "freq": 4,
+        "oracle_lemmas": [
+          "provision",
+          "provisions"
+        ],
+        "surface": "provisions"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "swell",
+        "freq": 4,
+        "oracle_lemmas": [
+          "swell",
+          "swollen"
+        ],
+        "surface": "swollen"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "affect",
+        "freq": 4,
+        "oracle_lemmas": [
+          "affect",
+          "affecting"
+        ],
+        "surface": "affecting"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "bath",
+        "freq": 4,
+        "oracle_lemmas": [
+          "bath",
+          "bathe"
+        ],
+        "surface": "bathed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "lodge",
+        "freq": 4,
+        "oracle_lemmas": [
+          "lodge",
+          "lodging"
+        ],
+        "surface": "lodging"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "bend",
+        "freq": 4,
+        "oracle_lemmas": [
+          "bend",
+          "bends"
+        ],
+        "surface": "bends"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "full",
+        "freq": 4,
+        "oracle_lemmas": [
+          "full",
+          "fuller"
+        ],
+        "surface": "fuller"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "strike",
+        "freq": 4,
+        "oracle_lemmas": [
+          "stricken",
+          "strike"
+        ],
+        "surface": "stricken"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "demand",
+        "freq": 4,
+        "oracle_lemmas": [
+          "demand",
+          "demanding"
+        ],
+        "surface": "demanding"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "divert",
+        "freq": 4,
+        "oracle_lemmas": [
+          "divert",
+          "diverting"
+        ],
+        "surface": "diverting"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "spare",
+        "freq": 4,
+        "oracle_lemmas": [
+          "spare",
+          "sparing"
+        ],
+        "surface": "sparing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "protect",
+        "freq": 4,
+        "oracle_lemmas": [
+          "protect",
+          "protected"
+        ],
+        "surface": "protected"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "prompt",
+        "freq": 4,
+        "oracle_lemmas": [
+          "prompt",
+          "prompter"
+        ],
+        "surface": "prompter"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "embarrass",
+        "freq": 4,
+        "oracle_lemmas": [
+          "embarrass",
+          "embarrassing"
+        ],
+        "surface": "embarrassing"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "foot",
+        "freq": 4,
+        "oracle_lemmas": [
+          "foot",
+          "footed"
+        ],
+        "surface": "footed"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "note",
+        "freq": 4,
+        "oracle_lemmas": [
+          "note",
+          "noted"
+        ],
+        "surface": "noted"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "fit",
+        "freq": 4,
+        "oracle_lemmas": [
+          "fit",
+          "fitting"
+        ],
+        "surface": "fitting"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "lattice",
+        "freq": 4,
+        "oracle_lemmas": [
+          "lattice",
+          "latticed"
+        ],
+        "surface": "latticed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "stream",
+        "freq": 4,
+        "oracle_lemmas": [
+          "stream",
+          "streaming"
+        ],
+        "surface": "streaming"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "order",
+        "freq": 4,
+        "oracle_lemmas": [
+          "order",
+          "ordering"
+        ],
+        "surface": "ordering"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "round",
+        "freq": 4,
+        "oracle_lemmas": [
+          "round",
+          "rounded"
+        ],
+        "surface": "rounded"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "grinding",
+        "freq": 4,
+        "oracle_lemmas": [
+          "grind",
+          "grinding"
+        ],
+        "surface": "grinding"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "startle",
+        "freq": 3,
+        "oracle_lemmas": [
+          "startle",
+          "startling"
+        ],
+        "surface": "startling"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "serve",
+        "freq": 3,
+        "oracle_lemmas": [
+          "serve",
+          "serving"
+        ],
+        "surface": "serving"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "bewitch",
+        "freq": 3,
+        "oracle_lemmas": [
+          "bewitch",
+          "bewitched"
+        ],
+        "surface": "bewitched"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "pool",
+        "freq": 3,
+        "oracle_lemmas": [
+          "pool",
+          "pools"
+        ],
+        "surface": "pools"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "pale",
+        "freq": 3,
+        "oracle_lemmas": [
+          "pal",
+          "pale"
+        ],
+        "surface": "paling"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "sport",
+        "freq": 3,
+        "oracle_lemmas": [
+          "sport",
+          "sports"
+        ],
+        "surface": "sports"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "avowed",
+        "freq": 3,
+        "oracle_lemmas": [
+          "avow",
+          "avowed"
+        ],
+        "surface": "avowed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "account",
+        "freq": 3,
+        "oracle_lemmas": [
+          "account",
+          "accounting"
+        ],
+        "surface": "accounting"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "proportion",
+        "freq": 3,
+        "oracle_lemmas": [
+          "proportion",
+          "proportioned"
+        ],
+        "surface": "proportioned"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "deranged",
+        "freq": 3,
+        "oracle_lemmas": [
+          "derange",
+          "deranged"
+        ],
+        "surface": "deranged"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "secluded",
+        "freq": 3,
+        "oracle_lemmas": [
+          "seclude",
+          "secluded"
+        ],
+        "surface": "secluded"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "wood",
+        "freq": 3,
+        "oracle_lemmas": [
+          "wood",
+          "wooded"
+        ],
+        "surface": "wooded"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "end",
+        "freq": 3,
+        "oracle_lemmas": [
+          "end",
+          "ending"
+        ],
+        "surface": "ending"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "representation",
+        "freq": 3,
+        "oracle_lemmas": [
+          "representation",
+          "representations"
+        ],
+        "surface": "representations"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "bias",
+        "freq": 3,
+        "oracle_lemmas": [
+          "bias",
+          "biased"
+        ],
+        "surface": "biased"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "condition",
+        "freq": 3,
+        "oracle_lemmas": [
+          "condition",
+          "conditioned"
+        ],
+        "surface": "conditioned"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "perplex",
+        "freq": 3,
+        "oracle_lemmas": [
+          "perplex",
+          "perplexed"
+        ],
+        "surface": "perplexed"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "undergo",
+        "freq": 3,
+        "oracle_lemmas": [
+          "under-go",
+          "undergo"
+        ],
+        "surface": "undergoing"
+      },
+      {
+        "chosen_form": "s",
+        "chosen_lemma": "game",
+        "freq": 3,
+        "oracle_lemmas": [
+          "game",
+          "games"
+        ],
+        "surface": "games"
+      },
+      {
+        "chosen_form": "er",
+        "chosen_lemma": "thin",
+        "freq": 3,
+        "oracle_lemmas": [
+          "thin",
+          "thinner"
+        ],
+        "surface": "thinner"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "block",
+        "freq": 3,
+        "oracle_lemmas": [
+          "block",
+          "blocked"
+        ],
+        "surface": "blocked"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "ally",
+        "freq": 3,
+        "oracle_lemmas": [
+          "allied",
+          "ally"
+        ],
+        "surface": "allied"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "undergo",
+        "freq": 3,
+        "oracle_lemmas": [
+          "under-go",
+          "undergo"
+        ],
+        "surface": "undergo"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "face",
+        "freq": 3,
+        "oracle_lemmas": [
+          "face",
+          "facing"
+        ],
+        "surface": "facing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "reckon",
+        "freq": 3,
+        "oracle_lemmas": [
+          "reckon",
+          "reckoning"
+        ],
+        "surface": "reckoning"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "enchanted",
+        "freq": 3,
+        "oracle_lemmas": [
+          "enchant",
+          "enchanted"
+        ],
+        "surface": "enchanted"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "stick",
+        "freq": 3,
+        "oracle_lemmas": [
+          "stick",
+          "stuck"
+        ],
+        "surface": "stuck"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "concentrate",
+        "freq": 3,
+        "oracle_lemmas": [
+          "concentrate",
+          "concentrated"
+        ],
+        "surface": "concentrated"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "weigh",
+        "freq": 3,
+        "oracle_lemmas": [
+          "weigh",
+          "weighing"
+        ],
+        "surface": "weighing"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "twinkle",
+        "freq": 3,
+        "oracle_lemmas": [
+          "twinkle",
+          "twinkling"
+        ],
+        "surface": "twinkling"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "swim",
+        "freq": 3,
+        "oracle_lemmas": [
+          "swim",
+          "swimming"
+        ],
+        "surface": "swimming"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "unsaid",
+        "freq": 3,
+        "oracle_lemmas": [
+          "unsaid",
+          "unsay"
+        ],
+        "surface": "unsaid"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "bewilder",
+        "freq": 3,
+        "oracle_lemmas": [
+          "bewilder",
+          "bewildering"
+        ],
+        "surface": "bewildering"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "overtake",
+        "freq": 3,
+        "oracle_lemmas": [
+          "over-take",
+          "overtake"
+        ],
+        "surface": "overtook"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "decease",
+        "freq": 3,
+        "oracle_lemmas": [
+          "decease",
+          "deceased"
+        ],
+        "surface": "deceased"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "paved",
+        "freq": 3,
+        "oracle_lemmas": [
+          "pave",
+          "paved"
+        ],
+        "surface": "paved"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "howl",
+        "freq": 3,
+        "oracle_lemmas": [
+          "howl",
+          "howling"
+        ],
+        "surface": "howling"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "nestle",
+        "freq": 3,
+        "oracle_lemmas": [
+          "nestle",
+          "nestling"
+        ],
+        "surface": "nestling"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "ragged",
+        "freq": 3,
+        "oracle_lemmas": [
+          "rag",
+          "ragged"
+        ],
+        "surface": "ragged"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "melt",
+        "freq": 3,
+        "oracle_lemmas": [
+          "melt",
+          "melting"
+        ],
+        "surface": "melting"
+      },
+      {
+        "chosen_form": "irregular-past",
+        "chosen_lemma": "smell",
+        "freq": 3,
+        "oracle_lemmas": [
+          "smell",
+          "smelt"
+        ],
+        "surface": "smelt"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "trousers",
+        "freq": 3,
+        "oracle_lemmas": [
+          "trouser",
+          "trousers"
+        ],
+        "surface": "trousers"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "rial",
+        "freq": 3,
+        "oracle_lemmas": [
+          "real",
+          "rial"
+        ],
+        "surface": "rial"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "scatter",
+        "freq": 3,
+        "oracle_lemmas": [
+          "scatter",
+          "scattering"
+        ],
+        "surface": "scattering"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "freeze",
+        "freq": 3,
+        "oracle_lemmas": [
+          "freeze",
+          "freezing"
+        ],
+        "surface": "freezing"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "liberated",
+        "freq": 3,
+        "oracle_lemmas": [
+          "liberate",
+          "liberated"
+        ],
+        "surface": "liberated"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "foster",
+        "freq": 3,
+        "oracle_lemmas": [
+          "foster",
+          "fostering"
+        ],
+        "surface": "fostering"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "spat",
+        "freq": 3,
+        "oracle_lemmas": [
+          "spat",
+          "spit"
+        ],
+        "surface": "spat"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "wed",
+        "freq": 3,
+        "oracle_lemmas": [
+          "wed",
+          "wedded"
+        ],
+        "surface": "wedded"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "infatuated",
+        "freq": 3,
+        "oracle_lemmas": [
+          "infatuate",
+          "infatuated"
+        ],
+        "surface": "infatuated"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "stunted",
+        "freq": 3,
+        "oracle_lemmas": [
+          "stunt",
+          "stunted"
+        ],
+        "surface": "stunted"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "appeal",
+        "freq": 3,
+        "oracle_lemmas": [
+          "appeal",
+          "appealing"
+        ],
+        "surface": "appealing"
+      },
+      {
+        "chosen_form": "base",
+        "chosen_lemma": "maddening",
+        "freq": 3,
+        "oracle_lemmas": [
+          "madden",
+          "maddening"
+        ],
+        "surface": "maddening"
+      },
+      {
+        "chosen_form": "ing",
+        "chosen_lemma": "fulfil",
+        "freq": 3,
+        "oracle_lemmas": [
+          "fulfil",
+          "fulfill"
+        ],
+        "surface": "fulfilling"
+      },
+      {
+        "chosen_form": "ed",
+        "chosen_lemma": "scent",
+        "freq": 3,
+        "oracle_lemmas": [
+          "scent",
+          "scented"
+        ],
+        "surface": "scented"
+      }
+    ],
+    "audit": {
+      "auxiliary": [
+        "be",
+        "been",
+        "being",
+        "did",
+        "do",
+        "does",
+        "doing",
+        "done",
+        "had",
+        "has",
+        "have",
+        "having",
+        "is",
+        "was"
+      ],
+      "ed_adjective_base": [
+        "aged",
+        "beloved",
+        "blessed",
+        "crooked",
+        "naked",
+        "ragged",
+        "rugged",
+        "wicked",
+        "wretched"
+      ],
+      "noun_dominant_base": [
+        "bit",
+        "bits",
+        "ground",
+        "grounds"
+      ],
+      "plural_only_base": [
+        "amends",
+        "clothes",
+        "divers",
+        "glasses",
+        "opera",
+        "premises",
+        "scissors",
+        "stairs",
+        "stockings",
+        "teeth",
+        "trousers"
+      ],
+      "possessive_attached": [
+        "allen's",
+        "anybody's",
+        "artist's",
+        "aunt's",
+        "bates's",
+        "bennet's",
+        "bingley's",
+        "body's",
+        "boy's",
+        "bride's",
+        "brocklehurst's",
+        "brother's",
+        "butcher's",
+        "cass's",
+        "catherine's",
+        "child's",
+        "children's",
+        "churchill's",
+        "cliff's",
+        "coachman's",
+        "cole's",
+        "collins's",
+        "colonel's",
+        "companion's",
+        "cottager's",
+        "cousin's",
+        "crawford's",
+        "darcy's",
+        "dashwood's",
+        "daughter's",
+        "day's",
+        "dean's",
+        "devil's",
+        "dixon's",
+        "doctor's",
+        "earnshaw's",
+        "edgar's",
+        "edmund's",
+        "eleanor's",
+        "elinor's",
+        "elizabeth's",
+        "elton's",
+        "emma's",
+        "evening's",
+        "everybody's",
+        "fairfax's",
+        "fanny's",
+        "farrier's",
+        "father's",
+        "ferrars's",
+        "fool's",
+        "fortnight's",
+        "frank's",
+        "friend's",
+        "gardiner's",
+        "gentleman's",
+        "gentlemen's",
+        "georgiana's",
+        "girl's",
+        "goddard's",
+        "godfrey's",
+        "grant's",
+        "hareton's",
+        "he's",
+        "heart's",
+        "heathcliff's",
+        "heaven's",
+        "helen's",
+        "henry's",
+        "her's",
+        "here's",
+        "heroine's",
+        "hindley's",
+        "horse's",
+        "hour's",
+        "housekeeper's",
+        "housemaid's",
+        "husband's",
+        "it's",
+        "james's",
+        "jane's",
+        "jennings's",
+        "john's",
+        "knightley's",
+        "lady's",
+        "ladyship's",
+        "lammeter's",
+        "landlord's",
+        "law's",
+        "le's",
+        "let's",
+        "linton's",
+        "lover's",
+        "macey's",
+        "maister's",
+        "mama's",
+        "man's",
+        "maria's",
+        "marianne's",
+        "marner's",
+        "martin's",
+        "mary's",
+        "mason's",
+        "master's",
+        "men's",
+        "minute's",
+        "mistress's",
+        "moment's",
+        "month's",
+        "morland's",
+        "morning's",
+        "morrow's",
+        "mother's",
+        "neighbour's",
+        "nephew's",
+        "niece's",
+        "night's",
+        "nobody's",
+        "norris's",
+        "oliver's",
+        "one's",
+        "osgood's",
+        "other's",
+        "owner's",
+        "palmer's",
+        "papa's",
+        "parent's",
+        "parson's",
+        "pedlar's",
+        "people's",
+        "perry's",
+        "person's",
+        "philips's",
+        "poole's",
+        "porter's",
+        "price's",
+        "reed's",
+        "regiment's",
+        "rochester's",
+        "rushworth's",
+        "servant's",
+        "she's",
+        "sister's",
+        "son's",
+        "stranger's",
+        "that's",
+        "there's",
+        "thorpe's",
+        "tongue's",
+        "uncle's",
+        "we's",
+        "weaver's",
+        "week's",
+        "weston's",
+        "what's",
+        "where's",
+        "who's",
+        "wickham's",
+        "wife's",
+        "willoughby's",
+        "winthrop's",
+        "woman's",
+        "women's",
+        "woodhouse's",
+        "yates's",
+        "year's",
+        "yesterday's"
+      ],
+      "possessive_identity": [
+        "blacksmith's",
+        "gray's",
+        "radcliffe's"
+      ],
+      "proper_base": [
+        "adela",
+        "admiral's",
+        "agatha",
+        "albion",
+        "allenham",
+        "allens",
+        "america",
+        "anderson",
+        "andrews",
+        "anhalt",
+        "ann",
+        "antigua",
+        "arabian",
+        "atlantic",
+        "augusta",
+        "austen",
+        "austen's",
+        "baddeley",
+        "bartlett's",
+        "barton",
+        "bates",
+        "bateses",
+        "bath",
+        "batherley",
+        "ben",
+        "bennets",
+        "berkeley",
+        "bertram",
+        "bertram's",
+        "bertrams",
+        "bessie's",
+        "bible",
+        "bickerton",
+        "bingleys",
+        "birmingham",
+        "bitternutt",
+        "bobby",
+        "bourgh",
+        "bourgh's",
+        "branderham",
+        "brandon",
+        "brandon's",
+        "brighton",
+        "bristol",
+        "british",
+        "brunswick",
+        "burns",
+        "camilla",
+        "campbell",
+        "campbell's",
+        "campbells",
+        "careys",
+        "carlo",
+        "caroline's",
+        "cass",
+        "cassel",
+        "cathy's",
+        "charlie",
+        "charlotte's",
+        "christ",
+        "christian",
+        "christians",
+        "christmas",
+        "churchills",
+        "clapham",
+        "clifton",
+        "coles",
+        "collinses",
+        "combe",
+        "conduit",
+        "cottager",
+        "cowper",
+        "coxes",
+        "crags",
+        "crawfords",
+        "creole",
+        "cromer",
+        "dane",
+        "dashwoods",
+        "delaford",
+        "dent",
+        "derbyshire",
+        "devonshire",
+        "dick",
+        "dixons",
+        "dolly's",
+        "donwell",
+        "drummond",
+        "dunstan's",
+        "durham",
+        "earnshaws",
+        "easter",
+        "ecclesford",
+        "edward's",
+        "eleanor",
+        "elliott",
+        "eltons",
+        "emily",
+        "enscombe",
+        "eppie",
+        "eppie's",
+        "epsom",
+        "europe",
+        "exeter",
+        "eyre",
+        "fawkes",
+        "february",
+        "fielding",
+        "fitzwilliam",
+        "fitzwilliam's",
+        "flitton",
+        "ford's",
+        "forster",
+        "france",
+        "french",
+        "friday",
+        "fullerton",
+        "gardiners",
+        "gateshead",
+        "general's",
+        "german",
+        "gimmerton",
+        "gloucestershire",
+        "god's",
+        "gothic",
+        "gracechurch",
+        "grange",
+        "grants",
+        "grecian",
+        "greek",
+        "gunns",
+        "gytrash",
+        "harley",
+        "harriet's",
+        "hartfield",
+        "hawkins",
+        "heading",
+        "heights",
+        "hertfordshire",
+        "highbury",
+        "hunsford",
+        "illustrations",
+        "india",
+        "indian",
+        "indies",
+        "ingram",
+        "ingram's",
+        "ireland",
+        "irish",
+        "isabella's",
+        "italian",
+        "italy",
+        "jabez",
+        "jackson",
+        "jamaica",
+        "janet",
+        "january",
+        "jew",
+        "joseph's",
+        "jove",
+        "julia's",
+        "july",
+        "june",
+        "kench's",
+        "kent",
+        "kimble's",
+        "kingston",
+        "lacey",
+        "ladbrook",
+        "lambton",
+        "lammeters",
+        "lansdown",
+        "larkins",
+        "latin",
+        "laurentina's",
+        "leas",
+        "lee",
+        "lewis",
+        "lintons",
+        "liverpool",
+        "lizzy",
+        "longbourn",
+        "longstaple",
+        "lowood",
+        "lowton",
+        "lucas",
+        "lucas's",
+        "lucases",
+        "lucy's",
+        "lydia's",
+        "lynn",
+        "madame",
+        "madeira",
+        "magna",
+        "malam",
+        "mansfield",
+        "maple",
+        "marner",
+        "martha",
+        "martins",
+        "mediterranean",
+        "meryton",
+        "mesrour",
+        "michaelmas",
+        "middleton",
+        "middleton's",
+        "middletons",
+        "millcote",
+        "miller",
+        "miller's",
+        "milsom",
+        "misses",
+        "monday",
+        "morlands",
+        "morton",
+        "morton's",
+        "nancy",
+        "nancy's",
+        "nanny",
+        "nash",
+        "nell",
+        "netherfield",
+        "norfolk",
+        "norland",
+        "northampton",
+        "northamptonshire",
+        "northanger",
+        "november",
+        "oates",
+        "october",
+        "owens",
+        "oxford",
+        "palmers",
+        "paris",
+        "patty",
+        "pemberley",
+        "penistone",
+        "phoenix",
+        "pierrot",
+        "pilot",
+        "plymouth",
+        "pope",
+        "portsmouth",
+        "priscilla",
+        "priscilla's",
+        "priscy",
+        "psalms",
+        "publishers",
+        "pulteney",
+        "ramsgate",
+        "randalls",
+        "rasselas",
+        "raveloe",
+        "ravenshaw",
+        "rebecca",
+        "rev",
+        "richmond",
+        "rochesters",
+        "rodney",
+        "roman",
+        "rome",
+        "rosings",
+        "rushworths",
+        "sabbath",
+        "sam",
+        "satan",
+        "saturday",
+        "scatcherd",
+        "scatcherd's",
+        "scotch",
+        "scotland",
+        "scott",
+        "scripture",
+        "september",
+        "shakespeare",
+        "sibyl",
+        "silas's",
+        "skinners",
+        "smith",
+        "smith's",
+        "solomon",
+        "somersetshire",
+        "sotherton",
+        "spanish",
+        "spithead",
+        "squire",
+        "squire's",
+        "stanhill",
+        "steele",
+        "steeles",
+        "stoke",
+        "sucklings",
+        "sunday",
+        "sussex",
+        "swisserland",
+        "tarley",
+        "taylor",
+        "taylor's",
+        "temple",
+        "temple's",
+        "tetbury",
+        "thomas",
+        "thomas's",
+        "thomson",
+        "thornfield",
+        "thornton",
+        "thorpes",
+        "throttler",
+        "thrush",
+        "thrushcross",
+        "tilney",
+        "tilney's",
+        "tilneys",
+        "tuesday",
+        "tunbridge",
+        "udolpho",
+        "warrens",
+        "wednesday",
+        "westminster",
+        "westons",
+        "weymouth",
+        "whitwell",
+        "wildfire",
+        "wildfire's",
+        "william's",
+        "williams",
+        "willoughbys",
+        "wilson",
+        "wiltshire",
+        "woodhouse",
+        "woodhouses",
+        "wuthering",
+        "york",
+        "yorkshire"
+      ],
+      "unattested_lemma": [
+        "absorb",
+        "absorb",
+        "ache",
+        "ache",
+        "ache",
+        "afflict",
+        "afflict",
+        "ail",
+        "ail",
+        "amaze",
+        "amaze",
+        "appall",
+        "appall",
+        "ascend",
+        "ascend",
+        "assemble",
+        "assemble",
+        "attain",
+        "attain",
+        "await",
+        "await",
+        "bake",
+        "bake",
+        "bewilder",
+        "bewilder",
+        "bewitch",
+        "bewitch",
+        "bleed",
+        "bleed",
+        "blend",
+        "blend",
+        "carve",
+        "carve",
+        "choke",
+        "choke",
+        "christen",
+        "christen",
+        "cling",
+        "cling",
+        "clothe",
+        "clothe",
+        "confer",
+        "confer",
+        "dash",
+        "dash",
+        "dazzle",
+        "dazzle",
+        "detach",
+        "detach",
+        "disclaim",
+        "disclaim",
+        "dive",
+        "dive",
+        "drag",
+        "drag",
+        "educate",
+        "educate",
+        "embarrass",
+        "embarrass",
+        "enclose",
+        "enclose",
+        "ensue",
+        "ensue",
+        "extinguish",
+        "extinguish",
+        "fade",
+        "fade",
+        "fetter",
+        "fetter",
+        "freeze",
+        "freeze",
+        "freeze",
+        "glide",
+        "glide",
+        "grope",
+        "grope",
+        "heave",
+        "heave",
+        "kindle",
+        "kindle",
+        "link",
+        "link",
+        "muse",
+        "muse",
+        "mutter",
+        "mutter",
+        "nestle",
+        "nestle",
+        "numb",
+        "panel",
+        "panel",
+        "pant",
+        "pant",
+        "pierce",
+        "pierce",
+        "pile",
+        "pile",
+        "preside",
+        "preside",
+        "quicken",
+        "quicken",
+        "rag",
+        "rally",
+        "rally",
+        "reign",
+        "reign",
+        "relent",
+        "relent",
+        "rend",
+        "rend",
+        "replace",
+        "replace",
+        "rub",
+        "rub",
+        "scatter",
+        "scatter",
+        "scour",
+        "scour",
+        "slide",
+        "slide",
+        "smite",
+        "smite",
+        "solicit",
+        "solicit",
+        "sparkle",
+        "sparkle",
+        "spin",
+        "spin",
+        "splash",
+        "splash",
+        "sprinkle",
+        "sprinkle",
+        "startle",
+        "startle",
+        "surround",
+        "surround",
+        "swim",
+        "swim",
+        "terminate",
+        "terminate",
+        "toss",
+        "toss",
+        "traverse",
+        "traverse",
+        "twinkle",
+        "twinkle",
+        "twist",
+        "twist",
+        "weave",
+        "weave",
+        "wheel",
+        "wheel",
+        "wither",
+        "wither",
+        "writhe",
+        "writhe"
+      ],
+      "verb_head_link": [
+        "learned"
+      ]
+    },
+    "form_token_share": {
+      "'s": 0.0046,
+      "base": 0.8398,
+      "ed": 0.0343,
+      "er": 0.0055,
+      "est": 0.003,
+      "ing": 0.022,
+      "irregular-past": 0.0566,
+      "ly": 0.0,
+      "s": 0.0343
+    },
+    "form_tokens": {
+      "'s": 3682,
+      "base": 677615,
+      "ed": 27663,
+      "er": 4472,
+      "est": 2387,
+      "ing": 17739,
+      "irregular-past": 45654,
+      "ly": 0,
+      "s": 27637
+    },
+    "form_types": {
+      "'s": 167,
+      "base": 7107,
+      "ed": 994,
+      "er": 78,
+      "est": 55,
+      "ing": 830,
+      "irregular-past": 215,
+      "ly": 0,
+      "s": 1096
+    },
+    "reference_form_tokens": {
+      "a_spec_literal": {
+        "base": 760133,
+        "ed": 15191,
+        "er": 1069,
+        "est": 524,
+        "ing": 11436,
+        "s": 18496
+      },
+      "b_orthographic": {
+        "base": 731530,
+        "ed": 25389,
+        "er": 1397,
+        "est": 686,
+        "ing": 15172,
+        "irregular-past": 12726,
+        "s": 19949
+      },
+      "old": {
+        "'s": 4295,
+        "base": 670377,
+        "ed": 31299,
+        "er": 21342,
+        "est": 1324,
+        "ing": 22269,
+        "irregular-past": 15103,
+        "ly": 11061,
+        "s": 29779
+      }
+    },
+    "sizes": {
+      "fallback_types": 1141,
+      "lemmas": 7220,
+      "non_word_excluded": 82,
+      "oracle_missing_types": 710,
+      "roundtrip_types": 8848,
+      "surface_entries": 10542,
+      "unmapped": 0,
+      "word_tokens": 806849,
+      "word_types": 10542
+    },
+    "unattested_corroborated_lemmas": [
+      {
+        "citing_surfaces": [
+          "absorbed",
+          "absorbing"
+        ],
+        "lemma": "absorb",
+        "total_freq": 23
+      },
+      {
+        "citing_surfaces": [
+          "ached",
+          "aches",
+          "aching"
+        ],
+        "lemma": "ache",
+        "total_freq": 21
+      },
+      {
+        "citing_surfaces": [
+          "afflicted",
+          "afflicting"
+        ],
+        "lemma": "afflict",
+        "total_freq": 7
+      },
+      {
+        "citing_surfaces": [
+          "ailing",
+          "ails"
+        ],
+        "lemma": "ail",
+        "total_freq": 9
+      },
+      {
+        "citing_surfaces": [
+          "amazed",
+          "amazing"
+        ],
+        "lemma": "amaze",
+        "total_freq": 32
+      },
+      {
+        "citing_surfaces": [
+          "appalled",
+          "appalling"
+        ],
+        "lemma": "appall",
+        "total_freq": 10
+      },
+      {
+        "citing_surfaces": [
+          "ascended",
+          "ascending"
+        ],
+        "lemma": "ascend",
+        "total_freq": 26
+      },
+      {
+        "citing_surfaces": [
+          "assembled",
+          "assembling"
+        ],
+        "lemma": "assemble",
+        "total_freq": 24
+      },
+      {
+        "citing_surfaces": [
+          "attained",
+          "attaining"
+        ],
+        "lemma": "attain",
+        "total_freq": 10
+      },
+      {
+        "citing_surfaces": [
+          "awaited",
+          "awaiting"
+        ],
+        "lemma": "await",
+        "total_freq": 11
+      },
+      {
+        "citing_surfaces": [
+          "baked",
+          "baking"
+        ],
+        "lemma": "bake",
+        "total_freq": 18
+      },
+      {
+        "citing_surfaces": [
+          "bewildered",
+          "bewildering"
+        ],
+        "lemma": "bewilder",
+        "total_freq": 25
+      },
+      {
+        "citing_surfaces": [
+          "bewitched",
+          "bewitching"
+        ],
+        "lemma": "bewitch",
+        "total_freq": 8
+      },
+      {
+        "citing_surfaces": [
+          "bled",
+          "bleeding"
+        ],
+        "lemma": "bleed",
+        "total_freq": 10
+      },
+      {
+        "citing_surfaces": [
+          "blended",
+          "blent"
+        ],
+        "lemma": "blend",
+        "total_freq": 13
+      },
+      {
+        "citing_surfaces": [
+          "carved",
+          "carving"
+        ],
+        "lemma": "carve",
+        "total_freq": 16
+      },
+      {
+        "citing_surfaces": [
+          "choked",
+          "choking"
+        ],
+        "lemma": "choke",
+        "total_freq": 8
+      },
+      {
+        "citing_surfaces": [
+          "christened",
+          "christening"
+        ],
+        "lemma": "christen",
+        "total_freq": 16
+      },
+      {
+        "citing_surfaces": [
+          "clinging",
+          "clung"
+        ],
+        "lemma": "cling",
+        "total_freq": 24
+      },
+      {
+        "citing_surfaces": [
+          "clothed",
+          "clothing"
+        ],
+        "lemma": "clothe",
+        "total_freq": 12
+      },
+      {
+        "citing_surfaces": [
+          "conferred",
+          "conferring"
+        ],
+        "lemma": "confer",
+        "total_freq": 7
+      },
+      {
+        "citing_surfaces": [
+          "dashed",
+          "dashing"
+        ],
+        "lemma": "dash",
+        "total_freq": 26
+      },
+      {
+        "citing_surfaces": [
+          "dazzled",
+          "dazzling"
+        ],
+        "lemma": "dazzle",
+        "total_freq": 9
+      },
+      {
+        "citing_surfaces": [
+          "detached",
+          "detaching"
+        ],
+        "lemma": "detach",
+        "total_freq": 8
+      },
+      {
+        "citing_surfaces": [
+          "disclaimed",
+          "disclaiming"
+        ],
+        "lemma": "disclaim",
+        "total_freq": 8
+      },
+      {
+        "citing_surfaces": [
+          "dived",
+          "dove"
+        ],
+        "lemma": "dive",
+        "total_freq": 8
+      },
+      {
+        "citing_surfaces": [
+          "dragged",
+          "dragging"
+        ],
+        "lemma": "drag",
+        "total_freq": 16
+      },
+      {
+        "citing_surfaces": [
+          "educated",
+          "educating"
+        ],
+        "lemma": "educate",
+        "total_freq": 12
+      },
+      {
+        "citing_surfaces": [
+          "embarrassed",
+          "embarrassing"
+        ],
+        "lemma": "embarrass",
+        "total_freq": 17
+      },
+      {
+        "citing_surfaces": [
+          "enclosed",
+          "enclosing"
+        ],
+        "lemma": "enclose",
+        "total_freq": 17
+      },
+      {
+        "citing_surfaces": [
+          "ensued",
+          "ensuing"
+        ],
+        "lemma": "ensue",
+        "total_freq": 15
+      },
+      {
+        "citing_surfaces": [
+          "extinguished",
+          "extinguishing"
+        ],
+        "lemma": "extinguish",
+        "total_freq": 21
+      },
+      {
+        "citing_surfaces": [
+          "faded",
+          "fading"
+        ],
+        "lemma": "fade",
+        "total_freq": 17
+      },
+      {
+        "citing_surfaces": [
+          "fettered",
+          "fetters"
+        ],
+        "lemma": "fetter",
+        "total_freq": 9
+      },
+      {
+        "citing_surfaces": [
+          "freezing",
+          "froze",
+          "frozen"
+        ],
+        "lemma": "freeze",
+        "total_freq": 16
+      },
+      {
+        "citing_surfaces": [
+          "glided",
+          "gliding"
+        ],
+        "lemma": "glide",
+        "total_freq": 11
+      },
+      {
+        "citing_surfaces": [
+          "groped",
+          "groping"
+        ],
+        "lemma": "grope",
+        "total_freq": 8
+      },
+      {
+        "citing_surfaces": [
+          "heaved",
+          "heaving"
+        ],
+        "lemma": "heave",
+        "total_freq": 12
+      },
+      {
+        "citing_surfaces": [
+          "kindled",
+          "kindling"
+        ],
+        "lemma": "kindle",
+        "total_freq": 18
+      },
+      {
+        "citing_surfaces": [
+          "linked",
+          "links"
+        ],
+        "lemma": "link",
+        "total_freq": 7
+      },
+      {
+        "citing_surfaces": [
+          "mused",
+          "musing"
+        ],
+        "lemma": "muse",
+        "total_freq": 19
+      },
+      {
+        "citing_surfaces": [
+          "muttered",
+          "muttering"
+        ],
+        "lemma": "mutter",
+        "total_freq": 36
+      },
+      {
+        "citing_surfaces": [
+          "nestled",
+          "nestling"
+        ],
+        "lemma": "nestle",
+        "total_freq": 9
+      },
+      {
+        "citing_surfaces": [
+          "numbed"
+        ],
+        "lemma": "numb",
+        "total_freq": 3
+      },
+      {
+        "citing_surfaces": [
+          "panelled",
+          "panels"
+        ],
+        "lemma": "panel",
+        "total_freq": 12
+      },
+      {
+        "citing_surfaces": [
+          "panted",
+          "panting"
+        ],
+        "lemma": "pant",
+        "total_freq": 12
+      },
+      {
+        "citing_surfaces": [
+          "pierced",
+          "piercing"
+        ],
+        "lemma": "pierce",
+        "total_freq": 9
+      },
+      {
+        "citing_surfaces": [
+          "piled",
+          "piling"
+        ],
+        "lemma": "pile",
+        "total_freq": 12
+      },
+      {
+        "citing_surfaces": [
+          "presided",
+          "presiding"
+        ],
+        "lemma": "preside",
+        "total_freq": 10
+      },
+      {
+        "citing_surfaces": [
+          "quickened",
+          "quickening"
+        ],
+        "lemma": "quicken",
+        "total_freq": 10
+      },
+      {
+        "citing_surfaces": [
+          "rags"
+        ],
+        "lemma": "rag",
+        "total_freq": 4
+      },
+      {
+        "citing_surfaces": [
+          "rallied",
+          "rallying"
+        ],
+        "lemma": "rally",
+        "total_freq": 10
+      },
+      {
+        "citing_surfaces": [
+          "reigned",
+          "reigns"
+        ],
+        "lemma": "reign",
+        "total_freq": 9
+      },
+      {
+        "citing_surfaces": [
+          "relented",
+          "relenting"
+        ],
+        "lemma": "relent",
+        "total_freq": 7
+      },
+      {
+        "citing_surfaces": [
+          "rending",
+          "rent"
+        ],
+        "lemma": "rend",
+        "total_freq": 17
+      },
+      {
+        "citing_surfaces": [
+          "replaced",
+          "replacing"
+        ],
+        "lemma": "replace",
+        "total_freq": 8
+      },
+      {
+        "citing_surfaces": [
+          "rubbed",
+          "rubbing"
+        ],
+        "lemma": "rub",
+        "total_freq": 13
+      },
+      {
+        "citing_surfaces": [
+          "scattered",
+          "scattering"
+        ],
+        "lemma": "scatter",
+        "total_freq": 22
+      },
+      {
+        "citing_surfaces": [
+          "scoured",
+          "scouring"
+        ],
+        "lemma": "scour",
+        "total_freq": 6
+      },
+      {
+        "citing_surfaces": [
+          "slid",
+          "sliding"
+        ],
+        "lemma": "slide",
+        "total_freq": 7
+      },
+      {
+        "citing_surfaces": [
+          "smitten",
+          "smote"
+        ],
+        "lemma": "smite",
+        "total_freq": 8
+      },
+      {
+        "citing_surfaces": [
+          "solicited",
+          "soliciting"
+        ],
+        "lemma": "solicit",
+        "total_freq": 9
+      },
+      {
+        "citing_surfaces": [
+          "sparkled",
+          "sparkling"
+        ],
+        "lemma": "sparkle",
+        "total_freq": 17
+      },
+      {
+        "citing_surfaces": [
+          "spinning",
+          "spun"
+        ],
+        "lemma": "spin",
+        "total_freq": 7
+      },
+      {
+        "citing_surfaces": [
+          "splashed",
+          "splashing"
+        ],
+        "lemma": "splash",
+        "total_freq": 7
+      },
+      {
+        "citing_surfaces": [
+          "sprinkled",
+          "sprinkling"
+        ],
+        "lemma": "sprinkle",
+        "total_freq": 7
+      },
+      {
+        "citing_surfaces": [
+          "startled",
+          "startling"
+        ],
+        "lemma": "startle",
+        "total_freq": 22
+      },
+      {
+        "citing_surfaces": [
+          "surrounded",
+          "surrounding"
+        ],
+        "lemma": "surround",
+        "total_freq": 37
+      },
+      {
+        "citing_surfaces": [
+          "swam",
+          "swimming"
+        ],
+        "lemma": "swim",
+        "total_freq": 6
+      },
+      {
+        "citing_surfaces": [
+          "terminated",
+          "terminating"
+        ],
+        "lemma": "terminate",
+        "total_freq": 8
+      },
+      {
+        "citing_surfaces": [
+          "tossed",
+          "tossing"
+        ],
+        "lemma": "toss",
+        "total_freq": 9
+      },
+      {
+        "citing_surfaces": [
+          "traversed",
+          "traversing"
+        ],
+        "lemma": "traverse",
+        "total_freq": 9
+      },
+      {
+        "citing_surfaces": [
+          "twinkled",
+          "twinkling"
+        ],
+        "lemma": "twinkle",
+        "total_freq": 6
+      },
+      {
+        "citing_surfaces": [
+          "twisted",
+          "twisting"
+        ],
+        "lemma": "twist",
+        "total_freq": 17
+      },
+      {
+        "citing_surfaces": [
+          "weaving",
+          "woven"
+        ],
+        "lemma": "weave",
+        "total_freq": 23
+      },
+      {
+        "citing_surfaces": [
+          "wheeled",
+          "wheels"
+        ],
+        "lemma": "wheel",
+        "total_freq": 18
+      },
+      {
+        "citing_surfaces": [
+          "withered",
+          "withering"
+        ],
+        "lemma": "wither",
+        "total_freq": 12
+      },
+      {
+        "citing_surfaces": [
+          "writhed",
+          "writhing"
+        ],
+        "lemma": "writhe",
+        "total_freq": 7
+      }
+    ]
+  }
+}

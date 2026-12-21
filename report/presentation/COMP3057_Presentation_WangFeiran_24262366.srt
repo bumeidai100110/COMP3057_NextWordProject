@@ -1,0 +1,155 @@
+1
+00:00:00,700 --> 00:00:06,800
+Hi, I'm Wang Feiran. Today I'm presenting my capstone on literary next-word prediction—
+
+2
+00:00:07,100 --> 00:00:13,400
+teaching a compact LSTM to copy unseen character names and write without loops.
+
+3
+00:00:16,500 --> 00:00:21,000
+Predicting the next word in novels exposes three LSTM flaws:
+
+4
+00:00:21,250 --> 00:00:26,800
+long context blurs, unseen names become <unk>, and greedy decoding loops.
+
+5
+00:00:27,650 --> 00:00:31,150
+To evaluate honestly, we locked two unseen novels—
+
+6
+00:00:31,350 --> 00:00:36,200
+Middlemarch and Jude the Obscure—behind a strict zero-leakage firewall.
+
+7
+00:00:37,250 --> 00:00:44,450
+Our pipeline tackles all three. Weight tying cuts parameters nearly in half.
+
+8
+00:00:44,900 --> 00:00:49,600
+Module 1 adds Dual-View Attention over words and context.
+
+9
+00:00:50,100 --> 00:00:56,100
+Module 2 adds an open-vocab Pointer-Copy head, and Beam Search
+
+10
+00:00:56,350 --> 00:01:00,500
+replaces myopic greedy decoding.
+
+11
+00:01:01,750 --> 00:01:09,850
+On the same training pool, every piece pulls its weight. As shown in the table,
+
+12
+00:01:10,100 --> 00:01:15,950
+Module 1 and Module 2 each beat the baseline, and combining them works even better—
+
+13
+00:01:16,350 --> 00:01:18,000
+reliably across seeds.
+
+14
+00:01:18,500 --> 00:01:24,600
+To verify this isn't noise, we ran paired bootstrap tests.
+
+15
+00:01:25,100 --> 00:01:33,000
+Every single comparison lands strictly below zero, well above random seed variation.
+
+16
+00:01:34,400 --> 00:01:40,600
+Next, we scaled up. Expanding to all 38 books
+
+17
+00:01:40,650 --> 00:01:50,200
+gave our biggest efficiency win with zero extra parameters.
+
+18
+00:01:51,550 --> 00:01:59,900
+Widening to our final open-vocab model then pushed in-domain perplexity under one hundred.
+
+19
+00:02:00,800 --> 00:02:07,600
+Training and validation curves drop smoothly together, peaking at epoch nine with no overfitting.
+
+20
+00:02:08,400 --> 00:02:14,800
+Direct copy supervision also sharply improves unseen-name recovery.
+
+21
+00:02:16,050 --> 00:02:24,600
+Here's what each module does on an unseen Middlemarch line where the true next word is 'lydgate'.
+
+22
+00:02:24,950 --> 00:02:29,100
+The basic model guesses random names. Module 1 sharpens focus.
+
+23
+00:02:29,550 --> 00:02:36,300
+Module 2 locks straight onto 'lydgate', blocked only by the closed vocabulary.
+
+24
+00:02:37,100 --> 00:02:46,600
+Turning on open-vocab copy vaults 'lydgate' straight to rank one.
+
+25
+00:02:47,450 --> 00:02:52,100
+Next, we compare three models under the exact same Beam Search.
+
+26
+00:02:52,550 --> 00:02:57,900
+Under greedy decoding, models get stuck in loops—like repeating,
+
+27
+00:02:58,100 --> 00:03:02,300
+"she was not a little surprised" three times in a row.
+
+28
+00:03:02,650 --> 00:03:10,100
+Beam Search wipes out loops across all three, letting our final model's fluency shine.
+
+29
+00:03:11,850 --> 00:03:16,700
+The attention heatmap confirms how it works:
+
+30
+00:03:16,900 --> 00:03:21,400
+pointer weight spikes sharply right on 'lydgate',
+
+31
+00:03:21,850 --> 00:03:26,500
+while Beam Search beats both greedy and top-k sampling on diversity.
+
+32
+00:03:28,000 --> 00:03:30,700
+We also report what didn't work.
+
+33
+00:03:31,000 --> 00:03:36,650
+Several tempting tweaks—like shared copy embeddings and inter-layer attention—
+
+34
+00:03:36,750 --> 00:03:42,000
+flipped across seeds and were pruned,
+
+35
+00:03:42,550 --> 00:03:48,300
+and we fixed an early learning-rate divergence when scaling up.
+
+36
+00:03:49,750 --> 00:03:53,900
+In short: both modules add verified gains,
+
+37
+00:03:54,400 --> 00:04:02,400
+more books beat minor tweaks, and open-vocab copy plus Beam Search gives clean literary prose.
+
+38
+00:04:02,500 --> 00:04:08,800
+Future work includes Multi-Token Prediction and longer Transformer contexts.
+
+39
+00:04:09,100 --> 00:04:10,900
+Thanks for listening!

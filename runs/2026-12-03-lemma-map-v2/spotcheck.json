@@ -1,0 +1,610 @@
+{
+  "high_frequency_sample": [
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 75390,
+      "lemma": "you",
+      "lemma_id": 18862,
+      "source": "identity",
+      "surface": "you",
+      "surface_id": 18
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 75271,
+      "lemma": "his",
+      "lemma_id": 7850,
+      "source": "identity",
+      "surface": "his",
+      "surface_id": 19
+    },
+    {
+      "degraded": false,
+      "form": "irregular-past",
+      "freq": 68580,
+      "lemma": "have",
+      "lemma_id": 7406,
+      "source": "auxiliary",
+      "surface": "had",
+      "surface_id": 22
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 62174,
+      "lemma": "as",
+      "lemma_id": 912,
+      "source": "oracle",
+      "surface": "as",
+      "surface_id": 23
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 20622,
+      "lemma": "an",
+      "lemma_id": 587,
+      "source": "identity",
+      "surface": "an",
+      "surface_id": 54
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 19706,
+      "lemma": "one",
+      "lemma_id": 11632,
+      "source": "oracle",
+      "surface": "one",
+      "surface_id": 57
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 17221,
+      "lemma": "who",
+      "lemma_id": 18501,
+      "source": "identity",
+      "surface": "who",
+      "surface_id": 62
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 15599,
+      "lemma": "mrs",
+      "lemma_id": 10968,
+      "source": "identity",
+      "surface": "mrs",
+      "surface_id": 68
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 12532,
+      "lemma": "know",
+      "lemma_id": 9398,
+      "source": "oracle",
+      "surface": "know",
+      "surface_id": 82
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 8943,
+      "lemma": "again",
+      "lemma_id": 344,
+      "source": "oracle",
+      "surface": "again",
+      "surface_id": 112
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 7639,
+      "lemma": "down",
+      "lemma_id": 4948,
+      "source": "oracle",
+      "surface": "down",
+      "surface_id": 122
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 7530,
+      "lemma": "upon",
+      "lemma_id": 17796,
+      "source": "identity",
+      "surface": "upon",
+      "surface_id": 125
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 7244,
+      "lemma": "lady",
+      "lemma_id": 9459,
+      "source": "oracle",
+      "surface": "lady",
+      "surface_id": 130
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 6721,
+      "lemma": "great",
+      "lemma_id": 7223,
+      "source": "oracle",
+      "surface": "great",
+      "surface_id": 136
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 5801,
+      "lemma": "still",
+      "lemma_id": 15750,
+      "source": "oracle",
+      "surface": "still",
+      "surface_id": 151
+    },
+    {
+      "degraded": false,
+      "form": "ing",
+      "freq": 3845,
+      "lemma": "have",
+      "lemma_id": 7406,
+      "source": "auxiliary",
+      "surface": "having",
+      "surface_id": 227
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 3840,
+      "lemma": "friend",
+      "lemma_id": 6651,
+      "source": "oracle",
+      "surface": "friend",
+      "surface_id": 229
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 2916,
+      "lemma": "can't",
+      "lemma_id": 2331,
+      "source": "identity",
+      "surface": "can't",
+      "surface_id": 271
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 2640,
+      "lemma": "i'll",
+      "lemma_id": 8162,
+      "source": "identity",
+      "surface": "i'll",
+      "surface_id": 292
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 2575,
+      "lemma": "whether",
+      "lemma_id": 18455,
+      "source": "identity",
+      "surface": "whether",
+      "surface_id": 300
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 2364,
+      "lemma": "whole",
+      "lemma_id": 18507,
+      "source": "oracle",
+      "surface": "whole",
+      "surface_id": 315
+    },
+    {
+      "degraded": false,
+      "form": "est",
+      "freq": 2315,
+      "lemma": "less",
+      "lemma_id": 9614,
+      "source": "oracle",
+      "surface": "least",
+      "surface_id": 321
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 2163,
+      "lemma": "else",
+      "lemma_id": 5350,
+      "source": "oracle",
+      "surface": "else",
+      "surface_id": 341
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 2141,
+      "lemma": "often",
+      "lemma_id": 11585,
+      "source": "oracle",
+      "surface": "often",
+      "surface_id": 345
+    },
+    {
+      "degraded": false,
+      "form": "s",
+      "freq": 1980,
+      "lemma": "child",
+      "lemma_id": 2725,
+      "source": "oracle",
+      "surface": "children",
+      "surface_id": 359
+    },
+    {
+      "degraded": false,
+      "form": "'s",
+      "freq": 1901,
+      "lemma": "there",
+      "lemma_id": 16512,
+      "source": "possessive",
+      "surface": "there's",
+      "surface_id": 372
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 1876,
+      "lemma": "nature",
+      "lemma_id": 11128,
+      "source": "oracle",
+      "surface": "nature",
+      "surface_id": 379
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 1823,
+      "lemma": "jane",
+      "lemma_id": 9101,
+      "source": "identity",
+      "surface": "jane",
+      "surface_id": 390
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 1791,
+      "lemma": "daughter",
+      "lemma_id": 4070,
+      "source": "oracle",
+      "surface": "daughter",
+      "surface_id": 392
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 1500,
+      "lemma": "change",
+      "lemma_id": 2600,
+      "source": "oracle",
+      "surface": "change",
+      "surface_id": 469
+    }
+  ],
+  "high_pool_size": 500,
+  "low_frequency_sample": [
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "adage",
+      "lemma_id": 190,
+      "source": "oracle",
+      "surface": "adage",
+      "surface_id": 27192
+    },
+    {
+      "degraded": false,
+      "form": "s",
+      "freq": 4,
+      "lemma": "bridegroom",
+      "lemma_id": 2026,
+      "source": "oracle",
+      "surface": "bridegrooms",
+      "surface_id": 26541
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "clownish",
+      "lemma_id": 2968,
+      "source": "oracle",
+      "surface": "clownish",
+      "surface_id": 26274
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "cribb's",
+      "lemma_id": 3786,
+      "source": "proper-noun",
+      "surface": "cribb's",
+      "surface_id": 26778
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "cromwell's",
+      "lemma_id": 3827,
+      "source": "proper-noun",
+      "surface": "cromwell's",
+      "surface_id": 25960
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "crucifix",
+      "lemma_id": 3848,
+      "source": "oracle",
+      "surface": "crucifix",
+      "surface_id": 27198
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 4,
+      "lemma": "deteriorating",
+      "lemma_id": 4417,
+      "source": "identity",
+      "surface": "deteriorating",
+      "surface_id": 25812
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 4,
+      "lemma": "docketed",
+      "lemma_id": 4839,
+      "source": "identity",
+      "surface": "docketed",
+      "surface_id": 26723
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 4,
+      "lemma": "dorothea",
+      "lemma_id": 4918,
+      "source": "identity",
+      "surface": "dorothea",
+      "surface_id": 27523
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "entrench",
+      "lemma_id": 5563,
+      "source": "oracle",
+      "surface": "entrench",
+      "surface_id": 27904
+    },
+    {
+      "degraded": false,
+      "form": "ed",
+      "freq": 4,
+      "lemma": "gown",
+      "lemma_id": 7136,
+      "source": "oracle",
+      "surface": "gowned",
+      "surface_id": 26056
+    },
+    {
+      "degraded": false,
+      "form": "s",
+      "freq": 4,
+      "lemma": "harangue",
+      "lemma_id": 7501,
+      "source": "oracle",
+      "surface": "harangues",
+      "surface_id": 26840
+    },
+    {
+      "degraded": false,
+      "form": "ed",
+      "freq": 4,
+      "lemma": "harm",
+      "lemma_id": 7527,
+      "source": "oracle",
+      "surface": "harmed",
+      "surface_id": 27019
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "loco",
+      "lemma_id": 9854,
+      "source": "oracle",
+      "surface": "loco",
+      "surface_id": 27481
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "obituary",
+      "lemma_id": 11486,
+      "source": "oracle",
+      "surface": "obituary",
+      "surface_id": 27373
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 4,
+      "lemma": "objectless",
+      "lemma_id": 11491,
+      "source": "identity",
+      "surface": "objectless",
+      "surface_id": 26520
+    },
+    {
+      "degraded": false,
+      "form": "ed",
+      "freq": 4,
+      "lemma": "pattern",
+      "lemma_id": 12132,
+      "source": "oracle",
+      "surface": "patterned",
+      "surface_id": 25661
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "paulina",
+      "lemma_id": 12136,
+      "source": "proper-noun",
+      "surface": "paulina",
+      "surface_id": 28124
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "reservoir",
+      "lemma_id": 13916,
+      "source": "oracle",
+      "surface": "reservoir",
+      "surface_id": 27123
+    },
+    {
+      "degraded": false,
+      "form": "s",
+      "freq": 4,
+      "lemma": "selection",
+      "lemma_id": 14716,
+      "source": "oracle",
+      "surface": "selections",
+      "surface_id": 27112
+    },
+    {
+      "degraded": false,
+      "form": "s",
+      "freq": 4,
+      "lemma": "separate",
+      "lemma_id": 14764,
+      "source": "oracle",
+      "surface": "separates",
+      "surface_id": 27050
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "sparely",
+      "lemma_id": 15466,
+      "source": "oracle",
+      "surface": "sparely",
+      "surface_id": 27034
+    },
+    {
+      "degraded": false,
+      "form": "ing",
+      "freq": 4,
+      "lemma": "stint",
+      "lemma_id": 15760,
+      "source": "oracle",
+      "surface": "stinting",
+      "surface_id": 26034
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 4,
+      "lemma": "subserviency",
+      "lemma_id": 15945,
+      "source": "identity",
+      "surface": "subserviency",
+      "surface_id": 27839
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 4,
+      "lemma": "tantalized",
+      "lemma_id": 16291,
+      "source": "identity",
+      "surface": "tantalized",
+      "surface_id": 28007
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "tweed",
+      "lemma_id": 17143,
+      "source": "oracle",
+      "surface": "tweed",
+      "surface_id": 26149
+    },
+    {
+      "degraded": false,
+      "form": "base",
+      "freq": 4,
+      "lemma": "unevenness",
+      "lemma_id": 17420,
+      "source": "oracle",
+      "surface": "unevenness",
+      "surface_id": 26291
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 4,
+      "lemma": "waif",
+      "lemma_id": 18198,
+      "source": "identity",
+      "surface": "waif",
+      "surface_id": 26017
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 4,
+      "lemma": "windus",
+      "lemma_id": 18602,
+      "source": "identity",
+      "surface": "windus",
+      "surface_id": 28064
+    },
+    {
+      "degraded": true,
+      "form": "base",
+      "freq": 4,
+      "lemma": "wrangler",
+      "lemma_id": 18766,
+      "source": "identity",
+      "surface": "wrangler",
+      "surface_id": 26779
+    }
+  ],
+  "low_pool_freq": 4,
+  "low_pool_size": 2528,
+  "seed": 42
+}

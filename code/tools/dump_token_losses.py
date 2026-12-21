@@ -41,6 +41,7 @@ from nwlm.data import (  # noqa: E402
     NextWordDataset,
     make_loader,
     prepare_data,
+    prepare_data_v2,
     punctuation_ids,
 )
 from nwlm.models import build_model  # noqa: E402
@@ -62,15 +63,30 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def _normalize_colab_paths(cfg_dict: dict, project_root: Path) -> dict:
+    """Remap ``/content/3057Project/...`` Colab paths to the local repository root."""
+    out = dict(cfg_dict)
+    prefix = "/content/3057Project/"
+    for key in ("data_dir", "corpus_manifest", "subset_file", "vocab_file", "lemma_map_path"):
+        val = out.get(key)
+        if isinstance(val, str) and val.startswith(prefix):
+            out[key] = str((project_root / val[len(prefix) :]).resolve())
+    return out
+
+
 def main() -> int:
     args = parse_args()
     payload = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
-    cfg = Config.from_dict(payload["config"])
+    cfg_dict = _normalize_colab_paths(payload["config"], _CODE_DIR.parent)
     if args.data_dir:
-        cfg = Config.from_dict({**payload["config"], "data_dir": args.data_dir})
+        cfg_dict["data_dir"] = args.data_dir
+    cfg = Config.from_dict(cfg_dict)
     cfg.batch_size = args.batch_size
 
-    data = prepare_data(cfg, download=False, verbose=False)
+    if cfg.corpus_manifest or cfg.subset_file or cfg.vocab_file:
+        data = prepare_data_v2(cfg, verbose=False)
+    else:
+        data = prepare_data(cfg, download=False, verbose=False)
     model = build_model(data.vocab.vocab_size, cfg)
     model.load_state_dict(payload["model_state_dict"])
     device = get_device()

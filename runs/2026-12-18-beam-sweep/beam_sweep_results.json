@@ -1,0 +1,341 @@
+{
+  "device": "cuda",
+  "results": [
+    {
+      "label": "A21-v2 | w=1 (Greedy)",
+      "open_vocab": true,
+      "beam_width": 1,
+      "no_repeat_ngram": 0,
+      "length_penalty": 0.7,
+      "elapsed_sec": 4.578645175999554,
+      "sec_per_prompt": 1.1446612939998886,
+      "mean_distinct_1": 0.425,
+      "mean_distinct_2": 0.5833333333333333,
+      "mean_repeated_4gram": 0.30405405405405406,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "the old lady was not so much as to be seen in the room . \" i am sure you will not be so happy , \" said mrs . trevelyan . \" i am sure you will not be",
+          "distinct_1": 0.625,
+          "distinct_2": 0.7948717948717948,
+          "repeated_4gram": 0.16216216216216217
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the sun was shining . the sun was shining in the sky , and the sky was bright and bright . the sun was shining in the sky , and the sky was bright and bright . the sky was",
+          "distinct_1": 0.25,
+          "distinct_2": 0.41025641025641024,
+          "repeated_4gram": 0.43243243243243246
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the park . elizabeth was not at all surprised at the idea of her being in the house . she was not in the least surprised at her sister's absence . she was not in the least surprised at the",
+          "distinct_1": 0.475,
+          "distinct_2": 0.6923076923076923,
+          "repeated_4gram": 0.16216216216216217
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "him . \" i am not going to be married , \" said the doctor . \" i am not going to be married . \" \" i am not going to be married , \" said the doctor .",
+          "distinct_1": 0.35,
+          "distinct_2": 0.4358974358974359,
+          "repeated_4gram": 0.45945945945945943
+        }
+      ]
+    },
+    {
+      "label": "A21-v2 | w=3, norep=0",
+      "open_vocab": true,
+      "beam_width": 3,
+      "no_repeat_ngram": 0,
+      "length_penalty": 0.7,
+      "elapsed_sec": 2.487057487000129,
+      "sec_per_prompt": 0.6217643717500323,
+      "mean_distinct_1": 0.36875,
+      "mean_distinct_2": 0.4871794871794872,
+      "mean_repeated_4gram": 0.4054054054054054,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "he was not in the least afraid of her . \" i am not afraid , \" said mr . gibson , \" that i am not afraid of her . \" \" i am not afraid , \" said",
+          "distinct_1": 0.45,
+          "distinct_2": 0.6153846153846154,
+          "repeated_4gram": 0.21621621621621623
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the sun was shining in the air . the sun was shining over the sky , and the sky was bright , and the sky was bright , and the sky was bright , and the sky was bright .",
+          "distinct_1": 0.3,
+          "distinct_2": 0.46153846153846156,
+          "repeated_4gram": 0.43243243243243246
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the house . she was not in the least afraid of her sister , but she was not in the least afraid of her . she was not in the least afraid of her sister , but she was not",
+          "distinct_1": 0.35,
+          "distinct_2": 0.41025641025641024,
+          "repeated_4gram": 0.5135135135135135
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "him . \" i am not going to be married , \" said mr . gibson . \" i am not going to be married , \" said camilla . \" i am not going to be married , \"",
+          "distinct_1": 0.375,
+          "distinct_2": 0.46153846153846156,
+          "repeated_4gram": 0.45945945945945943
+        }
+      ]
+    },
+    {
+      "label": "A21-v2 | w=5, norep=0",
+      "open_vocab": true,
+      "beam_width": 5,
+      "no_repeat_ngram": 0,
+      "length_penalty": 0.7,
+      "elapsed_sec": 4.444542824000564,
+      "sec_per_prompt": 1.111135706000141,
+      "mean_distinct_1": 0.3625,
+      "mean_distinct_2": 0.4935897435897436,
+      "mean_repeated_4gram": 0.3716216216216216,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "he was not in the least afraid of her . \" i am not afraid , \" said mr . gibson , \" that i am not afraid of her . \" \" i am not afraid , \" said",
+          "distinct_1": 0.45,
+          "distinct_2": 0.6153846153846154,
+          "repeated_4gram": 0.21621621621621623
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the sun was shining in the air . the sun was shining over the sky , and the sky was bright , and the sky was bright . the sky was bright , and the sky was bright , and",
+          "distinct_1": 0.3,
+          "distinct_2": 0.46153846153846156,
+          "repeated_4gram": 0.3513513513513513
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the house . she was not in the least afraid of him , but she was not in the least afraid of him . she was not in the least afraid of him , but she was not afraid of",
+          "distinct_1": 0.325,
+          "distinct_2": 0.41025641025641024,
+          "repeated_4gram": 0.4864864864864865
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "him again . the old man was not in the least afraid of him , but he was not in the least afraid of him . he was not in the least afraid of him , but he was not",
+          "distinct_1": 0.375,
+          "distinct_2": 0.48717948717948717,
+          "repeated_4gram": 0.43243243243243246
+        }
+      ]
+    },
+    {
+      "label": "A21-v2 | w=3, norep=3",
+      "open_vocab": true,
+      "beam_width": 3,
+      "no_repeat_ngram": 3,
+      "length_penalty": 0.7,
+      "elapsed_sec": 3.216650671000025,
+      "sec_per_prompt": 0.8041626677500062,
+      "mean_distinct_1": 0.60625,
+      "mean_distinct_2": 0.8782051282051282,
+      "mean_repeated_4gram": 0.0,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "he was not in the least afraid of her . \" i am not afraid , \" said mr . gibson , \" that i should not be able to do so . \" \" i don't know , \"",
+          "distinct_1": 0.65,
+          "distinct_2": 0.8974358974358975,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the sun was shining in the air . \" i am not going to speak to you , \" said the doctor , \" and i am going to say that you will not be able to see me .",
+          "distinct_1": 0.65,
+          "distinct_2": 0.9230769230769231,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the house . she was not in the least afraid of her sister , but she was very much obliged to him . he was not afraid of being in love with her , and he was afraid of his",
+          "distinct_1": 0.625,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "him . \" i am not going to be married , \" he said , \" and i am going to tell you . \" \" you are going to marry him ? \" \" yes , i are going",
+          "distinct_1": 0.5,
+          "distinct_2": 0.8205128205128205,
+          "repeated_4gram": 0.0
+        }
+      ]
+    },
+    {
+      "label": "A21-v2 | w=5, norep=3",
+      "open_vocab": true,
+      "beam_width": 5,
+      "no_repeat_ngram": 3,
+      "length_penalty": 0.7,
+      "elapsed_sec": 4.232709552000415,
+      "sec_per_prompt": 1.0581773880001037,
+      "mean_distinct_1": 0.64375,
+      "mean_distinct_2": 0.9038461538461539,
+      "mean_repeated_4gram": 0.0,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "he was not in the least afraid of her . \" i am not afraid , \" said mr . gibson , \" that i should be very glad to see you . \" \" i should like to see",
+          "distinct_1": 0.65,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the sun was shining in the air . \" i am not going to speak to you , \" he said , \" and i am going to be married . \" \" you are going to marry me ?",
+          "distinct_1": 0.625,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the house . she was not in the least afraid of mr . darcy , but she could not but feel that he was not afraid of her . \" i am afraid , \" said she , \" that",
+          "distinct_1": 0.575,
+          "distinct_2": 0.9230769230769231,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "him again . the old man and his wife were in the habit of speaking to each other , and the old lady , who had been in a state of excitement , was not in the least afraid of",
+          "distinct_1": 0.725,
+          "distinct_2": 0.9487179487179487,
+          "repeated_4gram": 0.0
+        }
+      ]
+    },
+    {
+      "label": "A21-v2 | w=8, norep=3",
+      "open_vocab": true,
+      "beam_width": 8,
+      "no_repeat_ngram": 3,
+      "length_penalty": 0.7,
+      "elapsed_sec": 9.195913913999902,
+      "sec_per_prompt": 2.2989784784999756,
+      "mean_distinct_1": 0.625,
+      "mean_distinct_2": 0.9102564102564102,
+      "mean_repeated_4gram": 0.0,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "he was not in the least afraid of her . \" i am not afraid , \" said mr . gibson , \" that i should be very glad to see you . \" \" oh , yes , i",
+          "distinct_1": 0.675,
+          "distinct_2": 0.9487179487179487,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the windows were open , and the windows of the house were shut up in front of the front door . the door was opened , and mrs . trevelyan was in the drawing - room , and there was",
+          "distinct_1": 0.55,
+          "distinct_2": 0.8974358974358975,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "hertfordshire ; and elizabeth was obliged to confess that she could not but feel that she was very much obliged to him , and that she would not be able to do so . she had not been able to",
+          "distinct_1": 0.65,
+          "distinct_2": 0.8974358974358975,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "him again . \" i don't know what you mean , sir , \" said mr . bashwood . \" you mean to say that you mean that you are not going to be married ? \" \" no ,",
+          "distinct_1": 0.625,
+          "distinct_2": 0.8974358974358975,
+          "repeated_4gram": 0.0
+        }
+      ]
+    },
+    {
+      "label": "A15 Basic | w=1 (Greedy)",
+      "open_vocab": false,
+      "beam_width": 1,
+      "no_repeat_ngram": 0,
+      "length_penalty": 0.7,
+      "elapsed_sec": 0.2944366830006402,
+      "sec_per_prompt": 0.07360917075016005,
+      "mean_distinct_1": 0.53125,
+      "mean_distinct_2": 0.717948717948718,
+      "mean_repeated_4gram": 0.12837837837837837,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "the young lady was a little more than a man . she was not a very good man , and she was not a man of the same . she was not a man of a kind , and a",
+          "distinct_1": 0.475,
+          "distinct_2": 0.717948717948718,
+          "repeated_4gram": 0.1351351351351351
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the door was closed . \" i don't know what i have done , \" said the doctor , \" and i am sure i am not so much obliged to you . \" \" i am sure i am",
+          "distinct_1": 0.6,
+          "distinct_2": 0.7948717948717948,
+          "repeated_4gram": 0.05405405405405406
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the house . \" i am sure i am not very sorry , \" said mrs . norris , \" and i am sure i am not so much obliged to you . \" \" i am sure i am",
+          "distinct_1": 0.5,
+          "distinct_2": 0.6666666666666666,
+          "repeated_4gram": 0.16216216216216217
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "the door . \" i have been thinking of it , \" said mrs . trevelyan . \" i am sure i am not so much obliged to you . \" \" i am sure i am not so much",
+          "distinct_1": 0.55,
+          "distinct_2": 0.6923076923076923,
+          "repeated_4gram": 0.16216216216216217
+        }
+      ]
+    },
+    {
+      "label": "A15 Basic | w=5, norep=3",
+      "open_vocab": false,
+      "beam_width": 5,
+      "no_repeat_ngram": 3,
+      "length_penalty": 0.7,
+      "elapsed_sec": 1.637033777000397,
+      "sec_per_prompt": 0.4092584442500993,
+      "mean_distinct_1": 0.60625,
+      "mean_distinct_2": 0.8717948717948718,
+      "mean_repeated_4gram": 0.0,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "it was not to be done . \" i am sure you are very good , \" said miss marjoribanks , \" but i am very sorry for it . \" \" i don't know what you mean , \"",
+          "distinct_1": 0.65,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the door was closed . \" i don't know what you mean , \" said mrs . poyser , \" but i don't see what i have to say to you . \" \" well , my dear , i",
+          "distinct_1": 0.6,
+          "distinct_2": 0.9230769230769231,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the house . \" i am very sorry , \" she said , \" but i am sure i am not so much obliged to you . \" \" yes , \" said mrs . norris , \" that i",
+          "distinct_1": 0.575,
+          "distinct_2": 0.8461538461538461,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "it . \" i don't know what you mean , \" said mrs . trevelyan , \" and i am sure i am not so much obliged to you . \" \" i am very glad to say , \"",
+          "distinct_1": 0.6,
+          "distinct_2": 0.8461538461538461,
+          "repeated_4gram": 0.0
+        }
+      ]
+    }
+  ]
+}

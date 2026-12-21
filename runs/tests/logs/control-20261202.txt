@@ -1,0 +1,4 @@
+2026-12-02T23:07:39+08:00 source=cli command=start arm=C0 pid=7840
+2026-12-02T23:10:00+08:00 source=cli command=start arm=C0 pid=1564
+2026-12-02T23:11:42+08:00 source=cli command=start arm=C0 pid=32032
+2026-12-02T23:13:28+08:00 source=cli command=stop-now arm=C0 pid=32032

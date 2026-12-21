@@ -29,3 +29,26 @@ data/candidates/_cache/
 # KenLM per-book training dumps: renewable text artefacts regenerated from the
 # source corpus when the KN baseline is rebuilt; excluded as large intermediates.
 train_KN-*.txt
+
+# Colab / distribution bundles
+dist/
+submission/
+*.zip
+*.mp4
+
+# Internal agent orchestration & scratch logs (local only, not for GitHub)
+agent.md
+**/agent.md
+agents.md
+**/agents.md
+report/NEXT_AGENT_HANDOFF.md
+colab-mcp-logs-*/
+state/*.log
+state/*.pid
+state/*.bak*.json
+state/control/*.log
+state/control/*.pid
+state/alerts/
+archive/governance-2026-12-06/
+.mypy_cache/
+.ruff_cache/

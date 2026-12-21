@@ -1,0 +1,117 @@
+{
+  "round": "T-0025-r8",
+  "scope": "Variant-aware metrics/history resolution in runs/tools/reconcile_state.py; A15 terminal backfill. No training, no GPU lock, no code/tools/post_arm_gate.py change.",
+  "change_points": [
+    {
+      "file": "runs/tools/reconcile_state.py",
+      "line": 105,
+      "symbol": "_variant_of",
+      "note": "Parse --variant from the queue arm's recorded args."
+    },
+    {
+      "file": "runs/tools/reconcile_state.py",
+      "line": 118,
+      "symbol": "_resolve_artifact",
+      "note": "Ladder: legacy both_<kind>.json -> <variant>_<kind>.json -> single non-both *_<kind>.json glob. Ambiguous multi-match and missing file both resolve to None; no guess."
+    },
+    {
+      "file": "runs/tools/reconcile_state.py",
+      "line": 140,
+      "symbol": "_load_history",
+      "note": "History read goes through the resolver instead of a hardcoded both_history.json."
+    },
+    {
+      "file": "runs/tools/reconcile_state.py",
+      "line": 198,
+      "symbol": "inspect_dir",
+      "note": "Optional variant parameter; resolves metrics/history and records metrics_path/history_path in evidence."
+    },
+    {
+      "file": "runs/tools/reconcile_state.py",
+      "line": 387,
+      "symbol": "collect",
+      "note": "Variant derived from the queue arm and passed to inspect_dir."
+    },
+    {
+      "file": "runs/tools/reconcile_state.py",
+      "line": 514,
+      "symbol": "apply_queue",
+      "note": "Done-arm history loaded with the arm's variant."
+    },
+    {
+      "file": "runs/tools/reconcile_state.py",
+      "line": 543,
+      "symbol": "apply_queue.exit_source",
+      "note": "An already recorded exit_source provenance label is preserved; the field is filled only when absent."
+    },
+    {
+      "file": "runs/tools/reconcile_state.py",
+      "line": 632,
+      "symbol": "closure_note",
+      "note": "Closure note reads the evidence-resolved metrics/history paths, falling back to legacy both_ names."
+    }
+  ],
+  "a15_backfill": {
+    "arm_id": "A15_tied256_basic_s42",
+    "variant": "basic",
+    "metrics": "runs/2026-12-03-corpus-v2/a15-tied256-basic-s42/results/basic_metrics.json",
+    "history": "runs/2026-12-03-corpus-v2/a15-tied256-basic-s42/results/basic_history.json",
+    "exit_code": 0,
+    "exit_source": "supervisor.exit.txt",
+    "best_epoch": 14,
+    "early_stop_epoch": 18,
+    "checkpoint": "runs/2026-12-03-corpus-v2/a15-tied256-basic-s42/checkpoints/epoch_14.pt",
+    "finished_json": "runs/2026-12-03-corpus-v2/a15-tied256-basic-s42/thermal/finished.json",
+    "pause_count": 0,
+    "history_rows": 1,
+    "best_val_loss": 4.336281329397746,
+    "history_epochs": 18,
+    "note": "Best epoch 14 (val_loss 4.3362813); epoch 15 ties within 3e-5 and epochs 16-18 do not improve. Prior closure hook wrongly recorded the last epoch epoch_17.pt; corrected to the best-epoch snapshot, prior value retained in the history correction trace and in pre_r8_a15.json plus the r8 queue backup."
+  },
+  "registry_a15": {
+    "status": "done",
+    "exit_code": 0,
+    "params_anchor": 8295189,
+    "parent": "A01_tied256_base_s42",
+    "note": "Anchor, parent, mechanism, pillar preserved; only status and exit_code changed by apply_registry."
+  },
+  "check": {
+    "command": "runs/tools/reconcile_state.py --check",
+    "exit_code": 0,
+    "drift_count": 0,
+    "report": "runs/tests/reconcile_state_report.json"
+  },
+  "sample_a08": {
+    "arm_id": "A08_tied256_interlyr_s43",
+    "status": "done",
+    "best_epoch": 9,
+    "early_stop_epoch": 13,
+    "checkpoint": "runs/2026-12-03-corpus-v2/a08-tied256-interlyr-s43/checkpoints/epoch_09.pt",
+    "exit_source": "child",
+    "pause_count": 1,
+    "history_rows": 2,
+    "unchanged_vs_pre_apply_backup": true
+  },
+  "other_arms": {
+    "untouched": ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A11", "A14"],
+    "pending_untouched": ["A12_tied256_copyaux_s42", "A16_tied256_attn_s42", "A17_tied256_copy_s42", "A18_tied256_interlyr_s42", "A19_untied256_basic_s42"]
+  },
+  "pytest": {
+    "collected": 557,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 1,
+    "failure": {
+      "test": "tests.test_arm_registry.MetricsReplayTests.test_finished_arm_metrics_config_dirs_exist",
+      "location": "code/tests/test_arm_registry.py:138-139",
+      "root_cause": "Test still hardcodes results/both_metrics.json for every done arm; A15 is variant=basic and ships basic_metrics.json only.",
+      "evidence_available": "basic_metrics.json exists and carries config.output_dir/results_dir to existing directories; the test needs the same variant-aware resolution as the reconciler.",
+      "boundary": "code zone; not modified in this round (code unit owns code/tests and code/tools)."
+    }
+  },
+  "backups": [
+    "state/training_queue.json.r8-bak-20261206T232949.json",
+    "state/arm_registry.json.r8-bak-20261206T232949.json",
+    "runs/2026-12-06-numeric-audit/pre_r8_a15.json"
+  ]
+}

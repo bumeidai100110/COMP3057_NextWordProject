@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="15">
+<title>COMP3057 · Status Board</title>
+<style>
+:root {
+  --bg:#0b0e13; --panel:#12161d; --panel2:#171c25; --line:#222a36;
+  --text:#e7eaef; --dim:#93a0b2; --dim2:#687385;
+  --good:#68d391; --warn:#f0b429; --bad:#ef6a6a; --info:#7aa2f7; --neutral:#8b95a5;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;
+  font-size:14px; line-height:1.6; }
+.wrap { max-width:1480px; margin:0 auto; padding:0 22px 48px; }
+header { border-bottom:1px solid var(--line); background:var(--panel); }
+.hd { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:14px 0; }
+.hd h1 { font-size:16px; margin:0; }
+.upd { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:var(--dim); }
+.sp { flex:1; }
+section { margin-top:26px; }
+h2 { font-size:15px; margin:0 0 10px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.card .k { font-size:11px; color:var(--dim2); text-transform:uppercase; letter-spacing:.4px; }
+.card .v { font-size:16px; margin-top:3px; font-family:Consolas,ui-monospace,monospace; }
+.banner { border:1px solid var(--bad); background:rgba(239,106,106,.10); border-radius:10px; padding:14px 16px; }
+.banner.ok { border-color:var(--good); background:rgba(104,211,145,.08); }
+.banner.freeze { border-color:var(--warn); background:rgba(240,180,41,.10); }
+table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { font-size:11px; color:var(--dim2); letter-spacing:.3px; }
+tr:last-child td { border-bottom:none; }
+td.num { font-family:Consolas,ui-monospace,monospace; white-space:nowrap; }
+.src { font-size:11px; color:var(--dim2); }
+.badge { display:inline-block; padding:1px 9px; border-radius:999px; font-size:12px; white-space:nowrap; }
+.b-done { background:rgba(104,211,145,.15); color:var(--good); }
+.b-running { background:rgba(122,162,247,.15); color:var(--info); }
+.b-paused { background:rgba(240,180,41,.15); color:var(--warn); }
+.b-aborted { background:rgba(239,106,106,.15); color:var(--bad); }
+.b-pending { background:rgba(139,149,165,.15); color:var(--neutral); }
+.b-unknown { background:rgba(104,115,133,.18); color:var(--dim2); }
+.b-partial { background:rgba(147,160,178,.18); color:var(--dim); }
+.b-derived { background:rgba(122,162,247,.12); color:var(--info); }
+.row-partial td { opacity:.62; }
+.note { color:var(--dim); font-size:12px; }
+.legend { background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; color:var(--dim); font-size:12px; }
+.legend code { color:var(--text); }
+ul { margin:6px 0 0; padding-left:18px; }
+.delta-neg { color:var(--good); }
+.delta-pos { color:var(--bad); }
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <h1 id="title"></h1>
+  <span class="upd" id="generated"></span>
+  <span class="sp"></span>
+  <span class="note" id="observation"></span>
+</div></header>
+<div class="wrap">
+  <section id="host"></section>
+  <section id="cloud"></section>
+  <section id="drift"></section>
+  <section id="freeze"></section>
+  <section id="comparison"></section>
+  <section id="paused"></section>
+  <section id="archived"></section>
+  <section id="denom"></section>
+  <section id="queue"></section>
+  <section id="gates"></section>
+  <section id="legend"></section>
+  <section id="quarantine"></section>
+</div>
+<script id="locale" type="application/json">{"page_title": "COMP3057 · 训练状态看板", "observation_only": "由 code/tools/status_snapshot.py 依据磁盘事实渲染 · 每 15 秒自动刷新 · 仅观测，不改动业务数据", "generated_at": "生成时间", "gpu_state": "GPU 状态", "gpu_name": "GPU", "mem_total_mib": "显存总量 (MiB)", "clock_mhz": "频率 (MHz)", "temp_c": "温度 (℃)", "power_w": "功耗 (W)", "util_pct": "利用率 (%)", "clock_locked": "频率锁定", "drift_title": "漂移检查", "drift_ok": "未检测到队列 / 登记表 / 磁盘漂移。", "drift_prefix": "漂移", "freeze_title": "队列冻结状态", "launch_head": "启动队头", "next_pending": "下一排队臂", "reason_running": "进程运行中（占用队头，不可另起）", "startable": "可启动", "blocked_by": "被挡住", "comparison_title": "完成臂结论对比表", "col_id": "臂 ID", "col_arch": "arch", "col_mechanism": "mechanism", "col_seed": "seed", "col_params": "参数量锚点", "col_best_val_loss": "best_val_loss", "col_val_ppl": "val ppl", "derived_badge": "派生", "derived_note": "val ppl = exp(best_val_loss)，由损失派生，不是文件里的原始键。", "col_id_ppl": "Test-ID ppl", "col_id_top1": "ID top-1", "col_id_top5": "ID top-5", "col_ood_ppl": "Test-OOD ppl", "col_ood_top1": "OOD top-1", "col_ood_top5": "OOD top-5", "col_median_id": "中位排名 ID", "col_median_ood": "中位排名 OOD", "col_delta_id": "Δ Test-ID ppl（对同 seed 基线）", "col_delta_ood": "Δ Test-OOD ppl（对同 seed 基线）", "col_status": "状态", "col_repro": "复现判定", "col_source": "数据来源（文件#键）", "repro_stable": "稳健", "repro_non_reproduced": "未复现", "repro_single": "单臂", "col_bundle": "bundle 标记", "bundle_present": "完整", "bundle_missing": "bundle: missing", "bundle_missing_note": "both.pt 缺失，eval 阶段断连（训练已完成、早停 {early}、best e{best}）", "prompt_participated": "已参与", "prompt_skipped_no_bundle": "未参与（无 bundle）", "prompt_unknown": "unknown", "anomaly_note": "{arm} 的 val ppl {val_ppl} 在 tied 臂中第 {rank_val} 低（仅 {lowest} {lowest_ppl} 更低），但 Test-ID ppl {id_ppl} 高于同 seed 基线 {baseline}（{baseline_id_ppl}），在 tied 臂中第 {rank_id} 差；结论按 test，不按 val 选臂。", "active_stale_note": "陈旧 active 记录（pid {pid} 已死）：以队列终态为准，下一臂仍被挡。", "gate_kind_dry_run": "干跑（未 apply）", "gate_note_dry_run": "干跑记录（未 apply）：verdict={verdict}，mode=dry_run，launched=false；未实际启动，下一臂仍被挡。", "gate_kind_backup": "备份", "gate_note_backup": "apply 原件备份，未参与判定。", "denom_rank_pointer": "A08 的 rank_stats 用 overall 口径 821,108 / 541,736，与 both_metrics 的 824,923 / 554,203 差在段首窗位与 OOV；详见 runs/DENOMINATORS.md。", "delta_note": "差值 = 本臂 − 同 seed 基线；负 = 更好；保留四位小数（小数位，非有效数字）。基线臂差值记为 unknown。", "paused_title": "进行中 / 已暂停臂（不参与结论对比）", "partial_badge": "partial", "partial_note": "partial，{completed}/{planned} 轮，stop_reason={reason}；恢复训练后数字会变，不得与完成臂比较，本表不给出与基线的差值或箭头。", "archived_title": "归档证据（不计入结论）", "col_dir": "目录", "col_kind": "类型", "col_reason": "作废原因", "archive_attempt01": "attempt01-polluted：被并发的快速验证（冒烟测试）进程写入同一 run 目录；training.log 早于真实启动，不属于本臂，已隔离。", "archive_attempt02": "attempt02-nullarm：ctx_u / ctx_v 双零初始化，双向梯度恒零的空臂；α 与 best_val_loss 与 A06 逐位相同，死初始化掩盖了失效分支，不可用。", "denom_title": "分母说明（三套分母不得混用）", "denom_id": "Family A（both_metrics.json 评估目标）：ID n = {id_n}（已排除 {head} 个段首窗口位与 {oov} 个 OOV 目标），OOD n = {ood_n}。", "denom_b": "Family B（data_stats.json 原始段 token）：ID {b_id} / OOD {b_ood}，含 32 上下文前缀，不是评估分母。", "denom_c": "Family C（rank_stats.json 排名位置）：overall ID {c_id} / OOD {c_ood}；排名记录须同时标注分母 overall/word。", "legend_a": "Family A · both_metrics.json 评估目标：ID n=824,923，OOD n=554,203。PPL 与 top-1/5 取自该族。", "legend_b": "Family B · data_stats.json 原始段 token：ID 826,139 / OOD 554,267；含 32 上下文前缀，不是评估分母。", "legend_c": "Family C · rank_stats.json 排名位置：overall ID 821,108 / OOD 541,736；记录 denominator（overall/word）须一并标注。", "queue_title": "队列明细", "col_exit": "退出码", "col_exit_source": "退出来源", "col_early_stop": "早停轮次", "col_paused_epoch": "暂停轮次", "col_stopped_at": "停于轮次", "col_resume": "续跑起点", "col_run_dir": "运行目录", "gates_title": "闸门记录", "col_file": "文件", "col_prev": "前一臂", "col_next": "下一臂", "col_verdict": "verdict", "col_valid": "是否可信", "col_note": "备注", "valid": "可信", "invalid": "不可信", "legend_title": "分母与口径图例", "quarantine_title": "隔离空壳目录（仅证据，不计入运行）", "status_done": "完成", "status_running": "运行中", "status_paused": "已暂停", "status_aborted": "已中止", "status_pending": "待启动", "status_unknown": "未知", "status_superseded": "已替代", "status_blocked": "受阻", "status_gated": "闸门锁定", "status_eval_pending": "待评估", "resume_note": "已暂停，可从最新 checkpoint 续跑", "rank_missing_note": "缺 rank_stats.json，中位排名记为 unknown：{arms}", "cloud_title": "Google Colab 云端实验动态（已同步至 Google Drive）", "cloud_note": "数据采集自 Google Colab 实测输出与 Google Drive 落盘指标；未同步回本地 runs/ 的云端臂在此单独展示。", "cloud_live_label": "云端实时运行", "col_corpus": "语料 / 配置", "col_id_word_ppl": "ID WORD ppl", "col_ood_word_ppl": "OOD WORD ppl", "col_delta_ood_word": "Δ OOD WORD（vs A01）", "col_copy_oov_top1": "copy_oov Top-1", "col_progress": "进度 / 状态说明"}</script>
+<script id="snapshot" type="application/json">{"generated_at": "2026-12-18T17:22:17+08:00", "host": {"gpu_name": "NVIDIA GeForce RTX 4080 Laptop GPU", "mem_total_mib": 12282, "clock_mhz": 1350, "temp_c": 53.73, "power_w": 28.12, "util_pct": 0, "locked": false}, "cloud_runs": {"updated_at": "2026-12-11T18:18:00+08:00", "runtime": {"platform": "Google Colab", "gpu": "Tesla L4 / T4", "vram_mib": 15360, "system_ram_gib": 50, "drive_root": "MyDrive/COMP3057_NextWordProject/runs"}, "live_run": null, "arms": [{"id": "A13_tied256_lemmaform_s42", "status": "done", "corpus": "half (21 books, 3.40M)", "params": 15008684, "best_epoch": 7, "total_epochs": 11, "best_val_loss": 4.2499, "best_val_ppl": 70.1011, "id_ppl": 89.1939, "id_word_ppl": 148.1686, "id_top1": 0.2426, "ood_ppl": 98.2368, "ood_word_ppl": 159.897, "ood_top1": 0.2334, "delta_id_word_vs_a01": -3.5722, "delta_ood_word_vs_a01": -3.3873, "copy_oov_n": 552, "copy_oov_ppl": 429.504, "copy_oov_top1": 0.0562, "drive_synced": true, "progress": "done (11 epochs, best e7)", "source": "runs/2026-12-08-phase2-colab/a13-tied256-lemmaform-s42/results/both_metrics.json"}, {"id": "A20_tied256_fullcorpus_s42", "status": "done", "corpus": "full (38 books, 6.61M)", "params": 9479190, "best_epoch": 8, "total_epochs": 12, "best_val_loss": 4.2399, "best_val_ppl": 69.3976, "id_ppl": 71.0576, "id_word_ppl": 116.5182, "id_top1": 0.2527, "ood_ppl": 85.152, "ood_word_ppl": 139.1804, "ood_top1": 0.2427, "delta_id_word_vs_a01": -35.2226, "delta_ood_word_vs_a01": -24.1039, "copy_oov_n": 552, "copy_oov_ppl": 328.6315, "copy_oov_top1": 0.1359, "drive_synced": true, "progress": "done (12 epochs, best e8)", "source": "runs/2026-12-08-phase2-colab/a20-tied256-fullcorpus-s42/results/both_metrics.json"}, {"id": "A21_tied512_fullcorpus_openvocab_v2_s42", "status": "done", "corpus": "full (38 books, 6.61M), 512-dim + lr 4e-4 cosine + dropout 0.35 + open-vocab copy", "params": 23386646, "best_epoch": 9, "total_epochs": 12, "best_val_loss": 4.0909, "best_val_ppl": 59.7949, "id_ppl": 61.3958, "id_word_ppl": 99.2023, "id_top1": 0.267, "ood_ppl": 76.693, "ood_word_ppl": 124.0513, "ood_top1": 0.2541, "delta_id_word_vs_a01": -52.5385, "delta_ood_word_vs_a01": -39.233, "copy_oov_n": 552, "copy_oov_ppl": 193.6789, "copy_oov_top1": 0.1304, "drive_synced": true, "progress": "done (12 epochs, best e9)", "source": "runs/2026-12-08-phase2-colab/a21-tied512-fullcorpus-openvocab-v2-s42/results/both_metrics.json"}]}, "queue": {"launch_head": {"arm_id": "A12_tied256_copyaux_s42", "status": "pending", "startable": true, "reason": "plain pending, startable on explicit order"}, "next_pending": {"arm_id": "A12_tied256_copyaux_s42", "blocked_by": null}, "items": [{"id": "A01_tied256_base_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a01-tied256-base-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 12, "pause_count": 1, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A02_untied256_base_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a02-untied256-base-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 26, "pause_count": 0, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A03_untied128_base_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a03-untied128-base-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 24, "pause_count": 1, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A04_tied256_base_s43", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a04-tied256-base-s43", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 11, "pause_count": "unknown", "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A05_tied256_copyembed_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a05-tied256-copyembed-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 12, "pause_count": 0, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A06_tied256_copyresid_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a06-tied256-copyresid-s42", "exit_code": 0, "exit_source": "thermal/finished.json", "early_stop_epoch": 12, "pause_count": 0, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A07_tied256_interlyr_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a07-tied256-interlyr-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 11, "pause_count": 0, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A08_tied256_interlyr_s43", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a08-tied256-interlyr-s43", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 13, "pause_count": 1, "paused_epoch": 2, "stopped_at_epoch": "unknown", "resume_from": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\epoch_02.pt", "sentinel_path": "unknown"}, {"id": "A11_tied256_copyctx_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a11-tied256-copyctx-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 11, "pause_count": 1, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A12_tied256_copyaux_s42", "status": "pending", "run_dir": "runs/2026-12-03-corpus-v2/a12-tied256-copyaux-s42", "exit_code": "unknown", "exit_source": "unknown", "early_stop_epoch": "unknown", "pause_count": "unknown", "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A13_tied256_lemmaform_s42", "status": "FAILED", "run_dir": "runs/2026-12-03-corpus-v2/a13-tied256-lemmaform-s42", "exit_code": 1, "exit_source": "child", "early_stop_epoch": "unknown", "pause_count": 0, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A14_tied256_copyctx_s43", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a14-tied256-copyctx-s43", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 13, "pause_count": "unknown", "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A15_tied256_basic_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a15-tied256-basic-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 18, "pause_count": 0, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A16_tied256_attn_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a16-tied256-attn-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 11, "pause_count": 0, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A17_tied256_copy_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a17-tied256-copy-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 17, "pause_count": 1, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A18_tied256_interlyr_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a18-tied256-interlyr-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 16, "pause_count": 1, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "A19_untied256_basic_s42", "status": "done", "run_dir": "runs/2026-12-03-corpus-v2/a19-untied256-basic-s42", "exit_code": 0, "exit_source": "child", "early_stop_epoch": 24, "pause_count": 0, "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "S1a", "status": "superseded", "run_dir": "runs/2026-12-03-corpus-v2/s1a-inter-serial", "exit_code": "unknown", "exit_source": "unknown", "early_stop_epoch": "unknown", "pause_count": "unknown", "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "S1b", "status": "superseded", "run_dir": "runs/2026-12-03-corpus-v2/s1b-inter-resgate", "exit_code": "unknown", "exit_source": "unknown", "early_stop_epoch": "unknown", "pause_count": "unknown", "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "S2", "status": "blocked", "run_dir": "runs/2026-12-03-corpus-v2/s2-copy-lemma", "exit_code": "unknown", "exit_source": "unknown", "early_stop_epoch": "unknown", "pause_count": "unknown", "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "S3", "status": "gated", "run_dir": "runs/2026-12-03-corpus-v2/s3-additive", "exit_code": "unknown", "exit_source": "unknown", "early_stop_epoch": "unknown", "pause_count": "unknown", "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}, {"id": "S4", "status": "blocked", "run_dir": "runs/2026-12-03-corpus-v2/s4-stack", "exit_code": "unknown", "exit_source": "unknown", "early_stop_epoch": "unknown", "pause_count": "unknown", "paused_epoch": "unknown", "stopped_at_epoch": "unknown", "resume_from": "unknown", "sentinel_path": "unknown"}]}, "active_record": {"present": false, "arm_id": "unknown", "pid": "unknown", "stale": false}, "arms": [{"id": "A01_tied256_base_s42", "status": "done", "val_loss": 4.2601975806169925, "id_ppl": 89.742806521837, "ood_ppl": 98.6211520147203, "id_top1": 0.24264931393596736, "ood_top1": 0.23449710665586437, "source": "results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_ood.top1", "controlled_variable": "基线臂：weight tying、256 维嵌入，seed 42，作为全量对照基准。", "arch": "tied256", "mechanism": "base", "seed": 42, "params_anchor": 9479190, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 12, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A02_untied256_base_s42", "status": "done", "val_loss": 4.333717825870403, "id_ppl": 95.95432073091686, "ood_ppl": 106.2472045260821, "id_top1": 0.24436583778122323, "ood_top1": 0.23443395290173455, "source": "results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_ood.top1", "controlled_variable": "在 A01 基础上去掉 weight tying，输出层独立参数化。", "arch": "untied256", "mechanism": "base", "seed": 42, "params_anchor": 16693526, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 26, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A03_untied128_base_s42", "status": "done", "val_loss": 4.3276878657651, "id_ppl": 95.67374052243731, "ood_ppl": 105.22855415678991, "id_top1": 0.244202186143434, "ood_top1": 0.23488865993146915, "source": "results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_ood.top1", "controlled_variable": "去 weight tying，且嵌入/隐藏维度降到 128。", "arch": "untied128", "mechanism": "base", "seed": 42, "params_anchor": 12659734, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 24, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A04_tied256_base_s43", "status": "done", "val_loss": 4.26192821484487, "id_ppl": 89.99829402952446, "ood_ppl": 98.24802991457344, "id_top1": 0.24097521829310128, "ood_top1": 0.23185186655431314, "source": "results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_ood.top1", "controlled_variable": "与 A01 同配置，仅换 seed 43，检验基线结果的种子稳定性。", "arch": "tied256", "mechanism": "base", "seed": 43, "params_anchor": 9479190, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 11, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A05_tied256_copyembed_s42", "status": "done", "val_loss": 4.279914969540583, "id_ppl": 92.37577611567538, "ood_ppl": 101.24204780393126, "id_top1": 0.23909140610699423, "ood_top1": 0.23066638036964796, "source": "results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_ood.top1", "controlled_variable": "copy 打分替换为共享嵌入点积。", "arch": "tied256", "mechanism": "copyembed", "seed": 42, "params_anchor": 9413398, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 12, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A06_tied256_copyresid_s42", "status": "done", "val_loss": 4.259528700692616, "id_ppl": 89.85177569804208, "ood_ppl": 99.14385659850556, "id_top1": 0.24254869848458582, "ood_top1": 0.23314200753153627, "source": "results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_ood.top1", "controlled_variable": "copy 打分零初始化残差。", "arch": "tied256", "mechanism": "copyresid", "seed": 42, "params_anchor": 9544728, "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": 8, "early_stop_epoch": 12, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A07_tied256_interlyr_s42", "status": "done", "val_loss": 4.254269955403165, "id_ppl": 88.97656897583207, "ood_ppl": 97.80796242442197, "id_top1": 0.2423438308787608, "ood_top1": 0.23429681903562413, "source": "results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_ood.top1", "controlled_variable": "层间注意力，α 零初始化。", "arch": "tied256", "mechanism": "interlyr", "seed": 42, "params_anchor": 9610263, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 11, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A08_tied256_interlyr_s43", "status": "done", "val_loss": 4.25633113508147, "id_ppl": 90.76515690279858, "ood_ppl": 100.21901828050567, "id_top1": 0.2416080046258863, "ood_top1": 0.23247438213073549, "source": "results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_ood.top1", "controlled_variable": "层间注意力臂换 seed 43 复核", "arch": "tied256", "mechanism": "interlyr", "seed": 43, "params_anchor": 9610263, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 13, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A09_tied256_copyresid_s43", "status": "unknown", "val_loss": "unknown", "id_ppl": "unknown", "ood_ppl": "unknown", "id_top1": "unknown", "ood_top1": "unknown", "source": "results/both_metrics.json (missing)", "controlled_variable": "残差 copy 臂换 seed 43 复核（计划，尚无目录）。", "arch": "tied256", "mechanism": "copyresid", "seed": 43, "params_anchor": 9544728, "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A10_tied256_lemmaform_s42", "status": "unknown", "val_loss": "unknown", "id_ppl": "unknown", "ood_ppl": "unknown", "id_top1": "unknown", "ood_top1": "unknown", "source": "results/both_metrics.json (missing)", "controlled_variable": "lemma/form 双表头对照（用户暂停，尚无目录）。", "arch": "tied256", "mechanism": "lemmaform", "seed": 42, "params_anchor": null, "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A11_tied256_copyctx_s42", "status": "done", "val_loss": 4.261220327232928, "id_ppl": 89.81759894973646, "ood_ppl": 97.37730390520036, "id_top1": 0.242726896934623, "ood_top1": 0.23498970593807683, "source": "results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_ood.top1", "controlled_variable": "copy 键补低秩上下文 U/V（r=32，零初始化），打分仍为 A06 残差式", "arch": "tied256", "mechanism": "copyctx", "seed": 42, "params_anchor": 9561112, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 11, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A12_tied256_copyaux_s42", "status": "unknown", "val_loss": "unknown", "id_ppl": "unknown", "ood_ppl": "unknown", "id_top1": "unknown", "ood_top1": "unknown", "source": "results/both_metrics.json (missing)", "controlled_variable": "copy auxiliary loss lambda=0.5 on top of A11 structure", "arch": "tied256", "mechanism": "copyaux", "seed": 42, "params_anchor": 9561112, "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A13_tied256_lemmaform_s42", "status": "aborted", "val_loss": "unknown", "id_ppl": "unknown", "ood_ppl": "unknown", "id_top1": "unknown", "ood_top1": "unknown", "source": "results/both_metrics.json (missing)", "controlled_variable": "lemma 头预测 lemma 类别，softmax 加权的 lemma 嵌入表示条件注入 tied 表面读出层；form 头不是第二个独立 softmax。", "arch": "tied256", "mechanism": "lemmaform", "seed": 42, "params_anchor": 15008684, "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A14_tied256_copyctx_s43", "status": "done", "val_loss": 4.258580870150914, "id_ppl": 90.4118133896976, "ood_ppl": 99.3417313840298, "id_top1": 0.24185045149668513, "ood_top1": 0.23229755161917204, "source": "results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_ood.top1", "controlled_variable": "seed replication of A11", "arch": "tied256", "mechanism": "copyctx", "seed": 43, "params_anchor": 9561112, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 13, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A15_tied256_basic_s42", "status": "done", "val_loss": 4.336281329397746, "id_ppl": 98.08669924183052, "ood_ppl": 104.7934845924399, "id_top1": 0.235133460941203, "ood_top1": 0.228208797137511, "source": "results/basic_metrics.json#best_val_loss; results/basic_metrics.json#test_id.perplexity; results/basic_metrics.json#test_ood.perplexity; results/basic_metrics.json#test_id.top1; results/basic_metrics.json#test_ood.top1", "controlled_variable": "Basic tied 256-width LM, seed 42: no attention readout and no copy head; parity baseline under the A01 tied256 contract.", "arch": "tied256", "mechanism": "base", "seed": 42, "params_anchor": 8295189, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 18, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A16_tied256_attn_s42", "status": "done", "val_loss": 4.287563146075048, "id_ppl": 93.74104957450548, "ood_ppl": 101.43833834496148, "id_top1": 0.2380440356251432, "ood_top1": 0.23073494730270316, "source": "results/attn_metrics.json#best_val_loss; results/attn_metrics.json#test_id.perplexity; results/attn_metrics.json#test_ood.perplexity; results/attn_metrics.json#test_id.top1; results/attn_metrics.json#test_ood.top1", "controlled_variable": "Tied 256-width LM with dual-view attention readout, no copy head; parent A01.", "arch": "tied256", "mechanism": "attn", "seed": 42, "params_anchor": 9150741, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 11, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A17_tied256_copy_s42", "status": "done", "val_loss": 4.299085704197154, "id_ppl": 93.58214465673582, "ood_ppl": 101.99541934065799, "id_top1": 0.24009149944903949, "ood_top1": 0.2326638433931249, "source": "results/copy_metrics.json#best_val_loss; results/copy_metrics.json#test_id.perplexity; results/copy_metrics.json#test_ood.perplexity; results/copy_metrics.json#test_id.top1; results/copy_metrics.json#test_ood.top1", "controlled_variable": "Tied 256-width LM with a plain copy head, no attention readout; parent A01.", "arch": "tied256", "mechanism": "copy", "seed": 42, "params_anchor": 8623638, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 17, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A18_tied256_interlyr_s42", "status": "done", "val_loss": 4.3219617768682586, "id_ppl": 96.74006773704713, "ood_ppl": 105.21181474206375, "id_top1": 0.2359541435988571, "ood_top1": 0.22784430975653325, "source": "results/basic_metrics.json#best_val_loss; results/basic_metrics.json#test_id.perplexity; results/basic_metrics.json#test_ood.perplexity; results/basic_metrics.json#test_id.top1; results/basic_metrics.json#test_ood.top1", "controlled_variable": "Basic (no attention readout, no copy head) plus interlayer layer-wise attention. This is basic + interlayer, NOT A07's both + interlayer; parent A01.", "arch": "tied256", "mechanism": "interlyr", "seed": 42, "params_anchor": 8426262, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 16, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "A19_untied256_basic_s42", "status": "done", "val_loss": 4.373221752087492, "id_ppl": 101.76702669995173, "ood_ppl": 109.21850937119544, "id_top1": 0.23964297273806162, "ood_top1": 0.23274323668403094, "source": "results/basic_metrics.json#best_val_loss; results/basic_metrics.json#test_id.perplexity; results/basic_metrics.json#test_ood.perplexity; results/basic_metrics.json#test_id.top1; results/basic_metrics.json#test_ood.top1", "controlled_variable": "Untied 256-width basic LM, seed 42, independent output parametrization; parent A02.", "arch": "untied256", "mechanism": "base", "seed": 42, "params_anchor": 15509525, "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 24, "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "S1a", "status": "unknown", "val_loss": "unknown", "id_ppl": "unknown", "ood_ppl": "unknown", "id_top1": "unknown", "ood_top1": "unknown", "source": "results/both_metrics.json (missing)", "controlled_variable": "unknown", "arch": "unknown", "mechanism": "unknown", "seed": "unknown", "params_anchor": "unknown", "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "S1b", "status": "unknown", "val_loss": "unknown", "id_ppl": "unknown", "ood_ppl": "unknown", "id_top1": "unknown", "ood_top1": "unknown", "source": "results/both_metrics.json (missing)", "controlled_variable": "unknown", "arch": "unknown", "mechanism": "unknown", "seed": "unknown", "params_anchor": "unknown", "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "S2", "status": "unknown", "val_loss": "unknown", "id_ppl": "unknown", "ood_ppl": "unknown", "id_top1": "unknown", "ood_top1": "unknown", "source": "results/both_metrics.json (missing)", "controlled_variable": "unknown", "arch": "unknown", "mechanism": "unknown", "seed": "unknown", "params_anchor": "unknown", "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "S3", "status": "unknown", "val_loss": "unknown", "id_ppl": "unknown", "ood_ppl": "unknown", "id_top1": "unknown", "ood_top1": "unknown", "source": "results/both_metrics.json (missing)", "controlled_variable": "unknown", "arch": "unknown", "mechanism": "unknown", "seed": "unknown", "params_anchor": "unknown", "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}, {"id": "S4", "status": "unknown", "val_loss": "unknown", "id_ppl": "unknown", "ood_ppl": "unknown", "id_top1": "unknown", "ood_top1": "unknown", "source": "results/both_metrics.json (missing)", "controlled_variable": "unknown", "arch": "unknown", "mechanism": "unknown", "seed": "unknown", "params_anchor": "unknown", "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "partial": false, "epochs_completed": "unknown", "epochs_planned": "unknown", "stop_reason": "unknown", "partial_keys": []}], "comparison": {"main": [{"id": "A01_tied256_base_s42", "arch": "tied256", "mechanism": "base", "repro": "stable", "seed": 42, "params_anchor": 9479190, "best_val_loss": 4.2601975806169925, "val_ppl": 70.82397551673134, "val_ppl_derived": true, "id_ppl": 89.742806521837, "id_top1": 0.24264931393596736, "id_top5": 0.4766711559745576, "ood_ppl": 98.6211520147203, "ood_top1": 0.23449710665586437, "ood_top5": 0.4630902394970796, "median_id": 6.0, "median_ood": 7.0, "rank_missing": false, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 12, "source": "results/both_metrics.json#parameters; results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_id.top5; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_ood.top1; results/both_metrics.json#test_ood.top5; results/rank_stats.json#records[split=overall].median", "baseline_id": "unknown", "delta_id_ppl": "unknown", "delta_ood_ppl": "unknown"}, {"id": "A02_untied256_base_s42", "arch": "untied256", "mechanism": "base", "repro": "single", "seed": 42, "params_anchor": 16693526, "best_val_loss": 4.333717825870403, "val_ppl": 76.227159713222, "val_ppl_derived": true, "id_ppl": 95.95432073091686, "id_top1": 0.24436583778122323, "id_top5": 0.47733909710360845, "ood_ppl": 106.2472045260821, "ood_top1": 0.23443395290173455, "ood_top5": 0.46262651050246933, "median_id": 6.0, "median_ood": 7.0, "rank_missing": false, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 26, "source": "results/both_metrics.json#parameters; results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_id.top5; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_ood.top1; results/both_metrics.json#test_ood.top5; results/rank_stats.json#records[split=overall].median", "baseline_id": "A01_tied256_base_s42", "delta_id_ppl": 6.2115, "delta_ood_ppl": 7.6261}, {"id": "A03_untied128_base_s42", "arch": "untied128", "mechanism": "base", "repro": "single", "seed": 42, "params_anchor": 12659734, "best_val_loss": 4.3276878657651, "val_ppl": 75.7688960256417, "val_ppl_derived": true, "id_ppl": 95.67374052243731, "id_top1": 0.244202186143434, "id_top5": 0.47763973122339903, "ood_ppl": 105.22855415678991, "ood_top1": 0.23488865993146915, "ood_top5": 0.4639184558726676, "median_id": 6.0, "median_ood": 7.0, "rank_missing": false, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 24, "source": "results/both_metrics.json#parameters; results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_id.top5; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_ood.top1; results/both_metrics.json#test_ood.top5; results/rank_stats.json#records[split=overall].median", "baseline_id": "A01_tied256_base_s42", "delta_id_ppl": 5.9309, "delta_ood_ppl": 6.6074}, {"id": "A04_tied256_base_s43", "arch": "tied256", "mechanism": "base", "repro": "stable", "seed": 43, "params_anchor": 9479190, "best_val_loss": 4.26192821484487, "val_ppl": 70.94665203638792, "val_ppl_derived": true, "id_ppl": 89.99829402952446, "id_top1": 0.24097521829310128, "id_top5": 0.47584804884819554, "ood_ppl": 98.24802991457344, "ood_top1": 0.23185186655431314, "ood_top5": 0.4623396120194225, "median_id": 6.0, "median_ood": 7.0, "rank_missing": false, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 11, "source": "results/both_metrics.json#parameters; results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_id.top5; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_ood.top1; results/both_metrics.json#test_ood.top5; results/rank_stats.json#records[split=overall].median", "baseline_id": "unknown", "delta_id_ppl": "unknown", "delta_ood_ppl": "unknown"}, {"id": "A05_tied256_copyembed_s42", "arch": "tied256", "mechanism": "copyembed", "repro": "single", "seed": 42, "params_anchor": 9413398, "best_val_loss": 4.279914969540583, "val_ppl": 72.23429763067129, "val_ppl_derived": true, "id_ppl": 92.37577611567538, "id_top1": 0.23909140610699423, "id_top5": 0.4713894508942047, "ood_ppl": 101.24204780393126, "ood_top1": 0.23066638036964796, "ood_top5": 0.45884811161253186, "median_id": 7.0, "median_ood": 7.0, "rank_missing": false, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 12, "source": "results/both_metrics.json#parameters; results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_id.top5; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_ood.top1; results/both_metrics.json#test_ood.top5; results/rank_stats.json#records[split=overall].median", "baseline_id": "A01_tied256_base_s42", "delta_id_ppl": 2.633, "delta_ood_ppl": 2.6209}, {"id": "A06_tied256_copyresid_s42", "arch": "tied256", "mechanism": "copyresid", "repro": "single", "seed": 42, "params_anchor": 9544728, "best_val_loss": 4.259528700692616, "val_ppl": 70.77661862114769, "val_ppl_derived": true, "id_ppl": 89.85177569804208, "id_top1": 0.24254869848458582, "id_top5": 0.4768445054871788, "ood_ppl": 99.14385659850556, "ood_top1": 0.23314200753153627, "ood_top5": 0.4621609771148839, "median_id": 6.0, "median_ood": 7.0, "rank_missing": false, "status": "done", "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": 8, "early_stop_epoch": 12, "source": "results/both_metrics.json#parameters; results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_id.top5; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_ood.top1; results/both_metrics.json#test_ood.top5; results/rank_stats.json#records[split=overall].median", "baseline_id": "A01_tied256_base_s42", "delta_id_ppl": 0.109, "delta_ood_ppl": 0.5227}, {"id": "A07_tied256_interlyr_s42", "arch": "tied256", "mechanism": "interlyr", "repro": "non_reproduced", "seed": 42, "params_anchor": 9610263, "best_val_loss": 4.254269955403165, "val_ppl": 70.40539934067858, "val_ppl_derived": true, "id_ppl": 88.97656897583207, "id_top1": 0.2423438308787608, "id_top5": 0.47699845925013606, "ood_ppl": 97.80796242442197, "ood_top1": 0.23429681903562413, "ood_top5": 0.4634962279164855, "median_id": 6.0, "median_ood": 7.0, "rank_missing": false, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 11, "source": "results/both_metrics.json#parameters; results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_id.top5; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_ood.top1; results/both_metrics.json#test_ood.top5; results/rank_stats.json#records[split=overall].median", "baseline_id": "A01_tied256_base_s42", "delta_id_ppl": -0.7662, "delta_ood_ppl": -0.8132}, {"id": "A08_tied256_interlyr_s43", "arch": "tied256", "mechanism": "interlyr", "repro": "non_reproduced", "seed": 43, "params_anchor": 9610263, "best_val_loss": 4.25633113508147, "val_ppl": 70.55066717917042, "val_ppl_derived": true, "id_ppl": 90.76515690279858, "id_top1": 0.2416080046258863, "id_top5": 0.4768881459239226, "ood_ppl": 100.21901828050567, "ood_top1": 0.23247438213073549, "ood_top5": 0.4627131213652759, "median_id": 6.0, "median_ood": 7.0, "rank_missing": false, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 13, "source": "results/both_metrics.json#parameters; results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_id.top5; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_ood.top1; results/both_metrics.json#test_ood.top5; results/rank_stats.json#records[split=overall].median", "baseline_id": "A04_tied256_base_s43", "delta_id_ppl": 0.7669, "delta_ood_ppl": 1.971}, {"id": "A11_tied256_copyctx_s42", "arch": "tied256", "mechanism": "copyctx", "repro": "non_reproduced", "seed": 42, "params_anchor": 9561112, "best_val_loss": 4.261220327232928, "val_ppl": 70.89644755196534, "val_ppl_derived": true, "id_ppl": 89.81759894973646, "id_top1": 0.242726896934623, "id_top5": 0.4766166054286279, "ood_ppl": 97.37730390520036, "ood_top1": 0.23498970593807683, "ood_top5": 0.4640483721668775, "median_id": 6.0, "median_ood": 7.0, "rank_missing": false, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 11, "source": "results/both_metrics.json#parameters; results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_id.top5; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_ood.top1; results/both_metrics.json#test_ood.top5; results/rank_stats.json#records[split=overall].median", "baseline_id": "A01_tied256_base_s42", "delta_id_ppl": 0.0748, "delta_ood_ppl": -1.2438}, {"id": "A14_tied256_copyctx_s43", "arch": "tied256", "mechanism": "copyctx", "repro": "non_reproduced", "seed": 43, "params_anchor": 9561112, "best_val_loss": 4.258580870150914, "val_ppl": 70.70956616258412, "val_ppl_derived": true, "id_ppl": 90.4118133896976, "id_top1": 0.24185045149668513, "id_top5": 0.47694148423549837, "ood_ppl": 99.3417313840298, "ood_top1": 0.23229755161917204, "ood_top5": 0.46287371234006314, "median_id": 6.0, "median_ood": 7.0, "rank_missing": false, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 13, "source": "results/both_metrics.json#parameters; results/both_metrics.json#best_val_loss; results/both_metrics.json#test_id.perplexity; results/both_metrics.json#test_id.top1; results/both_metrics.json#test_id.top5; results/both_metrics.json#test_ood.perplexity; results/both_metrics.json#test_ood.top1; results/both_metrics.json#test_ood.top5; results/rank_stats.json#records[split=overall].median", "baseline_id": "A04_tied256_base_s43", "delta_id_ppl": 0.4135, "delta_ood_ppl": 1.0937}, {"id": "A19_untied256_basic_s42", "arch": "untied256", "mechanism": "base", "repro": "single", "seed": 42, "params_anchor": 15509525, "best_val_loss": 4.373221752087492, "val_ppl": 79.29870134995622, "val_ppl_derived": true, "id_ppl": 101.76702669995173, "id_top1": 0.23964297273806162, "id_top5": 0.4713833897224347, "ood_ppl": 109.21850937119544, "ood_top1": 0.23274323668403094, "ood_top5": 0.45991631225381313, "median_id": "unknown", "median_ood": "unknown", "rank_missing": true, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 24, "source": "results/basic_metrics.json#parameters; results/basic_metrics.json#best_val_loss; results/basic_metrics.json#test_id.perplexity; results/basic_metrics.json#test_id.top1; results/basic_metrics.json#test_id.top5; results/basic_metrics.json#test_ood.perplexity; results/basic_metrics.json#test_ood.top1; results/basic_metrics.json#test_ood.top5", "baseline_id": "unknown", "delta_id_ppl": "unknown", "delta_ood_ppl": "unknown"}, {"id": "A15_tied256_basic_s42", "arch": "tied256", "mechanism": "base", "repro": "stable", "seed": 42, "params_anchor": 8295189, "best_val_loss": 4.336281329397746, "val_ppl": 76.42281898549476, "val_ppl_derived": true, "id_ppl": 98.08669924183052, "id_top1": 0.235133460941203, "id_top5": 0.4652385737820378, "ood_ppl": 104.7934845924399, "ood_top1": 0.228208797137511, "ood_top5": 0.4549271656775586, "median_id": "unknown", "median_ood": "unknown", "rank_missing": true, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 18, "source": "results/basic_metrics.json#parameters; results/basic_metrics.json#best_val_loss; results/basic_metrics.json#test_id.perplexity; results/basic_metrics.json#test_id.top1; results/basic_metrics.json#test_id.top5; results/basic_metrics.json#test_ood.perplexity; results/basic_metrics.json#test_ood.top1; results/basic_metrics.json#test_ood.top5", "baseline_id": "A19_untied256_basic_s42", "delta_id_ppl": -3.6803, "delta_ood_ppl": -4.425}, {"id": "A16_tied256_attn_s42", "arch": "tied256", "mechanism": "attn", "repro": "single", "seed": 42, "params_anchor": 9150741, "best_val_loss": 4.287563146075048, "val_ppl": 72.78887634543088, "val_ppl_derived": true, "id_ppl": 93.74104957450548, "id_top1": 0.2380440356251432, "id_top5": 0.47025479953886606, "ood_ppl": 101.43833834496148, "ood_top1": 0.23073494730270316, "ood_top5": 0.4580974841348748, "median_id": "unknown", "median_ood": "unknown", "rank_missing": true, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 11, "source": "results/attn_metrics.json#parameters; results/attn_metrics.json#best_val_loss; results/attn_metrics.json#test_id.perplexity; results/attn_metrics.json#test_id.top1; results/attn_metrics.json#test_id.top5; results/attn_metrics.json#test_ood.perplexity; results/attn_metrics.json#test_ood.top1; results/attn_metrics.json#test_ood.top5", "baseline_id": "A15_tied256_basic_s42", "delta_id_ppl": -4.3456, "delta_ood_ppl": -3.3551}, {"id": "A17_tied256_copy_s42", "arch": "tied256", "mechanism": "copy", "repro": "single", "seed": 42, "params_anchor": 8623638, "best_val_loss": 4.299085704197154, "val_ppl": 73.63244108234512, "val_ppl_derived": true, "id_ppl": 93.58214465673582, "id_top1": 0.24009149944903949, "id_top5": 0.4725653182175791, "ood_ppl": 101.99541934065799, "ood_top1": 0.2326638433931249, "ood_top5": 0.4601689272703324, "median_id": "unknown", "median_ood": "unknown", "rank_missing": true, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 17, "source": "results/copy_metrics.json#parameters; results/copy_metrics.json#best_val_loss; results/copy_metrics.json#test_id.perplexity; results/copy_metrics.json#test_id.top1; results/copy_metrics.json#test_id.top5; results/copy_metrics.json#test_ood.perplexity; results/copy_metrics.json#test_ood.top1; results/copy_metrics.json#test_ood.top5", "baseline_id": "A15_tied256_basic_s42", "delta_id_ppl": -4.5046, "delta_ood_ppl": -2.7981}, {"id": "A18_tied256_interlyr_s42", "arch": "tied256", "mechanism": "interlyr", "repro": "non_reproduced", "seed": 42, "params_anchor": 8426262, "best_val_loss": 4.3219617768682586, "val_ppl": 75.33627638271413, "val_ppl_derived": true, "id_ppl": 96.74006773704713, "id_top1": 0.2359541435988571, "id_top5": 0.4674836318056352, "ood_ppl": 105.21181474206375, "ood_top1": 0.22784430975653325, "ood_top5": 0.4545969617631085, "median_id": "unknown", "median_ood": "unknown", "rank_missing": true, "status": "done", "bundle": "present", "bundle_missing": false, "prompt_participation": "participated", "best_epoch": "unknown", "early_stop_epoch": 16, "source": "results/basic_metrics.json#parameters; results/basic_metrics.json#best_val_loss; results/basic_metrics.json#test_id.perplexity; results/basic_metrics.json#test_id.top1; results/basic_metrics.json#test_id.top5; results/basic_metrics.json#test_ood.perplexity; results/basic_metrics.json#test_ood.top1; results/basic_metrics.json#test_ood.top5", "baseline_id": "A15_tied256_basic_s42", "delta_id_ppl": -1.3466, "delta_ood_ppl": 0.4183}, {"id": "A13_tied256_lemmaform_s42", "arch": "tied256", "mechanism": "lemmaform", "repro": "single", "seed": 42, "params_anchor": "unknown", "best_val_loss": "unknown", "val_ppl": "unknown", "val_ppl_derived": true, "id_ppl": "unknown", "id_top1": "unknown", "id_top5": "unknown", "ood_ppl": "unknown", "ood_top1": "unknown", "ood_top5": "unknown", "median_id": "unknown", "median_ood": "unknown", "rank_missing": false, "status": "aborted", "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "source": "results/both_metrics.json (missing)", "baseline_id": "A01_tied256_base_s42", "delta_id_ppl": "unknown", "delta_ood_ppl": "unknown"}, {"id": "A20_tied256_fullcorpus_s42", "arch": "unknown", "mechanism": "unknown", "repro": "single", "seed": "unknown", "params_anchor": "unknown", "best_val_loss": "unknown", "val_ppl": "unknown", "val_ppl_derived": true, "id_ppl": "unknown", "id_top1": "unknown", "id_top5": "unknown", "ood_ppl": "unknown", "ood_top1": "unknown", "ood_top5": "unknown", "median_id": "unknown", "median_ood": "unknown", "rank_missing": false, "status": "unknown", "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "source": "results/both_metrics.json (missing)", "baseline_id": "A01_tied256_base_s42", "delta_id_ppl": "unknown", "delta_ood_ppl": "unknown"}, {"id": "A21_tied512_fullcorpus_openvocab_s42", "arch": "unknown", "mechanism": "unknown", "repro": "single", "seed": "unknown", "params_anchor": "unknown", "best_val_loss": "unknown", "val_ppl": "unknown", "val_ppl_derived": true, "id_ppl": "unknown", "id_top1": "unknown", "id_top5": "unknown", "ood_ppl": "unknown", "ood_top1": "unknown", "ood_top5": "unknown", "median_id": "unknown", "median_ood": "unknown", "rank_missing": false, "status": "unknown", "bundle": "missing", "bundle_missing": true, "prompt_participation": "skipped_no_bundle", "best_epoch": "unknown", "early_stop_epoch": "unknown", "source": "results/both_metrics.json (missing)", "baseline_id": "A20_tied256_fullcorpus_s42", "delta_id_ppl": "unknown", "delta_ood_ppl": "unknown"}], "paused": [], "archived": [{"dir": "a11-tied256-copyctx-s42.attempt01-polluted", "kind": "attempt01-polluted", "reason_key": "archive_attempt01"}, {"dir": "a11-tied256-copyctx-s42.attempt02-nullarm", "kind": "attempt02-nullarm", "reason_key": "archive_attempt02"}], "denominators": {"id_n": 824923, "ood_n": 554203, "id_excluded_head": 1216, "id_excluded_oov": 3815, "family_b_id": 826139, "family_b_ood": 554267, "family_c_id": 821108, "family_c_ood": 541736}, "rank_missing_arms": ["A19_untied256_basic_s42", "A15_tied256_basic_s42", "A16_tied256_attn_s42", "A17_tied256_copy_s42", "A18_tied256_interlyr_s42"], "anomaly": {"arm": "A08_tied256_interlyr_s43", "val_ppl": 70.55066717917042, "rank_val": 2, "lowest": "A07_tied256_interlyr_s42", "lowest_ppl": 70.40539934067858, "id_ppl": 90.76515690279858, "rank_id": 6, "baseline": "A04_tied256_base_s43", "baseline_id_ppl": 89.99829402952446}}, "gates": [{"file": "A01_tied256_base_s42__A11_tied256_copyctx_s42.json", "prev": "A01_tied256_base_s42", "next": "A11_tied256_copyctx_s42", "verdict": "preflight_failed", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}, {"file": "A06_tied256_copyresid_s42__A11_tied256_copyctx_s42.json", "prev": "A06_tied256_copyresid_s42", "next": "A11_tied256_copyctx_s42", "verdict": "launched", "kind": "apply", "valid": true, "note_key": "unknown", "note": "launch.arm_id matches the declared next arm"}, {"file": "A07_tied256_interlyr_s42__A08_tied256_interlyr_s43.dryrun-20261206T135721.json", "prev": "A07_tied256_interlyr_s42", "next": "A08_tied256_interlyr_s43", "verdict": "cleared", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}, {"file": "A07_tied256_interlyr_s42__A08_tied256_interlyr_s43.json", "prev": "A07_tied256_interlyr_s42", "next": "A08_tied256_interlyr_s43", "verdict": "launched", "kind": "apply", "valid": false, "note_key": "unknown", "note": "verdict=launched but launch.arm_id='A14_tied256_copyctx_s43' != next='A08_tied256_interlyr_s43'; the verdict must not be copied as a launch fact; corrected by sibling .CORRECTION.md"}, {"file": "A07_tied256_interlyr_s42__A08_tied256_interlyr_s43.pre-dryrun-20261206T135710.json", "prev": "A07_tied256_interlyr_s42", "next": "A08_tied256_interlyr_s43", "verdict": "launched", "kind": "backup", "valid": true, "note_key": "gate_note_backup", "note": "unknown"}, {"file": "A07_tied256_interlyr_s42__A11_tied256_copyctx_s42.json", "prev": "A07_tied256_interlyr_s42", "next": "A11_tied256_copyctx_s42", "verdict": "preflight_failed", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}, {"file": "A13_tied256_lemmaform_s42__A19_untied256_basic_s42.json", "prev": "A13_tied256_lemmaform_s42", "next": "A19_untied256_basic_s42", "verdict": "hold", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}, {"file": "A15_tied256_basic_s42__A16_tied256_attn_s42.dryrun-20261206T232335.json", "prev": "A15_tied256_basic_s42", "next": "A16_tied256_attn_s42", "verdict": "hold", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}, {"file": "A15_tied256_basic_s42__A16_tied256_attn_s42.json", "prev": "A15_tied256_basic_s42", "next": "A16_tied256_attn_s42", "verdict": "hold", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}, {"file": "A17_tied256_copy_s42__A17_tied256_copy_s42.json", "prev": "A17_tied256_copy_s42", "next": "A17_tied256_copy_s42", "verdict": "hold", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}, {"file": "A18_tied256_interlyr_s42__A13_tied256_lemmaform_s42.json", "prev": "A18_tied256_interlyr_s42", "next": "A13_tied256_lemmaform_s42", "verdict": "hold", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}, {"file": "A18_tied256_interlyr_s42__A18_tied256_interlyr_s42.json", "prev": "A18_tied256_interlyr_s42", "next": "A18_tied256_interlyr_s42", "verdict": "hold", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}, {"file": "A19_untied256_basic_s42__A12_tied256_copyaux_s42.json", "prev": "A19_untied256_basic_s42", "next": "A12_tied256_copyaux_s42", "verdict": "hold", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}, {"file": "C1_copy_embed__C1_inter_甲.json", "prev": "C1_copy_embed", "next": "C1_inter_甲", "verdict": "launched", "kind": "apply", "valid": true, "note_key": "unknown", "note": "launch.arm_id matches the declared next arm"}, {"file": "C1_inter_甲__C1_copy_resid.json", "prev": "C1_inter_甲", "next": "C1_copy_resid", "verdict": "launched", "kind": "apply", "valid": true, "note_key": "unknown", "note": "launch.arm_id matches the declared next arm"}, {"file": "seed43__C1_copy_embed.json", "prev": "seed43", "next": "C1_copy_embed", "verdict": "launched", "kind": "apply", "valid": true, "note_key": "unknown", "note": "launch.arm_id matches the declared next arm"}, {"file": "T128__seed43.fixture.json", "prev": "T128", "next": "seed43", "verdict": "cleared", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "[fixture record] unknown"}, {"file": "T128__seed43.json", "prev": "T128", "next": "seed43", "verdict": "preflight_failed", "kind": "dry_run", "valid": true, "note_key": "gate_note_dry_run", "note": "unknown"}], "drift": []}</script>
+<script id="extras" type="application/json">{"quarantine_dirs": [{"dir": "a08-tied256-interlyr-s43.shell-empty", "kind": "empty shell", "note": "never held a training attempt; do not count as a run"}, {"dir": "a11-tied256-copyctx-s42.attempt01-polluted", "kind": "quarantined attempt", "note": "polluted or null arm; not comparable to the canonical arm"}, {"dir": "a11-tied256-copyctx-s42.attempt02-nullarm", "kind": "quarantined attempt", "note": "polluted or null arm; not comparable to the canonical arm"}, {"dir": "a12-tied256-copyaux-s42.shell-empty", "kind": "empty shell", "note": "never held a training attempt; do not count as a run"}]}</script>
+<script>
+var UI = JSON.parse(document.getElementById("locale").textContent);
+function t(key) { return UI[key] || key; }
+function fmt(v) {
+  if (v === undefined || v === null || v === "unknown") return "unknown";
+  var n = Number(v);
+  if (!isFinite(n)) return String(v);
+  return n.toFixed(4);
+}
+function fmtInt(v) {
+  if (v === undefined || v === null || v === "unknown") return "unknown";
+  var n = Number(v);
+  if (!isFinite(n)) return String(v);
+  return Number.isInteger(n) ? String(n) : String(n);
+}
+function fmtDelta(v) {
+  if (v === undefined || v === null || v === "unknown") return "unknown";
+  var n = Number(v);
+  if (!isFinite(n)) return String(v);
+  var sign = n > 0 ? "+" : "";
+  var cls = n < 0 ? "delta-neg" : (n > 0 ? "delta-pos" : "");
+  return '<span class="' + cls + '">' + sign + n.toFixed(4) + "</span>";
+}
+var STATUS_KEY = { done:"status_done", running:"status_running", paused:"status_paused",
+  aborted:"status_aborted", pending:"status_pending", unknown:"status_unknown",
+  superseded:"status_superseded", blocked:"status_blocked", gated:"status_gated",
+  eval_pending:"status_eval_pending" };
+function badge(status) {
+  var key = String(status).toLowerCase();
+  var map = { done:"b-done", running:"b-running", paused:"b-paused",
+    aborted:"b-aborted", failed:"b-aborted", pending:"b-pending" };
+  var cls = map[key] || "b-unknown";
+  var label = t(STATUS_KEY[key] || "status_unknown");
+  var html = '<span class="badge ' + cls + '">' + label + "</span>";
+  if (key === "paused") {
+    html += ' <span class="note">' + t("resume_note") + "</span>";
+  }
+  return html;
+}
+function reproBadge(r) {
+  var map = {stable:"repro_stable", non_reproduced:"repro_non_reproduced", single:"repro_single"};
+  var cls = {stable:"b-done", non_reproduced:"b-aborted", single:"b-pending"};
+  return '<span class="badge ' + (cls[r] || "b-pending") + '">' + t(map[r] || "repro_single") + "</span>";
+}
+function bundleCell(a) {
+  if (a.bundle_missing) {
+    var note = t("bundle_missing_note")
+      .replace("{early}", fmtInt(a.early_stop_epoch))
+      .replace("{best}", fmtInt(a.best_epoch));
+    var prompt = a.prompt_participation === "skipped_no_bundle"
+      ? t("prompt_skipped_no_bundle") : t("prompt_unknown");
+    return '<span class="badge b-partial" title="' + note + '">' + t("bundle_missing") +
+      "</span><br><span class='note'>" + prompt + "</span>";
+  }
+  if (a.bundle === "present") {
+    return '<span class="badge b-done">' + t("bundle_present") + "</span>";
+  }
+  return "unknown";
+}
+function el(tag, attrs, html) {
+  var e = document.createElement(tag);
+  if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+function renderHost(snap) {
+  var h = snap.host;
+  var items = [
+    ["gpu_name", h.gpu_name], ["mem_total_mib", h.mem_total_mib],
+    ["clock_mhz", h.clock_mhz], ["temp_c", h.temp_c],
+    ["power_w", h.power_w], ["util_pct", h.util_pct], ["clock_locked", h.locked]
+  ];
+  var wrap = el("div", {class:"cards"});
+  items.forEach(function ([k, v]) {
+    var c = el("div", {class:"card"});
+    c.appendChild(el("div", {class:"k"}, t(k)));
+    c.appendChild(el("div", {class:"v"}, String(v)));
+    wrap.appendChild(c);
+  });
+  document.getElementById("host").appendChild(wrap);
+}
+function renderCloud(snap) {
+  var cr = snap.cloud_runs;
+  if (!cr || !cr.arms || !cr.arms.length) return;
+  var sec = document.getElementById("cloud");
+  sec.appendChild(el("h2", null, t("cloud_title") + " · " + (cr.updated_at || "")));
+  if (cr.live_run && cr.runtime) {
+    var lr = cr.live_run;
+    var rt = cr.runtime;
+    var bannerHtml = "<strong>" + t("cloud_live_label") + ": " + lr.arm_id + "</strong> · " +
+      badge(lr.status) + " · " + rt.platform + " (" + rt.gpu + ", " + rt.system_ram_gib + " GiB RAM) · " +
+      "GPU " + lr.gpu_util_pct + "% · VRAM " + lr.vram_used_mib + "/" + rt.vram_mib + " MiB · " +
+      lr.temp_c + "°C<br><code>" + lr.latest_progress + "</code> (" + lr.elapsed + ")";
+    sec.appendChild(el("div", {class:"banner ok"}, bannerHtml));
+  }
+  var table = el("table");
+  table.style.marginTop = "10px";
+  var cols = ["col_id","col_status","col_corpus","col_params","col_id_ppl","col_id_word_ppl",
+    "col_ood_ppl","col_ood_word_ppl","col_delta_ood_word","col_copy_oov_top1","col_progress","col_source"];
+  var thead = el("thead");
+  thead.innerHTML = "<tr>" + cols.map(function (k) { return "<th>" + t(k) + "</th>"; }).join("") + "</tr>";
+  table.appendChild(thead);
+  var tbody = el("tbody");
+  cr.arms.forEach(function (a) {
+    var tr = el("tr");
+    tr.innerHTML =
+      "<td>" + a.id + "</td><td>" + badge(a.status) + "</td>" +
+      "<td>" + (a.corpus || "unknown") + "</td>" +
+      "<td class='num'>" + fmtInt(a.params) + "</td>" +
+      "<td class='num'>" + fmt(a.id_ppl) + "</td>" +
+      "<td class='num'>" + fmt(a.id_word_ppl) + "</td>" +
+      "<td class='num'>" + fmt(a.ood_ppl) + "</td>" +
+      "<td class='num'>" + fmt(a.ood_word_ppl) + "</td>" +
+      "<td class='num'>" + fmtDelta(a.delta_ood_word_vs_a01) + "</td>" +
+      "<td class='num'>" + fmt(a.copy_oov_top1) + "</td>" +
+      "<td class='src'>" + (a.progress || "") + "</td>" +
+      "<td class='src'>" + (a.source || "") + "</td>";
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  sec.appendChild(table);
+  sec.appendChild(el("p", {class:"note"}, t("cloud_note")));
+}
+function renderDrift(snap) {
+  var sec = document.getElementById("drift");
+  if (!snap.drift.length) {
+    sec.appendChild(el("div", {class:"banner ok"}, t("drift_ok")));
+    return;
+  }
+  var b = el("div", {class:"banner"});
+  b.appendChild(el("h2", null, t("drift_prefix") + " (" + snap.drift.length + ")"));
+  var ul = el("ul");
+  snap.drift.forEach(function (d) {
+    ul.appendChild(el("li", null,
+      "<strong>" + d.arm + "</strong> · " + d.kind +
+      " · claimed=<code>" + d.claimed + "</code> derived=<code>" + d.derived +
+      "</code> · <span class='src'>" + d.evidence + "</span>"));
+  });
+  b.appendChild(ul);
+  sec.appendChild(b);
+}
+function renderFreeze(snap) {
+  var sec = document.getElementById("freeze");
+  var head = snap.queue.launch_head;
+  var next = snap.queue.next_pending;
+  var stale = snap.active_record && snap.active_record.stale;
+  if (!head && !stale) return;
+  var frozen = stale || !head || head.status === "PAUSED" || head.status === "paused" ||
+    head.status === "running" || head.status === "RUNNING" || !head.startable;
+  var box = el("div", {class: frozen ? "banner freeze" : "banner ok"});
+  var msg = "";
+  if (head) {
+    var reasonText = (head.status === "running" || head.status === "RUNNING")
+      ? t("reason_running") : head.reason;
+    var startablePart = head.startable
+      ? (" · " + t("startable") + "=true")
+      : (" · " + t("status_blocked"));
+    msg = t("freeze_title") + "<br>" + t("launch_head") + ": <strong>" + head.arm_id +
+      "</strong> · " + badge(head.status) + startablePart + " — " + reasonText;
+  }
+  if (next) {
+    msg += (msg ? "<br>" : "") + t("next_pending") + " <strong>" + next.arm_id + "</strong>" +
+      (next.blocked_by ? " · " + t("blocked_by") + ": <code>" + next.blocked_by + "</code>"
+                       : "");
+  }
+  if (stale) {
+    msg += (msg ? "<br>" : "") + t("active_stale_note").replace("{pid}", snap.active_record.pid);
+  }
+  box.innerHTML = msg;
+  sec.appendChild(box);
+}
+function renderComparison(snap) {
+  var sec = document.getElementById("comparison");
+  var c = snap.comparison;
+  sec.appendChild(el("h2", null, t("comparison_title")));
+  var cols = ["col_id","col_arch","col_mechanism","col_seed","col_params",
+    "col_best_val_loss","col_val_ppl","col_id_ppl","col_id_top1","col_id_top5",
+    "col_ood_ppl","col_ood_top1","col_ood_top5","col_median_id","col_median_ood",
+    "col_delta_id","col_delta_ood","col_repro","col_status","col_bundle","col_source"];
+  var table = el("table");
+  var thead = el("thead");
+  thead.innerHTML = "<tr>" + cols.map(function (k) {
+    var extra = k === "col_val_ppl" ? " <span class='badge b-derived'>" + t("derived_badge") + "</span>" : "";
+    return "<th>" + t(k) + extra + "</th>";
+  }).join("") + "</tr>";
+  table.appendChild(thead);
+  var tbody = el("tbody");
+  c.main.forEach(function (a) {
+    var tr = el("tr");
+    tr.innerHTML =
+      "<td>" + a.id + "</td><td>" + a.arch + "</td>" +
+      "<td>" + a.mechanism + "</td><td class='num'>" + fmtInt(a.seed) + "</td>" +
+      "<td class='num'>" + fmtInt(a.params_anchor) + "</td>" +
+      "<td class='num'>" + fmt(a.best_val_loss) + "</td>" +
+      "<td class='num'>" + fmt(a.val_ppl) + "</td>" +
+      "<td class='num'>" + fmt(a.id_ppl) + "</td><td class='num'>" + fmt(a.id_top1) + "</td>" +
+      "<td class='num'>" + fmt(a.id_top5) + "</td>" +
+      "<td class='num'>" + fmt(a.ood_ppl) + "</td><td class='num'>" + fmt(a.ood_top1) + "</td>" +
+      "<td class='num'>" + fmt(a.ood_top5) + "</td>" +
+      "<td class='num'>" + fmtInt(a.median_id) + "</td><td class='num'>" + fmtInt(a.median_ood) + "</td>" +
+      "<td class='num'>" + fmtDelta(a.delta_id_ppl) + "</td>" +
+      "<td class='num'>" + fmtDelta(a.delta_ood_ppl) + "</td>" +
+      "<td>" + reproBadge(a.repro) + "</td>" +
+      "<td>" + badge(a.status) + "</td>" +
+      "<td>" + bundleCell(a) + "</td><td class='src'>" + a.source + "</td>";
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  sec.appendChild(table);
+  if (c.anomaly) {
+    var an = c.anomaly;
+    var anText = t("anomaly_note")
+      .replace("{arm}", an.arm).replace("{val_ppl}", fmt(an.val_ppl))
+      .replace("{rank_val}", an.rank_val).replace("{lowest}", an.lowest)
+      .replace("{lowest_ppl}", fmt(an.lowest_ppl)).replace("{id_ppl}", fmt(an.id_ppl))
+      .replace("{rank_id}", an.rank_id).replace("{baseline}", an.baseline)
+      .replace("{baseline_id_ppl}", fmt(an.baseline_id_ppl));
+    sec.appendChild(el("p", {class:"banner freeze"}, anText));
+  }
+  var note = el("p", {class:"note"}, t("delta_note") + " " + t("derived_note"));
+  sec.appendChild(note);
+  if (c.rank_missing_arms.length) {
+    sec.appendChild(el("p", {class:"note"},
+      t("rank_missing_note").replace("{arms}", c.rank_missing_arms.join(", "))));
+  }
+}
+function renderPaused(snap) {
+  var sec = document.getElementById("paused");
+  var rows = snap.comparison.paused || [];
+  if (!rows.length) return;
+  sec.appendChild(el("h2", null, t("paused_title")));
+  var table = el("table");
+  table.innerHTML = "<thead><tr><th>" + t("col_id") + "</th><th>" + t("col_status") +
+    "</th><th>" + t("col_best_val_loss") + "</th><th>" + t("col_id_ppl") +
+    "</th><th>" + t("col_ood_ppl") + "</th><th>" + t("col_source") + "</th></tr>";
+  var tbody = el("tbody");
+  rows.forEach(function (a) {
+    var tr = el("tr", {class:"row-partial"});
+    var partialNote = t("partial_note")
+      .replace("{completed}", a.epochs_completed).replace("{planned}", a.epochs_planned)
+      .replace("{reason}", a.stop_reason);
+    tr.innerHTML = "<td>" + a.id + "</td><td>" + badge(a.status) +
+      ' <span class="badge b-partial">' + t("partial_badge") + " (" +
+      a.epochs_completed + "/" + a.epochs_planned + ")</span></td>" +
+      "<td class='num'>" + fmt(a.val_loss) + "</td>" +
+      "<td class='num'>" + fmt(a.id_ppl) + "</td><td class='num'>" + fmt(a.ood_ppl) + "</td>" +
+      "<td class='src'>" + a.source + "<br><span class='note'>" + partialNote + "</span></td>";
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  sec.appendChild(table);
+}
+function renderArchived(snap) {
+  var sec = document.getElementById("archived");
+  var items = snap.comparison.archived || [];
+  if (!items.length) return;
+  sec.appendChild(el("h2", null, t("archived_title")));
+  var table = el("table");
+  table.innerHTML = "<thead><tr><th>" + t("col_dir") + "</th><th>" + t("col_kind") +
+    "</th><th>" + t("col_reason") + "</th></tr>";
+  var tbody = el("tbody");
+  items.forEach(function (q) {
+    var tr = el("tr");
+    tr.innerHTML = "<td class='src'>" + q.dir + "</td><td>" + q.kind +
+      "</td><td class='note'>" + t(q.reason_key) + "</td>";
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  sec.appendChild(table);
+}
+function renderDenom(snap) {
+  var sec = document.getElementById("denom");
+  var d = snap.comparison.denominators;
+  sec.appendChild(el("h2", null, t("denom_title")));
+  var div = el("div", {class:"legend"});
+  div.innerHTML =
+    "<ul>" +
+    "<li>" + t("denom_id").replace("{id_n}", d.id_n).replace("{head}", d.id_excluded_head)
+      .replace("{oov}", d.id_excluded_oov).replace("{ood_n}", d.ood_n) + "</li>" +
+    "<li>" + t("denom_b").replace("{b_id}", d.family_b_id).replace("{b_ood}", d.family_b_ood) + "</li>" +
+    "<li>" + t("denom_c").replace("{c_id}", d.family_c_id).replace("{c_ood}", d.family_c_ood) + "</li>" +
+    "<li>" + t("denom_rank_pointer") + "</li>" +
+    "</ul>";
+  sec.appendChild(div);
+}
+function renderQueue(snap) {
+  var sec = document.getElementById("queue");
+  var head = snap.queue.launch_head;
+  var headLabel = head ? head.arm_id + " (" + head.status + ")" : "none";
+  sec.appendChild(el("h2", null, t("queue_title") + " · " + t("launch_head") + ": <code>" + headLabel + "</code>"));
+  var table = el("table");
+  var thead = el("thead");
+  thead.innerHTML = "<tr><th>" + t("col_id") + "</th><th>" + t("col_status") + "</th><th>" +
+    t("col_exit") + "</th><th>" + t("col_exit_source") + "</th><th>" +
+    t("col_early_stop") + "</th><th>" + t("col_paused_epoch") + "</th><th>" +
+    t("col_stopped_at") + "</th><th>" + t("col_resume") + "</th><th>" + t("col_run_dir") + "</th>";
+  table.appendChild(thead);
+  var tbody = el("tbody");
+  snap.queue.items.forEach(function (q) {
+    var tr = el("tr");
+    tr.innerHTML = "<td>" + q.id + "</td><td>" + badge(q.status) + "</td>" +
+      '<td class="num">' + q.exit_code + "</td>" +
+      '<td class="src">' + q.exit_source + "</td>" +
+      '<td class="num">' + q.early_stop_epoch + "</td>" +
+      '<td class="num">' + q.paused_epoch + "</td>" +
+      '<td class="num">' + q.stopped_at_epoch + "</td>" +
+      '<td class="src">' + q.resume_from + "</td>" +
+      '<td class="src">' + q.run_dir + "</td>";
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  sec.appendChild(table);
+}
+function renderGates(snap) {
+  var sec = document.getElementById("gates");
+  sec.appendChild(el("h2", null, t("gates_title")));
+  var table = el("table");
+  table.innerHTML = "<thead><tr><th>" + t("col_file") + "</th><th>" + t("col_prev") + "</th><th>" +
+    t("col_next") + "</th><th>" + t("col_verdict") + "</th><th>" + t("col_valid") + "</th><th>" +
+    t("col_note") + "</th></tr>";
+  var tbody = el("tbody");
+  snap.gates.forEach(function (g) {
+    var tr = el("tr");
+    var valid = g.valid ? '<span class="badge b-done">' + t("valid") + "</span>"
+      : '<span class="badge b-aborted">' + t("invalid") + "</span>";
+    var noteText = g.note_key && g.note_key !== "unknown" ? t(g.note_key) : g.note;
+    if (g.note_key === "gate_note_dry_run") {
+      noteText = noteText.replace("{verdict}", g.verdict);
+    }
+    var kindLabel = (g.kind && g.kind !== "apply")
+      ? '<br><span class="badge b-partial">' + t("gate_kind_" + g.kind) + "</span>" : "";
+    tr.innerHTML = "<td class='src'>" + g.file + "</td><td>" + g.prev + "</td><td>" +
+      g.next + "</td><td class='num'>" + g.verdict + kindLabel + "</td><td>" + valid + "</td>" +
+      '<td class="note">' + noteText + "</td>";
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  sec.appendChild(table);
+}
+function renderLegend() {
+  var sec = document.getElementById("legend");
+  sec.appendChild(el("h2", null, t("legend_title")));
+  var div = el("div", {class:"legend"});
+  div.innerHTML =
+    "<ul>" +
+    "<li>" + t("legend_a") + "</li>" +
+    "<li>" + t("legend_b") + "</li>" +
+    "<li>" + t("legend_c") + "</li>" +
+    "</ul>";
+  sec.appendChild(div);
+}
+function renderQuarantine(extras) {
+  var sec = document.getElementById("quarantine");
+  var shells = (extras.quarantine_dirs || []).filter(function (q) {
+    return q.kind === "empty shell";
+  });
+  if (!shells.length) return;
+  sec.appendChild(el("h2", null, t("quarantine_title")));
+  var table = el("table");
+  table.innerHTML = "<thead><tr><th>" + t("col_dir") + "</th><th>" + t("col_kind") + "</th><th>" + t("col_note") + "</th></tr>";
+  var tbody = el("tbody");
+  shells.forEach(function (q) {
+    var tr = el("tr");
+    tr.innerHTML = "<td class='src'>" + q.dir + "</td><td>" + q.kind + "</td><td class='note'>" + q.note + "</td>";
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  sec.appendChild(table);
+}
+var snap = JSON.parse(document.getElementById("snapshot").textContent);
+var extras = JSON.parse(document.getElementById("extras").textContent);
+document.getElementById("title").textContent = t("page_title");
+document.getElementById("generated").textContent = t("generated_at") + ": " + snap.generated_at;
+document.getElementById("observation").textContent = t("observation_only");
+renderHost(snap); renderCloud(snap); renderDrift(snap); renderFreeze(snap); renderComparison(snap);
+renderPaused(snap); renderArchived(snap); renderDenom(snap); renderQueue(snap);
+renderGates(snap); renderLegend(); renderQuarantine(extras);
+</script>
+</body>
+</html>

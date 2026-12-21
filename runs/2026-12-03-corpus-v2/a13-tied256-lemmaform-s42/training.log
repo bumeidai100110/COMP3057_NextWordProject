@@ -1,0 +1,17 @@
+[Thermal] cooldown check: 59.46 C | util 0.0% | power 33.55 W | mem 1507.0 MiB at 0.0 s
+[Thermal] cooldown check: 56.82 C | util 0.0% | power 21.42 W | mem 1511.0 MiB at 60.1 s
+[Thermal] cooldown check: 57.2 C | util 0.0% | power 20.72 W | mem 1511.0 MiB at 120.2 s
+[Thermal] sampling started | idle before launch: {'temperature_c': 57.17, 'power_w': 20.7, 'clock_mhz': 1905.0, 'utilisation_pct': 0.0, 'memory_mib': 1511.0}
+[Data] v2 corpus: 38 train / 2 test books
+[Data] Vocabulary: 28,181 types (min_freq=4)
+[Data]   train: 3,396,125 tokens
+[Data]     val: 424,514 tokens, OOV 1,672 (0.39%)
+[Data] test_id: 826,139 tokens, OOV 3,817 (0.46%)
+[Data] test_ood: 554,267 tokens, OOV 12,472 (2.25%)
+==============================================================================
+Variant: both | device: cuda
+Model parameters: 15,008,684 | context: 32 | vocab: 28,181
+Train windows: 3,395,453 | Val windows: 423,842 | Test-ID: 824,923 | Test-OOD: 554,203
+==============================================================================
+[Thermal] in-run peak 58.64 C | mean 57.91 C | peak power 22.92 W | samples 2 | child exit 1
+[Thermal] record: D:\Desktop\作业\COMP3057\3057Project\runs\2026-12-03-corpus-v2\a13-tied256-lemmaform-s42\thermal\thermal-attempt01.json

@@ -1,0 +1,9 @@
+2026-12-07T00:26:32+08:00 source=cli command=start arm=A16_tied256_attn_s42 pid=1828
+2026-12-07T02:46:12+08:00 source=serve command=start arm=A17_tied256_copy_s42 pid=14016
+2026-12-07T02:51:38+08:00 source=cli command=stop-after-epoch arm=A17_tied256_copy_s42 pid=-
+2026-12-07T11:00:14+08:00 source=serve command=start arm=A17_tied256_copy_s42 pid=34432
+2026-12-07T15:47:43+08:00 source=serve command=start arm=A18_tied256_interlyr_s42 pid=13088
+2026-12-07T16:05:14+08:00 source=cli command=stop-after-epoch arm=A18_tied256_interlyr_s42 pid=-
+2026-12-07T18:03:17+08:00 source=serve command=start arm=A18_tied256_interlyr_s42 pid=31688
+2026-12-07T19:04:33+08:00 source=serve command=start arm=A13_tied256_lemmaform_s42 pid=1764
+2026-12-07T19:07:48+08:00 source=serve command=start arm=A19_untied256_basic_s42 pid=10632

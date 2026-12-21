@@ -1,0 +1,523 @@
+{
+  "device": "cuda",
+  "part2_35tok": [
+    {
+      "key": "A15_greedy",
+      "model": "A15",
+      "decoder": "greedy",
+      "label": "A15 Basic Tied (256d, 21b) | Greedy (w=1)",
+      "distinct_1": 0.5142857142857142,
+      "distinct_2": 0.7058823529411765,
+      "repeated_4gram": 0.15625,
+      "text": "the young lady was a little more than a man . she was not a very good man , and she was not a man of the same . she was not a man of",
+      "continuation": [
+        "the",
+        "young",
+        "lady",
+        "was",
+        "a",
+        "little",
+        "more",
+        "than",
+        "a",
+        "man",
+        ".",
+        "she",
+        "was",
+        "not",
+        "a",
+        "very",
+        "good",
+        "man",
+        ",",
+        "and",
+        "she",
+        "was",
+        "not",
+        "a",
+        "man",
+        "of",
+        "the",
+        "same",
+        ".",
+        "she",
+        "was",
+        "not",
+        "a",
+        "man",
+        "of"
+      ]
+    },
+    {
+      "key": "A15_beam",
+      "model": "A15",
+      "decoder": "beam",
+      "label": "A15 Basic Tied (256d, 21b) | Beam (w=5, a=0.7, norep=3)",
+      "distinct_1": 0.6857142857142857,
+      "distinct_2": 0.8823529411764706,
+      "repeated_4gram": 0.0,
+      "text": "it was not to be done . \" i am sure you are very good , \" said miss marjoribanks , \" but i am very sorry for it . \" \" i don't know",
+      "continuation": [
+        "it",
+        "was",
+        "not",
+        "to",
+        "be",
+        "done",
+        ".",
+        "\"",
+        "i",
+        "am",
+        "sure",
+        "you",
+        "are",
+        "very",
+        "good",
+        ",",
+        "\"",
+        "said",
+        "miss",
+        "marjoribanks",
+        ",",
+        "\"",
+        "but",
+        "i",
+        "am",
+        "very",
+        "sorry",
+        "for",
+        "it",
+        ".",
+        "\"",
+        "\"",
+        "i",
+        "don't",
+        "know"
+      ]
+    },
+    {
+      "key": "A01_greedy",
+      "model": "A01",
+      "decoder": "greedy",
+      "label": "A01 Core M1+M2 (256d, 21b) | Greedy (w=1)",
+      "distinct_1": 0.45714285714285713,
+      "distinct_2": 0.5882352941176471,
+      "repeated_4gram": 0.21875,
+      "text": "she was not at all a little in her own room . she was not a little surprised , but she was not a little surprised , and she was not a little surprised .",
+      "continuation": [
+        "she",
+        "was",
+        "not",
+        "at",
+        "all",
+        "a",
+        "little",
+        "in",
+        "her",
+        "own",
+        "room",
+        ".",
+        "she",
+        "was",
+        "not",
+        "a",
+        "little",
+        "surprised",
+        ",",
+        "but",
+        "she",
+        "was",
+        "not",
+        "a",
+        "little",
+        "surprised",
+        ",",
+        "and",
+        "she",
+        "was",
+        "not",
+        "a",
+        "little",
+        "surprised",
+        "."
+      ]
+    },
+    {
+      "key": "A01_beam",
+      "model": "A01",
+      "decoder": "beam",
+      "label": "A01 Core M1+M2 (256d, 21b) | Beam (w=5, a=0.7, norep=3)",
+      "distinct_1": 0.6857142857142857,
+      "distinct_2": 0.9117647058823529,
+      "repeated_4gram": 0.0,
+      "text": "he was not at home . \" i am sure i am very glad to see him , \" she said , with a sigh . \" oh , yes , \" said mrs .",
+      "continuation": [
+        "he",
+        "was",
+        "not",
+        "at",
+        "home",
+        ".",
+        "\"",
+        "i",
+        "am",
+        "sure",
+        "i",
+        "am",
+        "very",
+        "glad",
+        "to",
+        "see",
+        "him",
+        ",",
+        "\"",
+        "she",
+        "said",
+        ",",
+        "with",
+        "a",
+        "sigh",
+        ".",
+        "\"",
+        "oh",
+        ",",
+        "yes",
+        ",",
+        "\"",
+        "said",
+        "mrs",
+        "."
+      ]
+    },
+    {
+      "key": "A21v2_greedy",
+      "model": "A21v2",
+      "decoder": "greedy",
+      "label": "A21-v2 512d+OV (38b) | Greedy (w=1)",
+      "distinct_1": 0.7142857142857143,
+      "distinct_2": 0.9117647058823529,
+      "repeated_4gram": 0.03125,
+      "text": "the old lady was not so much as to be seen in the room . \" i am sure you will not be so happy , \" said mrs . trevelyan . \" i am",
+      "continuation": [
+        "the",
+        "old",
+        "lady",
+        "was",
+        "not",
+        "so",
+        "much",
+        "as",
+        "to",
+        "be",
+        "seen",
+        "in",
+        "the",
+        "room",
+        ".",
+        "\"",
+        "i",
+        "am",
+        "sure",
+        "you",
+        "will",
+        "not",
+        "be",
+        "so",
+        "happy",
+        ",",
+        "\"",
+        "said",
+        "mrs",
+        ".",
+        "trevelyan",
+        ".",
+        "\"",
+        "i",
+        "am"
+      ]
+    },
+    {
+      "key": "A21v2_beam",
+      "model": "A21v2",
+      "decoder": "beam",
+      "label": "A21-v2 512d+OV (38b) | Beam (w=5, a=0.7, norep=3)",
+      "distinct_1": 0.7142857142857143,
+      "distinct_2": 0.9411764705882353,
+      "repeated_4gram": 0.0,
+      "text": "he was not in the least afraid of her . \" i am not afraid , \" said mr . gibson , \" that i should be very glad to see you . \" \"",
+      "continuation": [
+        "he",
+        "was",
+        "not",
+        "in",
+        "the",
+        "least",
+        "afraid",
+        "of",
+        "her",
+        ".",
+        "\"",
+        "i",
+        "am",
+        "not",
+        "afraid",
+        ",",
+        "\"",
+        "said",
+        "mr",
+        ".",
+        "gibson",
+        ",",
+        "\"",
+        "that",
+        "i",
+        "should",
+        "be",
+        "very",
+        "glad",
+        "to",
+        "see",
+        "you",
+        ".",
+        "\"",
+        "\""
+      ]
+    }
+  ],
+  "benchmark_4prompts_40tok": [
+    {
+      "key": "A15_greedy",
+      "model": "A15",
+      "decoder": "greedy",
+      "label": "A15 Basic Tied (256d, 21b) | Greedy (w=1)",
+      "mean_distinct_1": 0.53125,
+      "mean_distinct_2": 0.717948717948718,
+      "mean_repeated_4gram": 0.12837837837837837,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "the young lady was a little more than a man . she was not a very good man , and she was not a man of the same . she was not a man of a kind , and a",
+          "distinct_1": 0.475,
+          "distinct_2": 0.717948717948718,
+          "repeated_4gram": 0.1351351351351351
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the door was closed . \" i don't know what i have done , \" said the doctor , \" and i am sure i am not so much obliged to you . \" \" i am sure i am",
+          "distinct_1": 0.6,
+          "distinct_2": 0.7948717948717948,
+          "repeated_4gram": 0.05405405405405406
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the house . \" i am sure i am not very sorry , \" said mrs . norris , \" and i am sure i am not so much obliged to you . \" \" i am sure i am",
+          "distinct_1": 0.5,
+          "distinct_2": 0.6666666666666666,
+          "repeated_4gram": 0.16216216216216217
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "the door . \" i have been thinking of it , \" said mrs . trevelyan . \" i am sure i am not so much obliged to you . \" \" i am sure i am not so much",
+          "distinct_1": 0.55,
+          "distinct_2": 0.6923076923076923,
+          "repeated_4gram": 0.16216216216216217
+        }
+      ]
+    },
+    {
+      "key": "A15_beam",
+      "model": "A15",
+      "decoder": "beam",
+      "label": "A15 Basic Tied (256d, 21b) | Beam (w=5, a=0.7, norep=3)",
+      "mean_distinct_1": 0.60625,
+      "mean_distinct_2": 0.8717948717948718,
+      "mean_repeated_4gram": 0.0,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "it was not to be done . \" i am sure you are very good , \" said miss marjoribanks , \" but i am very sorry for it . \" \" i don't know what you mean , \"",
+          "distinct_1": 0.65,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the door was closed . \" i don't know what you mean , \" said mrs . poyser , \" but i don't see what i have to say to you . \" \" well , my dear , i",
+          "distinct_1": 0.6,
+          "distinct_2": 0.9230769230769231,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the house . \" i am very sorry , \" she said , \" but i am sure i am not so much obliged to you . \" \" yes , \" said mrs . norris , \" that i",
+          "distinct_1": 0.575,
+          "distinct_2": 0.8461538461538461,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "it . \" i don't know what you mean , \" said mrs . trevelyan , \" and i am sure i am not so much obliged to you . \" \" i am very glad to say , \"",
+          "distinct_1": 0.6,
+          "distinct_2": 0.8461538461538461,
+          "repeated_4gram": 0.0
+        }
+      ]
+    },
+    {
+      "key": "A01_greedy",
+      "model": "A01",
+      "decoder": "greedy",
+      "label": "A01 Core M1+M2 (256d, 21b) | Greedy (w=1)",
+      "mean_distinct_1": 0.36875,
+      "mean_distinct_2": 0.4807692307692308,
+      "mean_repeated_4gram": 0.3918918918918919,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "she was not at all a little in her own room . she was not a little surprised , but she was not a little surprised , and she was not a little surprised . she was a little disappointed",
+          "distinct_1": 0.425,
+          "distinct_2": 0.5641025641025641,
+          "repeated_4gram": 0.18918918918918914
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the sun was shining . the sun was shining in the dark , and the sun was shining in the dark , and the sun was shining in the dark , and the sun was shining in the dark ,",
+          "distinct_1": 0.225,
+          "distinct_2": 0.28205128205128205,
+          "repeated_4gram": 0.6486486486486487
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the evening . elizabeth was not very agreeable to her , and she was not very agreeable to her . she was not very agreeable to her , and she was not very agreeable to her . she was not",
+          "distinct_1": 0.325,
+          "distinct_2": 0.38461538461538464,
+          "repeated_4gram": 0.5405405405405406
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "him at the door . \" i am sure i am not at all to be at home , \" said the captain , \" and i am sure i am not at all to be able to be a",
+          "distinct_1": 0.5,
+          "distinct_2": 0.6923076923076923,
+          "repeated_4gram": 0.18918918918918914
+        }
+      ]
+    },
+    {
+      "key": "A01_beam",
+      "model": "A01",
+      "decoder": "beam",
+      "label": "A01 Core M1+M2 (256d, 21b) | Beam (w=5, a=0.7, norep=3)",
+      "mean_distinct_1": 0.65,
+      "mean_distinct_2": 0.8974358974358975,
+      "mean_repeated_4gram": 0.0,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "he was not at home . \" i am sure i am very glad to see him , \" she said , with a sigh . \" oh , yes , \" said mrs . dodd , \" i have",
+          "distinct_1": 0.65,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the sun was shining , and the light of the sun had come to the end of the house . \" i don't know what you mean , \" said miss marjoribanks , with a sigh . \" oh ,",
+          "distinct_1": 0.7,
+          "distinct_2": 0.9230769230769231,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the evening . elizabeth was not very agreeable to her , and she could not say , \" i am sure i am very glad to see her , \" she said , with a little sigh . \" i",
+          "distinct_1": 0.65,
+          "distinct_2": 0.8974358974358975,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "him at the door of the house . the door was opened , and the door opened . \" i am going to see him , \" said mrs . lecount . \" it is not the case , \"",
+          "distinct_1": 0.6,
+          "distinct_2": 0.8974358974358975,
+          "repeated_4gram": 0.0
+        }
+      ]
+    },
+    {
+      "key": "A21v2_greedy",
+      "model": "A21v2",
+      "decoder": "greedy",
+      "label": "A21-v2 512d+OV (38b) | Greedy (w=1)",
+      "mean_distinct_1": 0.425,
+      "mean_distinct_2": 0.5833333333333333,
+      "mean_repeated_4gram": 0.30405405405405406,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "the old lady was not so much as to be seen in the room . \" i am sure you will not be so happy , \" said mrs . trevelyan . \" i am sure you will not be",
+          "distinct_1": 0.625,
+          "distinct_2": 0.7948717948717948,
+          "repeated_4gram": 0.16216216216216217
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the sun was shining . the sun was shining in the sky , and the sky was bright and bright . the sun was shining in the sky , and the sky was bright and bright . the sky was",
+          "distinct_1": 0.25,
+          "distinct_2": 0.41025641025641024,
+          "repeated_4gram": 0.43243243243243246
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the park . elizabeth was not at all surprised at the idea of her being in the house . she was not in the least surprised at her sister's absence . she was not in the least surprised at the",
+          "distinct_1": 0.475,
+          "distinct_2": 0.6923076923076923,
+          "repeated_4gram": 0.16216216216216217
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "him . \" i am not going to be married , \" said the doctor . \" i am not going to be married . \" \" i am not going to be married , \" said the doctor .",
+          "distinct_1": 0.35,
+          "distinct_2": 0.4358974358974359,
+          "repeated_4gram": 0.45945945945945943
+        }
+      ]
+    },
+    {
+      "key": "A21v2_beam",
+      "model": "A21v2",
+      "decoder": "beam",
+      "label": "A21-v2 512d+OV (38b) | Beam (w=5, a=0.7, norep=3)",
+      "mean_distinct_1": 0.64375,
+      "mean_distinct_2": 0.9038461538461539,
+      "mean_repeated_4gram": 0.0,
+      "prompts": [
+        {
+          "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+          "text": "he was not in the least afraid of her . \" i am not afraid , \" said mr . gibson , \" that i should be very glad to see you . \" \" i should like to see",
+          "distinct_1": 0.65,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+          "text": "the sun was shining in the air . \" i am not going to speak to you , \" he said , \" and i am going to be married . \" \" you are going to marry me ?",
+          "distinct_1": 0.625,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+          "text": "the house . she was not in the least afraid of mr . darcy , but she could not but feel that he was not afraid of her . \" i am afraid , \" said she , \" that",
+          "distinct_1": 0.575,
+          "distinct_2": 0.9230769230769231,
+          "repeated_4gram": 0.0
+        },
+        {
+          "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+          "text": "him again . the old man and his wife were in the habit of speaking to each other , and the old lady , who had been in a state of excitement , was not in the least afraid of",
+          "distinct_1": 0.725,
+          "distinct_2": 0.9487179487179487,
+          "repeated_4gram": 0.0
+        }
+      ]
+    }
+  ]
+}

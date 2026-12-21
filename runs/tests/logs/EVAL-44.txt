@@ -1,0 +1,57 @@
+EVAL-44 — A1 arm nine-metric suite and paired bootstrap vs TRAIN-25 (2026-12-02)
+================================================================================
+
+Checkpoint: runs/2026-12-02-arch-a1-tie/checkpoints/both.pt
+Variant both, seed 42, vocab 10,624, parameters 4,967,041
+Suite: code/tools/metric_suite.py --splits test_id,test_ood --bootstrap 1000
+Bootstrap: code/tools/bootstrap_delta.py --iterations 1000 --seed 20261127
+
+Nine headline metrics (word-target subset)
+------------------------------------------
+
+Test-ID (n = 102,174)
+  top1                0.1912
+  top5                0.4063
+  gold rank median   10.0000
+  gold rank mean    205.1415
+  high top-500 ppl    26.0413
+  mid 501-2000 ppl 1,239.7947
+  long-tail/OOV ppl 5,205.5887
+
+Test-OOD (n = 270,385)
+  top1                0.2062
+  top5                0.4246
+  gold rank median    9.0000
+  gold rank mean    188.5762
+  high top-500 ppl    25.7147
+  mid 501-2000 ppl 1,208.5898
+  long-tail/OOV ppl 1,061.7170
+
+Diagnostic aggregate ppl (all targets, not headline): ID 67.1070, OOD 58.0778.
+
+Paired percentile bootstrap vs TRAIN-25
+---------------------------------------
+
+Test-ID:  baseline ppl 100.5940 -> A1 105.5931
+  delta_pct +4.9696 | 95% CI [+4.3181, +5.6348] | crosses_zero=false | resolved
+Test-OOD: baseline ppl  84.9374 -> A1  90.5852
+  delta_pct +6.6493 | 95% CI [+6.2482, +7.0367] | crosses_zero=false | resolved
+
+Validation: TRAIN-25 best val 4.153428559802993 -> A1 best 4.210709734639582
+  delta +0.0573 nats (+1.3791% relative, worse)
+
+Noise floors (2*sd): ID 0.1810, OOD 1.2123, val 0.0040; both test intervals sit
+clear of zero and clear of the floors.
+
+Verdict
+-------
+FAIL / rejected: A1 significantly worse than TRAIN-25. Neither noise nor
+overfitting (train/val gap 0.0439; plateau from epoch 20, no early-stop cut).
+Bottleneck is representational capacity, not memorisation.
+
+Artifacts
+---------
+results/both_metrics_suite.json
+results/bootstrap_a1_vs_train25_test_id.json
+results/bootstrap_a1_vs_train25_test_ood.json
+gate_a1_tie.json

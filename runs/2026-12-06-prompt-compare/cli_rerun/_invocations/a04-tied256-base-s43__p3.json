@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "mr. casaubon had never been a man of",
+  "top5": [
+    {
+      "word": "a",
+      "probability": 0.1695
+    },
+    {
+      "word": "his",
+      "probability": 0.1556
+    },
+    {
+      "word": "the",
+      "probability": 0.1113
+    },
+    {
+      "word": "any",
+      "probability": 0.0243
+    },
+    {
+      "word": "an",
+      "probability": 0.0203
+    }
+  ],
+  "mean_p_generate": 0.9282362977663676,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "casaubon",
+    "decoded_token": "<unk>",
+    "weight": 0.8975581526756287
+  },
+  "continuation": {
+    "text": "a man . he had been a man of a man who had been a man of a man who had been a man of a man who had been",
+    "full_text": "mr . casaubon had never been a man of a man . he had been a man of a man who had been a man of a man who had been a man of a man who had been",
+    "continuation_tokens": [
+      "a",
+      "man",
+      ".",
+      "he",
+      "had",
+      "been",
+      "a",
+      "man",
+      "of",
+      "a",
+      "man",
+      "who",
+      "had",
+      "been",
+      "a",
+      "man",
+      "of",
+      "a",
+      "man",
+      "who",
+      "had",
+      "been",
+      "a",
+      "man",
+      "of",
+      "a",
+      "man",
+      "who",
+      "had",
+      "been"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "mr. casaubon had never been a man of",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p3.json"
+  ]
+}

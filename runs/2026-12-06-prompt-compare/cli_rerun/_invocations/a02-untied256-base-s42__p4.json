@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "the word was quite new to her, and she repeated it aloud:",
+  "top5": [
+    {
+      "word": ",",
+      "probability": 0.4445
+    },
+    {
+      "word": "\"",
+      "probability": 0.1026
+    },
+    {
+      "word": "and",
+      "probability": 0.069
+    },
+    {
+      "word": "the",
+      "probability": 0.0606
+    },
+    {
+      "word": "she",
+      "probability": 0.0422
+    }
+  ],
+  "mean_p_generate": 0.8840994258721669,
+  "copy_diagnostic": {
+    "argmax_position": 7,
+    "surface_token": ",",
+    "decoded_token": ",",
+    "weight": 0.7925412654876709
+  },
+  "continuation": {
+    "text": ", as she had been in the room , she had been in the room , and had been in the room , and had been in the room ,",
+    "full_text": "the word was quite new to her , and she repeated it aloud : , as she had been in the room , she had been in the room , and had been in the room , and had been in the room ,",
+    "continuation_tokens": [
+      ",",
+      "as",
+      "she",
+      "had",
+      "been",
+      "in",
+      "the",
+      "room",
+      ",",
+      "she",
+      "had",
+      "been",
+      "in",
+      "the",
+      "room",
+      ",",
+      "and",
+      "had",
+      "been",
+      "in",
+      "the",
+      "room",
+      ",",
+      "and",
+      "had",
+      "been",
+      "in",
+      "the",
+      "room",
+      ","
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "the word was quite new to her, and she repeated it aloud:",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p4.json"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "label": "+M1+M2 both (A01 vs A15) [test_id]",
+  "metric": "word_target perplexity",
+  "point": {
+    "baseline_ppl": 168.6823,
+    "candidate_ppl": 151.7408,
+    "delta_pct": -10.0435
+  },
+  "interval": {
+    "method": "paired percentile bootstrap",
+    "iterations": 1000,
+    "seed": 20261208,
+    "low_pct": -10.3002,
+    "high_pct": -9.7854,
+    "crosses_zero": false,
+    "width_pct": 0.5148
+  },
+  "replicates": {
+    "mean_pct": -10.0445,
+    "sd_pct": 0.1319
+  },
+  "sample": {
+    "word_targets": 688175,
+    "split": "test_id"
+  },
+  "inputs": {
+    "baseline": "runs/2026-12-08-v2-bootstrap/token_losses/a15_test_id.npz",
+    "candidate": "runs/2026-12-08-v2-bootstrap/token_losses/a01_test_id.npz"
+  },
+  "verdict": "resolved: interval excludes zero"
+}

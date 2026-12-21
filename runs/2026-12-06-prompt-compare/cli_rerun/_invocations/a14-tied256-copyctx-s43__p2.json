@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "pip was a young orphan",
+  "top5": [
+    {
+      "word": ",",
+      "probability": 0.2459
+    },
+    {
+      "word": "of",
+      "probability": 0.2087
+    },
+    {
+      "word": ".",
+      "probability": 0.0705
+    },
+    {
+      "word": ";",
+      "probability": 0.0425
+    },
+    {
+      "word": "who",
+      "probability": 0.0418
+    }
+  ],
+  "mean_p_generate": 0.9138917207717896,
+  "copy_diagnostic": {
+    "argmax_position": 3,
+    "surface_token": "young",
+    "decoded_token": "young",
+    "weight": 0.7215778231620789
+  },
+  "continuation": {
+    "text": ", who was a young man of a very kind young man , and who was a young man of a very kind young man , who was a man",
+    "full_text": "pip was a young orphan , who was a young man of a very kind young man , and who was a young man of a very kind young man , who was a man",
+    "continuation_tokens": [
+      ",",
+      "who",
+      "was",
+      "a",
+      "young",
+      "man",
+      "of",
+      "a",
+      "very",
+      "kind",
+      "young",
+      "man",
+      ",",
+      "and",
+      "who",
+      "was",
+      "a",
+      "young",
+      "man",
+      "of",
+      "a",
+      "very",
+      "kind",
+      "young",
+      "man",
+      ",",
+      "who",
+      "was",
+      "a",
+      "man"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "pip was a young orphan",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p2.json"
+  ]
+}

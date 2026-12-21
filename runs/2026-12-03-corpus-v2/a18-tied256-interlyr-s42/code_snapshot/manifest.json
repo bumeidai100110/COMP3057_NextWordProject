@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "git_commit": "93998d69d499afaac2e4478fcc446e32b464d1b8",
+  "toolchain": {
+    "python_version": "3.13.0",
+    "python_executable": "D:\\Anything\\python\\python.exe",
+    "torch_version": "2.7.1+cu118",
+    "cuda_version": "11.8",
+    "cudnn_version": "90100"
+  },
+  "command_line": [
+    "D:\\Anything\\python\\python.exe",
+    "code\\train.py",
+    "--variant",
+    "basic",
+    "--seed",
+    "42",
+    "--early-stop-metric",
+    "all",
+    "--output-dir",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a18-tied256-interlyr-s42\\checkpoints",
+    "--results-dir",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a18-tied256-interlyr-s42\\results",
+    "--epochs",
+    "30",
+    "--num-workers",
+    "0",
+    "--hidden-dim",
+    "256",
+    "--context-len",
+    "32",
+    "--tied-output-init",
+    "uniform_01",
+    "--tie-weights",
+    "--interlayer-attn",
+    "--subset-file",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+    "--corpus-manifest",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+    "--vocab-file",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+    "--min-freq",
+    "4",
+    "--resume",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a18-tied256-interlyr-s42\\checkpoints\\epoch_04.pt"
+  ],
+  "files": {
+    "train.py": {
+      "sha256": "ca183a6814881fe1040da553e93b9ea89f4cba0f68396771e2c87a4edfc1d179",
+      "bytes": 23444
+    },
+    "nwlm/__init__.py": {
+      "sha256": "7e6ff424fe4fca4c8f573b40bd1f25d94312a3f67a840202aadbcbeff8da9465",
+      "bytes": 198
+    },
+    "nwlm/arm_spec.py": {
+      "sha256": "96f0f3aee0a1ffc8c4ecb3a3c14ec1939f0edb2be61627cbbcb4ba975a3e13bd",
+      "bytes": 16972
+    },
+    "nwlm/baselines.py": {
+      "sha256": "35712842e05a17d2b3751f40cba1b7203fe8194a2af57186cb9344751becfe41",
+      "bytes": 5537
+    },
+    "nwlm/bpe.py": {
+      "sha256": "c257a63bf2415692821b0101db255bf16963325d01dd17537da09c66fd3180d3",
+      "bytes": 5583
+    },
+    "nwlm/bpe_data.py": {
+      "sha256": "78e8562e67c6c5820af37d6c82d7e9869f663f2516eed4eb28fdeae36c599df2",
+      "bytes": 6093
+    },
+    "nwlm/config.py": {
+      "sha256": "ed1d50e65e0ff2900c74e09c4b4637e374fc3744d362c50b09850f64ddec1cf0",
+      "bytes": 15558
+    },
+    "nwlm/corpus.py": {
+      "sha256": "40fa499bf1677d0d720637180a798bf55ff66d4b391fec3f9370f7afb4c64259",
+      "bytes": 3571
+    },
+    "nwlm/corpus_gate.py": {
+      "sha256": "fc170cdcd8f335a1912d32c4788e72aa6eae6d6bb4c4e707f106c73b9432d824",
+      "bytes": 14243
+    },
+    "nwlm/data.py": {
+      "sha256": "df8cccf7ba8a778b669d35dde8350b4111570c9e39628552a369d379b3de2b5e",
+      "bytes": 27520
+    },
+    "nwlm/errors.py": {
+      "sha256": "565b49691a1dc5ba49879726151992446ac3a55c2fa7dac5324a616fc23a70f2",
+      "bytes": 2220
+    },
+    "nwlm/evaluation.py": {
+      "sha256": "d2f8c81f80a74fec4073820f3f9fdea035abe726ab24211bf4d3ca1b612c8740",
+      "bytes": 14076
+    },
+    "nwlm/generation.py": {
+      "sha256": "0b69c92d6387b8792257ce7380b501db97316296afa1286f9a0780b39ed58e8b",
+      "bytes": 6972
+    },
+    "nwlm/head_recheck.py": {
+      "sha256": "1ab0863fb43a115d184f931fe7643c0e185f5001f00121d405d71e69b5999e44",
+      "bytes": 13474
+    },
+    "nwlm/held_out.py": {
+      "sha256": "29a0883f94a5476a08d431b3d2eced1d61eb4f6f8e2b1f2a7a46530355d074b8",
+      "bytes": 3475
+    },
+    "nwlm/irregular_data.py": {
+      "sha256": "e07a83cbdc5bc9747bf60539c684c29d631ef01483d0d42e08fcb71bf5284b5e",
+      "bytes": 8557
+    },
+    "nwlm/lemma_map.py": {
+      "sha256": "48ca87a8fa6b8abe7281fbb254c65b4c8bb3e44999547dbe261dbefeb0fc5019",
+      "bytes": 7002
+    },
+    "nwlm/lexicon.py": {
+      "sha256": "ddfb5691da84790256b5f3766d7d134a985fd7bf8fec7c496b04e8d54fc92d34",
+      "bytes": 18027
+    },
+    "nwlm/lexicon_v3.py": {
+      "sha256": "1eec368ba9ac1af24f185791d5fe796002c73cb087990c9104c9f9617e6295f1",
+      "bytes": 35287
+    },
+    "nwlm/lexicon_v4.py": {
+      "sha256": "7403f855154bdddcbfb3da7cf8efb751366393ceeb243fa07bb2a45a89f82733",
+      "bytes": 20909
+    },
+    "nwlm/lexicon_v5.py": {
+      "sha256": "d1ad9235800f371f42e473a7cc1ce353af93bc3e29d9b731dcf1996bdca0c7b2",
+      "bytes": 4168
+    },
+    "nwlm/manifest.py": {
+      "sha256": "715efa9d5806cf337ed3559e53dabe54637f9dc531727600d86bbf1d44b086c7",
+      "bytes": 4939
+    },
+    "nwlm/models.py": {
+      "sha256": "69d3d22f0848cf309592980acbae3b9e8202a28751e23e23a004188e96d1e75d",
+      "bytes": 39247
+    },
+    "nwlm/morph_assembly.py": {
+      "sha256": "61ed4b7bce77dbe3b896c40067e565c84da82744569d6e864cc4ce0c26cd1de6",
+      "bytes": 18253
+    },
+    "nwlm/morph_data.py": {
+      "sha256": "1a801a4a06f889792ac83a47cde956b2c99fbe483ae1000fa464099d2675ae0f",
+      "bytes": 17906
+    },
+    "nwlm/morph_decode.py": {
+      "sha256": "871b305498c06c5df5556df11f77507833420848c16396b7c41d9e5ecf9aae8f",
+      "bytes": 20598
+    },
+    "nwlm/morph_model.py": {
+      "sha256": "cc0c7b6a693984ad7d2ab61013963f4e4eb4e1de907ab57f9866506a8bf98707",
+      "bytes": 20949
+    },
+    "nwlm/morphology.py": {
+      "sha256": "be33fd7cb32da4512276840dde141e94ad690116f8573b7310ebe68bdf6cf731",
+      "bytes": 15727
+    },
+    "nwlm/orthographic.py": {
+      "sha256": "55622898a4b07e048fdda100da3678b73cf09e2737dae9ef30d4916b39ad1ae7",
+      "bytes": 763
+    },
+    "nwlm/provenance.py": {
+      "sha256": "08584fd3bd4c21847e589c72d7d8856467c9f6dbff148eec09d47c5ec19d14cf",
+      "bytes": 12060
+    },
+    "nwlm/realization.py": {
+      "sha256": "9d0658bb9edacd66e797e6953bd8a65694b0b85bf1da640b306a57501f333c42",
+      "bytes": 6125
+    },
+    "nwlm/registry.py": {
+      "sha256": "8496117049bb11cd8bae45e171009627e74aae888cd0e8645df9cdccb0a6444a",
+      "bytes": 6069
+    },
+    "nwlm/runtime_lock.py": {
+      "sha256": "c417bfff9f5b34c1e158bf5b242e5ec4150af5407778c116c9209ad04a438806",
+      "bytes": 15400
+    },
+    "nwlm/training.py": {
+      "sha256": "fcacec5376547ef5e8dee0a426c202c107a8ead8d89cc04d0f23015a0a934c87",
+      "bytes": 34792
+    },
+    "nwlm/utils.py": {
+      "sha256": "2df9f4eb7f80bb6c6f277c2b86adc7668c2151a5d1c523b4b53bd6b013284b71",
+      "bytes": 3599
+    },
+    "nwlm/vocab_scan.py": {
+      "sha256": "118583df3ba9d7d1d1c5b41817b23cbe7299330ac56be4a96f20377273fc33f1",
+      "bytes": 21236
+    }
+  },
+  "run": {
+    "config": {
+      "data_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\books",
+      "output_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a18-tied256-interlyr-s42\\checkpoints",
+      "results_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a18-tied256-interlyr-s42\\results",
+      "context_len": 32,
+      "min_freq": 4,
+      "embed_dim": 256,
+      "hidden_dim": 256,
+      "num_layers": 2,
+      "dropout": 0.3,
+      "attention_heads": 4,
+      "batch_size": 128,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "epochs": 30,
+      "patience": 4,
+      "grad_clip": 5.0,
+      "seed": 42,
+      "num_workers": 0,
+      "early_stop_metric": "all",
+      "copy_reads_readout": false,
+      "gen_max_len": 40,
+      "gen_temperature": 0.8,
+      "gen_top_k": 10,
+      "use_attention": false,
+      "use_copy": false,
+      "attention_view": "both",
+      "interlayer_attn": true,
+      "attn_temperature": false,
+      "attn_pos_encoding": false,
+      "attn_gate_l2": 0.0,
+      "morph_readout": "flat",
+      "smoke_test": false,
+      "max_train_tokens": null,
+      "max_eval_tokens": null,
+      "tie_weights": true,
+      "weight_drop": 0.0,
+      "embedding_dropout": 0.0,
+      "variational_dropout": 0.0,
+      "nt_asgd": false,
+      "nt_asgd_n": 5,
+      "randomized_bptt": false,
+      "rnn_min_len": 16,
+      "rnn_max_len": 32,
+      "ar_weight": 0.0,
+      "tar_weight": 0.0,
+      "doc_mixture": false,
+      "extra_train_ids": null,
+      "extra_data_dir": null,
+      "corpus_manifest": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+      "subset_file": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+      "vocab_file": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+      "tied_output_init": "uniform_01",
+      "learnable_logit_scale": false,
+      "optimizer_param_groups": false,
+      "asgd_exclude_norm_bias": false,
+      "zero_copy_pad": false,
+      "copy_embed_score": false,
+      "copy_embed_residual": false,
+      "copy_ctx_key": false,
+      "copy_aux_loss": 0.0,
+      "lemma_form": false,
+      "lemma_vocab_size": 0,
+      "lemma_repr_dim": 64,
+      "lemma_loss_weight": 0.5,
+      "lemma_map_path": null,
+      "raw_embed_dim": 128,
+      "resolved_embed_dim": 256
+    },
+    "parameters": {
+      "total": 8426262,
+      "breakdown": {
+        "embedding": 7214336,
+        "lstm": 1052672,
+        "readout": 0,
+        "copy_head": 0,
+        "output": 0,
+        "output_bias": 28181,
+        "doc_gate": 0,
+        "interlayer": 131073,
+        "lemma_head": 0,
+        "lemma_embedding": 0,
+        "form_head": 0,
+        "other": 0
+      }
+    },
+    "toolchain": {
+      "python_version": "3.13.0",
+      "python_executable": "D:\\Anything\\python\\python.exe",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "torch_version": "2.7.1+cu118",
+      "cuda_version": "11.8",
+      "cudnn_version": "90100",
+      "cudnn_deterministic": "True",
+      "cudnn_benchmark": "False",
+      "cuda_available": "True",
+      "gpu_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "gpu_total_memory_mib": "12281.5"
+    },
+    "variant": "basic",
+    "seed": 42
+  }
+}

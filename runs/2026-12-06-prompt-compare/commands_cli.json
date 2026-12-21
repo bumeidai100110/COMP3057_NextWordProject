@@ -1,0 +1,353 @@
+{
+  "task": "T-0028 round 2 CLI rerun",
+  "note": "All invocations ran through code/predict.py CLI with --json output. Greedy: max-len 30, temperature 0, top-k 0. Sampled: prompt 1, max-len 40, temperature 0.8, top-k 10, seed 1234.",
+  "greedy_settings": {
+    "temperature": 0.0,
+    "top_k": 0,
+    "max_len": 30
+  },
+  "sampled_settings": {
+    "temperature": 0.8,
+    "top_k": 10,
+    "max_len": 40,
+    "seed": 1234
+  },
+  "consistency_record": "runs/2026-12-06-prompt-compare/cli_rerun/consistency.json",
+  "per_arm": {
+    "a01-tied256-base-s42": [
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p1.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p1.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt' --prompt 'pip was a young orphan' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p2.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p2.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt' --prompt 'mr. casaubon had never been a man of' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p3.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p3.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt' --prompt 'the word was quite new to her, and she repeated it aloud:' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p4.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p4.json"
+      },
+      {
+        "decoding": "sampled",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 40 --temperature 0.8 --top-k 10 --seed 1234 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__sampled.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__sampled.json"
+      }
+    ],
+    "a02-untied256-base-s42": [
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p1.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p1.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt' --prompt 'pip was a young orphan' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p2.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p2.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt' --prompt 'mr. casaubon had never been a man of' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p3.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p3.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt' --prompt 'the word was quite new to her, and she repeated it aloud:' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p4.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p4.json"
+      },
+      {
+        "decoding": "sampled",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 40 --temperature 0.8 --top-k 10 --seed 1234 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__sampled.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__sampled.json"
+      }
+    ],
+    "a03-untied128-base-s42": [
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a03-untied128-base-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__p1.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__p1.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a03-untied128-base-s42\\checkpoints\\both.pt' --prompt 'pip was a young orphan' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__p2.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__p2.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a03-untied128-base-s42\\checkpoints\\both.pt' --prompt 'mr. casaubon had never been a man of' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__p3.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__p3.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a03-untied128-base-s42\\checkpoints\\both.pt' --prompt 'the word was quite new to her, and she repeated it aloud:' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__p4.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__p4.json"
+      },
+      {
+        "decoding": "sampled",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a03-untied128-base-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 40 --temperature 0.8 --top-k 10 --seed 1234 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__sampled.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__sampled.json"
+      }
+    ],
+    "a04-tied256-base-s43": [
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p1.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p1.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt' --prompt 'pip was a young orphan' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p2.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p2.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt' --prompt 'mr. casaubon had never been a man of' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p3.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p3.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt' --prompt 'the word was quite new to her, and she repeated it aloud:' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p4.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p4.json"
+      },
+      {
+        "decoding": "sampled",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 40 --temperature 0.8 --top-k 10 --seed 1234 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__sampled.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__sampled.json"
+      }
+    ],
+    "a05-tied256-copyembed-s42": [
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p1.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p1.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt' --prompt 'pip was a young orphan' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p2.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p2.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt' --prompt 'mr. casaubon had never been a man of' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p3.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p3.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt' --prompt 'the word was quite new to her, and she repeated it aloud:' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p4.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p4.json"
+      },
+      {
+        "decoding": "sampled",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 40 --temperature 0.8 --top-k 10 --seed 1234 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__sampled.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__sampled.json"
+      }
+    ],
+    "a07-tied256-interlyr-s42": [
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p1.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p1.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt' --prompt 'pip was a young orphan' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p2.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p2.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt' --prompt 'mr. casaubon had never been a man of' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p3.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p3.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt' --prompt 'the word was quite new to her, and she repeated it aloud:' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p4.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p4.json"
+      },
+      {
+        "decoding": "sampled",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 40 --temperature 0.8 --top-k 10 --seed 1234 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__sampled.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__sampled.json"
+      }
+    ],
+    "a08-tied256-interlyr-s43": [
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__p1.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__p1.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt' --prompt 'pip was a young orphan' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__p2.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__p2.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt' --prompt 'mr. casaubon had never been a man of' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__p3.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__p3.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt' --prompt 'the word was quite new to her, and she repeated it aloud:' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__p4.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__p4.json"
+      },
+      {
+        "decoding": "sampled",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 40 --temperature 0.8 --top-k 10 --seed 1234 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__sampled.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__sampled.json"
+      }
+    ],
+    "a11-tied256-copyctx-s42": [
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__p1.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__p1.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt' --prompt 'pip was a young orphan' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__p2.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__p2.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt' --prompt 'mr. casaubon had never been a man of' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__p3.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__p3.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt' --prompt 'the word was quite new to her, and she repeated it aloud:' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__p4.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__p4.json"
+      },
+      {
+        "decoding": "sampled",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 40 --temperature 0.8 --top-k 10 --seed 1234 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__sampled.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__sampled.json"
+      }
+    ],
+    "a14-tied256-copyctx-s43": [
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p1.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p1.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt' --prompt 'pip was a young orphan' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p2.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p2.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt' --prompt 'mr. casaubon had never been a man of' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p3.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p3.json"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt' --prompt 'the word was quite new to her, and she repeated it aloud:' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p4.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p4.json"
+      },
+      {
+        "decoding": "sampled",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 40 --temperature 0.8 --top-k 10 --seed 1234 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__sampled.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__sampled.json"
+      }
+    ],
+    "a06-tied256-copyresid-s42__epoch08": [
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p1.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p1.json",
+        "provenance": "best-epoch snapshot (epoch_08.pt), not the final bundle; the arm died during the post-training eval stage, so both.pt was never written. CLI loader needs the vocab bundle fields, so a scratch inference bundle was derived: weights copied verbatim from epoch_08.pt best_state_dict, vocab attached from frozen vocab_mf4.json. Appendix only; not in the main table, not ranked.",
+        "epoch_checkpoint": "runs\\2026-12-03-corpus-v2\\a06-tied256-copyresid-s42\\checkpoints\\epoch_08.pt",
+        "derived_bundle": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt' --prompt 'pip was a young orphan' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p2.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p2.json",
+        "provenance": "best-epoch snapshot (epoch_08.pt), not the final bundle; the arm died during the post-training eval stage, so both.pt was never written. CLI loader needs the vocab bundle fields, so a scratch inference bundle was derived: weights copied verbatim from epoch_08.pt best_state_dict, vocab attached from frozen vocab_mf4.json. Appendix only; not in the main table, not ranked.",
+        "epoch_checkpoint": "runs\\2026-12-03-corpus-v2\\a06-tied256-copyresid-s42\\checkpoints\\epoch_08.pt",
+        "derived_bundle": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt' --prompt 'mr. casaubon had never been a man of' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p3.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p3.json",
+        "provenance": "best-epoch snapshot (epoch_08.pt), not the final bundle; the arm died during the post-training eval stage, so both.pt was never written. CLI loader needs the vocab bundle fields, so a scratch inference bundle was derived: weights copied verbatim from epoch_08.pt best_state_dict, vocab attached from frozen vocab_mf4.json. Appendix only; not in the main table, not ranked.",
+        "epoch_checkpoint": "runs\\2026-12-03-corpus-v2\\a06-tied256-copyresid-s42\\checkpoints\\epoch_08.pt",
+        "derived_bundle": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt"
+      },
+      {
+        "decoding": "greedy",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt' --prompt 'the word was quite new to her, and she repeated it aloud:' --device cuda --generate --max-len 30 --temperature 0.0 --top-k 0 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p4.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p4.json",
+        "provenance": "best-epoch snapshot (epoch_08.pt), not the final bundle; the arm died during the post-training eval stage, so both.pt was never written. CLI loader needs the vocab bundle fields, so a scratch inference bundle was derived: weights copied verbatim from epoch_08.pt best_state_dict, vocab attached from frozen vocab_mf4.json. Appendix only; not in the main table, not ranked.",
+        "epoch_checkpoint": "runs\\2026-12-03-corpus-v2\\a06-tied256-copyresid-s42\\checkpoints\\epoch_08.pt",
+        "derived_bundle": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt"
+      },
+      {
+        "decoding": "sampled",
+        "command": "'D:\\Anything\\python\\python.exe' 'D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py' --checkpoint 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt' --prompt 'it is a truth universally acknowledged that' --device cuda --generate --max-len 40 --temperature 0.8 --top-k 10 --seed 1234 --json 'D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__sampled.json'",
+        "returncode": 0,
+        "json": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__sampled.json",
+        "provenance": "best-epoch snapshot (epoch_08.pt), not the final bundle; the arm died during the post-training eval stage, so both.pt was never written. CLI loader needs the vocab bundle fields, so a scratch inference bundle was derived: weights copied verbatim from epoch_08.pt best_state_dict, vocab attached from frozen vocab_mf4.json. Appendix only; not in the main table, not ranked.",
+        "epoch_checkpoint": "runs\\2026-12-03-corpus-v2\\a06-tied256-copyresid-s42\\checkpoints\\epoch_08.pt",
+        "derived_bundle": "runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt"
+      }
+    ]
+  }
+}

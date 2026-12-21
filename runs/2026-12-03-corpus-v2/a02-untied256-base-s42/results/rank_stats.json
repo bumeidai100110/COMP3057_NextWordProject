@@ -1,0 +1,58 @@
+{
+  "arm_id": "A02_untied256_base_s42",
+  "checkpoint": "epoch_22.pt",
+  "controlled_variable": "在 A01 基础上去掉 weight tying，输出层独立参数化。",
+  "arch": "untied256",
+  "mechanism": "base",
+  "seed": 42,
+  "records": [
+    {
+      "arm_id": "A02_untied256_base_s42",
+      "checkpoint": "epoch_22.pt",
+      "split": "id",
+      "denominator": "overall",
+      "n": 821108,
+      "median": 6.0,
+      "p25": 2.0,
+      "p75": 51.0,
+      "mrr": 0.3546,
+      "mask_rule": "Included: in-vocab target positions from the fixed NextWordDataset windows. Excluded: PAD targets; OOV targets whose raw token is not in vocab.stoi; the first token of each segment (never emitted as a target by NextWordDataset)."
+    },
+    {
+      "arm_id": "A02_untied256_base_s42",
+      "checkpoint": "epoch_22.pt",
+      "split": "id",
+      "denominator": "word",
+      "n": 684360,
+      "median": 10.0,
+      "p25": 2.0,
+      "p75": 85.0,
+      "mrr": 0.2925,
+      "mask_rule": "Included: overall positions whose target id is not a punctuation id (same punctuation_ids set as the existing word_target subset). Excluded: everything excluded from overall, plus punctuation targets."
+    },
+    {
+      "arm_id": "A02_untied256_base_s42",
+      "checkpoint": "epoch_22.pt",
+      "split": "ood",
+      "denominator": "overall",
+      "n": 541736,
+      "median": 7.0,
+      "p25": 2.0,
+      "p75": 59.0,
+      "mrr": 0.3458,
+      "mask_rule": "Included: in-vocab target positions from the fixed NextWordDataset windows. Excluded: PAD targets; OOV targets whose raw token is not in vocab.stoi; the first token of each segment (never emitted as a target by NextWordDataset)."
+    },
+    {
+      "arm_id": "A02_untied256_base_s42",
+      "checkpoint": "epoch_22.pt",
+      "split": "ood",
+      "denominator": "word",
+      "n": 454920,
+      "median": 11.0,
+      "p25": 2.0,
+      "p75": 98.0,
+      "mrr": 0.2857,
+      "mask_rule": "Included: overall positions whose target id is not a punctuation id (same punctuation_ids set as the existing word_target subset). Excluded: everything excluded from overall, plus punctuation targets."
+    }
+  ]
+}

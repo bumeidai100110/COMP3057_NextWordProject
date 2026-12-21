@@ -1,0 +1,31 @@
+{
+  "label": "+M1 attention readout (A16 vs A15) [test_ood]",
+  "metric": "word_target perplexity",
+  "point": {
+    "baseline_ppl": 175.4674,
+    "candidate_ppl": 165.9639,
+    "delta_pct": -5.4161
+  },
+  "interval": {
+    "method": "paired percentile bootstrap",
+    "iterations": 1000,
+    "seed": 20261208,
+    "low_pct": -5.6787,
+    "high_pct": -5.1563,
+    "crosses_zero": false,
+    "width_pct": 0.5224
+  },
+  "replicates": {
+    "mean_pct": -5.4166,
+    "sd_pct": 0.1354
+  },
+  "sample": {
+    "word_targets": 467387,
+    "split": "test_ood"
+  },
+  "inputs": {
+    "baseline": "runs/2026-12-08-v2-bootstrap/token_losses/a15_test_ood.npz",
+    "candidate": "runs/2026-12-08-v2-bootstrap/token_losses/a16_test_ood.npz"
+  },
+  "verdict": "resolved: interval excludes zero"
+}

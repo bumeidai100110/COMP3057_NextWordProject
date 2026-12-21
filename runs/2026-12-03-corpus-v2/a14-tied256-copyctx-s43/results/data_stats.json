@@ -1,0 +1,88 @@
+{
+  "corpus": {
+    "contract": "v2",
+    "manifest": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+    "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+    "train_books": 38,
+    "test_books": 2,
+    "selected_ids": [
+      27,
+      105,
+      121,
+      141,
+      507,
+      550,
+      599,
+      768,
+      1342,
+      1438,
+      2432,
+      2860,
+      2870,
+      3044,
+      3067,
+      4301,
+      4412,
+      4526,
+      5140,
+      29890,
+      41286
+    ],
+    "vocab_file": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json"
+  },
+  "context_len": 32,
+  "min_freq": 4,
+  "vocab_size": 28181,
+  "splits": {
+    "train": {
+      "tokens": 3396125,
+      "books": 21
+    },
+    "val": {
+      "tokens": 424514,
+      "oov": 1672,
+      "oov_rate": 0.003938621576673561
+    },
+    "test_id": {
+      "tokens": 826139,
+      "oov": 3817,
+      "oov_rate": 0.00462028786923266
+    },
+    "test_ood": {
+      "tokens": 554267,
+      "oov": 12472,
+      "oov_rate": 0.02250179065324113
+    }
+  },
+  "author_overlap": {
+    "test_authors": [
+      "George Eliot",
+      "Thomas Hardy"
+    ],
+    "overlap": [
+      {
+        "author": "George Eliot",
+        "test_ids": [
+          145
+        ],
+        "train_ids": [
+          507,
+          550
+        ],
+        "train_tokens": 342223
+      },
+      {
+        "author": "Thomas Hardy",
+        "test_ids": [
+          153
+        ],
+        "train_ids": [
+          27,
+          3044
+        ],
+        "train_tokens": 342039
+      }
+    ],
+    "note": "test books share authors with the training set by design; this measures unseen books, not unseen authors"
+  }
+}

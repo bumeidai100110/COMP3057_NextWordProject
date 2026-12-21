@@ -1,0 +1,289 @@
+{
+  "arms": {
+    "a01-tied256-base-s42": {
+      "strict_match": true,
+      "issues": [],
+      "mean_p_generate": [
+        {
+          "prompt_id": 1,
+          "api": 0.8703,
+          "cli": 0.8673228378097216
+        },
+        {
+          "prompt_id": 2,
+          "api": 0.8224,
+          "cli": 0.8182703614234924
+        },
+        {
+          "prompt_id": 3,
+          "api": 0.8193,
+          "cli": 0.8141164367397626
+        },
+        {
+          "prompt_id": 4,
+          "api": 0.8858,
+          "cli": 0.8872340217232704
+        },
+        {
+          "prompt_id": 1,
+          "api": null,
+          "cli": 0.946292158961296
+        }
+      ]
+    },
+    "a02-untied256-base-s42": {
+      "strict_match": true,
+      "issues": [],
+      "mean_p_generate": [
+        {
+          "prompt_id": 1,
+          "api": 0.8394,
+          "cli": 0.8422182261943817
+        },
+        {
+          "prompt_id": 2,
+          "api": 0.8028,
+          "cli": 0.8143695582946141
+        },
+        {
+          "prompt_id": 3,
+          "api": 0.9263,
+          "cli": 0.9250559151172638
+        },
+        {
+          "prompt_id": 4,
+          "api": 0.8699,
+          "cli": 0.8840994258721669
+        },
+        {
+          "prompt_id": 1,
+          "api": null,
+          "cli": 0.7813778787851333
+        }
+      ]
+    },
+    "a03-untied128-base-s42": {
+      "strict_match": true,
+      "issues": [],
+      "mean_p_generate": [
+        {
+          "prompt_id": 1,
+          "api": 0.8876,
+          "cli": 0.8845311234394709
+        },
+        {
+          "prompt_id": 2,
+          "api": 0.9506,
+          "cli": 0.9503888587156931
+        },
+        {
+          "prompt_id": 3,
+          "api": 0.922,
+          "cli": 0.9200608174006144
+        },
+        {
+          "prompt_id": 4,
+          "api": 0.8688,
+          "cli": 0.8656678458054861
+        },
+        {
+          "prompt_id": 1,
+          "api": null,
+          "cli": 0.8972343854606152
+        }
+      ]
+    },
+    "a04-tied256-base-s43": {
+      "strict_match": true,
+      "issues": [],
+      "mean_p_generate": [
+        {
+          "prompt_id": 1,
+          "api": 0.8818,
+          "cli": 0.8822073400020599
+        },
+        {
+          "prompt_id": 2,
+          "api": 0.9078,
+          "cli": 0.905872917175293
+        },
+        {
+          "prompt_id": 3,
+          "api": 0.9281,
+          "cli": 0.9282362977663676
+        },
+        {
+          "prompt_id": 4,
+          "api": 0.8092,
+          "cli": 0.8055168271064759
+        },
+        {
+          "prompt_id": 1,
+          "api": null,
+          "cli": 0.8856919595971704
+        }
+      ]
+    },
+    "a05-tied256-copyembed-s42": {
+      "strict_match": true,
+      "issues": [],
+      "mean_p_generate": [
+        {
+          "prompt_id": 1,
+          "api": 0.9871,
+          "cli": 0.9867083410422007
+        },
+        {
+          "prompt_id": 2,
+          "api": 0.9878,
+          "cli": 0.9884274661540985
+        },
+        {
+          "prompt_id": 3,
+          "api": 0.9848,
+          "cli": 0.9845224400361379
+        },
+        {
+          "prompt_id": 4,
+          "api": 0.9835,
+          "cli": 0.9830721735954284
+        },
+        {
+          "prompt_id": 1,
+          "api": null,
+          "cli": 0.9758660197257996
+        }
+      ]
+    },
+    "a07-tied256-interlyr-s42": {
+      "strict_match": true,
+      "issues": [],
+      "mean_p_generate": [
+        {
+          "prompt_id": 1,
+          "api": 0.9267,
+          "cli": 0.9249291896820069
+        },
+        {
+          "prompt_id": 2,
+          "api": 0.9336,
+          "cli": 0.9320385177930196
+        },
+        {
+          "prompt_id": 3,
+          "api": 0.8088,
+          "cli": 0.8027713214357693
+        },
+        {
+          "prompt_id": 4,
+          "api": 0.8606,
+          "cli": 0.8585362076759339
+        },
+        {
+          "prompt_id": 1,
+          "api": null,
+          "cli": 0.9652575343847275
+        }
+      ]
+    },
+    "a08-tied256-interlyr-s43": {
+      "strict_match": true,
+      "issues": [],
+      "mean_p_generate": [
+        {
+          "prompt_id": 1,
+          "api": 0.924,
+          "cli": 0.9231359601020813
+        },
+        {
+          "prompt_id": 2,
+          "api": 0.833,
+          "cli": 0.8282720203200976
+        },
+        {
+          "prompt_id": 3,
+          "api": 0.8517,
+          "cli": 0.8473541339238485
+        },
+        {
+          "prompt_id": 4,
+          "api": 0.9217,
+          "cli": 0.9210991760094961
+        },
+        {
+          "prompt_id": 1,
+          "api": null,
+          "cli": 0.9493635296821594
+        }
+      ]
+    },
+    "a11-tied256-copyctx-s42": {
+      "strict_match": true,
+      "issues": [],
+      "mean_p_generate": [
+        {
+          "prompt_id": 1,
+          "api": 0.9129,
+          "cli": 0.911967529853185
+        },
+        {
+          "prompt_id": 2,
+          "api": 0.9036,
+          "cli": 0.9082876682281494
+        },
+        {
+          "prompt_id": 3,
+          "api": 0.8975,
+          "cli": 0.8959190984567006
+        },
+        {
+          "prompt_id": 4,
+          "api": 0.904,
+          "cli": 0.9037410736083984
+        },
+        {
+          "prompt_id": 1,
+          "api": null,
+          "cli": 0.9395764544606209
+        }
+      ]
+    },
+    "a14-tied256-copyctx-s43": {
+      "strict_match": true,
+      "issues": [],
+      "mean_p_generate": [
+        {
+          "prompt_id": 1,
+          "api": 0.8478,
+          "cli": 0.8441888332366944
+        },
+        {
+          "prompt_id": 2,
+          "api": 0.916,
+          "cli": 0.9138917207717896
+        },
+        {
+          "prompt_id": 3,
+          "api": 0.8957,
+          "cli": 0.8933098872502645
+        },
+        {
+          "prompt_id": 4,
+          "api": 0.8332,
+          "cli": 0.830690308411916
+        },
+        {
+          "prompt_id": 1,
+          "api": null,
+          "cli": 0.8957262847572565
+        }
+      ]
+    }
+  },
+  "definition_note": "mean_p_generate: CLI averages continuation steps only; round-1 API driver averaged the prompt step plus continuation steps. Values are reported, not treated as strict mismatches.",
+  "summary": {
+    "arms_compared": 9,
+    "strict_match": 9,
+    "strict_mismatch": 0
+  }
+}

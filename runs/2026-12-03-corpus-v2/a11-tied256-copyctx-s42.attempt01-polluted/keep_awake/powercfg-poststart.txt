@@ -1,0 +1,20 @@
+﻿DISPLAY:
+[PROCESS] \Device\HarddiskVolume3\Users\ROG\AppData\Local\Programs\@opencode-aidesktop\OpenCode.exe
+Electron
+[PROCESS] \Device\HarddiskVolume5\Anything\python\python.exe
+
+SYSTEM:
+[PROCESS] \Device\HarddiskVolume5\Anything\python\python.exe
+
+AWAYMODE:
+无。
+
+执行:
+无。
+
+PERFBOOST:
+无。
+
+ACTIVELOCKSCREEN:
+无。
+

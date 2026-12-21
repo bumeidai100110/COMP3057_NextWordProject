@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt",
+  "variant": "both",
+  "prompt": "pip was a young orphan",
+  "top5": [
+    {
+      "word": ",",
+      "probability": 0.2519
+    },
+    {
+      "word": ".",
+      "probability": 0.1954
+    },
+    {
+      "word": ";",
+      "probability": 0.1232
+    },
+    {
+      "word": "!",
+      "probability": 0.0644
+    },
+    {
+      "word": "of",
+      "probability": 0.0572
+    }
+  ],
+  "mean_p_generate": 0.8863365431626637,
+  "copy_diagnostic": {
+    "argmax_position": 3,
+    "surface_token": "young",
+    "decoded_token": "young",
+    "weight": 0.48611271381378174
+  },
+  "continuation": {
+    "text": ", and he was a little too much for a man to be a man to be a man to be a man to be a man to be a",
+    "full_text": "pip was a young orphan , and he was a little too much for a man to be a man to be a man to be a man to be a man to be a",
+    "continuation_tokens": [
+      ",",
+      "and",
+      "he",
+      "was",
+      "a",
+      "little",
+      "too",
+      "much",
+      "for",
+      "a",
+      "man",
+      "to",
+      "be",
+      "a",
+      "man",
+      "to",
+      "be",
+      "a",
+      "man",
+      "to",
+      "be",
+      "a",
+      "man",
+      "to",
+      "be",
+      "a",
+      "man",
+      "to",
+      "be",
+      "a"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt",
+    "--prompt",
+    "pip was a young orphan",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p2.json"
+  ]
+}

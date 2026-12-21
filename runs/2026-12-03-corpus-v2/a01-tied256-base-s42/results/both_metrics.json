@@ -1,0 +1,440 @@
+{
+  "variant": "both",
+  "config": {
+    "data_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\books",
+    "output_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints",
+    "results_dir": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\results",
+    "context_len": 32,
+    "min_freq": 4,
+    "embed_dim": 256,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "attention_heads": 4,
+    "batch_size": 128,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "epochs": 30,
+    "patience": 4,
+    "grad_clip": 5.0,
+    "seed": 42,
+    "num_workers": 0,
+    "early_stop_metric": "all",
+    "copy_reads_readout": false,
+    "gen_max_len": 40,
+    "gen_temperature": 0.8,
+    "gen_top_k": 10,
+    "use_attention": true,
+    "use_copy": true,
+    "attention_view": "both",
+    "attn_temperature": false,
+    "attn_pos_encoding": false,
+    "attn_gate_l2": 0.0,
+    "morph_readout": "flat",
+    "smoke_test": false,
+    "max_train_tokens": null,
+    "max_eval_tokens": null,
+    "tie_weights": true,
+    "weight_drop": 0.0,
+    "embedding_dropout": 0.0,
+    "variational_dropout": 0.0,
+    "nt_asgd": false,
+    "nt_asgd_n": 5,
+    "randomized_bptt": false,
+    "rnn_min_len": 16,
+    "rnn_max_len": 32,
+    "ar_weight": 0.0,
+    "tar_weight": 0.0,
+    "doc_mixture": false,
+    "extra_train_ids": null,
+    "extra_data_dir": null,
+    "corpus_manifest": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+    "subset_file": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+    "vocab_file": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+    "tied_output_init": "uniform_01",
+    "learnable_logit_scale": false,
+    "optimizer_param_groups": false,
+    "asgd_exclude_norm_bias": false,
+    "zero_copy_pad": false,
+    "raw_embed_dim": 128,
+    "resolved_embed_dim": 256
+  },
+  "parameters": 9479190,
+  "best_val_loss": 4.2601975806169925,
+  "best_val_metric": "all",
+  "asgd_trigger_epoch": null,
+  "paused": false,
+  "test_id": {
+    "n": 824923,
+    "loss": 4.496947873981673,
+    "perplexity": 89.742806521837,
+    "top1": 0.24264931393596736,
+    "top5": 0.4766711559745576,
+    "subsets": {
+      "word_target": {
+        "n": 688175,
+        "loss": 5.022173861224604,
+        "perplexity": 151.74080897584528,
+        "top1": 0.1857303738148,
+        "top5": 0.4012845569804192
+      },
+      "freq_0_2": {
+        "n": 3815,
+        "loss": 4.17027151990843,
+        "perplexity": 64.73302602675975,
+        "top1": 0.18112712975098297,
+        "top5": 0.4686762778505898
+      },
+      "freq_3_5": {
+        "n": 1873,
+        "loss": 18.360986533167523,
+        "perplexity": 94205255.9057134,
+        "top1": 0.002135611318739989,
+        "top5": 0.009610250934329953
+      },
+      "freq_6_20": {
+        "n": 10927,
+        "loss": 14.678301751356559,
+        "perplexity": 2369765.946199202,
+        "top1": 0.0022879106799670542,
+        "top5": 0.007870412739086665
+      },
+      "freq_21_100": {
+        "n": 34373,
+        "loss": 10.930940739520663,
+        "perplexity": 55878.82240565713,
+        "top1": 0.006196724173042795,
+        "top5": 0.01774648706833852
+      },
+      "freq_101_plus": {
+        "n": 773935,
+        "loss": 4.0355029682477666,
+        "perplexity": 56.571366685068895,
+        "top1": 0.257429887522854,
+        "top5": 0.504842137905638
+      },
+      "proper_noun": {
+        "n": 6852,
+        "loss": 9.847271160509516,
+        "perplexity": 18906.69101793238,
+        "top1": 0.08274956217162872,
+        "top5": 0.18345008756567427
+      },
+      "oov_context": {
+        "n": 90507,
+        "loss": 4.935291700793096,
+        "perplexity": 139.1137161954506,
+        "top1": 0.2260377650347487,
+        "top5": 0.4455898438794789
+      },
+      "oov_target": {
+        "n": 3815,
+        "loss": 4.17027151990843,
+        "perplexity": 64.73302602675975,
+        "top1": 0.18112712975098297,
+        "top5": 0.4686762778505898
+      }
+    },
+    "freq_coverage": {
+      "covered": 824923,
+      "total": 824923
+    },
+    "mention_positions": {
+      "early_mention": {
+        "n": 12975,
+        "loss": 4.034269149276125,
+        "perplexity": 56.501610901454924,
+        "top1": 0.166242774566474,
+        "top5": 0.4421579961464355
+      },
+      "late_mention": {
+        "n": 1581,
+        "loss": 3.5681862176633348,
+        "perplexity": 35.45223216836343,
+        "top1": 0.2726122707147375,
+        "top5": 0.5736875395319418
+      }
+    }
+  },
+  "test_ood": {
+    "n": 554203,
+    "loss": 4.591285762077584,
+    "perplexity": 98.6211520147203,
+    "top1": 0.23449710665586437,
+    "top5": 0.4630902394970796,
+    "subsets": {
+      "word_target": {
+        "n": 467387,
+        "loss": 5.09549283286248,
+        "perplexity": 163.2842966653779,
+        "top1": 0.17932676775348907,
+        "top5": 0.39084099472171885
+      },
+      "freq_0_2": {
+        "n": 12467,
+        "loss": 4.78552811825831,
+        "perplexity": 119.76459625507451,
+        "top1": 0.12424801475896366,
+        "top5": 0.31049971925884334
+      },
+      "freq_3_5": {
+        "n": 2503,
+        "loss": 19.732876218894077,
+        "perplexity": 371431946.23481905,
+        "top1": 0.0007990411506192569,
+        "top5": 0.001997602876548142
+      },
+      "freq_6_20": {
+        "n": 9302,
+        "loss": 14.714487714271241,
+        "perplexity": 2457088.6078185043,
+        "top1": 0.0008600301010535369,
+        "top5": 0.0035476241668458398
+      },
+      "freq_21_100": {
+        "n": 23157,
+        "loss": 10.874026069102852,
+        "perplexity": 52787.308374367036,
+        "top1": 0.0020296238718314117,
+        "top5": 0.005527486289242993
+      },
+      "freq_101_plus": {
+        "n": 506774,
+        "loss": 4.0388176746513915,
+        "perplexity": 56.75919528283254,
+        "top1": 0.2532746352417448,
+        "top5": 0.4984647989044426
+      },
+      "proper_noun": {
+        "n": 1797,
+        "loss": 11.704910639397754,
+        "perplexity": 121165.25533889969,
+        "top1": 0.009460211463550361,
+        "top5": 0.0333889816360601
+      },
+      "oov_context": {
+        "n": 274953,
+        "loss": 4.6465337606291355,
+        "perplexity": 104.22309654185221,
+        "top1": 0.2329525409797311,
+        "top5": 0.4599040563296272
+      },
+      "oov_target": {
+        "n": 12467,
+        "loss": 4.78552811825831,
+        "perplexity": 119.76459625507451,
+        "top1": 0.12424801475896366,
+        "top5": 0.31049971925884334
+      }
+    },
+    "freq_coverage": {
+      "covered": 554203,
+      "total": 554203
+    },
+    "mention_positions": {
+      "early_mention": {
+        "n": 7728,
+        "loss": 4.245175811812796,
+        "perplexity": 69.7680251086783,
+        "top1": 0.1379399585921325,
+        "top5": 0.4007505175983437
+      },
+      "late_mention": {
+        "n": 810,
+        "loss": 3.0976097407900256,
+        "perplexity": 22.144955785666305,
+        "top1": 0.36419753086419754,
+        "top5": 0.6432098765432098
+      }
+    }
+  },
+  "copy_oov": {
+    "n": 552,
+    "loss": 6.093783083794222,
+    "perplexity": 443.0945080704225,
+    "top1": 0.10326086956521739,
+    "top5": 0.18659420289855072
+  },
+  "copy_diagnostics": {
+    "mean_p_generate": 0.8586697167158127,
+    "mean_max_copy_attention": 0.4833365559577942,
+    "mean_copy_entropy": 1.594149467945099
+  },
+  "generation": {
+    "mean_length": 40.0,
+    "distinct_1": 0.7,
+    "distinct_2": 0.9743589743589743,
+    "repeated_4gram": 0.0,
+    "unk_rate": 0.0,
+    "pad_rate": 0.0
+  },
+  "generation_examples": [
+    {
+      "prompt": "it is a truth universally acknowledged that",
+      "prompt_tokens": [
+        "it",
+        "is",
+        "a",
+        "truth",
+        "universally",
+        "acknowledged",
+        "that"
+      ],
+      "continuation": [
+        "she",
+        "should",
+        "not",
+        "be",
+        "allowed",
+        "to",
+        "take",
+        "him",
+        "out",
+        "of",
+        "this",
+        "way",
+        ".",
+        "and",
+        "she",
+        "was",
+        "not",
+        "to",
+        "be",
+        "expected",
+        "to",
+        "have",
+        "him",
+        "at",
+        "any",
+        "rate",
+        ".",
+        "she",
+        "had",
+        "no",
+        "idea",
+        "that",
+        "her",
+        "mother",
+        "should",
+        "be",
+        "a",
+        "man",
+        "of",
+        "the"
+      ],
+      "text": "she should not be allowed to take him out of this way . and she was not to be expected to have him at any rate . she had no idea that her mother should be a man of the",
+      "full_text": "it is a truth universally acknowledged that she should not be allowed to take him out of this way . and she was not to be expected to have him at any rate . she had no idea that her mother should be a man of the"
+    },
+    {
+      "prompt": "pip was a young orphan",
+      "prompt_tokens": [
+        "pip",
+        "was",
+        "a",
+        "young",
+        "orphan"
+      ],
+      "continuation": [
+        ".",
+        "\"",
+        "you",
+        "are",
+        "a",
+        "little",
+        "too",
+        "good",
+        ",",
+        "\"",
+        "said",
+        "joseph",
+        ",",
+        "\"",
+        "if",
+        "you",
+        "had",
+        "been",
+        "a",
+        "great",
+        "deal",
+        "o",
+        "'",
+        "the",
+        "money",
+        ",",
+        "i",
+        "believe",
+        ",",
+        "when",
+        "he",
+        "was",
+        "a",
+        "woman",
+        ".",
+        "\"",
+        "\"",
+        "i",
+        "know",
+        "he"
+      ],
+      "text": ". \" you are a little too good , \" said joseph , \" if you had been a great deal o ' the money , i believe , when he was a woman . \" \" i know he",
+      "full_text": "pip was a young orphan . \" you are a little too good , \" said joseph , \" if you had been a great deal o ' the money , i believe , when he was a woman . \" \" i know he"
+    }
+  ],
+  "data": {
+    "corpus": {
+      "contract": "v2",
+      "manifest": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+      "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+      "train_books": 38,
+      "test_books": 2,
+      "selected_ids": [
+        27,
+        105,
+        121,
+        141,
+        507,
+        550,
+        599,
+        768,
+        1342,
+        1438,
+        2432,
+        2860,
+        2870,
+        3044,
+        3067,
+        4301,
+        4412,
+        4526,
+        5140,
+        29890,
+        41286
+      ],
+      "vocab_file": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json"
+    },
+    "context_len": 32,
+    "min_freq": 4,
+    "vocab_size": 28181,
+    "splits": {
+      "train": {
+        "tokens": 3396125,
+        "books": 21
+      },
+      "val": {
+        "tokens": 424514,
+        "oov": 1672,
+        "oov_rate": 0.003938621576673561
+      },
+      "test_id": {
+        "tokens": 826139,
+        "oov": 3817,
+        "oov_rate": 0.00462028786923266
+      },
+      "test_ood": {
+        "tokens": 554267,
+        "oov": 12472,
+        "oov_rate": 0.02250179065324113
+      }
+    }
+  }
+}

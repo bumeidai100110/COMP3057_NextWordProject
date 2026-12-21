@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "mr. casaubon had never been a man of",
+  "top5": [
+    {
+      "word": "the",
+      "probability": 0.179
+    },
+    {
+      "word": "his",
+      "probability": 0.0934
+    },
+    {
+      "word": "a",
+      "probability": 0.0782
+    },
+    {
+      "word": "an",
+      "probability": 0.0423
+    },
+    {
+      "word": "mr",
+      "probability": 0.0394
+    }
+  ],
+  "mean_p_generate": 0.9250559151172638,
+  "copy_diagnostic": {
+    "argmax_position": 0,
+    "surface_token": "mr",
+    "decoded_token": "mr",
+    "weight": 0.9996647834777832
+  },
+  "continuation": {
+    "text": "the old man . the old man was a man of the old squire , and he was a man of the kind . he was a man of the",
+    "full_text": "mr . casaubon had never been a man of the old man . the old man was a man of the old squire , and he was a man of the kind . he was a man of the",
+    "continuation_tokens": [
+      "the",
+      "old",
+      "man",
+      ".",
+      "the",
+      "old",
+      "man",
+      "was",
+      "a",
+      "man",
+      "of",
+      "the",
+      "old",
+      "squire",
+      ",",
+      "and",
+      "he",
+      "was",
+      "a",
+      "man",
+      "of",
+      "the",
+      "kind",
+      ".",
+      "he",
+      "was",
+      "a",
+      "man",
+      "of",
+      "the"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "mr. casaubon had never been a man of",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p3.json"
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "arm_id": "a02-untied256-base-s42",
+  "checkpoint": "runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+  "epoch_checkpoint": null,
+  "source": "code/predict.py CLI",
+  "status": "ok",
+  "error": null,
+  "provenance": null,
+  "greedy_settings": {
+    "temperature": 0.0,
+    "top_k": 0,
+    "max_len": 30
+  },
+  "sampled_settings": {
+    "temperature": 0.8,
+    "top_k": 10,
+    "max_len": 40,
+    "seed": 1234
+  },
+  "greedy_prompts": [
+    {
+      "prompt_id": 1,
+      "prompt": "it is a truth universally acknowledged that",
+      "top5": [
+        {
+          "word": "a",
+          "probability": 0.2195
+        },
+        {
+          "word": "the",
+          "probability": 0.1284
+        },
+        {
+          "word": "it",
+          "probability": 0.0415
+        },
+        {
+          "word": "his",
+          "probability": 0.0325
+        },
+        {
+          "word": ",",
+          "probability": 0.0174
+        }
+      ],
+      "mean_p_generate": 0.8422182261943817,
+      "copy_diagnostic": {
+        "argmax_position": 2,
+        "surface_token": "a",
+        "decoded_token": "a",
+        "weight": 0.8614543080329895
+      },
+      "continuation": {
+        "text": "a a a a a a a a a a a a a a a a a a a a a a a a a a a man , a",
+        "full_text": "it is a truth universally acknowledged that a a a a a a a a a a a a a a a a a a a a a a a a a a a man , a",
+        "continuation_tokens": [
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "man",
+          ",",
+          "a"
+        ]
+      }
+    },
+    {
+      "prompt_id": 2,
+      "prompt": "pip was a young orphan",
+      "top5": [
+        {
+          "word": "young",
+          "probability": 0.4261
+        },
+        {
+          "word": "a",
+          "probability": 0.1192
+        },
+        {
+          "word": "poor",
+          "probability": 0.0095
+        },
+        {
+          "word": ",",
+          "probability": 0.0083
+        },
+        {
+          "word": "clever",
+          "probability": 0.0074
+        }
+      ],
+      "mean_p_generate": 0.8143695582946141,
+      "copy_diagnostic": {
+        "argmax_position": 3,
+        "surface_token": "young",
+        "decoded_token": "young",
+        "weight": 0.7757977247238159
+      },
+      "continuation": {
+        "text": "young young woman young woman young young woman young young woman young young woman young young woman a young man of her age , and a young woman of her",
+        "full_text": "pip was a young orphan young young woman young woman young young woman young young woman young young woman young young woman a young man of her age , and a young woman of her",
+        "continuation_tokens": [
+          "young",
+          "young",
+          "woman",
+          "young",
+          "woman",
+          "young",
+          "young",
+          "woman",
+          "young",
+          "young",
+          "woman",
+          "young",
+          "young",
+          "woman",
+          "young",
+          "young",
+          "woman",
+          "a",
+          "young",
+          "man",
+          "of",
+          "her",
+          "age",
+          ",",
+          "and",
+          "a",
+          "young",
+          "woman",
+          "of",
+          "her"
+        ]
+      }
+    },
+    {
+      "prompt_id": 3,
+      "prompt": "mr. casaubon had never been a man of",
+      "top5": [
+        {
+          "word": "the",
+          "probability": 0.179
+        },
+        {
+          "word": "his",
+          "probability": 0.0934
+        },
+        {
+          "word": "a",
+          "probability": 0.0782
+        },
+        {
+          "word": "an",
+          "probability": 0.0423
+        },
+        {
+          "word": "mr",
+          "probability": 0.0394
+        }
+      ],
+      "mean_p_generate": 0.9250559151172638,
+      "copy_diagnostic": {
+        "argmax_position": 0,
+        "surface_token": "mr",
+        "decoded_token": "mr",
+        "weight": 0.9996647834777832
+      },
+      "continuation": {
+        "text": "the old man . the old man was a man of the old squire , and he was a man of the kind . he was a man of the",
+        "full_text": "mr . casaubon had never been a man of the old man . the old man was a man of the old squire , and he was a man of the kind . he was a man of the",
+        "continuation_tokens": [
+          "the",
+          "old",
+          "man",
+          ".",
+          "the",
+          "old",
+          "man",
+          "was",
+          "a",
+          "man",
+          "of",
+          "the",
+          "old",
+          "squire",
+          ",",
+          "and",
+          "he",
+          "was",
+          "a",
+          "man",
+          "of",
+          "the",
+          "kind",
+          ".",
+          "he",
+          "was",
+          "a",
+          "man",
+          "of",
+          "the"
+        ]
+      }
+    },
+    {
+      "prompt_id": 4,
+      "prompt": "the word was quite new to her, and she repeated it aloud:",
+      "top5": [
+        {
+          "word": ",",
+          "probability": 0.4445
+        },
+        {
+          "word": "\"",
+          "probability": 0.1026
+        },
+        {
+          "word": "and",
+          "probability": 0.069
+        },
+        {
+          "word": "the",
+          "probability": 0.0606
+        },
+        {
+          "word": "she",
+          "probability": 0.0422
+        }
+      ],
+      "mean_p_generate": 0.8840994258721669,
+      "copy_diagnostic": {
+        "argmax_position": 7,
+        "surface_token": ",",
+        "decoded_token": ",",
+        "weight": 0.7925412654876709
+      },
+      "continuation": {
+        "text": ", as she had been in the room , she had been in the room , and had been in the room , and had been in the room ,",
+        "full_text": "the word was quite new to her , and she repeated it aloud : , as she had been in the room , she had been in the room , and had been in the room , and had been in the room ,",
+        "continuation_tokens": [
+          ",",
+          "as",
+          "she",
+          "had",
+          "been",
+          "in",
+          "the",
+          "room",
+          ",",
+          "she",
+          "had",
+          "been",
+          "in",
+          "the",
+          "room",
+          ",",
+          "and",
+          "had",
+          "been",
+          "in",
+          "the",
+          "room",
+          ",",
+          "and",
+          "had",
+          "been",
+          "in",
+          "the",
+          "room",
+          ","
+        ]
+      }
+    }
+  ],
+  "sampled": {
+    "prompt_id": 1,
+    "result": {
+      "prompt_id": 1,
+      "top5": [
+        {
+          "word": "a",
+          "probability": 0.2195
+        },
+        {
+          "word": "the",
+          "probability": 0.1284
+        },
+        {
+          "word": "it",
+          "probability": 0.0415
+        },
+        {
+          "word": "his",
+          "probability": 0.0325
+        },
+        {
+          "word": ",",
+          "probability": 0.0174
+        }
+      ],
+      "mean_p_generate": 0.7813778787851333,
+      "copy_diagnostic": {
+        "argmax_position": 2,
+        "surface_token": "a",
+        "decoded_token": "a",
+        "weight": 0.8614543080329895
+      },
+      "continuation": {
+        "text": "the the the the question the the the the the the the proposition is the the object of the man . \" \" i hope you will , \" said magdalen . she stood still . \" what do you",
+        "full_text": "it is a truth universally acknowledged that the the the the question the the the the the the the proposition is the the object of the man . \" \" i hope you will , \" said magdalen . she stood still . \" what do you",
+        "continuation_tokens": [
+          "the",
+          "the",
+          "the",
+          "the",
+          "question",
+          "the",
+          "the",
+          "the",
+          "the",
+          "the",
+          "the",
+          "the",
+          "proposition",
+          "is",
+          "the",
+          "the",
+          "object",
+          "of",
+          "the",
+          "man",
+          ".",
+          "\"",
+          "\"",
+          "i",
+          "hope",
+          "you",
+          "will",
+          ",",
+          "\"",
+          "said",
+          "magdalen",
+          ".",
+          "she",
+          "stood",
+          "still",
+          ".",
+          "\"",
+          "what",
+          "do",
+          "you"
+        ]
+      }
+    }
+  },
+  "commands": [
+    {
+      "decoding": "greedy",
+      "argv": [
+        "D:\\Anything\\python\\python.exe",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+        "--checkpoint",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+        "--prompt",
+        "it is a truth universally acknowledged that",
+        "--device",
+        "cuda",
+        "--generate",
+        "--max-len",
+        "30",
+        "--temperature",
+        "0.0",
+        "--top-k",
+        "0",
+        "--json",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p1.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "decoding": "greedy",
+      "argv": [
+        "D:\\Anything\\python\\python.exe",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+        "--checkpoint",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+        "--prompt",
+        "pip was a young orphan",
+        "--device",
+        "cuda",
+        "--generate",
+        "--max-len",
+        "30",
+        "--temperature",
+        "0.0",
+        "--top-k",
+        "0",
+        "--json",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p2.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "decoding": "greedy",
+      "argv": [
+        "D:\\Anything\\python\\python.exe",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+        "--checkpoint",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+        "--prompt",
+        "mr. casaubon had never been a man of",
+        "--device",
+        "cuda",
+        "--generate",
+        "--max-len",
+        "30",
+        "--temperature",
+        "0.0",
+        "--top-k",
+        "0",
+        "--json",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p3.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "decoding": "greedy",
+      "argv": [
+        "D:\\Anything\\python\\python.exe",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+        "--checkpoint",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+        "--prompt",
+        "the word was quite new to her, and she repeated it aloud:",
+        "--device",
+        "cuda",
+        "--generate",
+        "--max-len",
+        "30",
+        "--temperature",
+        "0.0",
+        "--top-k",
+        "0",
+        "--json",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p4.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "decoding": "sampled",
+      "argv": [
+        "D:\\Anything\\python\\python.exe",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+        "--checkpoint",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+        "--prompt",
+        "it is a truth universally acknowledged that",
+        "--device",
+        "cuda",
+        "--generate",
+        "--max-len",
+        "40",
+        "--temperature",
+        "0.8",
+        "--top-k",
+        "10",
+        "--seed",
+        "1234",
+        "--json",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__sampled.json"
+      ],
+      "returncode": 0
+    }
+  ]
+}

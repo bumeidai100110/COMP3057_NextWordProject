@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "mr. casaubon had never been a man of",
+  "top5": [
+    {
+      "word": "age",
+      "probability": 0.08
+    },
+    {
+      "word": "the",
+      "probability": 0.0778
+    },
+    {
+      "word": "his",
+      "probability": 0.0482
+    },
+    {
+      "word": "a",
+      "probability": 0.0458
+    },
+    {
+      "word": "fashion",
+      "probability": 0.0222
+    }
+  ],
+  "mean_p_generate": 0.9845224400361379,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "casaubon",
+    "decoded_token": "<unk>",
+    "weight": 0.16599030792713165
+  },
+  "continuation": {
+    "text": "age . he had been a little older than he had been , and he had been a little older than he had been . he had been a little",
+    "full_text": "mr . casaubon had never been a man of age . he had been a little older than he had been , and he had been a little older than he had been . he had been a little",
+    "continuation_tokens": [
+      "age",
+      ".",
+      "he",
+      "had",
+      "been",
+      "a",
+      "little",
+      "older",
+      "than",
+      "he",
+      "had",
+      "been",
+      ",",
+      "and",
+      "he",
+      "had",
+      "been",
+      "a",
+      "little",
+      "older",
+      "than",
+      "he",
+      "had",
+      "been",
+      ".",
+      "he",
+      "had",
+      "been",
+      "a",
+      "little"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "mr. casaubon had never been a man of",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p3.json"
+  ]
+}

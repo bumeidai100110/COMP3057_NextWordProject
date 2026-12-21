@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "pip was a young orphan",
+  "top5": [
+    {
+      "word": ",",
+      "probability": 0.2199
+    },
+    {
+      "word": ".",
+      "probability": 0.1754
+    },
+    {
+      "word": "of",
+      "probability": 0.1699
+    },
+    {
+      "word": "to",
+      "probability": 0.1309
+    },
+    {
+      "word": ";",
+      "probability": 0.0678
+    }
+  ],
+  "mean_p_generate": 0.8182703614234924,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.7665690183639526
+  },
+  "continuation": {
+    "text": ", and a little young man , and a little young man , and a little boy , and a little boy , and a little boy , and a",
+    "full_text": "pip was a young orphan , and a little young man , and a little young man , and a little boy , and a little boy , and a little boy , and a",
+    "continuation_tokens": [
+      ",",
+      "and",
+      "a",
+      "little",
+      "young",
+      "man",
+      ",",
+      "and",
+      "a",
+      "little",
+      "young",
+      "man",
+      ",",
+      "and",
+      "a",
+      "little",
+      "boy",
+      ",",
+      "and",
+      "a",
+      "little",
+      "boy",
+      ",",
+      "and",
+      "a",
+      "little",
+      "boy",
+      ",",
+      "and",
+      "a"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "pip was a young orphan",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p2.json"
+  ]
+}

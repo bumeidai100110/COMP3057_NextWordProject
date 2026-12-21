@@ -1,0 +1,2 @@
+﻿=== B3 token-ladder arm EVAL-43: dumps / paired bootstraps / gate (2026-12-02T13:25:15) ===
+[2026-12-02T20:14:16] [Not executed] Evaluation never ran: training paused at epoch_06.pt on user instruction. No metrics, no bootstrap, no gate.

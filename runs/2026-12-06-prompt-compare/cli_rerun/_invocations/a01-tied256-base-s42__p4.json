@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "the word was quite new to her, and she repeated it aloud:",
+  "top5": [
+    {
+      "word": "\"",
+      "probability": 0.6668
+    },
+    {
+      "word": "she",
+      "probability": 0.0727
+    },
+    {
+      "word": "the",
+      "probability": 0.052
+    },
+    {
+      "word": "and",
+      "probability": 0.0464
+    },
+    {
+      "word": "'",
+      "probability": 0.0269
+    }
+  ],
+  "mean_p_generate": 0.8872340217232704,
+  "copy_diagnostic": {
+    "argmax_position": 9,
+    "surface_token": "she",
+    "decoded_token": "she",
+    "weight": 0.39277106523513794
+  },
+  "continuation": {
+    "text": "\" i am sure i am not the only person to be able to be the only person in the world . \" \" i am sure i am very",
+    "full_text": "the word was quite new to her , and she repeated it aloud : \" i am sure i am not the only person to be able to be the only person in the world . \" \" i am sure i am very",
+    "continuation_tokens": [
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "the",
+      "only",
+      "person",
+      "to",
+      "be",
+      "able",
+      "to",
+      "be",
+      "the",
+      "only",
+      "person",
+      "in",
+      "the",
+      "world",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "very"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "the word was quite new to her, and she repeated it aloud:",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p4.json"
+  ]
+}

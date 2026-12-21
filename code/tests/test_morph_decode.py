@@ -112,25 +112,42 @@ def main() -> int:
         f"runs={runs[0] if runs else None}",
     )
 
-    # --- 2. realize None: irregular-past pair is dropped, not faked. ----------
+    # --- 2. Unified realizer: irregular-past assembles from the static map. ---
     check(
-        "realize::irregular_past_returns_none",
-        realize("see", "irregular-past") is None,
-        "realize(see, irregular-past) is None by design",
+        "realize::irregular_past_assembles_from_map",
+        realize("see", "irregular-past") == "saw",
+        f"saw -> {realize('see', 'irregular-past')}",
     )
     from nwlm.morph_decode import _pair_resolution
 
     _, _, _, novel_pairs, unassemblable, _ = _pair_resolution(tables, vocab_size=12)
     check(
-        "realize::unassemblable_pair_recorded",
-        len(unassemblable) > 0
-        and all(form == "irregular-past" for _lemma, form in unassemblable),
+        "realize::no_unassemblable_in_mapped_table",
+        len(unassemblable) == 0,
         f"unassemblable={unassemblable}",
     )
+
+    # A lemma absent from the irregular map still leaves its irregular-past
+    # pair unassemblable; that pair is recorded, not faked.
+    gap_tables = DecodeTables(
+        lemma_size=1,
+        lemma_strings=["zzqx"],
+        surface_to_lemma_form={4: (0, "base")},
+        lemma_forms={0: {"base": ["zzqx"]}},
+        surface_by_string={"<pad>": 0, "<unk>": 1, "zzqx": 4},
+        pair_attested={(0, "base")},
+    )
+    _, _, _, _, gap_unassemblable, _ = _pair_resolution(gap_tables, vocab_size=5)
     check(
-        "realize::no_candidate_from_unassemblable",
-        all(not (c.form == "irregular-past" and c.assembled) for c in candidates),
-        "assembled irregular-past surface must not leak; attested irregular-past is allowed.",
+        "realize::unassemblable_pair_recorded",
+        len(gap_unassemblable) > 0
+        and all(form == "irregular-past" for _lemma, form in gap_unassemblable),
+        f"gap_unassemblable={gap_unassemblable}",
+    )
+    check(
+        "realize::attested_and_map_irregular_present",
+        "saw" in surfaces and "went" in surfaces,
+        f"candidates={[c.surface for c in candidates]}",
     )
 
     # --- 3. Top-k ordering follows joint score descending. --------------------

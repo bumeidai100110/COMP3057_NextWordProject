@@ -1,0 +1,19 @@
+DISPLAY:
+[PROCESS] \Device\HarddiskVolume3\Users\ROG\AppData\Roaming\Tencent\xwechat\xplugin\Plugins\RadiumWMPF\WeChatAppEx.exe
+Video Wake Lock
+
+SYSTEM:
+[PROCESS] \Device\HarddiskVolume5\Anything\python\python.exe
+
+AWAYMODE:
+无。
+
+执行:
+无。
+
+PERFBOOST:
+无。
+
+ACTIVELOCKSCREEN:
+无。
+

@@ -1,0 +1,30 @@
+{
+  "overall": "ok",
+  "results": [
+    {
+      "name": "contract",
+      "ok": true,
+      "detail": "variant=basic tied=False embed=256 hidden=256 seed=42 expected_params=15509525"
+    },
+    {
+      "name": "data",
+      "ok": true,
+      "detail": "V=28181 train_tokens=3396125 val_tokens=424514 test_id_tokens=826139 test_ood_tokens=554267 manifest=521d0fbc6f9790b0 subset=e8f8d36ef6e5c4f5"
+    },
+    {
+      "name": "parity",
+      "ok": true,
+      "detail": "config parity vs A01 (context_len, embed_dim, hidden_dim, num_layers, dropout, attention_heads, batch_size, lr, weight_decay, grad_clip, patience, epochs, num_workers); exempt: tie_weights, use_attention, use_copy"
+    },
+    {
+      "name": "model",
+      "ok": true,
+      "detail": "total=15509525 anchor=15509525 losses=[10.269335, 10.162087, 10.059119] breakdown={'embedding': 7214336, 'lstm': 1052672, 'readout': 0, 'copy_head': 0, 'output': 7242517, 'output_bias': 0, 'doc_gate': 0, 'interlayer': 0, 'lemma_head': 0, 'lemma_embedding': 0, 'form_head': 0, 'other': 0}"
+    },
+    {
+      "name": "resource",
+      "ok": true,
+      "detail": "lock_mhz=1900 free=19.30 GB | standbyidle=disabled ac=0s dc=0s (registry+powercfg:64a64f24-65b9-4b56-befd-5ec1eaced9b3) | hibernateidle=disabled ac=0s dc=0s (registry+powercfg:64a64f24-65b9-4b56-befd-5ec1eaced9b3) | videoidle=disabled ac=0s dc=0s (registry+powercfg:64a64f24-65b9-4b56-befd-5ec1eaced9b3) | lidaction=disabled ac=0s dc=0s (registry+powercfg:64a64f24-65b9-4b56-befd-5ec1eaced9b3) | screensaver=disabled active=0 timeout=0s (registry:HKCU\\Control Panel\\Desktop) | thermal: warn=78C crit=85C window=6 hits=3 grace=900s cooldown=3 samples<70C"
+    }
+  ]
+}

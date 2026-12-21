@@ -1,0 +1,18 @@
+{
+  "pid": 31688,
+  "started_at": "2026-12-07T18:03:17+08:00",
+  "breakaway": {
+    "requested": true,
+    "applied": true,
+    "degraded": false,
+    "reason": null
+  },
+  "command": [
+    "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\code\\tools\\arch_arm.ps1"
+  ]
+}

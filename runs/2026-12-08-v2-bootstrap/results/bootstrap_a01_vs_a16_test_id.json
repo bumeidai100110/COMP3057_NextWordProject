@@ -1,0 +1,31 @@
+{
+  "label": "Marginal M2 over M1 (A01 vs A16) [test_id]",
+  "metric": "word_target perplexity",
+  "point": {
+    "baseline_ppl": 157.115,
+    "candidate_ppl": 151.7408,
+    "delta_pct": -3.4206
+  },
+  "interval": {
+    "method": "paired percentile bootstrap",
+    "iterations": 1000,
+    "seed": 20261208,
+    "low_pct": -3.6783,
+    "high_pct": -3.15,
+    "crosses_zero": false,
+    "width_pct": 0.5282
+  },
+  "replicates": {
+    "mean_pct": -3.4165,
+    "sd_pct": 0.1307
+  },
+  "sample": {
+    "word_targets": 688175,
+    "split": "test_id"
+  },
+  "inputs": {
+    "baseline": "runs/2026-12-08-v2-bootstrap/token_losses/a16_test_id.npz",
+    "candidate": "runs/2026-12-08-v2-bootstrap/token_losses/a01_test_id.npz"
+  },
+  "verdict": "resolved: interval excludes zero"
+}

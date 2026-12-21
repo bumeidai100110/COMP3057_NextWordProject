@@ -1,0 +1,100 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "it",
+      "probability": 0.1291
+    },
+    {
+      "word": "she",
+      "probability": 0.101
+    },
+    {
+      "word": "the",
+      "probability": 0.0924
+    },
+    {
+      "word": "i",
+      "probability": 0.0682
+    },
+    {
+      "word": "a",
+      "probability": 0.0508
+    }
+  ],
+  "mean_p_generate": 0.7543437818065286,
+  "copy_diagnostic": {
+    "argmax_position": 0,
+    "surface_token": "it",
+    "decoded_token": "it",
+    "weight": 0.48842543363571167
+  },
+  "continuation": {
+    "text": "we have nothing to fear to be of the same to the family . \" \" the world is not a very nice sort - - very nice family - - the very good man - - - - \"",
+    "full_text": "it is a truth universally acknowledged that we have nothing to fear to be of the same to the family . \" \" the world is not a very nice sort - - very nice family - - the very good man - - - - \"",
+    "continuation_tokens": [
+      "we",
+      "have",
+      "nothing",
+      "to",
+      "fear",
+      "to",
+      "be",
+      "of",
+      "the",
+      "same",
+      "to",
+      "the",
+      "family",
+      ".",
+      "\"",
+      "\"",
+      "the",
+      "world",
+      "is",
+      "not",
+      "a",
+      "very",
+      "nice",
+      "sort",
+      "-",
+      "-",
+      "very",
+      "nice",
+      "family",
+      "-",
+      "-",
+      "the",
+      "very",
+      "good",
+      "man",
+      "-",
+      "-",
+      "-",
+      "-",
+      "\""
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "40",
+    "--temperature",
+    "0.8",
+    "--top-k",
+    "10",
+    "--seed",
+    "1234",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__sampled.json"
+  ]
+}

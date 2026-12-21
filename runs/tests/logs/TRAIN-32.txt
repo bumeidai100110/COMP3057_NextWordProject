@@ -1,0 +1,94 @@
+# TRAIN-32 — A2 AWD-only arm, interrupted after epoch 7
+
+- arm: `runs/2026-12-02-arch-a2-awd-only/`
+- label: `TRAIN-32-A2-awd-only`
+- design: 2x2 separation, AWD regularisation only; weight tying OFF; embed_dim 128;
+  parameter anchor 5,900,289 (untied baseline).
+- launched: 2026-12-02 20:35:32 +08:00, detached supervisor pid 10788, train pid 41844.
+- selection: selection_4500000.json, 23 extra + base 8 = 4,626,029 train tokens;
+  seed 42; variant both; `--early-stop-metric all`; `--cooldown-below 70`; 1950 MHz lock.
+
+> **Disposition: `PARTIAL / UNRETAINED → SUPERSEDED by the 12-04 A2 arm`.**
+> This partial is NOT resumed and must not support any conclusion. It has no
+> `code_snapshot/` and ran under pre-change code; the formal A2 arm reruns 30
+> epochs fresh on 2026-12-04 with a retained snapshot and supersedes this record.
+> The teardown forensics are in `runs/tests/logs/TRAIN-32-teardown.txt`.
+
+## Command that ran
+
+```
+python code\train.py --variant both --seed 42 --early-stop-metric all ^
+  --weight-drop 0.5 --embedding-dropout 0.1 --variational-dropout 0.1 ^
+  --nt-asgd --randomized-bptt --ar-weight 2.0 --tar-weight 1.0 ^
+  --extra-train-ids 2432,1895,29890,4537,63569,7118,82,2590,219,1709,599,2664,3067,28629,917,153,40882,1438,4313,969,2021,720,946 ^
+  --extra-data-dir data\candidates\_cache ^
+  --output-dir checkpoints --results-dir results
+```
+
+No `--tie-weights` was passed; verified against the live process command line.
+
+## Epoch record (recovered from `epoch_07.pt` history)
+
+| Epoch | train_loss | val_loss | val_word_ppl | seconds |
+|---:|---:|---:|---:|---:|
+| 1 | 4.8412145482 | 4.5663169786 | 153.8735809326 | 458.2543 |
+| 2 | 4.5579296767 | 4.4467610607 | 137.0879058838 | 464.3725 |
+| 3 | 4.4759618010 | 4.3678818499 | 124.3531951904 | 460.5307 |
+| 4 | 4.4278231897 | 4.3331253293 | 121.0959472656 | 462.3872 |
+| 5 | 4.3929932873 | 4.3062523277 | 117.3450317383 | 461.3603 |
+| 6 | 4.3669894366 | 4.2844565373 | 114.0301132202 | 460.2854 |
+| 7 | 4.3454247633 | 4.2652343819 | 110.4000000000 | ~462 |
+
+Best retained validation so far: epoch 7, val 4.265234381991968,
+word PPL 110.40. NT-ASGD was NOT triggered in epochs 1-7.
+
+## Interruption facts (checked against disk, not memory)
+
+- Epoch 8 was in progress; last batch line `epoch 08 | batch 28400/36134 | loss 4.1866`.
+- No `both.pt`, no metrics suite, no per-token dumps, no completed thermal JSON record.
+- `checkpoints/` holds `epoch_01.pt` through `epoch_07.pt`; `epoch_08.pt` was not written.
+- `wrapper.err.log` is 0 bytes; no Python traceback reached stderr.
+- No WER crash dump under `%LOCALAPPDATA%\CrashDumps`; no Application Error event;
+  no System Kernel-Power / nvlddmkm event in the 21:25-21:40 window.
+- The thermal wrapper never reached its `finally`/record write:
+  `thermal/thermal-attempt01.json` does not exist, although the wrapper writes it
+  unconditionally after the child exits.
+- Supervisor wrote `supervisor.exit.txt` = `wrapper exit 125` (the 125 fallback the
+  script uses when the wrapper exit code could not be read).
+- The keep-awake companion stopped at the same moment (last line 21:35:09 +08:00);
+  the whole detached subtree disappeared together.
+- Evidence points to an external clean teardown of the process tree rather than a
+  model/training crash: no error channel, no dump, no driver event, and the wrapper
+  itself did not finish its cleanup. Likely candidates are the spawning session/job
+  object closing or the host session recycling; root cause is not proven.
+
+## Post-condition (21:52 +08:00)
+
+- GPU: P8 idle, 57 C, 739 MiB, 285 MHz unlocked; no python/CUDA training process
+  listed by `nvidia-smi`; no residual training context. The abnormal exit left no
+  wrapper record, so the clock lock was released again manually with
+  `nvidia-smi -rgc` ("All done") and the clock verified back at idle 285 MHz.
+- Leases: runs/state still held by s_000XvjKCsUf / T-0024 (file-based, not
+  process-bound).
+- Gate g0 (governance-only, not an arm metric verdict): PASS, archived to
+  `runs/tests/logs/GATE-g0-T-0024.txt`.
+
+## Disposition (decision: option 0 — do not resume)
+
+`epoch_07.pt` technically stores `model_state_dict`, `optimizer_state_dict`,
+`best_state_dict`, `best_val_loss`, `patience_counter`, `history`, `config`,
+`rng`, `shuffle_generator`, `rnn_backend`, so a `--resume` continuation would
+be mechanically possible. It is explicitly **not** exercised:
+
+- The partial has no `code_snapshot/` and was produced under pre-change code
+  (before the initialization switch and post-parse config record changes), so
+  any continued curve would mix two code versions and could not back a conclusion
+  under the retention rule.
+- Per the standing user instruction, training stays paused until the audit and
+  user confirmation are complete; no launcher code change is made here (that
+  would also take the code lease and collide with the audit/hardening work).
+- The retained epoch checkpoints are a trend observation only; they must not be
+  presented as a completed A2 result. The formal A2 arm reruns fresh on
+  2026-12-04 with a retained code snapshot and supersedes this directory.
+
+No evaluation verdict exists for this arm yet.

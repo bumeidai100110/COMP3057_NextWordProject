@@ -1,3 +1,5 @@
+> **[PRE-V2 HISTORICAL - VOID]** This document predates the v2 corpus contract (manifest_v2.json / vocab_mf4.json / half_4245162_seed42.json). Every number below (V=10,624, 31-book pool, 4,626,029 / 8,490,323 tokens, 20/31/40-book arms, A1 tie) is superseded and must not enter any conclusion table. Current contract: 40 books = 38 train + 2 test, train 8,261,242 / test 554,267 / total 8,815,509, V=28,181 (mf=4), half-corpus budget 4,245,162, untied 16,693,526 / tied 9,479,190. Archive: archive/2026-12-03-pre-v2/.
+
 # 40 本语料臂 vs 20 本语料臂：效果差距与归因分析
 
 > 口径说明：本文所有数值**保留四位小数**，这里指小数点后四位，**不是四位有效数字**；百分比均以 20 本臂为基准做相对换算。除台账行号外，每个数字在第 9 章列出对应的文件绝对路径与 JSON key。本报告只读取既有产物，未启动训练或评测；40 本臂一切结论以已完成的 30 epoch 结果为准。

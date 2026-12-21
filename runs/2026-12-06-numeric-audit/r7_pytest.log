@@ -1,0 +1,162 @@
+........................................................................ [ 13%]
+......................................................s................. [ 26%]
+........................................................................ [ 39%]
+......................F.F............................................... [ 53%]
+........................................................................ [ 66%]
+........................................................................ [ 79%]
+........................................................................ [ 92%]
+......................................                                   [100%]
+================================== FAILURES ===================================
+____ OutcomeWriteBackTests.test_exit_10_marks_paused_and_bumps_pause_count ____
+
+path = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\tmpqbpepiyh'
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000001AD959D8CC0>
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\ROG\\AppData\\Local\\Temp\\tmpqbpepiyh\\runs\\arm\\queue-launcher.log'
+
+D:\Anything\python\Lib\shutil.py:625: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+self = <test_outcome_writeback.OutcomeWriteBackTests testMethod=test_exit_10_marks_paused_and_bumps_pause_count>
+
+    def tearDown(self) -> None:
+        self._thermal_patch.stop()
+        (
+            train_queue.ROOT,
+            train_queue.QUEUE_FILE,
+            train_queue.ACTIVE_FILE,
+            train_queue.CONTROL_DIR,
+        ) = self._saved
+>       self._tmp.cleanup()
+
+code\tests\test_outcome_writeback.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\Anything\python\Lib\tempfile.py:950: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+D:\Anything\python\Lib\tempfile.py:930: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+D:\Anything\python\Lib\shutil.py:790: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\Anything\python\Lib\shutil.py:629: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\tmpqbpepiyh\\runs\\arm\\queue-launcher.log'
+exc = PermissionError(13, '另一个程序正在使用此文件，进程无法访问。')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\ROG\\AppData\\Local\\Temp\\tmpqbpepiyh\\runs\\arm\\queue-launcher.log'
+
+D:\Anything\python\Lib\tempfile.py:905: PermissionError
+_______ OutcomeWriteBackTests.test_other_nonzero_marks_failed_with_code _______
+
+path = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\tmp3b4fnm38'
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000001AD959AD1C0>
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\ROG\\AppData\\Local\\Temp\\tmp3b4fnm38\\runs\\arm\\queue-launcher.log'
+
+D:\Anything\python\Lib\shutil.py:625: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+self = <test_outcome_writeback.OutcomeWriteBackTests testMethod=test_other_nonzero_marks_failed_with_code>
+
+    def tearDown(self) -> None:
+        self._thermal_patch.stop()
+        (
+            train_queue.ROOT,
+            train_queue.QUEUE_FILE,
+            train_queue.ACTIVE_FILE,
+            train_queue.CONTROL_DIR,
+        ) = self._saved
+>       self._tmp.cleanup()
+
+code\tests\test_outcome_writeback.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\Anything\python\Lib\tempfile.py:950: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+D:\Anything\python\Lib\tempfile.py:930: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+D:\Anything\python\Lib\shutil.py:790: in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\Anything\python\Lib\shutil.py:629: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\tmp3b4fnm38\\runs\\arm\\queue-launcher.log'
+exc = PermissionError(13, '另一个程序正在使用此文件，进程无法访问。')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\ROG\\AppData\\Local\\Temp\\tmp3b4fnm38\\runs\\arm\\queue-launcher.log'
+
+D:\Anything\python\Lib\tempfile.py:905: PermissionError
+=========================== short test summary info ===========================
+FAILED code\tests\test_outcome_writeback.py::OutcomeWriteBackTests::test_exit_10_marks_paused_and_bumps_pause_count
+FAILED code\tests\test_outcome_writeback.py::OutcomeWriteBackTests::test_other_nonzero_marks_failed_with_code

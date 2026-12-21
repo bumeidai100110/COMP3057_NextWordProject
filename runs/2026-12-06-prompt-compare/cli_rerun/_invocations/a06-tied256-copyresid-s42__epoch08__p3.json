@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt",
+  "variant": "both",
+  "prompt": "mr. casaubon had never been a man of",
+  "top5": [
+    {
+      "word": "a",
+      "probability": 0.1079
+    },
+    {
+      "word": "the",
+      "probability": 0.067
+    },
+    {
+      "word": "his",
+      "probability": 0.0556
+    },
+    {
+      "word": "age",
+      "probability": 0.0419
+    },
+    {
+      "word": "fortune",
+      "probability": 0.0278
+    }
+  ],
+  "mean_p_generate": 0.7771186128258705,
+  "copy_diagnostic": {
+    "argmax_position": 6,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.915762186050415
+  },
+  "continuation": {
+    "text": "a kind . \" \" i am sure i am not a man of a kind , \" said mr . glascock . \" i am sure i am not",
+    "full_text": "mr . casaubon had never been a man of a kind . \" \" i am sure i am not a man of a kind , \" said mr . glascock . \" i am sure i am not",
+    "continuation_tokens": [
+      "a",
+      "kind",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "a",
+      "man",
+      "of",
+      "a",
+      "kind",
+      ",",
+      "\"",
+      "said",
+      "mr",
+      ".",
+      "glascock",
+      ".",
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt",
+    "--prompt",
+    "mr. casaubon had never been a man of",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p3.json"
+  ]
+}

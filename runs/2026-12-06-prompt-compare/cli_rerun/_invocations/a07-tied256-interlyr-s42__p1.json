@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "the",
+      "probability": 0.1858
+    },
+    {
+      "word": "she",
+      "probability": 0.1556
+    },
+    {
+      "word": "mr",
+      "probability": 0.0941
+    },
+    {
+      "word": "he",
+      "probability": 0.0914
+    },
+    {
+      "word": "it",
+      "probability": 0.0861
+    }
+  ],
+  "mean_p_generate": 0.9249291896820069,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.39514246582984924
+  },
+  "continuation": {
+    "text": "the general should be in the same way , and that the general was not in the least in the least in the way of the conversation . \" i",
+    "full_text": "it is a truth universally acknowledged that the general should be in the same way , and that the general was not in the least in the least in the way of the conversation . \" i",
+    "continuation_tokens": [
+      "the",
+      "general",
+      "should",
+      "be",
+      "in",
+      "the",
+      "same",
+      "way",
+      ",",
+      "and",
+      "that",
+      "the",
+      "general",
+      "was",
+      "not",
+      "in",
+      "the",
+      "least",
+      "in",
+      "the",
+      "least",
+      "in",
+      "the",
+      "way",
+      "of",
+      "the",
+      "conversation",
+      ".",
+      "\"",
+      "i"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p1.json"
+  ]
+}

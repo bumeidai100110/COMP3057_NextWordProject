@@ -1,0 +1,24 @@
+=== P0 guardrail signoff run 2026-12-02T22:25:10.6785999+08:00 ===
+HEAD: 93998d6 (dirty working tree, no commit/push)
+
+### 1. Full pytest suite (excluding pending equivalence regression)
+...................................................                      [100%]
+51 passed in 6.61s
+
+### 2. Snapshot tool on a non-training probe run directory
+{
+  "run": ".p0_probe_nontraining",
+  "files": 19
+}
+{
+  "run": ".p0_probe_nontraining",
+  "passes": true,
+  "reasons": []
+}
+resolved config: embed_dim=256 raw_embed_dim=128 resolved_embed_dim=256
+init logit std: tied=0.182835 untied=0.181927 ratio=1.0050 (band [0.5, 2.0])
+C0 untied params=1424; C1 tied params=1296
+snapshot manifest keys: ['command_line', 'files', 'git_commit', 'run', 'schema_version', 'toolchain']
+file entry keys: ['bytes', 'sha256']
+git_commit=93998d69d499afaac2e4478fcc446e32b464d1b8 torch=2.7.1+cu118 cuda=11.8 cudnn=90100
+run extras keys: ['config', 'parameters', 'seed', 'toolchain', 'variant']

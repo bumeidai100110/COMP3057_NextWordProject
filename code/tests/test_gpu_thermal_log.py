@@ -31,13 +31,24 @@ class FakeClock:
         self.now += seconds
 
 
+def _ready_sample(temp: float = 50.0, util: float = 0.0, mem: float = 100.0,
+                  power: float = 10.0) -> dict:
+    return {
+        "temperature_c": temp,
+        "utilisation_pct": util,
+        "memory_mib": mem,
+        "power_w": power,
+        "clock_mhz": 1900,
+    }
+
+
 class CooldownTests(unittest.TestCase):
-    def run_sequence(self, temperatures, timeout=3600.0):
+    def run_sequence(self, samples, timeout=3600.0, required=3):
         clock = FakeClock()
-        readings = iter(temperatures)
+        readings = iter(samples)
 
         def sample(_smi):
-            return {"temperature_c": next(readings)}
+            return next(readings, None)
 
         result = thermal.wait_for_cooldown(
             "fake-smi",
@@ -47,51 +58,78 @@ class CooldownTests(unittest.TestCase):
             sampler=sample,
             sleeper=clock.sleep,
             clock=clock.monotonic,
+            required_samples=required,
         )
         return result, clock
 
-    def test_immediate_pass_below_threshold(self):
-        result, clock = self.run_sequence([54.9])
-        self.assertTrue(result["passed"])
-        self.assertEqual(result["wait_s"], 0.0)
-        self.assertEqual(clock.sleeps, [])
-
-    def test_exact_threshold_waits_and_polls_every_minute(self):
-        result, clock = self.run_sequence([55.0, 55.0, 54.9])
+    def test_immediate_pass_on_three_consecutive_cool_samples(self):
+        result, clock = self.run_sequence([_ready_sample(), _ready_sample(), _ready_sample()])
         self.assertTrue(result["passed"])
         self.assertEqual(result["wait_s"], 120.0)
         self.assertEqual(clock.sleeps, [60.0, 60.0])
+
+    def test_exact_threshold_waits_until_three_consecutive_cool(self):
+        result, clock = self.run_sequence(
+            [_ready_sample(55.0), _ready_sample(54.9), _ready_sample(54.9), _ready_sample(54.9)]
+        )
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["wait_s"], 180.0)
+        self.assertEqual(clock.sleeps, [60.0, 60.0, 60.0])
         self.assertEqual(
-            [sample["t_s"] for sample in result["samples"]], [0.0, 60.0, 120.0]
+            [sample["t_s"] for sample in result["samples"]], [0.0, 60.0, 120.0, 180.0]
         )
 
     def test_timeout_returns_closed_without_success(self):
-        clock = FakeClock()
-
-        def hot(_smi):
-            return {"temperature_c": 70.0}
-
-        result = thermal.wait_for_cooldown(
-            "fake-smi",
-            threshold_c=55.0,
-            interval_s=60.0,
-            timeout_s=120.0,
-            sampler=hot,
-            sleeper=clock.sleep,
-            clock=clock.monotonic,
-        )
+        result, clock = self.run_sequence([_ready_sample(70.0)], timeout=120.0)
         self.assertFalse(result["passed"])
         self.assertEqual(result["wait_s"], 120.0)
         self.assertEqual(len(result["samples"]), 3)
         self.assertEqual(clock.sleeps, [60.0, 60.0])
 
-    def test_invalid_temperature_fails_closed(self):
-        with self.assertRaises(RuntimeError):
-            thermal.wait_for_cooldown(
-                None,
-                sampler=lambda _smi: None,
-                sleeper=lambda _seconds: None,
-            )
+    def test_high_utilisation_does_not_block_cooldown(self):
+        result, _ = self.run_sequence(
+            [_ready_sample(50.0, util=90.0), _ready_sample(50.0, util=90.0),
+             _ready_sample(50.0, util=90.0)]
+        )
+        self.assertTrue(result["passed"])
+
+    def test_high_memory_does_not_block_cooldown(self):
+        result, _ = self.run_sequence(
+            [_ready_sample(50.0, mem=2000.0), _ready_sample(50.0, mem=2000.0),
+             _ready_sample(50.0, mem=2000.0)]
+        )
+        self.assertTrue(result["passed"])
+
+    def test_high_power_draw_does_not_block_cooldown(self):
+        result, _ = self.run_sequence(
+            [_ready_sample(50.0, power=70.0), _ready_sample(50.0, power=70.0),
+             _ready_sample(50.0, power=70.0)]
+        )
+        self.assertTrue(result["passed"])
+
+    def test_two_consecutive_cool_samples_are_not_enough(self):
+        result, _ = self.run_sequence(
+            [_ready_sample(), _ready_sample()], timeout=60.0, required=3
+        )
+        self.assertFalse(result["passed"])
+
+    def test_invalid_temperature_resets_counter_and_does_not_raise(self):
+        samples = [_ready_sample(), _ready_sample(), None, _ready_sample(),
+                   _ready_sample(), _ready_sample()]
+        result, _ = self.run_sequence(samples)
+        self.assertTrue(result["passed"])
+        self.assertIsNone(result["samples"][2]["sample"]["temperature_c"])
+        self.assertFalse(result["samples"][2]["ready"])
+        # The None sample broke the consecutive run: the pass needs the third
+        # cool sample after it, not the second.
+        self.assertEqual(len(result["samples"]), 6)
+
+    def test_warm_temperature_keeps_waiting_despite_clean_telemetry(self):
+        result, _ = self.run_sequence(
+            [_ready_sample(70.0, util=0.0, mem=100.0, power=7.5)], timeout=60.0
+        )
+        self.assertFalse(result["passed"])
+        self.assertFalse(result["samples"][0]["ready"])
 
     def test_main_does_not_start_child_after_timeout(self):
         cooldown = {
@@ -127,7 +165,7 @@ class CooldownTests(unittest.TestCase):
             self.assertFalse(record["cooldown"]["passed"])
             self.assertIn("not started", record["warning"])
 
-    def test_child_failure_still_releases_clock(self):
+    def test_unlocked_record_issues_no_clock_command(self):
         cooldown = {"passed": True, "wait_s": 0.0, "samples": []}
 
         class Child:
@@ -151,18 +189,25 @@ class CooldownTests(unittest.TestCase):
                 patch.object(thermal, "resolve_nvidia_smi", return_value="fake-smi"),
                 patch.object(thermal, "wait_for_cooldown", return_value=cooldown),
                 patch.object(thermal, "read_gpu", return_value={"temperature_c": 50.0}),
+                patch.object(thermal, "read_power_limit", return_value={
+                    "requested_w": 175.0, "current_w": None, "limit_w": None,
+                    "delta_pct": None,
+                    "within_tolerance": None, "status": "unknown",
+                    "source": thermal.POWER_LIMIT_SOURCE, "sampled_at": None,
+                }),
                 patch.object(thermal, "run_clock_command") as clock_command,
                 patch.object(thermal.subprocess, "Popen", return_value=Child()),
             ):
                 exit_code = thermal.main()
             self.assertEqual(exit_code, 7)
-            self.assertEqual(
-                [call.args[1:] for call in clock_command.call_args_list],
-                [("-lgc", "1950,1950"), ("-rgc",)],
-            )
+            clock_command.assert_not_called()
             record = json.loads(output.read_text(encoding="utf-8"))
-            self.assertTrue(record["clock_lock"]["acquired"])
-            self.assertTrue(record["clock_lock"]["released"])
+            lock = record["clock_lock"]
+            self.assertFalse(lock["enabled"])
+            self.assertIsNone(lock["requested_mhz"])
+            self.assertIsNone(lock["acquired"])
+            self.assertIsNone(lock["released"])
+            self.assertEqual(lock["ladder"], thermal.LOCK_LADDER_RETIRED)
 
 
 if __name__ == "__main__":

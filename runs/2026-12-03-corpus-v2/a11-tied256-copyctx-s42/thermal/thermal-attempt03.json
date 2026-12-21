@@ -1,0 +1,559 @@
+{
+  "label": "A11_tied256_copyctx_s42",
+  "command": [
+    "D:\\Anything\\python\\python.exe",
+    "code\\train.py",
+    "--variant",
+    "both",
+    "--seed",
+    "42",
+    "--early-stop-metric",
+    "all",
+    "--output-dir",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints",
+    "--results-dir",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\results",
+    "--epochs",
+    "30",
+    "--num-workers",
+    "0",
+    "--hidden-dim",
+    "256",
+    "--tie-weights",
+    "--tied-output-init",
+    "uniform_01",
+    "--subset-file",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+    "--corpus-manifest",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+    "--vocab-file",
+    "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+    "--min-freq",
+    "4",
+    "--copy-ctx-key"
+  ],
+  "exit_code": 0,
+  "duration_s": 4937.4,
+  "total_duration_s": 5057.8,
+  "interval_s": 10.0,
+  "started_at": "2026-12-05T19:39+08:00",
+  "idle_before": {
+    "temperature_c": 53.93,
+    "power_w": 7.29,
+    "clock_mhz": 255.0,
+    "utilisation_pct": 37.0,
+    "memory_mib": 749.0
+  },
+  "idle_after": {
+    "temperature_c": 68.64,
+    "power_w": 38.15,
+    "clock_mhz": 1905.0,
+    "utilisation_pct": 0.0,
+    "memory_mib": 734.0
+  },
+  "cooldown": {
+    "threshold_c": 70.0,
+    "required_samples": 3,
+    "interval_s": 60.0,
+    "timeout_s": 3600.0,
+    "wait_s": 120.1,
+    "passed": true,
+    "samples": [
+      {
+        "t_s": 0.0,
+        "sample": {
+          "temperature_c": 56.96,
+          "power_w": 7.45,
+          "clock_mhz": 330.0,
+          "utilisation_pct": 34.0,
+          "memory_mib": 749.0,
+          "ready": true
+        },
+        "ready": true
+      },
+      {
+        "t_s": 60.0,
+        "sample": {
+          "temperature_c": 54.41,
+          "power_w": 7.32,
+          "clock_mhz": 255.0,
+          "utilisation_pct": 36.0,
+          "memory_mib": 748.0,
+          "ready": true
+        },
+        "ready": true
+      },
+      {
+        "t_s": 120.1,
+        "sample": {
+          "temperature_c": 53.93,
+          "power_w": 7.29,
+          "clock_mhz": 255.0,
+          "utilisation_pct": 37.0,
+          "memory_mib": 749.0,
+          "ready": true
+        },
+        "ready": true
+      }
+    ]
+  },
+  "cooldown_policy": {
+    "temp_c": 70.0,
+    "samples": 3,
+    "interval_s": 60.0,
+    "timeout_s": 3600.0,
+    "gate": "temperature_only",
+    "telemetry": [
+      "utilisation_pct",
+      "power_w",
+      "memory_mib"
+    ]
+  },
+  "clock_lock": {
+    "enabled": true,
+    "requested_mhz": 1900,
+    "actual_mhz": 1905,
+    "acquired": true,
+    "released": true,
+    "ladder": {
+      "version": 1,
+      "current_mhz": 1900,
+      "fixed_mhz": 1900,
+      "trial_mhz": 1950,
+      "test_1950": {
+        "status": "retired",
+        "arm": null,
+        "at": "2026-12-03T18:55:00+08:00",
+        "reason": "fixed 1950 by operator decision, ladder retired"
+      },
+      "trial_eligible": false,
+      "history": [
+        {
+          "arm": "C0",
+          "lock_mhz": 1900,
+          "clean": false,
+          "note": "graceful stop at epoch 15 under 1900; 1950 trial not eligible",
+          "at": "2026-12-03T17:53:03+08:00"
+        },
+        {
+          "at": "2026-12-03T20:46:00+08:00",
+          "from_mhz": 1950,
+          "to_mhz": 1900,
+          "arm": "C0 -> C1 boundary",
+          "note": "C0 finished by early stopping at epoch 26 (exit 0); switch made between arms, zero epochs lost"
+        }
+      ],
+      "retired": true,
+      "retired_reason": "user decided fixed 1900 on 2026-12-03 20:4x (1950 measured cooler but 1900 chosen)"
+    }
+  },
+  "power_limit": {
+    "requested_w": 175.0,
+    "current_w": 175.0,
+    "limit_w": 175.0,
+    "delta_pct": 0.0,
+    "within_tolerance": true,
+    "status": "ok",
+    "source": "nvidia-smi -q -d POWER / Current Power Limit",
+    "sampled_at": "2026-12-05T19:39:03+08:00"
+  },
+  "thermal_policy": {
+    "warn_c": 78.0,
+    "crit_c": 85.0,
+    "crit_strikes": 3,
+    "crit_window": 6,
+    "crit_hits": 3,
+    "grace_s": 900.0,
+    "cooldown": {
+      "threshold_c": 70.0,
+      "required_samples": 3,
+      "interval_s": 60.0,
+      "timeout_s": 3600.0,
+      "wait_s": 120.1,
+      "passed": true,
+      "samples": [
+        {
+          "t_s": 0.0,
+          "sample": {
+            "temperature_c": 56.96,
+            "power_w": 7.45,
+            "clock_mhz": 330.0,
+            "utilisation_pct": 34.0,
+            "memory_mib": 749.0,
+            "ready": true
+          },
+          "ready": true
+        },
+        {
+          "t_s": 60.0,
+          "sample": {
+            "temperature_c": 54.41,
+            "power_w": 7.32,
+            "clock_mhz": 255.0,
+            "utilisation_pct": 36.0,
+            "memory_mib": 748.0,
+            "ready": true
+          },
+          "ready": true
+        },
+        {
+          "t_s": 120.1,
+          "sample": {
+            "temperature_c": 53.93,
+            "power_w": 7.29,
+            "clock_mhz": 255.0,
+            "utilisation_pct": 37.0,
+            "memory_mib": 749.0,
+            "ready": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    "power_limit": {
+      "requested_w": 175.0,
+      "current_w": 175.0,
+      "limit_w": 175.0,
+      "delta_pct": 0.0,
+      "within_tolerance": true,
+      "status": "ok",
+      "source": "nvidia-smi -q -d POWER / Current Power Limit",
+      "sampled_at": "2026-12-05T19:39:03+08:00"
+    },
+    "clock_lock": {
+      "enabled": true,
+      "requested_mhz": 1900,
+      "actual_mhz": 1905,
+      "acquired": true,
+      "released": true,
+      "ladder": {
+        "version": 1,
+        "current_mhz": 1900,
+        "fixed_mhz": 1900,
+        "trial_mhz": 1950,
+        "test_1950": {
+          "status": "retired",
+          "arm": null,
+          "at": "2026-12-03T18:55:00+08:00",
+          "reason": "fixed 1950 by operator decision, ladder retired"
+        },
+        "trial_eligible": false,
+        "history": [
+          {
+            "arm": "C0",
+            "lock_mhz": 1900,
+            "clean": false,
+            "note": "graceful stop at epoch 15 under 1900; 1950 trial not eligible",
+            "at": "2026-12-03T17:53:03+08:00"
+          },
+          {
+            "at": "2026-12-03T20:46:00+08:00",
+            "from_mhz": 1950,
+            "to_mhz": 1900,
+            "arm": "C0 -> C1 boundary",
+            "note": "C0 finished by early stopping at epoch 26 (exit 0); switch made between arms, zero epochs lost"
+          }
+        ],
+        "retired": true,
+        "retired_reason": "user decided fixed 1900 on 2026-12-03 20:4x (1950 measured cooler but 1900 chosen)"
+      }
+    }
+  },
+  "thermal_events": [
+    {
+      "t_s": 100.6,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 120.7,
+      "state": "warn",
+      "phase": "summary",
+      "count": 3,
+      "peak_c": 78.73,
+      "first_t": 100.6,
+      "last_t": 120.7,
+      "duration_s": 20.1
+    },
+    {
+      "t_s": 170.9,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 181.0,
+      "state": "warn",
+      "phase": "summary",
+      "count": 2,
+      "peak_c": 78.21,
+      "first_t": 170.9,
+      "last_t": 181.0,
+      "duration_s": 10.1
+    },
+    {
+      "t_s": 211.1,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 894.9,
+      "state": "warn",
+      "phase": "summary",
+      "count": 69,
+      "peak_c": 81.32,
+      "first_t": 211.1,
+      "last_t": 894.9,
+      "duration_s": 683.8
+    },
+    {
+      "t_s": 915.0,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 1307.1,
+      "state": "warn",
+      "phase": "summary",
+      "count": 40,
+      "peak_c": 80.68,
+      "first_t": 915.0,
+      "last_t": 1307.1,
+      "duration_s": 392.1
+    },
+    {
+      "t_s": 1377.6,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 1377.6,
+      "state": "warn",
+      "phase": "summary",
+      "count": 1,
+      "peak_c": 78.03,
+      "first_t": 1377.6,
+      "last_t": 1377.6,
+      "duration_s": 0.0
+    },
+    {
+      "t_s": 1397.7,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 1407.7,
+      "state": "warn",
+      "phase": "summary",
+      "count": 2,
+      "peak_c": 78.59,
+      "first_t": 1397.7,
+      "last_t": 1407.7,
+      "duration_s": 10.0
+    },
+    {
+      "t_s": 1427.8,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 1578.6,
+      "state": "warn",
+      "phase": "summary",
+      "count": 16,
+      "peak_c": 80.68,
+      "first_t": 1427.8,
+      "last_t": 1578.6,
+      "duration_s": 150.8
+    },
+    {
+      "t_s": 1598.7,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 1739.5,
+      "state": "warn",
+      "phase": "summary",
+      "count": 15,
+      "peak_c": 79.35,
+      "first_t": 1598.7,
+      "last_t": 1739.5,
+      "duration_s": 140.8
+    },
+    {
+      "t_s": 1789.8,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 2182.0,
+      "state": "warn",
+      "phase": "summary",
+      "count": 40,
+      "peak_c": 80.88,
+      "first_t": 1789.8,
+      "last_t": 2182.0,
+      "duration_s": 392.2
+    },
+    {
+      "t_s": 2202.1,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 2292.6,
+      "state": "warn",
+      "phase": "summary",
+      "count": 10,
+      "peak_c": 80.41,
+      "first_t": 2202.1,
+      "last_t": 2292.6,
+      "duration_s": 90.5
+    },
+    {
+      "t_s": 2312.7,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 2362.9,
+      "state": "warn",
+      "phase": "summary",
+      "count": 6,
+      "peak_c": 79.21,
+      "first_t": 2312.7,
+      "last_t": 2362.9,
+      "duration_s": 50.2
+    },
+    {
+      "t_s": 2403.2,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 2413.2,
+      "state": "warn",
+      "phase": "summary",
+      "count": 2,
+      "peak_c": 78.21,
+      "first_t": 2403.2,
+      "last_t": 2413.2,
+      "duration_s": 10.0
+    },
+    {
+      "t_s": 2433.4,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 2433.4,
+      "state": "warn",
+      "phase": "summary",
+      "count": 1,
+      "peak_c": 79.12,
+      "first_t": 2433.4,
+      "last_t": 2433.4,
+      "duration_s": 0.0
+    },
+    {
+      "t_s": 2453.5,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 2453.5,
+      "state": "warn",
+      "phase": "summary",
+      "count": 1,
+      "peak_c": 78.03,
+      "first_t": 2453.5,
+      "last_t": 2453.5,
+      "duration_s": 0.0
+    },
+    {
+      "t_s": 2473.6,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 2594.3,
+      "state": "warn",
+      "phase": "summary",
+      "count": 13,
+      "peak_c": 80.41,
+      "first_t": 2473.6,
+      "last_t": 2594.3,
+      "duration_s": 120.7
+    },
+    {
+      "t_s": 2614.4,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 2654.6,
+      "state": "warn",
+      "phase": "summary",
+      "count": 5,
+      "peak_c": 80.15,
+      "first_t": 2614.4,
+      "last_t": 2654.6,
+      "duration_s": 40.2
+    },
+    {
+      "t_s": 2674.7,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 3006.6,
+      "state": "warn",
+      "phase": "summary",
+      "count": 34,
+      "peak_c": 81.21,
+      "first_t": 2674.7,
+      "last_t": 3006.6,
+      "duration_s": 331.9
+    },
+    {
+      "t_s": 3036.7,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 3881.5,
+      "state": "warn",
+      "phase": "summary",
+      "count": 85,
+      "peak_c": 81.44,
+      "first_t": 3036.7,
+      "last_t": 3881.5,
+      "duration_s": 844.8
+    },
+    {
+      "t_s": 3911.7,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 4736.2,
+      "state": "warn",
+      "phase": "summary",
+      "count": 83,
+      "peak_c": 82.41,
+      "first_t": 3911.7,
+      "last_t": 4736.2,
+      "duration_s": 824.5
+    }
+  ],
+  "in_run": {
+    "samples": 491,
+    "peak_temp_c": 82.41,
+    "mean_temp_c": 79.16,
+    "min_temp_c": 53.93,
+    "peak_power_w": 88.44,
+    "mean_power_w": 81.51,
+    "peak_clock_mhz": 1905.0
+  },
+  "warning": ""
+}

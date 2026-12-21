@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "pip was a young orphan",
+  "top5": [
+    {
+      "word": "young",
+      "probability": 0.4261
+    },
+    {
+      "word": "a",
+      "probability": 0.1192
+    },
+    {
+      "word": "poor",
+      "probability": 0.0095
+    },
+    {
+      "word": ",",
+      "probability": 0.0083
+    },
+    {
+      "word": "clever",
+      "probability": 0.0074
+    }
+  ],
+  "mean_p_generate": 0.8143695582946141,
+  "copy_diagnostic": {
+    "argmax_position": 3,
+    "surface_token": "young",
+    "decoded_token": "young",
+    "weight": 0.7757977247238159
+  },
+  "continuation": {
+    "text": "young young woman young woman young young woman young young woman young young woman young young woman a young man of her age , and a young woman of her",
+    "full_text": "pip was a young orphan young young woman young woman young young woman young young woman young young woman young young woman a young man of her age , and a young woman of her",
+    "continuation_tokens": [
+      "young",
+      "young",
+      "woman",
+      "young",
+      "woman",
+      "young",
+      "young",
+      "woman",
+      "young",
+      "young",
+      "woman",
+      "young",
+      "young",
+      "woman",
+      "young",
+      "young",
+      "woman",
+      "a",
+      "young",
+      "man",
+      "of",
+      "her",
+      "age",
+      ",",
+      "and",
+      "a",
+      "young",
+      "woman",
+      "of",
+      "her"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "pip was a young orphan",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__p2.json"
+  ]
+}

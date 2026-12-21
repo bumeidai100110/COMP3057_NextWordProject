@@ -1,0 +1,31 @@
+{
+  "label": "Weight tying on basic (A15 vs A19) [test_ood]",
+  "metric": "word_target perplexity",
+  "point": {
+    "baseline_ppl": 184.5138,
+    "candidate_ppl": 175.4674,
+    "delta_pct": -4.9029
+  },
+  "interval": {
+    "method": "paired percentile bootstrap",
+    "iterations": 1000,
+    "seed": 20261208,
+    "low_pct": -5.2086,
+    "high_pct": -4.6197,
+    "crosses_zero": false,
+    "width_pct": 0.5889
+  },
+  "replicates": {
+    "mean_pct": -4.9135,
+    "sd_pct": 0.149
+  },
+  "sample": {
+    "word_targets": 467387,
+    "split": "test_ood"
+  },
+  "inputs": {
+    "baseline": "runs/2026-12-08-v2-bootstrap/token_losses/a19_test_ood.npz",
+    "candidate": "runs/2026-12-08-v2-bootstrap/token_losses/a15_test_ood.npz"
+  },
+  "verdict": "resolved: interval excludes zero"
+}

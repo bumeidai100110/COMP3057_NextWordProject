@@ -392,36 +392,23 @@ def is_word_surface(surface: str) -> bool:
 def realize(lemma: str, form: str) -> str | None:
     """Assemble a surface string from a lemma and a form at decoding time.
 
+    This is a thin compatibility wrapper around the single unified realizer
+    :func:`nwlm.realization.realize`. The old concatenating implementation
+    (``stop + ed -> "stoped"``, irregular-past always ``None``) was deprecated;
+    there is exactly one rule set, shared by table build validation and
+    decoding.
+
     Args:
         lemma: Lemma string from the lemma table.
         form: One of :data:`FORM_CLASSES`.
 
     Returns:
         Reconstructed surface string, or ``None`` when the combination cannot
-        be assembled by rule (notably ``irregular-past``). This function never
-        raises for an unknown form.
+        be assembled. This function never raises for an unknown form.
     """
-    if not isinstance(lemma, str) or lemma == "":
-        return None
-    if form == "base":
-        return lemma
-    if form == "s":
-        return lemma + "s"
-    if form == "ed":
-        return lemma + "ed"
-    if form == "ing":
-        return lemma + "ing"
-    if form == "er":
-        return lemma + "er"
-    if form == "est":
-        return lemma + "est"
-    if form == "ly":
-        return lemma + "ly"
-    if form == "'s":
-        return lemma + "'s"
-    if form == "irregular-past":
-        return None
-    return None
+    from .realization import realize as _unified_realize
+
+    return _unified_realize(lemma, form)
 
 
 # Imported here to avoid a circular import at module load time; the punctuation

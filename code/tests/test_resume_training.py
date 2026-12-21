@@ -248,6 +248,62 @@ class ResumeValidationTests(unittest.TestCase):
                 training._load_resume_payload(target, other, "basic")
             self.assertIn("lr", str(ctx.exception))
 
+    def _resolved_payload(self, directory: str, cfg: Config) -> Path:
+        model, opt, _, _ = _make_step()
+        payload = _build_payload(model, opt, cfg, 1, [])
+        payload["config"] = cfg.to_resolved_dict()
+        return self._write_payload(directory, payload)
+
+    def test_untied_resume_matches_on_resolved_config(self):
+        with tempfile.TemporaryDirectory() as directory:
+            saved = Config(
+                seed=7, tie_weights=False, embed_dim=128, hidden_dim=256,
+                output_dir=Path(directory) / "out",
+                results_dir=Path(directory) / "res",
+            )
+            target = self._resolved_payload(directory, saved)
+            reload_cfg = Config(
+                seed=7, tie_weights=False, embed_dim=128, hidden_dim=256,
+                output_dir=Path(directory) / "out",
+                results_dir=Path(directory) / "res",
+            )
+            training._load_resume_payload(target, reload_cfg, "basic")
+
+    def test_tied_resume_matches_despite_raw_embed_dim_drift(self):
+        # Tied arm: configured embed_dim=128 resolves to hidden_dim=256. The
+        # snapshot writes the resolved 256 width plus raw_embed_dim=128; the
+        # comparison must normalise both sides instead of flagging embed_dim.
+        with tempfile.TemporaryDirectory() as directory:
+            saved = Config(
+                seed=7, tie_weights=True, embed_dim=128, hidden_dim=256,
+                output_dir=Path(directory) / "out",
+                results_dir=Path(directory) / "res",
+            )
+            target = self._resolved_payload(directory, saved)
+            reload_cfg = Config(
+                seed=7, tie_weights=True, embed_dim=128, hidden_dim=256,
+                output_dir=Path(directory) / "out",
+                results_dir=Path(directory) / "res",
+            )
+            training._load_resume_payload(target, reload_cfg, "basic")
+
+    def test_hidden_dim_change_still_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            saved = Config(
+                seed=7, embed_dim=128, hidden_dim=256,
+                output_dir=Path(directory) / "out",
+                results_dir=Path(directory) / "res",
+            )
+            target = self._resolved_payload(directory, saved)
+            other = Config(
+                seed=7, embed_dim=128, hidden_dim=512,
+                output_dir=Path(directory) / "out",
+                results_dir=Path(directory) / "res",
+            )
+            with self.assertRaises(training.ResumeCheckpointError) as ctx:
+                training._load_resume_payload(target, other, "basic")
+            self.assertIn("hidden_dim", str(ctx.exception))
+
     def test_missing_required_key_fails_closed(self):
         model, opt, _, _ = _make_step()
         with tempfile.TemporaryDirectory() as directory:

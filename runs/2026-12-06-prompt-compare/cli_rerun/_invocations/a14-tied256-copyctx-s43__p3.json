@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "mr. casaubon had never been a man of",
+  "top5": [
+    {
+      "word": "a",
+      "probability": 0.1947
+    },
+    {
+      "word": "the",
+      "probability": 0.1236
+    },
+    {
+      "word": "his",
+      "probability": 0.0615
+    },
+    {
+      "word": "forty",
+      "probability": 0.0281
+    },
+    {
+      "word": "age",
+      "probability": 0.0205
+    }
+  ],
+  "mean_p_generate": 0.8933098872502645,
+  "copy_diagnostic": {
+    "argmax_position": 6,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.524189293384552
+  },
+  "continuation": {
+    "text": "a family , and had been a man of a family , and had been a man of a family , and had been a man of a family ,",
+    "full_text": "mr . casaubon had never been a man of a family , and had been a man of a family , and had been a man of a family , and had been a man of a family ,",
+    "continuation_tokens": [
+      "a",
+      "family",
+      ",",
+      "and",
+      "had",
+      "been",
+      "a",
+      "man",
+      "of",
+      "a",
+      "family",
+      ",",
+      "and",
+      "had",
+      "been",
+      "a",
+      "man",
+      "of",
+      "a",
+      "family",
+      ",",
+      "and",
+      "had",
+      "been",
+      "a",
+      "man",
+      "of",
+      "a",
+      "family",
+      ","
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "mr. casaubon had never been a man of",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p3.json"
+  ]
+}

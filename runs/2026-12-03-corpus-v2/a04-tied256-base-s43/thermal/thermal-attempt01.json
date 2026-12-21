@@ -1,0 +1,352 @@
+{
+  "label": "seed43",
+  "command": [
+    "D:\\Anything\\python\\python.exe",
+    "code\\train.py",
+    "--variant",
+    "both",
+    "--seed",
+    "43",
+    "--early-stop-metric",
+    "all",
+    "--output-dir",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints",
+    "--results-dir",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\results",
+    "--epochs",
+    "30",
+    "--num-workers",
+    "0",
+    "--hidden-dim",
+    "256",
+    "--tie-weights",
+    "--tied-output-init",
+    "uniform_01",
+    "--subset-file",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+    "--corpus-manifest",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+    "--vocab-file",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+    "--min-freq",
+    "4"
+  ],
+  "exit_code": 0,
+  "duration_s": 5017.4,
+  "total_duration_s": 5137.7,
+  "interval_s": 10.0,
+  "started_at": "2026-12-04T15:55+08:00",
+  "idle_before": {
+    "temperature_c": 60.55,
+    "power_w": 23.72,
+    "clock_mhz": 495.0,
+    "utilisation_pct": 39.0,
+    "memory_mib": 1324.0
+  },
+  "idle_after": {
+    "temperature_c": 68.35,
+    "power_w": 26.2,
+    "clock_mhz": 1905.0,
+    "utilisation_pct": 10.0,
+    "memory_mib": 1058.0
+  },
+  "cooldown": {
+    "threshold_c": 70.0,
+    "required_samples": 3,
+    "interval_s": 60.0,
+    "timeout_s": 3600.0,
+    "wait_s": 120.1,
+    "passed": true,
+    "samples": [
+      {
+        "t_s": 0.0,
+        "sample": {
+          "temperature_c": 62.67,
+          "power_w": 24.0,
+          "clock_mhz": 570.0,
+          "utilisation_pct": 35.0,
+          "memory_mib": 1324.0,
+          "ready": true
+        },
+        "ready": true
+      },
+      {
+        "t_s": 60.1,
+        "sample": {
+          "temperature_c": 60.64,
+          "power_w": 23.75,
+          "clock_mhz": 495.0,
+          "utilisation_pct": 40.0,
+          "memory_mib": 1321.0,
+          "ready": true
+        },
+        "ready": true
+      },
+      {
+        "t_s": 120.1,
+        "sample": {
+          "temperature_c": 60.52,
+          "power_w": 23.72,
+          "clock_mhz": 495.0,
+          "utilisation_pct": 39.0,
+          "memory_mib": 1324.0,
+          "ready": true
+        },
+        "ready": true
+      }
+    ]
+  },
+  "cooldown_policy": {
+    "temp_c": 70.0,
+    "samples": 3,
+    "interval_s": 60.0,
+    "timeout_s": 3600.0,
+    "gate": "temperature_only",
+    "telemetry": [
+      "utilisation_pct",
+      "power_w",
+      "memory_mib"
+    ]
+  },
+  "clock_lock": {
+    "enabled": true,
+    "requested_mhz": 1900,
+    "actual_mhz": 1905,
+    "acquired": true,
+    "released": true,
+    "ladder": {
+      "version": 1,
+      "current_mhz": 1900,
+      "fixed_mhz": 1900,
+      "trial_mhz": 1950,
+      "test_1950": {
+        "status": "retired",
+        "arm": null,
+        "at": "2026-12-03T18:55:00+08:00",
+        "reason": "fixed 1950 by operator decision, ladder retired"
+      },
+      "trial_eligible": false,
+      "history": [
+        {
+          "arm": "C0",
+          "lock_mhz": 1900,
+          "clean": false,
+          "note": "graceful stop at epoch 15 under 1900; 1950 trial not eligible",
+          "at": "2026-12-03T17:53:03+08:00"
+        },
+        {
+          "at": "2026-12-03T20:46:00+08:00",
+          "from_mhz": 1950,
+          "to_mhz": 1900,
+          "arm": "C0 -> C1 boundary",
+          "note": "C0 finished by early stopping at epoch 26 (exit 0); switch made between arms, zero epochs lost"
+        }
+      ],
+      "retired": true,
+      "retired_reason": "user decided fixed 1900 on 2026-12-03 20:4x (1950 measured cooler but 1900 chosen)"
+    }
+  },
+  "power_limit": {
+    "requested_w": 175.0,
+    "current_w": 175.0,
+    "limit_w": 175.0,
+    "delta_pct": 0.0,
+    "within_tolerance": true,
+    "status": "ok",
+    "source": "nvidia-smi -q -d POWER / Current Power Limit",
+    "sampled_at": "2026-12-04T15:55:11+08:00"
+  },
+  "thermal_policy": {
+    "warn_c": 78.0,
+    "crit_c": 85.0,
+    "crit_strikes": 3,
+    "crit_window": 6,
+    "crit_hits": 3,
+    "grace_s": 900.0,
+    "cooldown": {
+      "threshold_c": 70.0,
+      "required_samples": 3,
+      "interval_s": 60.0,
+      "timeout_s": 3600.0,
+      "wait_s": 120.1,
+      "passed": true,
+      "samples": [
+        {
+          "t_s": 0.0,
+          "sample": {
+            "temperature_c": 62.67,
+            "power_w": 24.0,
+            "clock_mhz": 570.0,
+            "utilisation_pct": 35.0,
+            "memory_mib": 1324.0,
+            "ready": true
+          },
+          "ready": true
+        },
+        {
+          "t_s": 60.1,
+          "sample": {
+            "temperature_c": 60.64,
+            "power_w": 23.75,
+            "clock_mhz": 495.0,
+            "utilisation_pct": 40.0,
+            "memory_mib": 1321.0,
+            "ready": true
+          },
+          "ready": true
+        },
+        {
+          "t_s": 120.1,
+          "sample": {
+            "temperature_c": 60.52,
+            "power_w": 23.72,
+            "clock_mhz": 495.0,
+            "utilisation_pct": 39.0,
+            "memory_mib": 1324.0,
+            "ready": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    "power_limit": {
+      "requested_w": 175.0,
+      "current_w": 175.0,
+      "limit_w": 175.0,
+      "delta_pct": 0.0,
+      "within_tolerance": true,
+      "status": "ok",
+      "source": "nvidia-smi -q -d POWER / Current Power Limit",
+      "sampled_at": "2026-12-04T15:55:11+08:00"
+    },
+    "clock_lock": {
+      "enabled": true,
+      "requested_mhz": 1900,
+      "actual_mhz": 1905,
+      "acquired": true,
+      "released": true,
+      "ladder": {
+        "version": 1,
+        "current_mhz": 1900,
+        "fixed_mhz": 1900,
+        "trial_mhz": 1950,
+        "test_1950": {
+          "status": "retired",
+          "arm": null,
+          "at": "2026-12-03T18:55:00+08:00",
+          "reason": "fixed 1950 by operator decision, ladder retired"
+        },
+        "trial_eligible": false,
+        "history": [
+          {
+            "arm": "C0",
+            "lock_mhz": 1900,
+            "clean": false,
+            "note": "graceful stop at epoch 15 under 1900; 1950 trial not eligible",
+            "at": "2026-12-03T17:53:03+08:00"
+          },
+          {
+            "at": "2026-12-03T20:46:00+08:00",
+            "from_mhz": 1950,
+            "to_mhz": 1900,
+            "arm": "C0 -> C1 boundary",
+            "note": "C0 finished by early stopping at epoch 26 (exit 0); switch made between arms, zero epochs lost"
+          }
+        ],
+        "retired": true,
+        "retired_reason": "user decided fixed 1900 on 2026-12-03 20:4x (1950 measured cooler but 1900 chosen)"
+      }
+    }
+  },
+  "thermal_events": [
+    {
+      "t_s": 50.4,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 673.8,
+      "state": "warn",
+      "phase": "summary",
+      "count": 63,
+      "peak_c": 82.5,
+      "first_t": 50.4,
+      "last_t": 673.8,
+      "duration_s": 623.4
+    },
+    {
+      "t_s": 720.8,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 720.8,
+      "state": "warn",
+      "phase": "summary",
+      "count": 1,
+      "peak_c": 81.09,
+      "first_t": 720.8,
+      "last_t": 720.8,
+      "duration_s": 0.0
+    },
+    {
+      "t_s": 773.3,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 793.5,
+      "state": "warn",
+      "phase": "summary",
+      "count": 3,
+      "peak_c": 84.94,
+      "first_t": 773.3,
+      "last_t": 793.5,
+      "duration_s": 20.2
+    },
+    {
+      "t_s": 803.5,
+      "state": "crit"
+    },
+    {
+      "t_s": 813.6,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 3518.8,
+      "state": "warn",
+      "phase": "summary",
+      "count": 270,
+      "peak_c": 84.91,
+      "first_t": 813.6,
+      "last_t": 3518.8,
+      "duration_s": 2705.2
+    },
+    {
+      "t_s": 3538.9,
+      "state": "warn",
+      "phase": "enter"
+    },
+    {
+      "t_s": 4775.9,
+      "state": "warn",
+      "phase": "summary",
+      "count": 124,
+      "peak_c": 82.73,
+      "first_t": 3538.9,
+      "last_t": 4775.9,
+      "duration_s": 1237.0
+    }
+  ],
+  "in_run": {
+    "samples": 495,
+    "peak_temp_c": 85.06,
+    "mean_temp_c": 80.99,
+    "min_temp_c": 60.55,
+    "peak_power_w": 90.32,
+    "mean_power_w": 79.52,
+    "peak_clock_mhz": 1905.0
+  },
+  "warning": ""
+}

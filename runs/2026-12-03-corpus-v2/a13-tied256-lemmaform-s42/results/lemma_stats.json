@@ -1,0 +1,10 @@
+{
+  "lemma_label_size": 17172,
+  "lemma_vocab_size": 17174,
+  "total_target_tokens": 3820639,
+  "mapped_tokens": 2040564,
+  "fallback_tokens": 1780075,
+  "masked_nonword_tokens": 647437,
+  "fallback_share": 0.4659,
+  "gate_passed": true
+}

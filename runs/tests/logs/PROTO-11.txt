@@ -1,0 +1,7 @@
+[Audit] scanned=76 books=64 eligible_extra=56 ceiling=10,784,264 tokens
+[SelfCheck] 20-book: extra=3,528,896 stream=4,512,115 target=4,512,115 residual=0 (0.0000%) PASS
+[SelfCheck] 40-book: extra=7,112,931 stream=8,096,150 target=8,096,150 residual=0 (0.0000%) PASS
+[Select] budget=4,500,000 achievable=True books=31 extra=23 total=4,626,029 tokens
+[Select] budget=6,200,000 achievable=True books=39 extra=31 total=6,351,770 tokens
+[Select] budget=8,100,000 achievable=True books=50 extra=42 total=8,263,030 tokens
+[Select] budget=11,000,000 achievable=True books=64 extra=56 total=10,784,264 tokens

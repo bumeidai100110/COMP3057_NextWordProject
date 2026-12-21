@@ -1,0 +1,25 @@
+...........F............................................................ [ 12%]
+......................................................s................. [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+........................................................................ [ 90%]
+.....................................................                    [100%]
+================================== FAILURES ===================================
+_______ MetricsReplayTests.test_finished_arm_metrics_config_dirs_exist ________
+
+self = <test_arm_registry.MetricsReplayTests testMethod=test_finished_arm_metrics_config_dirs_exist>
+
+    def test_finished_arm_metrics_config_dirs_exist(self) -> None:
+        queue = _queue()
+        for arm in queue["queue"]:
+            if arm["status"] != "done" or arm["id"] in METRICS_SKIP:
+                continue
+            metrics_path = RUNS_DIR / Path(arm["run_dir"]).name / "results" / "both_metrics.json"
+>           self.assertTrue(metrics_path.exists(), metrics_path)
+E           AssertionError: False is not true : D:\Desktop\作业\COMP3057\3057Project\runs\2026-12-03-corpus-v2\a15-tied256-basic-s42\results\both_metrics.json
+
+code\tests\test_arm_registry.py:139: AssertionError
+=========================== short test summary info ===========================
+FAILED code\tests\test_arm_registry.py::MetricsReplayTests::test_finished_arm_metrics_config_dirs_exist

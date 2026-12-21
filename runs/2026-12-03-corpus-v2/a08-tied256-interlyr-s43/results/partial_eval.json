@@ -1,0 +1,54 @@
+{
+  "arm_id": "A08_tied256_interlyr_s43",
+  "run_dir": "runs/2026-12-03-corpus-v2/a08-tied256-interlyr-s43",
+  "marker": "partial_eval",
+  "epochs_completed": 2,
+  "epochs_planned": 30,
+  "stopped_at_epoch": 2,
+  "stop_reason": "paused",
+  "exit_code": 10,
+  "exit_source": "child",
+  "sentinel": "state/control/stop_after_epoch.flag",
+  "sentinel_requested_at": "2026-12-06T03:13:29+08:00",
+  "checkpoints_retained": [
+    "checkpoints/epoch_01.pt",
+    "checkpoints/epoch_02.pt",
+    "checkpoints/both.pt"
+  ],
+  "keys_that_are_partial": [
+    "best_val_loss",
+    "test_id.n",
+    "test_id.loss",
+    "test_id.perplexity",
+    "test_id.top1",
+    "test_id.top5",
+    "test_id.subsets.*",
+    "test_ood.n",
+    "test_ood.loss",
+    "test_ood.perplexity",
+    "test_ood.top1",
+    "test_ood.top5",
+    "test_ood.subsets.*",
+    "copy_diagnostics",
+    "generation"
+  ],
+  "headline_partial_values": {
+    "test_id.perplexity": 97.14070086841329,
+    "test_id.top1": 0.23186648935718848,
+    "test_id.top5": 0.4617958282166942,
+    "test_ood.perplexity": 103.48874028708958,
+    "test_ood.top1": 0.22480932077235236,
+    "test_ood.top5": 0.45117763707522335
+  },
+  "superseded_by": "results/both_metrics.json",
+  "superseded_at": "2026-12-06T13:36:37+08:00",
+  "superseded_note": "Superseded by the 13-epoch terminal metrics (exit 0); the 2-epoch paused values 97.1407 / 103.4887 are retained as evidence only and must not be cited.",
+  "exclusion": "These figures come from a 2-epoch paused checkpoint. They are not a converged result and must not enter any conclusion table, comparator, paired bootstrap, rank table or gate verdict.",
+  "evidence": [
+    "results/both_history.json (2 epochs)",
+    "results/both_metrics.json (paused: true)",
+    "supervisor.exit.txt (wrapper exit 10, source: child)",
+    "thermal/finished.json (exit_code 10, clock_released true)",
+    "state/control/stop_after_epoch.flag"
+  ]
+}

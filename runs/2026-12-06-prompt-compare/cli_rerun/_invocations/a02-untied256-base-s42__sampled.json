@@ -1,0 +1,100 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "a",
+      "probability": 0.2195
+    },
+    {
+      "word": "the",
+      "probability": 0.1284
+    },
+    {
+      "word": "it",
+      "probability": 0.0415
+    },
+    {
+      "word": "his",
+      "probability": 0.0325
+    },
+    {
+      "word": ",",
+      "probability": 0.0174
+    }
+  ],
+  "mean_p_generate": 0.7813778787851333,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.8614543080329895
+  },
+  "continuation": {
+    "text": "the the the the question the the the the the the the proposition is the the object of the man . \" \" i hope you will , \" said magdalen . she stood still . \" what do you",
+    "full_text": "it is a truth universally acknowledged that the the the the question the the the the the the the proposition is the the object of the man . \" \" i hope you will , \" said magdalen . she stood still . \" what do you",
+    "continuation_tokens": [
+      "the",
+      "the",
+      "the",
+      "the",
+      "question",
+      "the",
+      "the",
+      "the",
+      "the",
+      "the",
+      "the",
+      "the",
+      "proposition",
+      "is",
+      "the",
+      "the",
+      "object",
+      "of",
+      "the",
+      "man",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "hope",
+      "you",
+      "will",
+      ",",
+      "\"",
+      "said",
+      "magdalen",
+      ".",
+      "she",
+      "stood",
+      "still",
+      ".",
+      "\"",
+      "what",
+      "do",
+      "you"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "40",
+    "--temperature",
+    "0.8",
+    "--top-k",
+    "10",
+    "--seed",
+    "1234",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a02-untied256-base-s42__sampled.json"
+  ]
+}

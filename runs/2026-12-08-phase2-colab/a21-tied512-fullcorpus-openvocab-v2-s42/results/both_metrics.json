@@ -1,0 +1,486 @@
+{
+  "variant": "both",
+  "config": {
+    "data_dir": "/content/3057Project/data/books",
+    "output_dir": "runs/2026-12-03-corpus-v2/a21-tied512-fullcorpus-openvocab-v2-s42/checkpoints",
+    "results_dir": "runs/2026-12-03-corpus-v2/a21-tied512-fullcorpus-openvocab-v2-s42/results",
+    "context_len": 32,
+    "min_freq": 4,
+    "embed_dim": 512,
+    "hidden_dim": 512,
+    "num_layers": 2,
+    "dropout": 0.35,
+    "attention_heads": 4,
+    "batch_size": 128,
+    "lr": 0.0004,
+    "weight_decay": 0.0001,
+    "epochs": 12,
+    "patience": 4,
+    "grad_clip": 5.0,
+    "seed": 42,
+    "num_workers": 2,
+    "early_stop_metric": "all",
+    "copy_reads_readout": false,
+    "gen_max_len": 40,
+    "gen_temperature": 0.8,
+    "gen_top_k": 10,
+    "use_attention": true,
+    "use_copy": true,
+    "attention_view": "both",
+    "interlayer_attn": false,
+    "attn_temperature": false,
+    "attn_pos_encoding": false,
+    "attn_gate_l2": 0.0,
+    "morph_readout": "flat",
+    "smoke_test": false,
+    "max_train_tokens": null,
+    "max_eval_tokens": null,
+    "tie_weights": true,
+    "weight_drop": 0.0,
+    "embedding_dropout": 0.0,
+    "variational_dropout": 0.0,
+    "nt_asgd": false,
+    "nt_asgd_n": 5,
+    "randomized_bptt": false,
+    "rnn_min_len": 16,
+    "rnn_max_len": 32,
+    "ar_weight": 0.0,
+    "tar_weight": 0.0,
+    "doc_mixture": false,
+    "extra_train_ids": null,
+    "extra_data_dir": null,
+    "corpus_manifest": "data/corpus/manifest_v2.json",
+    "subset_file": null,
+    "vocab_file": "data/corpus/vocab_mf4.json",
+    "tied_output_init": "uniform_01",
+    "learnable_logit_scale": false,
+    "optimizer_param_groups": true,
+    "asgd_exclude_norm_bias": false,
+    "zero_copy_pad": false,
+    "copy_embed_score": false,
+    "copy_embed_residual": false,
+    "copy_ctx_key": false,
+    "copy_aux_loss": 0.0,
+    "lemma_form": false,
+    "lemma_vocab_size": 0,
+    "lemma_repr_dim": 64,
+    "lemma_loss_weight": 0.5,
+    "lemma_map_path": null,
+    "lr_scheduler": "cosine",
+    "warmup_epochs": 1,
+    "min_lr": 2e-05,
+    "open_vocab_copy": true,
+    "open_vocab_copy_weight": 1.0,
+    "raw_embed_dim": 128,
+    "resolved_embed_dim": 512
+  },
+  "parameters": 23386646,
+  "best_val_loss": 4.09092025846087,
+  "best_val_metric": "all",
+  "asgd_trigger_epoch": null,
+  "paused": false,
+  "test_id": {
+    "n": 824923,
+    "loss": 4.117341589384635,
+    "perplexity": 61.39580985279798,
+    "top1": 0.26696673507709207,
+    "top5": 0.5131775935450945,
+    "subsets": {
+      "word_target": {
+        "n": 688175,
+        "loss": 4.597160759696942,
+        "perplexity": 99.20225636994756,
+        "top1": 0.2108082973080975,
+        "top5": 0.44134704108693285
+      },
+      "freq_0_2": {
+        "n": 3815,
+        "loss": 4.343094979107458,
+        "perplexity": 76.94531533600212,
+        "top1": 0.13787680209698558,
+        "top5": 0.37929226736566185
+      },
+      "freq_3_5": {
+        "n": 1873,
+        "loss": 17.544102948916766,
+        "perplexity": 41620481.54564483,
+        "top1": 0.004805125467164976,
+        "top5": 0.013347570742124934
+      },
+      "freq_6_20": {
+        "n": 10927,
+        "loss": 13.811506735913198,
+        "perplexity": 996004.1825578593,
+        "top1": 0.0053994692047222475,
+        "top5": 0.01272078338061682
+      },
+      "freq_21_100": {
+        "n": 34373,
+        "loss": 10.046721886610646,
+        "perplexity": 23080.00383101744,
+        "top1": 0.011986151921566346,
+        "top5": 0.03075088005120298
+      },
+      "freq_101_plus": {
+        "n": 773935,
+        "loss": 3.683521821637544,
+        "perplexity": 39.78626776158649,
+        "top1": 0.2832550537189816,
+        "top5": 0.5435391861073604
+      },
+      "proper_noun": {
+        "n": 6706,
+        "loss": 7.814877279828272,
+        "perplexity": 2477.1829340442728,
+        "top1": 0.12123471518043544,
+        "top5": 0.25082016104980615
+      },
+      "oov_context": {
+        "n": 90507,
+        "loss": 4.602341424935863,
+        "perplexity": 99.71752361224117,
+        "top1": 0.24446727877401747,
+        "top5": 0.47596318516799807
+      },
+      "oov_target": {
+        "n": 3815,
+        "loss": 4.343094979107458,
+        "perplexity": 76.94531533600212,
+        "top1": 0.13787680209698558,
+        "top5": 0.37929226736566185
+      }
+    },
+    "freq_coverage": {
+      "covered": 824923,
+      "total": 824923
+    },
+    "mention_positions": {
+      "early_mention": {
+        "n": 12975,
+        "loss": 3.578521602063804,
+        "perplexity": 35.82054466268786,
+        "top1": 0.2350674373795761,
+        "top5": 0.514990366088632
+      },
+      "late_mention": {
+        "n": 1581,
+        "loss": 2.9919447165110973,
+        "perplexity": 19.924392134081245,
+        "top1": 0.3902593295382669,
+        "top5": 0.6457938013915243
+      }
+    }
+  },
+  "test_ood": {
+    "n": 554203,
+    "loss": 4.339811071698732,
+    "perplexity": 76.69304848210352,
+    "top1": 0.2541216846534573,
+    "top5": 0.49226907829802435,
+    "subsets": {
+      "word_target": {
+        "n": 467387,
+        "loss": 4.8206951710060215,
+        "perplexity": 124.05129767748905,
+        "top1": 0.20009756368919118,
+        "top5": 0.4225684497001414
+      },
+      "freq_0_2": {
+        "n": 12467,
+        "loss": 4.903734279986974,
+        "perplexity": 134.79219281347426,
+        "top1": 0.11181519210716291,
+        "top5": 0.27536696879762573
+      },
+      "freq_3_5": {
+        "n": 2503,
+        "loss": 19.37844711873134,
+        "perplexity": 260586943.24458957,
+        "top1": 0.001997602876548142,
+        "top5": 0.0051937674790251695
+      },
+      "freq_6_20": {
+        "n": 9302,
+        "loss": 13.68281475927619,
+        "perplexity": 875731.4502495219,
+        "top1": 0.0025800903031606105,
+        "top5": 0.00763276714685014
+      },
+      "freq_21_100": {
+        "n": 23157,
+        "loss": 10.474863252485283,
+        "perplexity": 35414.02660722536,
+        "top1": 0.004793367016452908,
+        "top5": 0.015157403808783521
+      },
+      "freq_101_plus": {
+        "n": 506774,
+        "loss": 3.7998264545958453,
+        "perplexity": 44.693427481288104,
+        "top1": 0.2748779534861694,
+        "top5": 0.5307079684435271
+      },
+      "proper_noun": {
+        "n": 2075,
+        "loss": 11.226368337769106,
+        "perplexity": 75084.41836791778,
+        "top1": 0.010602409638554217,
+        "top5": 0.04626506024096386
+      },
+      "oov_context": {
+        "n": 274953,
+        "loss": 4.39279409089444,
+        "perplexity": 80.86605071186608,
+        "top1": 0.2520285285121457,
+        "top5": 0.4889199244961866
+      },
+      "oov_target": {
+        "n": 12467,
+        "loss": 4.903734279986974,
+        "perplexity": 134.79219281347426,
+        "top1": 0.11181519210716291,
+        "top5": 0.27536696879762573
+      }
+    },
+    "freq_coverage": {
+      "covered": 554203,
+      "total": 554203
+    },
+    "mention_positions": {
+      "early_mention": {
+        "n": 7728,
+        "loss": 3.8876901762707035,
+        "perplexity": 48.79804137379273,
+        "top1": 0.1962991718426501,
+        "top5": 0.4616977225672878
+      },
+      "late_mention": {
+        "n": 810,
+        "loss": 2.605487324339395,
+        "perplexity": 13.537821005172146,
+        "top1": 0.5024691358024691,
+        "top5": 0.6975308641975309
+      }
+    }
+  },
+  "copy_oov": {
+    "n": 552,
+    "loss": 5.2662016772779765,
+    "perplexity": 193.6789085481336,
+    "top1": 0.13043478260869565,
+    "top5": 0.2608695652173913
+  },
+  "copy_diagnostics": {
+    "mean_p_generate": 0.8490010893344879,
+    "mean_max_copy_attention": 0.5209652322530747,
+    "mean_copy_entropy": 1.444464213848114
+  },
+  "generation": {
+    "mean_length": 40.0,
+    "distinct_1": 0.7124999999999999,
+    "distinct_2": 0.9487179487179487,
+    "repeated_4gram": 0.0,
+    "unk_rate": 0.0,
+    "pad_rate": 0.0
+  },
+  "generation_examples": [
+    {
+      "prompt": "it is a truth universally acknowledged that",
+      "prompt_tokens": [
+        "it",
+        "is",
+        "a",
+        "truth",
+        "universally",
+        "acknowledged",
+        "that"
+      ],
+      "continuation": [
+        "the",
+        "whole",
+        "party",
+        "is",
+        "going",
+        "to",
+        "be",
+        "married",
+        ".",
+        "\"",
+        "\"",
+        "but",
+        "you",
+        "must",
+        "not",
+        "have",
+        "been",
+        "the",
+        "best",
+        "judge",
+        "of",
+        "your",
+        "acquaintance",
+        ".",
+        "\"",
+        "\"",
+        "i",
+        "think",
+        "i",
+        "am",
+        "not",
+        "best",
+        ",",
+        "\"",
+        "replied",
+        "the",
+        "captain",
+        ";",
+        "and",
+        ","
+      ],
+      "text": "the whole party is going to be married . \" \" but you must not have been the best judge of your acquaintance . \" \" i think i am not best , \" replied the captain ; and ,",
+      "full_text": "it is a truth universally acknowledged that the whole party is going to be married . \" \" but you must not have been the best judge of your acquaintance . \" \" i think i am not best , \" replied the captain ; and ,",
+      "mean_p_generate": 0.8344375565648079,
+      "copy_diagnostic": {
+        "argmax_position": 2,
+        "surface_token": "a",
+        "decoded_token": "a",
+        "weight": 0.7864967584609985
+      }
+    },
+    {
+      "prompt": "pip was a young orphan",
+      "prompt_tokens": [
+        "pip",
+        "was",
+        "a",
+        "young",
+        "orphan"
+      ],
+      "continuation": [
+        ",",
+        "and",
+        "was",
+        "not",
+        "a",
+        "man",
+        "to",
+        "be",
+        "ashamed",
+        "of",
+        ".",
+        "\"",
+        "the",
+        "same",
+        "question",
+        ",",
+        "mr",
+        ".",
+        "pip",
+        ",",
+        "\"",
+        "said",
+        "joe",
+        ",",
+        "in",
+        "the",
+        "same",
+        "way",
+        "which",
+        "seemed",
+        "to",
+        "have",
+        "been",
+        "the",
+        "most",
+        "successful",
+        "in",
+        "the",
+        "world",
+        ","
+      ],
+      "text": ", and was not a man to be ashamed of . \" the same question , mr . pip , \" said joe , in the same way which seemed to have been the most successful in the world ,",
+      "full_text": "pip was a young orphan , and was not a man to be ashamed of . \" the same question , mr . pip , \" said joe , in the same way which seemed to have been the most successful in the world ,",
+      "mean_p_generate": 0.8465255618095398,
+      "copy_diagnostic": {
+        "argmax_position": 0,
+        "surface_token": "pip",
+        "decoded_token": "pip",
+        "weight": 0.6871703267097473
+      }
+    }
+  ],
+  "data": {
+    "corpus": {
+      "contract": "v2",
+      "manifest": "data/corpus/manifest_v2.json",
+      "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+      "train_books": 38,
+      "test_books": 2,
+      "selected_ids": [
+        27,
+        105,
+        110,
+        121,
+        141,
+        158,
+        161,
+        507,
+        550,
+        599,
+        768,
+        969,
+        1260,
+        1342,
+        1400,
+        1438,
+        1709,
+        1895,
+        2432,
+        2860,
+        2870,
+        3044,
+        3067,
+        3166,
+        4301,
+        4313,
+        4412,
+        4526,
+        4537,
+        5140,
+        7467,
+        7469,
+        7893,
+        28629,
+        29890,
+        40882,
+        41286,
+        43092
+      ],
+      "vocab_file": "data/corpus/vocab_mf4.json"
+    },
+    "context_len": 32,
+    "min_freq": 4,
+    "vocab_size": 28181,
+    "splits": {
+      "train": {
+        "tokens": 6608982,
+        "books": 38
+      },
+      "val": {
+        "tokens": 826121,
+        "oov": 3143,
+        "oov_rate": 0.003804527423948792
+      },
+      "test_id": {
+        "tokens": 826139,
+        "oov": 3817,
+        "oov_rate": 0.00462028786923266
+      },
+      "test_ood": {
+        "tokens": 554267,
+        "oov": 12472,
+        "oov_rate": 0.02250179065324113
+      }
+    }
+  }
+}

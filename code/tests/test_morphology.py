@@ -136,8 +136,11 @@ def main() -> int:
                         ("bennet", "'s"), ("quick", "ly")):
         realised = realize(lemma, form)
         check(f"realize::{lemma}.{form}", realised is not None, f"-> {realised}")
-    check("realize_irregular_past_none", realize("go", "irregular-past") is None)
+    # Unified realizer assembles irregular preterites from the static map.
+    check("realize_irregular_past_map", realize("go", "irregular-past") == "went")
     check("realize_unknown_form_none", realize("go", "not-a-form") is None)
+    # A lemma absent from the irregular map still cannot assemble irregular-past.
+    check("realize_irregular_past_map_gap", realize("zzqx", "irregular-past") is None)
 
     # Every form class in the frozen list is a known literal.
     check("form_classes_frozen", FORM_CLASSES == (

@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "the",
+      "probability": 0.1648
+    },
+    {
+      "word": "she",
+      "probability": 0.1098
+    },
+    {
+      "word": "it",
+      "probability": 0.0971
+    },
+    {
+      "word": "i",
+      "probability": 0.0796
+    },
+    {
+      "word": "you",
+      "probability": 0.0389
+    }
+  ],
+  "mean_p_generate": 0.9867083410422007,
+  "copy_diagnostic": {
+    "argmax_position": 0,
+    "surface_token": "it",
+    "decoded_token": "it",
+    "weight": 0.23937416076660156
+  },
+  "continuation": {
+    "text": "the lady is not a woman of the most importance . \" \" i am sure i am not so sure of it , \" said miss garth , with",
+    "full_text": "it is a truth universally acknowledged that the lady is not a woman of the most importance . \" \" i am sure i am not so sure of it , \" said miss garth , with",
+    "continuation_tokens": [
+      "the",
+      "lady",
+      "is",
+      "not",
+      "a",
+      "woman",
+      "of",
+      "the",
+      "most",
+      "importance",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "so",
+      "sure",
+      "of",
+      "it",
+      ",",
+      "\"",
+      "said",
+      "miss",
+      "garth",
+      ",",
+      "with"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p1.json"
+  ]
+}

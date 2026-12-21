@@ -1,0 +1,100 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "the",
+      "probability": 0.1648
+    },
+    {
+      "word": "she",
+      "probability": 0.1098
+    },
+    {
+      "word": "it",
+      "probability": 0.0971
+    },
+    {
+      "word": "i",
+      "probability": 0.0796
+    },
+    {
+      "word": "you",
+      "probability": 0.0389
+    }
+  ],
+  "mean_p_generate": 0.9758660197257996,
+  "copy_diagnostic": {
+    "argmax_position": 0,
+    "surface_token": "it",
+    "decoded_token": "it",
+    "weight": 0.23937416076660156
+  },
+  "continuation": {
+    "text": "we are not in this state of mind . it is a natural , a very small piece of work , of a very small one . we know nothing . the world is not a man . ' '",
+    "full_text": "it is a truth universally acknowledged that we are not in this state of mind . it is a natural , a very small piece of work , of a very small one . we know nothing . the world is not a man . ' '",
+    "continuation_tokens": [
+      "we",
+      "are",
+      "not",
+      "in",
+      "this",
+      "state",
+      "of",
+      "mind",
+      ".",
+      "it",
+      "is",
+      "a",
+      "natural",
+      ",",
+      "a",
+      "very",
+      "small",
+      "piece",
+      "of",
+      "work",
+      ",",
+      "of",
+      "a",
+      "very",
+      "small",
+      "one",
+      ".",
+      "we",
+      "know",
+      "nothing",
+      ".",
+      "the",
+      "world",
+      "is",
+      "not",
+      "a",
+      "man",
+      ".",
+      "'",
+      "'"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "40",
+    "--temperature",
+    "0.8",
+    "--top-k",
+    "10",
+    "--seed",
+    "1234",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__sampled.json"
+  ]
+}

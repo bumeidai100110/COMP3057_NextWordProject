@@ -1,0 +1,36 @@
+{
+  "arm_id": "A13_tied256_lemmaform_s42",
+  "overall": "fail",
+  "results": [
+    {
+      "name": "contract",
+      "ok": true,
+      "detail": "variant=both tied=True embed=256 hidden=256 seed=42 expected_params=15008684"
+    },
+    {
+      "name": "data",
+      "ok": true,
+      "detail": "V=28181 train_tokens=3396125 val_tokens=424514 test_id_tokens=826139 test_ood_tokens=554267 manifest=521d0fbc6f9790b0 subset=e8f8d36ef6e5c4f5"
+    },
+    {
+      "name": "parity",
+      "ok": true,
+      "detail": "config parity vs A01 (context_len, embed_dim, hidden_dim, num_layers, dropout, attention_heads, batch_size, lr, weight_decay, grad_clip, patience, epochs, num_workers); exempt: tie_weights, use_attention, use_copy"
+    },
+    {
+      "name": "lemma_gate",
+      "ok": true,
+      "detail": "gate.passed=true failure_tokens=39940 share=0.0118"
+    },
+    {
+      "name": "model",
+      "ok": true,
+      "detail": "total=15008684 anchor=15008684 losses=[16.145571, 14.685155, 13.389809] breakdown={'embedding': 7214336, 'lstm': 1052672, 'readout': 855552, 'copy_head': 328449, 'output': 0, 'output_bias': 28181, 'doc_gate': 0, 'interlayer': 0, 'lemma_head': 4413718, 'lemma_embedding': 1099136, 'form_head': 16640, 'other': 0}"
+    },
+    {
+      "name": "resource",
+      "ok": false,
+      "detail": "lock_mhz=1900 new_arm free=5.60 GB | standbyidle probe failed: PermissionError: [WinError 5] 拒绝访问。 | hibernateidle probe failed: PermissionError: [WinError 5] 拒绝访问。 | videoidle probe failed: PermissionError: [WinError 5] 拒绝访问。 | lidaction probe failed: PermissionError: [WinError 5] 拒绝访问。 | screensaver=disabled active=0 timeout=0s (registry:HKCU\\Control Panel\\Desktop) | thermal: warn=78C crit=85C window=6 hits=3 grace=900s cooldown=3 samples<70C | problems: standbyidle probe failed: PermissionError: [WinError 5] 拒绝访问。; hibernateidle probe failed: PermissionError: [WinError 5] 拒绝访问。; videoidle probe failed: PermissionError: [WinError 5] 拒绝访问。; lidaction probe failed: PermissionError: [WinError 5] 拒绝访问。"
+    }
+  ]
+}

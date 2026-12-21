@@ -1,0 +1,1032 @@
+{
+  "oracle_dict_link": {
+    "admitted": true,
+    "correct": 81,
+    "precision": 1.0,
+    "rows": [
+      {
+        "lemma": "cameo",
+        "surface": "cameos",
+        "tokens": 5,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "policeman",
+        "surface": "policemen",
+        "tokens": 28,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "goose",
+        "surface": "geese",
+        "tokens": 16,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "slay",
+        "surface": "slain",
+        "tokens": 22,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "tradesman",
+        "surface": "tradesmen",
+        "tokens": 54,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "rebuild",
+        "surface": "rebuilt",
+        "tokens": 4,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "beseech",
+        "surface": "besought",
+        "tokens": 40,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "calf",
+        "surface": "calves",
+        "tokens": 27,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "partake",
+        "surface": "partaken",
+        "tokens": 12,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "policeman",
+        "surface": "policemen",
+        "tokens": 28,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "slay",
+        "surface": "slain",
+        "tokens": 22,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "withstand",
+        "surface": "withstood",
+        "tokens": 10,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "policeman",
+        "surface": "policemen",
+        "tokens": 28,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "forsake",
+        "surface": "forsook",
+        "tokens": 23,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "monarch",
+        "surface": "monarchs",
+        "tokens": 5,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "formula",
+        "surface": "formulae",
+        "tokens": 8,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "slay",
+        "surface": "slain",
+        "tokens": 22,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "piano",
+        "surface": "pianos",
+        "tokens": 6,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "workman",
+        "surface": "workmen",
+        "tokens": 52,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "tread",
+        "surface": "trod",
+        "tokens": 30,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "workman",
+        "surface": "workmen",
+        "tokens": 52,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "sting",
+        "surface": "stung",
+        "tokens": 57,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "stratum",
+        "surface": "strata",
+        "tokens": 15,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "string",
+        "surface": "strung",
+        "tokens": 24,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "strive",
+        "surface": "striven",
+        "tokens": 32,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "stratum",
+        "surface": "strata",
+        "tokens": 15,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "mistake",
+        "surface": "mistook",
+        "tokens": 26,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "mistake",
+        "surface": "mistook",
+        "tokens": 26,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "penny",
+        "surface": "pence",
+        "tokens": 45,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "colloquy",
+        "surface": "colloquies",
+        "tokens": 6,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "workman",
+        "surface": "workmen",
+        "tokens": 52,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "tradesman",
+        "surface": "tradesmen",
+        "tokens": 54,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "seaman",
+        "surface": "seamen",
+        "tokens": 9,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "strive",
+        "surface": "striven",
+        "tokens": 32,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "horseman",
+        "surface": "horsemen",
+        "tokens": 14,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "wolf",
+        "surface": "wolves",
+        "tokens": 8,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "penny",
+        "surface": "pence",
+        "tokens": 45,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "forswear",
+        "surface": "forsworn",
+        "tokens": 6,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "stride",
+        "surface": "strode",
+        "tokens": 42,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "heave",
+        "surface": "hove",
+        "tokens": 7,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "sting",
+        "surface": "stung",
+        "tokens": 57,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "policeman",
+        "surface": "policemen",
+        "tokens": 28,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "countryman",
+        "surface": "countrymen",
+        "tokens": 19,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "adieu",
+        "surface": "adieux",
+        "tokens": 16,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "calf",
+        "surface": "calves",
+        "tokens": 27,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "countryman",
+        "surface": "countrymen",
+        "tokens": 19,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "mistake",
+        "surface": "mistook",
+        "tokens": 26,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "goose",
+        "surface": "geese",
+        "tokens": 16,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "townsman",
+        "surface": "townsmen",
+        "tokens": 6,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "undo",
+        "surface": "undid",
+        "tokens": 14,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "horseman",
+        "surface": "horsemen",
+        "tokens": 14,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "slay",
+        "surface": "slain",
+        "tokens": 22,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "forbear",
+        "surface": "forbore",
+        "tokens": 16,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "bid",
+        "surface": "bidden",
+        "tokens": 38,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "monarch",
+        "surface": "monarchs",
+        "tokens": 5,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "portfolio",
+        "surface": "portfolios",
+        "tokens": 6,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "sheaf",
+        "surface": "sheaves",
+        "tokens": 23,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "tradesman",
+        "surface": "tradesmen",
+        "tokens": 54,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "string",
+        "surface": "strung",
+        "tokens": 24,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "get",
+        "surface": "gotten",
+        "tokens": 14,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "phenomenon",
+        "surface": "phenomena",
+        "tokens": 31,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "weave",
+        "surface": "wove",
+        "tokens": 5,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "loaf",
+        "surface": "loaves",
+        "tokens": 8,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "sting",
+        "surface": "stung",
+        "tokens": 57,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "penny",
+        "surface": "pence",
+        "tokens": 45,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "workman",
+        "surface": "workmen",
+        "tokens": 52,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "countryman",
+        "surface": "countrymen",
+        "tokens": 19,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "policeman",
+        "surface": "policemen",
+        "tokens": 28,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "undergo",
+        "surface": "underwent",
+        "tokens": 15,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "forbear",
+        "surface": "forbore",
+        "tokens": 16,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "slay",
+        "surface": "slain",
+        "tokens": 22,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "bid",
+        "surface": "bidden",
+        "tokens": 38,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "stride",
+        "surface": "strode",
+        "tokens": 42,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "undergo",
+        "surface": "underwent",
+        "tokens": 15,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "studio",
+        "surface": "studios",
+        "tokens": 5,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "beget",
+        "surface": "begotten",
+        "tokens": 14,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "beseech",
+        "surface": "besought",
+        "tokens": 40,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "kinsman",
+        "surface": "kinsmen",
+        "tokens": 11,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "forbear",
+        "surface": "forbore",
+        "tokens": 16,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "sling",
+        "surface": "slung",
+        "tokens": 18,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "yeoman",
+        "surface": "yeomen",
+        "tokens": 7,
+        "verdict": "correct"
+      }
+    ],
+    "sample_size": 81,
+    "threshold": 0.95,
+    "tokens": 1233,
+    "types": 81
+  },
+  "proper_guard_close": {
+    "admitted": true,
+    "correct": 87,
+    "precision": 1.0,
+    "rows": [
+      {
+        "lemma": "pedgift",
+        "surface": "pedgift",
+        "tokens": 305,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "oldershaw",
+        "surface": "oldershaw",
+        "tokens": 90,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "armadale",
+        "surface": "armadale",
+        "tokens": 766,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "collins",
+        "surface": "collins",
+        "tokens": 176,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "elton",
+        "surface": "elton",
+        "tokens": 320,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "thorpe",
+        "surface": "thorpe",
+        "tokens": 646,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "london",
+        "surface": "london",
+        "tokens": 2331,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "crawford",
+        "surface": "crawford",
+        "tokens": 501,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "proudie",
+        "surface": "proudie",
+        "tokens": 526,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "reardon",
+        "surface": "reardon",
+        "tokens": 423,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "john",
+        "surface": "john",
+        "tokens": 1249,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "george",
+        "surface": "george",
+        "tokens": 984,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "london",
+        "surface": "london",
+        "tokens": 2331,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "gresham",
+        "surface": "gresham",
+        "tokens": 517,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "tilney",
+        "surface": "tilney",
+        "tokens": 197,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "thorpe",
+        "surface": "thorpe",
+        "tokens": 646,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "spalding",
+        "surface": "spalding",
+        "tokens": 142,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "grandcourt",
+        "surface": "grandcourt",
+        "tokens": 665,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "osborne",
+        "surface": "osborne",
+        "tokens": 859,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "hardie",
+        "surface": "hardie",
+        "tokens": 566,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "trevelyan",
+        "surface": "trevelyan",
+        "tokens": 1029,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "crawley",
+        "surface": "crawley",
+        "tokens": 1082,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "moxey",
+        "surface": "moxey",
+        "tokens": 133,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "tozer",
+        "surface": "tozer",
+        "tokens": 300,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "john",
+        "surface": "john",
+        "tokens": 1249,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "reardon",
+        "surface": "reardon",
+        "tokens": 423,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "london",
+        "surface": "london",
+        "tokens": 2331,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "london",
+        "surface": "london",
+        "tokens": 2331,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "grandcourt",
+        "surface": "grandcourt",
+        "tokens": 665,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "osborne",
+        "surface": "osborne",
+        "tokens": 859,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "pedgift",
+        "surface": "pedgift",
+        "tokens": 305,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "london",
+        "surface": "london",
+        "tokens": 2331,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "sedley",
+        "surface": "sedley",
+        "tokens": 371,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "robarts",
+        "surface": "robarts",
+        "tokens": 696,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "osborne",
+        "surface": "osborne",
+        "tokens": 859,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "warricombe",
+        "surface": "warricombe",
+        "tokens": 264,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "john",
+        "surface": "john",
+        "tokens": 1249,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "john",
+        "surface": "john",
+        "tokens": 1249,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "weston",
+        "surface": "weston",
+        "tokens": 404,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "george",
+        "surface": "george",
+        "tokens": 984,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "moxey",
+        "surface": "moxey",
+        "tokens": 133,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "george",
+        "surface": "george",
+        "tokens": 984,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "gascoigne",
+        "surface": "gascoigne",
+        "tokens": 136,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "marrable",
+        "surface": "marrable",
+        "tokens": 30,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "owen",
+        "surface": "owen",
+        "tokens": 247,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "hardie",
+        "surface": "hardie",
+        "tokens": 566,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "robarts",
+        "surface": "robarts",
+        "tokens": 696,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "osborne",
+        "surface": "osborne",
+        "tokens": 859,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "dodd",
+        "surface": "dodd",
+        "tokens": 905,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "bingley",
+        "surface": "bingley",
+        "tokens": 261,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "gresham",
+        "surface": "gresham",
+        "tokens": 517,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "osborne",
+        "surface": "osborne",
+        "tokens": 859,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "grandcourt",
+        "surface": "grandcourt",
+        "tokens": 665,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "crawford",
+        "surface": "crawford",
+        "tokens": 501,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "london",
+        "surface": "london",
+        "tokens": 2331,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "gresham",
+        "surface": "gresham",
+        "tokens": 517,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "george",
+        "surface": "george",
+        "tokens": 984,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "george",
+        "surface": "george",
+        "tokens": 984,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "transome",
+        "surface": "transome",
+        "tokens": 414,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "london",
+        "surface": "london",
+        "tokens": 2331,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "beecham",
+        "surface": "beecham",
+        "tokens": 131,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "pedgift",
+        "surface": "pedgift",
+        "tokens": 305,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "osborne",
+        "surface": "osborne",
+        "tokens": 859,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "london",
+        "surface": "london",
+        "tokens": 2331,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "linton",
+        "surface": "linton",
+        "tokens": 349,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "moxey",
+        "surface": "moxey",
+        "tokens": 133,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "trevelyan",
+        "surface": "trevelyan",
+        "tokens": 1029,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "linton",
+        "surface": "linton",
+        "tokens": 349,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "bingley",
+        "surface": "bingley",
+        "tokens": 261,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "thorpe",
+        "surface": "thorpe",
+        "tokens": 646,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "ridley",
+        "surface": "ridley",
+        "tokens": 72,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "london",
+        "surface": "london",
+        "tokens": 2331,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "meyrick",
+        "surface": "meyrick",
+        "tokens": 147,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "transome",
+        "surface": "transome",
+        "tokens": 414,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "elton",
+        "surface": "elton",
+        "tokens": 320,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "dashwood",
+        "surface": "dashwood",
+        "tokens": 232,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "gardiner",
+        "surface": "gardiner",
+        "tokens": 84,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "rochester",
+        "surface": "rochester",
+        "tokens": 320,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "elton",
+        "surface": "elton",
+        "tokens": 320,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "jackson",
+        "surface": "jackson",
+        "tokens": 22,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "john",
+        "surface": "john",
+        "tokens": 1249,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "rochester",
+        "surface": "rochester",
+        "tokens": 320,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "armadale",
+        "surface": "armadale",
+        "tokens": 766,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "osborne",
+        "surface": "osborne",
+        "tokens": 859,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "jackson",
+        "surface": "jackson",
+        "tokens": 22,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "rochester",
+        "surface": "rochester",
+        "tokens": 320,
+        "verdict": "correct"
+      },
+      {
+        "lemma": "crawley",
+        "surface": "crawley",
+        "tokens": 1082,
+        "verdict": "correct"
+      }
+    ],
+    "sample_size": 87,
+    "threshold": 0.95,
+    "tokens": 23615,
+    "types": 87
+  }
+}

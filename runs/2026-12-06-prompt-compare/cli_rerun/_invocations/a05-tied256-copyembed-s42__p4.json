@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "the word was quite new to her, and she repeated it aloud:",
+  "top5": [
+    {
+      "word": "\"",
+      "probability": 0.7449
+    },
+    {
+      "word": "'",
+      "probability": 0.0583
+    },
+    {
+      "word": "and",
+      "probability": 0.0312
+    },
+    {
+      "word": "but",
+      "probability": 0.0235
+    },
+    {
+      "word": "she",
+      "probability": 0.0228
+    }
+  ],
+  "mean_p_generate": 0.9830721735954284,
+  "copy_diagnostic": {
+    "argmax_position": 9,
+    "surface_token": "she",
+    "decoded_token": "she",
+    "weight": 0.1488833874464035
+  },
+  "continuation": {
+    "text": "\" i am sure i am not to be a fool . \" \" i am sure i am not so sure of it . \" \" i am sure",
+    "full_text": "the word was quite new to her , and she repeated it aloud : \" i am sure i am not to be a fool . \" \" i am sure i am not so sure of it . \" \" i am sure",
+    "continuation_tokens": [
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "to",
+      "be",
+      "a",
+      "fool",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "so",
+      "sure",
+      "of",
+      "it",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "sure"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "the word was quite new to her, and she repeated it aloud:",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a05-tied256-copyembed-s42__p4.json"
+  ]
+}

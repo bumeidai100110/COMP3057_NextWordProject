@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "the word was quite new to her, and she repeated it aloud:",
+  "top5": [
+    {
+      "word": "\"",
+      "probability": 0.6555
+    },
+    {
+      "word": "'",
+      "probability": 0.0665
+    },
+    {
+      "word": "and",
+      "probability": 0.0545
+    },
+    {
+      "word": "she",
+      "probability": 0.0327
+    },
+    {
+      "word": "-",
+      "probability": 0.0315
+    }
+  ],
+  "mean_p_generate": 0.830690308411916,
+  "copy_diagnostic": {
+    "argmax_position": 8,
+    "surface_token": "and",
+    "decoded_token": "and",
+    "weight": 0.2566468119621277
+  },
+  "continuation": {
+    "text": "\" i am sure i am not the man to be the man of the world . \" \" i am not the man to be the man , \"",
+    "full_text": "the word was quite new to her , and she repeated it aloud : \" i am sure i am not the man to be the man of the world . \" \" i am not the man to be the man , \"",
+    "continuation_tokens": [
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "the",
+      "man",
+      "to",
+      "be",
+      "the",
+      "man",
+      "of",
+      "the",
+      "world",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "not",
+      "the",
+      "man",
+      "to",
+      "be",
+      "the",
+      "man",
+      ",",
+      "\""
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "the word was quite new to her, and she repeated it aloud:",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__p4.json"
+  ]
+}

@@ -1,0 +1,28 @@
+{"archived": "epoch_01.pt", "ratio": 0.249985}
+{"archived": "epoch_02.pt", "ratio": 0.249985}
+{"archived": "epoch_03.pt", "ratio": 0.249985}
+{"archived": "epoch_04.pt", "ratio": 0.249985}
+{"archived": "epoch_05.pt", "ratio": 0.249984}
+{"archived": "epoch_06.pt", "ratio": 0.249984}
+{"archived": "epoch_07.pt", "ratio": 0.249984}
+{"archived": "epoch_08.pt", "ratio": 0.249984}
+{"archived": "epoch_09.pt", "ratio": 0.249984}
+{"archived": "epoch_10.pt", "ratio": 0.249984}
+{
+  "archived": [
+    "epoch_01.pt",
+    "epoch_02.pt",
+    "epoch_03.pt",
+    "epoch_04.pt",
+    "epoch_05.pt",
+    "epoch_06.pt",
+    "epoch_07.pt",
+    "epoch_08.pt",
+    "epoch_09.pt",
+    "epoch_10.pt"
+  ],
+  "success": 10,
+  "target": 10,
+  "free_gib": 9.1525,
+  "manifest": "D:\\Desktop\\\u4f5c\u4e1a\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a19-untied256-basic-s42\\checkpoints\\archived\\archive_manifest.json"
+}

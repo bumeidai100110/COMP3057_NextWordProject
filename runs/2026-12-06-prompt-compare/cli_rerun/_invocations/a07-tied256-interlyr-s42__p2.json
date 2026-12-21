@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "pip was a young orphan",
+  "top5": [
+    {
+      "word": "of",
+      "probability": 0.2478
+    },
+    {
+      "word": ",",
+      "probability": 0.1149
+    },
+    {
+      "word": ".",
+      "probability": 0.0969
+    },
+    {
+      "word": "to",
+      "probability": 0.0457
+    },
+    {
+      "word": "girl",
+      "probability": 0.0262
+    }
+  ],
+  "mean_p_generate": 0.9320385177930196,
+  "copy_diagnostic": {
+    "argmax_position": 4,
+    "surface_token": "orphan",
+    "decoded_token": "orphan",
+    "weight": 0.6009963154792786
+  },
+  "continuation": {
+    "text": "of the family , who had been a little more than a young lady , and who had been a little more than a young lady , and had been",
+    "full_text": "pip was a young orphan of the family , who had been a little more than a young lady , and who had been a little more than a young lady , and had been",
+    "continuation_tokens": [
+      "of",
+      "the",
+      "family",
+      ",",
+      "who",
+      "had",
+      "been",
+      "a",
+      "little",
+      "more",
+      "than",
+      "a",
+      "young",
+      "lady",
+      ",",
+      "and",
+      "who",
+      "had",
+      "been",
+      "a",
+      "little",
+      "more",
+      "than",
+      "a",
+      "young",
+      "lady",
+      ",",
+      "and",
+      "had",
+      "been"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "pip was a young orphan",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p2.json"
+  ]
+}

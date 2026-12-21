@@ -1,0 +1,171 @@
+2026-12-04T00:00:04+08:00 action=warn temp_c=79.0 power_w=71.59 clock_mhz=1905.0 epoch_batch=epoch 11 batch 26400/26527
+2026-12-04T00:06:56+08:00 action=warn-summary count=41 peak_c=81.0 first_t=4445.0 last_t=4847.2 duration_s=402.2 epoch_batch=epoch 12 batch 26400/26527
+2026-12-04T14:20:20+08:00 action=warn temp_c=78.15 power_w=80.66 clock_mhz=1905.0 epoch_batch=epoch 13 batch 2800/26527
+2026-12-04T14:20:40+08:00 action=warn-summary count=2 peak_c=78.15 first_t=70.5 last_t=80.5 duration_s=10.0 epoch_batch=epoch 13 batch 4000/26527
+2026-12-04T14:21:10+08:00 action=warn temp_c=78.41 power_w=80.67 clock_mhz=1905.0 epoch_batch=epoch 13 batch 5800/26527
+2026-12-04T14:45:18+08:00 action=warn-summary count=144 peak_c=80.94 first_t=120.7 last_t=1558.8 duration_s=1438.1 epoch_batch=epoch 16 batch 18000/26527
+2026-12-04T14:53:51+08:00 action=warn temp_c=78.23 power_w=79.7 clock_mhz=1905.0 epoch_batch=epoch 17 batch 22600/26527
+2026-12-04T14:54:51+08:00 action=warn-summary count=6 peak_c=79.38 first_t=2081.6 last_t=2131.9 duration_s=50.3 epoch_batch=epoch 17 batch 26400/26527
+2026-12-04T14:55:12+08:00 action=warn temp_c=79.15 power_w=83.33 clock_mhz=1905.0 epoch_batch=epoch 18 batch 400/26527
+2026-12-04T14:58:57+08:00 action=warn-summary count=22 peak_c=80.88 first_t=2162.0 last_t=2373.2 duration_s=211.2 epoch_batch=epoch 18 batch 14600/26527
+2026-12-04T14:59:52+08:00 action=warn temp_c=78.53 power_w=79.01 clock_mhz=1905.0 epoch_batch=epoch 18 batch 15800/26527
+2026-12-04T15:03:03+08:00 action=warn-summary count=19 peak_c=83.65 first_t=2442.6 last_t=2623.5 duration_s=180.9 epoch_batch=epoch 19 batch 1200/26527
+2026-12-04T15:03:13+08:00 action=warn temp_c=79.62 power_w=83.73 clock_mhz=1905.0 epoch_batch=epoch 19 batch 2000/26527
+2026-12-04T15:06:34+08:00 action=warn-summary count=20 peak_c=80.59 first_t=2643.6 last_t=2834.7 duration_s=191.1 epoch_batch=epoch 19 batch 15600/26527
+2026-12-04T15:06:44+08:00 action=warn temp_c=80.09 power_w=81.09 clock_mhz=1905.0 epoch_batch=epoch 19 batch 16400/26527
+2026-12-04T15:09:35+08:00 action=warn-summary count=17 peak_c=80.47 first_t=2854.8 last_t=3015.7 duration_s=160.9 epoch_batch=epoch 19 batch 26400/26527
+2026-12-04T15:09:45+08:00 action=warn temp_c=78.71 power_w=80.23 clock_mhz=1905.0 epoch_batch=epoch 20 batch 600/26527
+2026-12-04T15:16:17+08:00 action=warn-summary count=39 peak_c=80.71 first_t=3035.8 last_t=3417.9 duration_s=382.1 epoch_batch=epoch 20 batch 26400/26527
+2026-12-04T15:17:08+08:00 action=warn temp_c=78.12 power_w=78.81 clock_mhz=1905.0 epoch_batch=epoch 21 batch 2600/26527
+2026-12-04T15:21:39+08:00 action=warn-summary count=27 peak_c=80.53 first_t=3478.2 last_t=3739.6 duration_s=261.4 epoch_batch=epoch 21 batch 21200/26527
+2026-12-04T15:21:49+08:00 action=warn temp_c=79.12 power_w=78.08 clock_mhz=1905.0 epoch_batch=epoch 21 batch 21800/26527
+2026-12-04T15:23:00+08:00 action=warn-summary count=7 peak_c=79.12 first_t=3759.8 last_t=3820.1 duration_s=60.3 epoch_batch=epoch 21 batch 26400/26527
+2026-12-04T15:23:50+08:00 action=warn temp_c=78.79 power_w=79.27 clock_mhz=1905.0 epoch_batch=epoch 22 batch 2000/26527
+2026-12-04T15:44:07+08:00 action=warn-summary count=121 peak_c=81.41 first_t=3880.5 last_t=5087.2 duration_s=1206.7 epoch_batch=epoch 24 batch 26400/26527
+2026-12-04T15:56:01+08:00 action=warn temp_c=79.12 power_w=82.95 clock_mhz=1905.0 epoch_batch=epoch 01 batch 2400/26527
+2026-12-04T16:06:43+08:00 action=warn-summary count=63 peak_c=82.5 first_t=50.4 last_t=673.8 duration_s=623.4 epoch_batch=epoch 02 batch 16600/26527
+2026-12-04T16:07:12+08:00 action=warn temp_c=81.09 power_w=80.28 clock_mhz=1905.0 epoch_batch=epoch 02 batch 17600/26527
+2026-12-04T16:07:44+08:00 action=warn-summary count=1 peak_c=81.09 first_t=720.8 last_t=720.8 duration_s=0.0 epoch_batch=epoch 02 batch 17600/26527
+2026-12-04T16:08:04+08:00 action=warn temp_c=81.65 power_w=79.33 clock_mhz=1905.0 epoch_batch=epoch 02 batch 18800/26527
+2026-12-04T16:08:35+08:00 action=warn-summary count=3 peak_c=84.94 first_t=773.3 last_t=793.5 duration_s=20.2 epoch_batch=epoch 02 batch 20600/26527
+2026-12-04T16:08:35+08:00 action=crit-strike temp_c=85.06 power_w=79.66 clock_mhz=1905.0 epoch_batch=epoch 02 batch 20600/26527
+2026-12-04T16:08:45+08:00 action=warn temp_c=84.91 power_w=81.23 clock_mhz=1905.0 epoch_batch=epoch 02 batch 21200/26527
+2026-12-04T16:22:49+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T16:23:25+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:23:36+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:23:46+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:30:40+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T16:31:20+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:31:31+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:31:41+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:40:05+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T16:40:41+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:40:51+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:41:01+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:44:22+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T16:45:02+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:45:12+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:45:22+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:48:51+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T16:49:27+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:49:37+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:49:47+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:53:11+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T16:53:51+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:54:00+08:00 action=warn-summary count=270 peak_c=84.91 first_t=813.6 last_t=3518.8 duration_s=2705.2 epoch_batch=epoch 08 batch 26400/26527
+2026-12-04T16:54:01+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:54:10+08:00 action=warn temp_c=81.53 power_w=84.08 clock_mhz=1905.0 epoch_batch=epoch 09 batch 600/26527
+2026-12-04T16:54:11+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:56:08+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T16:56:44+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:56:54+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T16:57:04+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:00:48+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T17:01:24+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:01:34+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:01:44+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:02:57+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T17:03:33+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:03:43+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:03:54+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:14:57+08:00 action=warn-summary count=124 peak_c=82.73 first_t=3538.9 last_t=4775.9 duration_s=1237.0 epoch_batch=epoch 11 batch 26400/26527
+2026-12-04T17:16:38+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T17:17:14+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:17:24+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:17:34+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:34:18+08:00 action=warn temp_c=78.35 power_w=78.38 clock_mhz=1905.0 epoch_batch=epoch 01 batch 3400/26527
+2026-12-04T17:41:19+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T17:41:59+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:42:09+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T17:42:19+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T18:09:00+08:00 action=warn-summary count=207 peak_c=82.77 first_t=70.5 last_t=2142.2 duration_s=2071.7 epoch_batch=epoch 05 batch 26400/26527
+2026-12-04T18:09:10+08:00 action=warn temp_c=80.88 power_w=81.65 clock_mhz=1905.0 epoch_batch=epoch 06 batch 600/26527
+2026-12-04T18:28:57+08:00 action=warn-summary count=118 peak_c=83.03 first_t=2162.3 last_t=3338.8 duration_s=1176.5 epoch_batch=epoch 08 batch 26400/26527
+2026-12-04T18:29:07+08:00 action=warn temp_c=78.56 power_w=78.62 clock_mhz=1905.0 epoch_batch=epoch 09 batch 600/26527
+2026-12-04T18:35:09+08:00 action=warn-summary count=36 peak_c=82.21 first_t=3358.9 last_t=3710.9 duration_s=352.0 epoch_batch=epoch 09 batch 26400/26527
+2026-12-04T18:35:19+08:00 action=warn temp_c=78.0 power_w=71.73 clock_mhz=1905.0 epoch_batch=epoch 09 batch 26400/26527
+2026-12-04T18:54:45+08:00 action=warn-summary count=116 peak_c=82.03 first_t=3731.0 last_t=4887.4 duration_s=1156.4 epoch_batch=epoch 12 batch 26400/26527
+2026-12-04T19:45:40+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T19:46:16+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:46:26+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:46:36+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:48:09+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T19:48:45+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:48:55+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:49:05+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:50:56+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T19:51:31+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:51:41+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:51:51+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:52:48+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T19:53:23+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:53:33+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:53:43+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:54:31+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T19:54:43+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T19:55:06+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:55:17+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:55:18+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:55:27+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:55:59+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T19:56:38+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:56:48+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:56:58+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:58:09+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T19:58:23+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T19:58:49+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:58:59+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:58:59+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:59:09+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:59:09+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T19:59:44+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T20:00:19+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:00:29+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:00:39+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:01:36+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T20:02:16+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:02:26+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:02:36+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:03:36+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T20:04:12+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:04:22+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:04:32+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:05:54+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T20:06:29+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:06:39+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:06:49+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:08:00+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T20:08:35+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:08:45+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:08:56+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:16:28+08:00 action=warn temp_c=78.06 power_w=85.01 clock_mhz=1905.0 epoch_batch=epoch 01 batch 7600/26527
+2026-12-04T20:21:29+08:00 action=warn-summary count=30 peak_c=82.77 first_t=130.7 last_t=422.3 duration_s=291.6 epoch_batch=epoch 01 batch 26400/26527
+2026-12-04T20:21:39+08:00 action=warn temp_c=80.62 power_w=86.57 clock_mhz=1905.0 epoch_batch=epoch 02 batch 600/26527
+2026-12-04T20:34:12+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T20:34:47+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:34:58+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:35:08+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:36:15+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T20:36:55+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:37:05+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:37:15+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:38:24+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T20:39:04+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:39:14+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T20:39:24+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T21:32:33+08:00 action=warn-summary count=423 peak_c=83.41 first_t=442.4 last_t=4686.4 duration_s=4244.0 epoch_batch=epoch 11 batch 26400/26527
+2026-12-04T22:39:27+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T22:40:03+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T22:40:13+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T22:40:23+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T22:41:30+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T22:42:10+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T22:42:20+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T22:42:30+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T22:43:32+08:00 action=power-limit-warn temp_c=None power_w=100.0 clock_mhz=None epoch_batch=-
+2026-12-04T22:44:11+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T22:44:21+08:00 action=crit-strike temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T22:44:31+08:00 action=graceful-stop temp_c=85.0 power_w=70.0 clock_mhz=1900.0 epoch_batch=-
+2026-12-04T22:54:41+08:00 action=warn temp_c=78.38 power_w=81.23 clock_mhz=1905.0 epoch_batch=epoch 01 batch 4200/26527
+2026-12-04T23:00:33+08:00 action=warn-summary count=35 peak_c=81.23 first_t=80.5 last_t=422.4 duration_s=341.9 epoch_batch=epoch 01 batch 26400/26527
+2026-12-04T23:00:43+08:00 action=warn temp_c=79.35 power_w=72.9 clock_mhz=1905.0 epoch_batch=epoch 01 batch 26400/26527

@@ -1,0 +1,100 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "the",
+      "probability": 0.1503
+    },
+    {
+      "word": "she",
+      "probability": 0.1376
+    },
+    {
+      "word": "it",
+      "probability": 0.0968
+    },
+    {
+      "word": "miss",
+      "probability": 0.0567
+    },
+    {
+      "word": "mrs",
+      "probability": 0.0497
+    }
+  ],
+  "mean_p_generate": 0.8957262847572565,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.7645304203033447
+  },
+  "continuation": {
+    "text": "a woman may not a woman have a great taste , but , though she is a person of great nature , has a little right to have the advantage of being so , and to have no doubt of",
+    "full_text": "it is a truth universally acknowledged that a woman may not a woman have a great taste , but , though she is a person of great nature , has a little right to have the advantage of being so , and to have no doubt of",
+    "continuation_tokens": [
+      "a",
+      "woman",
+      "may",
+      "not",
+      "a",
+      "woman",
+      "have",
+      "a",
+      "great",
+      "taste",
+      ",",
+      "but",
+      ",",
+      "though",
+      "she",
+      "is",
+      "a",
+      "person",
+      "of",
+      "great",
+      "nature",
+      ",",
+      "has",
+      "a",
+      "little",
+      "right",
+      "to",
+      "have",
+      "the",
+      "advantage",
+      "of",
+      "being",
+      "so",
+      ",",
+      "and",
+      "to",
+      "have",
+      "no",
+      "doubt",
+      "of"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "40",
+    "--temperature",
+    "0.8",
+    "--top-k",
+    "10",
+    "--seed",
+    "1234",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a14-tied256-copyctx-s43__sampled.json"
+  ]
+}

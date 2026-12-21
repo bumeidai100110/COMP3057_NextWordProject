@@ -1,0 +1,1020 @@
+{
+  "generated_at": "2026-12-18T19:35:49.942456+08:00",
+  "mode": "check",
+  "tool": "runs/tools/reconcile_state.py",
+  "base_commit": "93998d6",
+  "launch_head": {
+    "arm_id": "A12_tied256_copyaux_s42",
+    "status": "pending",
+    "startable": true,
+    "reason": "plain pending, startable on explicit order"
+  },
+  "next_pending": {
+    "arm_id": "A12_tied256_copyaux_s42",
+    "blocked_by": null
+  },
+  "drift_count": 0,
+  "actions": [],
+  "corpus_audit": {
+    "subset_file": "data/corpus/subsets/half_4245162_seed42.json",
+    "subset_sha256": "E8F8D36EF6E5C4F5C135B0097D5E6BB170113187574195928B5E6B697FAD6190",
+    "subset_book_count": 21,
+    "expected_book_count": 21,
+    "subset_manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+    "data_stats_file_count": 18,
+    "data_stats_identical": true,
+    "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D",
+    "per_arm": [
+      {
+        "dir": "a01-tied256-base-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a02-untied256-base-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a03-untied128-base-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a04-tied256-base-s43",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a05-tied256-copyembed-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a06-tied256-copyresid-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a07-tied256-interlyr-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a08-tied256-interlyr-s43",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a11-tied256-copyctx-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a11-tied256-copyctx-s42.attempt01-polluted",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a11-tied256-copyctx-s42.attempt02-nullarm",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a13-tied256-lemmaform-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a14-tied256-copyctx-s43",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a15-tied256-basic-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a16-tied256-attn-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a17-tied256-copy-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a18-tied256-interlyr-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      },
+      {
+        "dir": "a19-untied256-basic-s42",
+        "selected_ids_count": 21,
+        "ids_match_subset": true,
+        "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+        "manifest_matches_subset": true,
+        "has_subset_file_field": false,
+        "has_subset_sha256_field": false,
+        "data_stats_sha256": "5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D"
+      }
+    ],
+    "gap": {
+      "missing_fields": [
+        "corpus.subset_file",
+        "corpus.subset_sha256"
+      ],
+      "why": "data_stats.json carries manifest and vocab references but no subset file path or subset sha256; the shared-book claim can only be inferred indirectly from selected_ids + manifest_sha256.",
+      "recommendation": "Add corpus.subset_file and corpus.subset_sha256 to the training output contract so each data_stats.json self-authenticates its subset. This is a code-zone change; existing data_stats.json files must not be rewritten, and this audit records the gap only."
+    },
+    "drifts": []
+  },
+  "arms": [
+    {
+      "arm_id": "A01_tied256_base_s42",
+      "dir": "a01-tied256-base-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a01-tied256-base-s42/results/both_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a01-tied256-base-s42/results/both_history.json",
+        "has_rank_stats": true,
+        "checkpoint_count": 1,
+        "launched_at": "2026-12-03T21:34:19+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A02_untied256_base_s42",
+      "dir": "a02-untied256-base-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a02-untied256-base-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a02-untied256-base-s42/results/both_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a02-untied256-base-s42/results/both_history.json",
+        "has_rank_stats": true,
+        "checkpoint_count": 1,
+        "launched_at": "2026-12-03T19:43:32+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A03_untied128_base_s42",
+      "dir": "a03-untied128-base-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a03-untied128-base-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a03-untied128-base-s42/results/both_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a03-untied128-base-s42/results/both_history.json",
+        "has_rank_stats": true,
+        "checkpoint_count": 1,
+        "launched_at": "2026-12-04T14:17:07+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A04_tied256_base_s43",
+      "dir": "a04-tied256-base-s43",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a04-tied256-base-s43/results/both_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a04-tied256-base-s43/results/both_history.json",
+        "has_rank_stats": true,
+        "checkpoint_count": 1,
+        "launched_at": "2026-12-04T15:53:08+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A05_tied256_copyembed_s42",
+      "dir": "a05-tied256-copyembed-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a05-tied256-copyembed-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a05-tied256-copyembed-s42/results/both_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a05-tied256-copyembed-s42/results/both_history.json",
+        "has_rank_stats": true,
+        "checkpoint_count": 1,
+        "launched_at": "2026-12-04T17:31:05+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A06_tied256_copyresid_s42",
+      "dir": "a06-tied256-copyresid-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a06-tied256-copyresid-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a06-tied256-copyresid-s42/results/both_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a06-tied256-copyresid-s42/results/both_history.json",
+        "has_rank_stats": true,
+        "checkpoint_count": 1,
+        "launched_at": "2026-12-04T22:51:18+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "thermal/finished.json",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A07_tied256_interlyr_s42",
+      "dir": "a07-tied256-interlyr-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a07-tied256-interlyr-s42/results/both_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a07-tied256-interlyr-s42/results/both_history.json",
+        "has_rank_stats": true,
+        "checkpoint_count": 1,
+        "launched_at": "2026-12-04T20:12:10+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A08_tied256_interlyr_s43",
+      "dir": "a08-tied256-interlyr-s43",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a08-tied256-interlyr-s43/results/both_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a08-tied256-interlyr-s43/results/both_history.json",
+        "has_rank_stats": true,
+        "checkpoint_count": 1,
+        "launched_at": "2026-12-06T12:10:57+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": "runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43.shell-empty",
+        "quarantine_note_present": true
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A09_tied256_copyresid_s43",
+      "dir": "a09-tied256-copyresid-s43",
+      "queue_status": null,
+      "registry_status": "planned",
+      "expected_queue_status": "planned",
+      "expected_registry_status": "planned",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a09-tied256-copyresid-s43",
+        "exists": false,
+        "has_metrics": false,
+        "has_history": false,
+        "metrics_path": null,
+        "history_path": null,
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": null,
+        "launched_at_source": "none; staleness check skipped",
+        "terminal": null,
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A10_tied256_lemmaform_s42",
+      "dir": "a10-tied256-lemmaform-s42",
+      "queue_status": null,
+      "registry_status": "parked_by_user",
+      "expected_queue_status": "planned",
+      "expected_registry_status": "planned",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a10-tied256-lemmaform-s42",
+        "exists": false,
+        "has_metrics": false,
+        "has_history": false,
+        "metrics_path": null,
+        "history_path": null,
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": null,
+        "launched_at_source": "none; staleness check skipped",
+        "terminal": null,
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A11_tied256_copyctx_s42",
+      "dir": "a11-tied256-copyctx-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a11-tied256-copyctx-s42/results/both_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a11-tied256-copyctx-s42/results/both_history.json",
+        "has_rank_stats": true,
+        "checkpoint_count": 1,
+        "launched_at": "2026-12-05T19:37:00+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A12_tied256_copyaux_s42",
+      "dir": "a12-tied256-copyaux-s42",
+      "queue_status": "pending",
+      "registry_status": "pending",
+      "expected_queue_status": "pending",
+      "expected_registry_status": "pending",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a12-tied256-copyaux-s42",
+        "exists": false,
+        "has_metrics": false,
+        "has_history": false,
+        "metrics_path": null,
+        "history_path": null,
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": null,
+        "launched_at_source": "none; staleness check skipped",
+        "terminal": null,
+        "is_shell": false,
+        "quarantined_dir": "runs\\2026-12-03-corpus-v2\\a12-tied256-copyaux-s42.shell-empty",
+        "quarantine_note_present": true
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A13_tied256_lemmaform_s42",
+      "dir": "a13-tied256-lemmaform-s42",
+      "queue_status": "FAILED",
+      "registry_status": "FAILED",
+      "expected_queue_status": "FAILED",
+      "expected_registry_status": "FAILED",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a13-tied256-lemmaform-s42",
+        "exists": true,
+        "has_metrics": false,
+        "has_history": false,
+        "metrics_path": null,
+        "history_path": null,
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": "2026-12-07T19:04:33+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "failed",
+          "exit_code": 1,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 1 (source: child)",
+            "thermal/finished.json: exit_code=1"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A14_tied256_copyctx_s43",
+      "dir": "a14-tied256-copyctx-s43",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a14-tied256-copyctx-s43",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a14-tied256-copyctx-s43/results/both_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a14-tied256-copyctx-s43/results/both_history.json",
+        "has_rank_stats": true,
+        "checkpoint_count": 1,
+        "launched_at": "2026-12-05T23:08:20+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A15_tied256_basic_s42",
+      "dir": "a15-tied256-basic-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a15-tied256-basic-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a15-tied256-basic-s42/results/basic_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a15-tied256-basic-s42/results/basic_history.json",
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": "2026-12-06T19:07:12+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A16_tied256_attn_s42",
+      "dir": "a16-tied256-attn-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a16-tied256-attn-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a16-tied256-attn-s42/results/attn_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a16-tied256-attn-s42/results/attn_history.json",
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": "2026-12-07T00:26:32+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A17_tied256_copy_s42",
+      "dir": "a17-tied256-copy-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a17-tied256-copy-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a17-tied256-copy-s42/results/copy_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a17-tied256-copy-s42/results/copy_history.json",
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": "2026-12-07T11:00:14+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A18_tied256_interlyr_s42",
+      "dir": "a18-tied256-interlyr-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a18-tied256-interlyr-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a18-tied256-interlyr-s42/results/basic_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a18-tied256-interlyr-s42/results/basic_history.json",
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": "2026-12-07T18:03:17+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "A19_untied256_basic_s42",
+      "dir": "a19-untied256-basic-s42",
+      "queue_status": "done",
+      "registry_status": "done",
+      "expected_queue_status": "done",
+      "expected_registry_status": "done",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\a19-untied256-basic-s42",
+        "exists": true,
+        "has_metrics": true,
+        "has_history": true,
+        "metrics_path": "runs/2026-12-03-corpus-v2/a19-untied256-basic-s42/results/basic_metrics.json",
+        "history_path": "runs/2026-12-03-corpus-v2/a19-untied256-basic-s42/results/basic_history.json",
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": "2026-12-07T19:07:48+08:00",
+        "launched_at_source": "launch_contract.recorded_at",
+        "terminal": {
+          "status": "done",
+          "exit_code": 0,
+          "exit_source": "child",
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "supervisor.exit.txt: wrapper exit 0 (source: child)",
+            "thermal/finished.json: exit_code=0"
+          ]
+        },
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "S1a",
+      "dir": "s1a-inter-serial",
+      "queue_status": "superseded",
+      "registry_status": null,
+      "expected_queue_status": "pending",
+      "expected_registry_status": "pending",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\s1a-inter-serial",
+        "exists": true,
+        "has_metrics": false,
+        "has_history": false,
+        "metrics_path": null,
+        "history_path": null,
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": null,
+        "launched_at_source": "none; staleness check skipped",
+        "terminal": {
+          "status": "unknown",
+          "exit_code": null,
+          "exit_source": null,
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "launched_at=None; staleness check skipped",
+            "no parseable terminal evidence"
+          ]
+        },
+        "is_shell": true,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "S1b",
+      "dir": "s1b-inter-resgate",
+      "queue_status": "superseded",
+      "registry_status": null,
+      "expected_queue_status": "pending",
+      "expected_registry_status": "pending",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\s1b-inter-resgate",
+        "exists": true,
+        "has_metrics": false,
+        "has_history": false,
+        "metrics_path": null,
+        "history_path": null,
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": null,
+        "launched_at_source": "none; staleness check skipped",
+        "terminal": {
+          "status": "unknown",
+          "exit_code": null,
+          "exit_source": null,
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "launched_at=None; staleness check skipped",
+            "no parseable terminal evidence"
+          ]
+        },
+        "is_shell": true,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "S2",
+      "dir": "s2-copy-lemma",
+      "queue_status": "blocked",
+      "registry_status": null,
+      "expected_queue_status": "pending",
+      "expected_registry_status": "pending",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\s2-copy-lemma",
+        "exists": true,
+        "has_metrics": false,
+        "has_history": false,
+        "metrics_path": null,
+        "history_path": null,
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": null,
+        "launched_at_source": "none; staleness check skipped",
+        "terminal": {
+          "status": "unknown",
+          "exit_code": null,
+          "exit_source": null,
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "launched_at=None; staleness check skipped",
+            "no parseable terminal evidence"
+          ]
+        },
+        "is_shell": true,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "S3",
+      "dir": "s3-additive",
+      "queue_status": "gated",
+      "registry_status": null,
+      "expected_queue_status": "pending",
+      "expected_registry_status": "pending",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\s3-additive",
+        "exists": false,
+        "has_metrics": false,
+        "has_history": false,
+        "metrics_path": null,
+        "history_path": null,
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": null,
+        "launched_at_source": "none; staleness check skipped",
+        "terminal": null,
+        "is_shell": false,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    },
+    {
+      "arm_id": "S4",
+      "dir": "s4-stack",
+      "queue_status": "blocked",
+      "registry_status": null,
+      "expected_queue_status": "pending",
+      "expected_registry_status": "pending",
+      "evidence": {
+        "dir": "runs\\2026-12-03-corpus-v2\\s4-stack",
+        "exists": true,
+        "has_metrics": false,
+        "has_history": false,
+        "metrics_path": null,
+        "history_path": null,
+        "has_rank_stats": false,
+        "checkpoint_count": 0,
+        "launched_at": null,
+        "launched_at_source": "none; staleness check skipped",
+        "terminal": {
+          "status": "unknown",
+          "exit_code": null,
+          "exit_source": null,
+          "pause_increment": null,
+          "stopped_at_epoch": null,
+          "evidence": [
+            "launched_at=None; staleness check skipped",
+            "no parseable terminal evidence"
+          ]
+        },
+        "is_shell": true,
+        "quarantined_dir": null,
+        "quarantine_note_present": false
+      },
+      "drifts": []
+    }
+  ]
+}

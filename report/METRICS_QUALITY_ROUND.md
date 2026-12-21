@@ -1,3 +1,5 @@
+> **[PRE-V2 HISTORICAL - VOID]** This document predates the v2 corpus contract (manifest_v2.json / vocab_mf4.json / half_4245162_seed42.json). Every number below (V=10,624, 31-book pool, 4,626,029 / 8,490,323 tokens, 20/31/40-book arms, A1 tie) is superseded and must not enter any conclusion table. Current contract: 40 books = 38 train + 2 test, train 8,261,242 / test 554,267 / total 8,815,509, V=28,181 (mf=4), half-corpus budget 4,245,162, untied 16,693,526 / tied 9,479,190. Archive: archive/2026-12-03-pre-v2/.
+
 # COMP3057 质量指标与基线阶梯轮次报告（METRICS\_QUALITY\_ROUND）
 
 > 本轮范围：在既有 checkpoint 与已有 npz/JSON 上做纯前向评测、统计基线对照与解码审计；未启动任何训练，未改动训练主流程。
@@ -774,11 +776,11 @@ KN 的 history=4 对照口径下，四个组合的 ppl、区间、n、OOV 与 hi
 | ------- | --------------------------------------------------------------- | ----------------------------------------------- |
 | 架构      | Ada                                                             | Turing                                          |
 | CUDA 核  | 7,424                                                           | 2,560                                           |
-| 显存      | 12,281.5 MiB（torch 实测）                                          | 16 GB GDDR6                                     |
+| 显存      | 12,281.5 MiB（约 12,282 MiB；`run_manifest.json` → `toolchain.gpu_total_memory_mib`，torch 取值） | 16 GB GDDR6                                     |
 | 频率 / 功耗 | 1350–2280 MHz，TGP 60–150 W（厂商配置相关）                              | 70 W 板级功耗；FP32 8.1 TFLOPS；FP16 65 TFLOPS；无 BF16 |
 | 实测吞吐    | 29.6439 batches/s，3,795.1619 train tokens/s（20 本臂，loader-bound） | **无 T4 实测数字**；本方案未在 T4 上跑探针                     |
 
-定性判断：当前瓶颈是主线程 CPU loader，不是 GPU 算力；Colab 免费运行时通常仅 2 vCPU，单线程加载大概率持平或慢于本机，4080 的核数优势在本臂无法转化为吞吐。两侧显存都够容纳 5.90M 模型 + batch 128 /context 32。若后续需要 T4 实测吞吐，应做 100 batch 短测（总 GPU 时间 < 3 min），不得跑整 epoch。来源：`colab_plan.md` §5；本机派生值源 `epoch_timing.json` → `throughput`。
+定性判断：当前瓶颈是主线程 CPU loader，不是 GPU 算力；Colab 免费运行时通常仅 2 vCPU，单线程加载大概率持平或慢于本机，4080 的核数优势在本臂无法转化为吞吐。本机卡实测总显存 12,281.5 MiB，各 JSON 未记录峰值占用，故不量化剩余余量；本机现行臂在 batch 128 / context 32 下跑完，T4 一侧没有实测峰值占用记录。若后续需要 T4 实测吞吐，应做 100 batch 短测（总 GPU 时间 < 3 min），不得跑整 epoch。来源：`colab_plan.md` §5；本机派生值源 `epoch_timing.json` → `throughput`。
 
 ## 9. 复现手册
 

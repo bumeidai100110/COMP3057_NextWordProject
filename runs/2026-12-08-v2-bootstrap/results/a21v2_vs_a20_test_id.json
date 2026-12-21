@@ -1,0 +1,31 @@
+{
+  "label": "A21-v2 vs A20 (512d + cosine + open-vocab) [test_id]",
+  "metric": "word_target perplexity",
+  "point": {
+    "baseline_ppl": 116.5186,
+    "candidate_ppl": 99.2027,
+    "delta_pct": -14.8611
+  },
+  "interval": {
+    "method": "paired percentile bootstrap",
+    "iterations": 1000,
+    "seed": 20261211,
+    "low_pct": -15.0565,
+    "high_pct": -14.6607,
+    "crosses_zero": false,
+    "width_pct": 0.3958
+  },
+  "replicates": {
+    "mean_pct": -14.8617,
+    "sd_pct": 0.1026
+  },
+  "sample": {
+    "word_targets": 688175,
+    "split": "test_id"
+  },
+  "inputs": {
+    "baseline": "runs/2026-12-08-v2-bootstrap/token_losses/a20_test_id.npz",
+    "candidate": "runs/2026-12-08-v2-bootstrap/token_losses/a21v2_test_id.npz"
+  },
+  "verdict": "resolved: interval excludes zero"
+}

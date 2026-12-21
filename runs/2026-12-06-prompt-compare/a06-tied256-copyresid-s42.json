@@ -1,0 +1,212 @@
+{
+  "arm_id": "a06-tied256-copyresid-s42",
+  "run_dir": "runs\\2026-12-03-corpus-v2\\a06-tied256-copyresid-s42",
+  "checkpoint": "runs\\2026-12-03-corpus-v2\\a06-tied256-copyresid-s42\\checkpoints\\both.pt",
+  "status": "failed",
+  "error": {
+    "type": "FileNotFoundError",
+    "message": "missing checkpoint: D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a06-tied256-copyresid-s42\\checkpoints\\both.pt",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\run_prompt_compare.py\", line 279, in main\n    record = run_arm(arm, device)\n  File \"D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\run_prompt_compare.py\", line 196, in run_arm\n    raise FileNotFoundError(f\"missing checkpoint: {checkpoint}\")\nFileNotFoundError: missing checkpoint: D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a06-tied256-copyresid-s42\\checkpoints\\both.pt\n"
+  },
+  "manifest": {
+    "variant": "both",
+    "seed": 42,
+    "use_attention": true,
+    "use_copy": true,
+    "copy_embed_score": false,
+    "copy_embed_residual": true,
+    "copy_ctx_key": null,
+    "interlayer_attn": false,
+    "tie_weights": true,
+    "hidden_dim": 256,
+    "embed_dim": 256
+  },
+  "metrics": {
+    "parameters": 9544728,
+    "best_val_loss": 4.259528700692616,
+    "test_id": {
+      "n": 824923,
+      "loss": 4.4981613759507235,
+      "perplexity": 89.85177569804208,
+      "top1": 0.24254869848458582,
+      "top5": 0.4768445054871788,
+      "subsets": {
+        "word_target": {
+          "n": 688175,
+          "loss": 5.021321235213559,
+          "perplexity": 151.61148595509565,
+          "top1": 0.18610527845388164,
+          "top5": 0.4019689759145566
+        },
+        "freq_0_2": {
+          "n": 3815,
+          "loss": 4.267477595540518,
+          "perplexity": 71.34145646446841,
+          "top1": 0.17038007863695936,
+          "top5": 0.44508519003931846
+        },
+        "freq_3_5": {
+          "n": 1873,
+          "loss": 18.47807844017383,
+          "perplexity": 105907691.75419378,
+          "top1": 0.002135611318739989,
+          "top5": 0.008542445274959957
+        },
+        "freq_6_20": {
+          "n": 10927,
+          "loss": 14.832373339486104,
+          "perplexity": 2764508.2789323656,
+          "top1": 0.0021963942527683717,
+          "top5": 0.0064061499039077515
+        },
+        "freq_21_100": {
+          "n": 34373,
+          "loss": 10.923564661409644,
+          "perplexity": 55468.17220266401,
+          "top1": 0.005585779536263928,
+          "top5": 0.015506356733482675
+        },
+        "freq_101_plus": {
+          "n": 773935,
+          "loss": 4.034186176874593,
+          "perplexity": 56.496923021593034,
+          "top1": 0.2574040455593816,
+          "top5": 0.5052659461065852
+        },
+        "proper_noun": {
+          "n": 6852,
+          "loss": 9.991836046971276,
+          "perplexity": 21847.3748025953,
+          "top1": 0.08041447752481028,
+          "top5": 0.17892586106246353
+        },
+        "oov_context": {
+          "n": 90507,
+          "loss": 4.945662493238538,
+          "perplexity": 140.56394267329333,
+          "top1": 0.22517595324118578,
+          "top5": 0.44409824654446617
+        },
+        "oov_target": {
+          "n": 3815,
+          "loss": 4.267477595540518,
+          "perplexity": 71.34145646446841,
+          "top1": 0.17038007863695936,
+          "top5": 0.44508519003931846
+        }
+      },
+      "freq_coverage": {
+        "covered": 824923,
+        "total": 824923
+      },
+      "mention_positions": {
+        "early_mention": {
+          "n": 12975,
+          "loss": 4.008380027437558,
+          "perplexity": 55.05760646846021,
+          "top1": 0.177495183044316,
+          "top5": 0.45233140655105974
+        },
+        "late_mention": {
+          "n": 1581,
+          "loss": 3.4321469437710324,
+          "perplexity": 30.94300437735001,
+          "top1": 0.3137254901960784,
+          "top5": 0.5869702719797596
+        }
+      }
+    },
+    "test_ood": {
+      "n": 554203,
+      "loss": 4.596571892365432,
+      "perplexity": 99.14385659850556,
+      "top1": 0.23314200753153627,
+      "top5": 0.4621609771148839,
+      "subsets": {
+        "word_target": {
+          "n": 467387,
+          "loss": 5.097531208091161,
+          "perplexity": 163.61747078250613,
+          "top1": 0.17898657857407244,
+          "top5": 0.3904002464766885
+        },
+        "freq_0_2": {
+          "n": 12467,
+          "loss": 4.8735747978281285,
+          "perplexity": 130.78762151746437,
+          "top1": 0.1138204860832598,
+          "top5": 0.2867570385818561
+        },
+        "freq_3_5": {
+          "n": 2503,
+          "loss": 19.765957376931222,
+          "perplexity": 383924845.644978,
+          "top1": 0.0011985617259288853,
+          "top5": 0.0023971234518577705
+        },
+        "freq_6_20": {
+          "n": 9302,
+          "loss": 14.840453460277523,
+          "perplexity": 2786936.32840538,
+          "top1": 0.0003225112878950763,
+          "top5": 0.0025800903031606105
+        },
+        "freq_21_100": {
+          "n": 23157,
+          "loss": 10.831380670221069,
+          "perplexity": 50583.49772778651,
+          "top1": 0.0012091376257719049,
+          "top5": 0.005872954182320681
+        },
+        "freq_101_plus": {
+          "n": 506774,
+          "loss": 4.041905671704017,
+          "perplexity": 56.93473840940981,
+          "top1": 0.2520946220603267,
+          "top5": 0.49803265360890653
+        },
+        "proper_noun": {
+          "n": 1797,
+          "loss": 11.700074645633093,
+          "perplexity": 120580.71547436822,
+          "top1": 0.00667779632721202,
+          "top5": 0.035614913745130775
+        },
+        "oov_context": {
+          "n": 274953,
+          "loss": 4.651930261607896,
+          "perplexity": 104.78705692207407,
+          "top1": 0.23139954828643441,
+          "top5": 0.4590202689186879
+        },
+        "oov_target": {
+          "n": 12467,
+          "loss": 4.8735747978281285,
+          "perplexity": 130.78762151746437,
+          "top1": 0.1138204860832598,
+          "top5": 0.2867570385818561
+        }
+      },
+      "freq_coverage": {
+        "covered": 554203,
+        "total": 554203
+      },
+      "mention_positions": {
+        "early_mention": {
+          "n": 7728,
+          "loss": 4.191402177051853,
+          "perplexity": 66.11543153686071,
+          "top1": 0.1472567287784679,
+          "top5": 0.4206780538302277
+        },
+        "late_mention": {
+          "n": 810,
+          "loss": 2.9941592731179645,
+          "perplexity": 19.968564721614545,
+          "top1": 0.40987654320987654,
+          "top5": 0.6617283950617284
+        }
+      }
+    }
+  }
+}

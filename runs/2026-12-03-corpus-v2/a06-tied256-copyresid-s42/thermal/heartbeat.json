@@ -1,0 +1,14 @@
+{
+  "t_s": 5098.3,
+  "child_pid": 29124,
+  "thermal_state": "ok",
+  "crit_strikes": 0,
+  "last_sample": {
+    "temperature_c": 74.06,
+    "power_w": 64.4,
+    "clock_mhz": 1905.0,
+    "utilisation_pct": 52.0,
+    "memory_mib": 2002.0,
+    "t_s": 5098.3
+  }
+}

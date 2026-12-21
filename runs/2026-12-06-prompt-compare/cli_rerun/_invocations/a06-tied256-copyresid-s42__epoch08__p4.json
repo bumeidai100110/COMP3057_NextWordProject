@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt",
+  "variant": "both",
+  "prompt": "the word was quite new to her, and she repeated it aloud:",
+  "top5": [
+    {
+      "word": "\"",
+      "probability": 0.5924
+    },
+    {
+      "word": "she",
+      "probability": 0.0838
+    },
+    {
+      "word": "'",
+      "probability": 0.0402
+    },
+    {
+      "word": "and",
+      "probability": 0.0391
+    },
+    {
+      "word": "but",
+      "probability": 0.0353
+    }
+  ],
+  "mean_p_generate": 0.9010855158170065,
+  "copy_diagnostic": {
+    "argmax_position": 9,
+    "surface_token": "she",
+    "decoded_token": "she",
+    "weight": 0.5900478959083557
+  },
+  "continuation": {
+    "text": "\" i am sure i am not so sure that i am not so sure that i am not so sure that i am not so sure that i am",
+    "full_text": "the word was quite new to her , and she repeated it aloud : \" i am sure i am not so sure that i am not so sure that i am not so sure that i am not so sure that i am",
+    "continuation_tokens": [
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "so",
+      "sure",
+      "that",
+      "i",
+      "am",
+      "not",
+      "so",
+      "sure",
+      "that",
+      "i",
+      "am",
+      "not",
+      "so",
+      "sure",
+      "that",
+      "i",
+      "am",
+      "not",
+      "so",
+      "sure",
+      "that",
+      "i",
+      "am"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_scratch\\a06_epoch08_bundle.pt",
+    "--prompt",
+    "the word was quite new to her, and she repeated it aloud:",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a06-tied256-copyresid-s42__epoch08__p4.json"
+  ]
+}

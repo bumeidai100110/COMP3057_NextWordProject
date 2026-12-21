@@ -1,0 +1,47 @@
+TRAIN-30 — A1 weight tying arm training evidence (2026-12-02)
+=================================================================
+
+Arm: A1-tie (D-0035 rung 1), comparator TRAIN-25 20-book baseline.
+Run dir: runs/2026-12-02-arch-a1-tie
+Selector: selection_4500000.json (23 extra + base 8 books)
+Train stream: 4,626,029 tokens (PROTO-11 residual 0)
+Variant: both | seed 42 | early-stop metric all | cooldown below 70 | 30 epochs
+Backend: cuDNN LSTM (default, NWLM_RNN_BACKEND unset)
+Clock: 1950 MHz locked, released on exit (clock_lock.acquired=true, released=true)
+
+Data volume from training.log
+-----------------------------
+Vocabulary: 10,624 types (min_freq=3)
+train: 4,626,029 tokens
+val: 122,903 tokens, OOV 2,094 (1.70%)
+test_id: 122,906 tokens, OOV 2,032 (1.65%)
+test_ood: 325,186 tokens, OOV 14,709 (4.52%)
+Train windows: 4,625,037 | Val windows: 122,647 | Test-ID: 122,650 | Test-OOD: 325,122
+
+Parameters (measured)
+---------------------
+Model parameters: 4,967,041 (baseline untied 5,900,289; delta -933,248, -15.8170%)
+Token / parameter ratio: 0.9313
+
+Training outcome
+----------------
+Best epoch 27, best val loss 4.210709734639582
+Final epoch 30: train 4.169257424557328, val 4.213178429098968
+Train/val gap: 0.0439 (no overfitting)
+Val plateau 4.2100-4.2300 from epoch 20 onward; early stop did not fire.
+NT-ASGD: not triggered (asgd_trigger_epoch = None)
+
+Thermal (thermal/thermal-attempt01.json, 1,304 samples at 10 s)
+----------------------------------------------------------------
+peak_temp_c 78.00 | mean_temp_c 75.81 | min_temp_c 52.00
+peak_power_w 79.38 | mean_power_w 75.51 | peak_clock_mhz 1950.0
+exit_code 0; idle_after cooldown passed below 70 C.
+
+Reference artifacts
+--------------------
+checkpoints/both.pt (sha256 2885e54414bb9f479656f8424834e6bdf88b4a28ee303d0a3233557d2a3b933b)
+results/both_history.json
+results/both_metrics.json
+results/both_metrics_suite.json
+token_losses/both_test_id.npz
+token_losses/both_test_ood.npz

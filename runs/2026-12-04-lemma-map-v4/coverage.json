@@ -1,0 +1,186 @@
+{
+  "bucket_repair": {
+    "-ed/-d": {
+      "after_tokens": 9101,
+      "after_types": 492,
+      "before_tokens": 231050,
+      "before_types": 559,
+      "excluded_tokens": 221627,
+      "excluded_types": 43,
+      "rule_recovered_tokens": 58273,
+      "rule_recovered_types": 27
+    },
+    "-er": {
+      "after_tokens": 2789,
+      "after_types": 67,
+      "before_tokens": 109668,
+      "before_types": 116,
+      "excluded_tokens": 106272,
+      "excluded_types": 42,
+      "rule_recovered_tokens": 607,
+      "rule_recovered_types": 7
+    },
+    "-est": {
+      "after_tokens": 93,
+      "after_types": 3,
+      "before_tokens": 435,
+      "before_types": 7,
+      "excluded_tokens": 300,
+      "excluded_types": 1,
+      "rule_recovered_tokens": 42,
+      "rule_recovered_types": 3
+    },
+    "-ing": {
+      "after_tokens": 801,
+      "after_types": 101,
+      "before_tokens": 12712,
+      "before_types": 129,
+      "excluded_tokens": 11681,
+      "excluded_types": 5,
+      "rule_recovered_tokens": 230,
+      "rule_recovered_types": 23
+    },
+    "-ly": {
+      "after_tokens": 209,
+      "after_types": 23,
+      "before_tokens": 1134,
+      "before_types": 47,
+      "excluded_tokens": 744,
+      "excluded_types": 8,
+      "rule_recovered_tokens": 181,
+      "rule_recovered_types": 16
+    },
+    "-s": {
+      "after_tokens": 6041,
+      "after_types": 413,
+      "before_tokens": 42584,
+      "before_types": 530,
+      "excluded_tokens": 36543,
+      "excluded_types": 117,
+      "rule_recovered_tokens": 0,
+      "rule_recovered_types": 0
+    },
+    "bare/other": {
+      "after_tokens": 54686,
+      "after_types": 1526,
+      "before_tokens": 2088081,
+      "before_types": 2357,
+      "excluded_tokens": 2008244,
+      "excluded_types": 829,
+      "rule_recovered_tokens": 34923,
+      "rule_recovered_types": 3
+    },
+    "contraction": {
+      "after_tokens": 1389,
+      "after_types": 51,
+      "before_tokens": 2407,
+      "before_types": 111,
+      "excluded_tokens": 179,
+      "excluded_types": 6,
+      "rule_recovered_tokens": 839,
+      "rule_recovered_types": 54
+    }
+  },
+  "determinism": {
+    "byte_identical": true,
+    "map_sha256_a": "951ee0a2107097596d68fe6c530e145f44bf071c1e904934eb995f2a7543c4ca",
+    "map_sha256_b": "951ee0a2107097596d68fe6c530e145f44bf071c1e904934eb995f2a7543c4ca"
+  },
+  "excluded": {
+    "breakdown": {
+      "closed_function_word": {
+        "tokens": 3219859,
+        "types": 186
+      },
+      "fragment": {
+        "tokens": 16118,
+        "types": 107
+      },
+      "numeral": {
+        "tokens": 37631,
+        "types": 46
+      },
+      "proper_noun": {
+        "tokens": 171061,
+        "types": 3403
+      }
+    },
+    "tokens": 3444669,
+    "types": 3742
+  },
+  "gate": {
+    "denominator": "inflectable_tokens",
+    "failure_tokens": 75109,
+    "inflectable_token_share": 0.022,
+    "passed": false,
+    "threshold": 0.02
+  },
+  "inflectable_tokens": 3409537,
+  "new_ruler": {
+    "failure_tokens": 75109,
+    "failure_types": 2676,
+    "inflectable_token_share": 0.022
+  },
+  "old_ruler_superseded": {
+    "degraded_token_share_of_corpus": 0.2979,
+    "degraded_token_share_of_word_tokens": 0.359,
+    "degraded_tokens": 2460699,
+    "denominator": "all word tokens"
+  },
+  "rule_recovery": {
+    "be_suppletive": {
+      "tokens": 25151,
+      "types": 2
+    },
+    "dialect-contraction": {
+      "tokens": 839,
+      "types": 54
+    },
+    "ed_regular": {
+      "tokens": 322,
+      "types": 24
+    },
+    "er_agentive_noun": {
+      "tokens": 234,
+      "types": 6
+    },
+    "est_regular": {
+      "tokens": 10,
+      "types": 2
+    },
+    "ing_participle": {
+      "tokens": 230,
+      "types": 23
+    },
+    "irregular-supplemental": {
+      "tokens": 405,
+      "types": 2
+    },
+    "ly_adverb": {
+      "tokens": 181,
+      "types": 16
+    },
+    "modal_link": {
+      "tokens": 67723,
+      "types": 4
+    }
+  },
+  "ruler": {
+    "aux_family": "be/have/do families stay inside the denominator",
+    "denominator": "total inflectable word tokens",
+    "exclusions": [
+      "closed_function_word",
+      "fragment",
+      "non_word",
+      "numeral",
+      "proper_noun"
+    ],
+    "numerator": "unresolved identity tokens among inflectable words"
+  },
+  "spotcheck": {
+    "high_n": 30,
+    "low_n": 30,
+    "seed": 42
+  },
+  "word_tokens_total": 6854206
+}

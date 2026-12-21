@@ -1,0 +1,470 @@
+{
+  "method": "weights_only",
+  "resumable": false,
+  "retained_fields": [
+    "schema_version",
+    "version",
+    "variant",
+    "epoch",
+    "best_val_loss",
+    "rnn_backend",
+    "tie_weights",
+    "vocab_size",
+    "config"
+  ],
+  "dropped_keys": [
+    "optimizer_state_dict",
+    "best_state_dict",
+    "patience_counter",
+    "history",
+    "rng",
+    "shuffle_generator"
+  ],
+  "entries": [
+    {
+      "original_name": "epoch_01.pt",
+      "original_bytes": 248187935,
+      "archived_name": "epoch_01.weights.pt",
+      "archived_bytes": 62043229,
+      "ratio": 0.249985,
+      "method": "weights_only",
+      "resumable": false,
+      "verify": {
+        "loads": true,
+        "key_set_match": true,
+        "tensor_equal": "3/3",
+        "samples": [
+          {
+            "key": "lstm.weight_ih_l1",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          },
+          {
+            "key": "lstm.bias_hh_l1",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "embedding.weight",
+            "shape": [
+              28181,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 7214336,
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "original_name": "epoch_02.pt",
+      "original_bytes": 248188063,
+      "archived_name": "epoch_02.weights.pt",
+      "archived_bytes": 62043229,
+      "ratio": 0.249985,
+      "method": "weights_only",
+      "resumable": false,
+      "verify": {
+        "loads": true,
+        "key_set_match": true,
+        "tensor_equal": "3/3",
+        "samples": [
+          {
+            "key": "lstm.bias_ih_l1",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "lstm.weight_hh_l0",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          },
+          {
+            "key": "lstm.weight_hh_l1",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "original_name": "epoch_03.pt",
+      "original_bytes": 248188127,
+      "archived_name": "epoch_03.weights.pt",
+      "archived_bytes": 62043229,
+      "ratio": 0.249985,
+      "method": "weights_only",
+      "resumable": false,
+      "verify": {
+        "loads": true,
+        "key_set_match": true,
+        "tensor_equal": "3/3",
+        "samples": [
+          {
+            "key": "lstm.weight_ih_l1",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          },
+          {
+            "key": "lstm.bias_ih_l1",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "lstm.weight_ih_l0",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "original_name": "epoch_04.pt",
+      "original_bytes": 248188255,
+      "archived_name": "epoch_04.weights.pt",
+      "archived_bytes": 62043229,
+      "ratio": 0.249985,
+      "method": "weights_only",
+      "resumable": false,
+      "verify": {
+        "loads": true,
+        "key_set_match": true,
+        "tensor_equal": "3/3",
+        "samples": [
+          {
+            "key": "lstm.weight_ih_l0",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          },
+          {
+            "key": "lstm.bias_hh_l1",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "lstm.bias_hh_l0",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "original_name": "epoch_05.pt",
+      "original_bytes": 248188319,
+      "archived_name": "epoch_05.weights.pt",
+      "archived_bytes": 62043229,
+      "ratio": 0.249984,
+      "method": "weights_only",
+      "resumable": false,
+      "verify": {
+        "loads": true,
+        "key_set_match": true,
+        "tensor_equal": "3/3",
+        "samples": [
+          {
+            "key": "lstm.bias_ih_l1",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "output.weight",
+            "shape": [
+              28181,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 7214336,
+            "equal": true
+          },
+          {
+            "key": "output.bias",
+            "shape": [
+              28181
+            ],
+            "dtype": "torch.float32",
+            "elements": 28181,
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "original_name": "epoch_06.pt",
+      "original_bytes": 248188447,
+      "archived_name": "epoch_06.weights.pt",
+      "archived_bytes": 62043229,
+      "ratio": 0.249984,
+      "method": "weights_only",
+      "resumable": false,
+      "verify": {
+        "loads": true,
+        "key_set_match": true,
+        "tensor_equal": "3/3",
+        "samples": [
+          {
+            "key": "lstm.bias_ih_l1",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "lstm.weight_hh_l0",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          },
+          {
+            "key": "output.weight",
+            "shape": [
+              28181,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 7214336,
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "original_name": "epoch_07.pt",
+      "original_bytes": 248188511,
+      "archived_name": "epoch_07.weights.pt",
+      "archived_bytes": 62043229,
+      "ratio": 0.249984,
+      "method": "weights_only",
+      "resumable": false,
+      "verify": {
+        "loads": true,
+        "key_set_match": true,
+        "tensor_equal": "3/3",
+        "samples": [
+          {
+            "key": "lstm.bias_hh_l0",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "lstm.bias_ih_l1",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "lstm.weight_hh_l0",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "original_name": "epoch_08.pt",
+      "original_bytes": 248188639,
+      "archived_name": "epoch_08.weights.pt",
+      "archived_bytes": 62043229,
+      "ratio": 0.249984,
+      "method": "weights_only",
+      "resumable": false,
+      "verify": {
+        "loads": true,
+        "key_set_match": true,
+        "tensor_equal": "3/3",
+        "samples": [
+          {
+            "key": "lstm.weight_hh_l0",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          },
+          {
+            "key": "lstm.bias_hh_l0",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "lstm.weight_ih_l0",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "original_name": "epoch_09.pt",
+      "original_bytes": 248188703,
+      "archived_name": "epoch_09.weights.pt",
+      "archived_bytes": 62043229,
+      "ratio": 0.249984,
+      "method": "weights_only",
+      "resumable": false,
+      "verify": {
+        "loads": true,
+        "key_set_match": true,
+        "tensor_equal": "3/3",
+        "samples": [
+          {
+            "key": "lstm.bias_hh_l0",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "lstm.weight_ih_l0",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          },
+          {
+            "key": "lstm.bias_ih_l0",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "original_name": "epoch_10.pt",
+      "original_bytes": 248188831,
+      "archived_name": "epoch_10.weights.pt",
+      "archived_bytes": 62043229,
+      "ratio": 0.249984,
+      "method": "weights_only",
+      "resumable": false,
+      "verify": {
+        "loads": true,
+        "key_set_match": true,
+        "tensor_equal": "3/3",
+        "samples": [
+          {
+            "key": "lstm.bias_hh_l0",
+            "shape": [
+              1024
+            ],
+            "dtype": "torch.float32",
+            "elements": 1024,
+            "equal": true
+          },
+          {
+            "key": "output.bias",
+            "shape": [
+              28181
+            ],
+            "dtype": "torch.float32",
+            "elements": 28181,
+            "equal": true
+          },
+          {
+            "key": "lstm.weight_hh_l0",
+            "shape": [
+              1024,
+              256
+            ],
+            "dtype": "torch.float32",
+            "elements": 262144,
+            "equal": true
+          }
+        ]
+      }
+    }
+  ]
+}

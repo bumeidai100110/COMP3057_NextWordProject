@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "mr. casaubon had never been a man of",
+  "top5": [
+    {
+      "word": "mine",
+      "probability": 0.12
+    },
+    {
+      "word": "his",
+      "probability": 0.0784
+    },
+    {
+      "word": "the",
+      "probability": 0.0457
+    },
+    {
+      "word": "age",
+      "probability": 0.0436
+    },
+    {
+      "word": "a",
+      "probability": 0.0428
+    }
+  ],
+  "mean_p_generate": 0.8027713214357693,
+  "copy_diagnostic": {
+    "argmax_position": 0,
+    "surface_token": "mr",
+    "decoded_token": "mr",
+    "weight": 0.8025000691413879
+  },
+  "continuation": {
+    "text": "mine . \" \" i am sure i am not sure of that . \" \" i am sure i am sure i am not sure of that . \"",
+    "full_text": "mr . casaubon had never been a man of mine . \" \" i am sure i am not sure of that . \" \" i am sure i am sure i am not sure of that . \"",
+    "continuation_tokens": [
+      "mine",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "sure",
+      "of",
+      "that",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "sure",
+      "of",
+      "that",
+      ".",
+      "\""
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "mr. casaubon had never been a man of",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p3.json"
+  ]
+}

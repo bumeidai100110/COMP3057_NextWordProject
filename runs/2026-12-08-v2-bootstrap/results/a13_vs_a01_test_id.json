@@ -1,0 +1,31 @@
+{
+  "label": "A13 vs A01 (lemma x form) [test_id]",
+  "metric": "word_target perplexity",
+  "point": {
+    "baseline_ppl": 151.7408,
+    "candidate_ppl": 148.1688,
+    "delta_pct": -2.354
+  },
+  "interval": {
+    "method": "paired percentile bootstrap",
+    "iterations": 1000,
+    "seed": 20261211,
+    "low_pct": -2.5622,
+    "high_pct": -2.134,
+    "crosses_zero": false,
+    "width_pct": 0.4282
+  },
+  "replicates": {
+    "mean_pct": -2.352,
+    "sd_pct": 0.1132
+  },
+  "sample": {
+    "word_targets": 688175,
+    "split": "test_id"
+  },
+  "inputs": {
+    "baseline": "runs/2026-12-08-v2-bootstrap/token_losses/a01_test_id.npz",
+    "candidate": "runs/2026-12-08-v2-bootstrap/token_losses/a13_test_id.npz"
+  },
+  "verdict": "resolved: interval excludes zero"
+}

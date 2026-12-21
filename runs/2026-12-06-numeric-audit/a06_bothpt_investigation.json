@@ -1,0 +1,159 @@
+{
+  "investigation": {
+    "task": "T-0025 round 6",
+    "arm_id": "A06_tied256_copyresid_s42",
+    "run_dir": "runs/2026-12-03-corpus-v2/a06-tied256-copyresid-s42",
+    "read_only": true,
+    "training_launched": false,
+    "clock_locked": false
+  },
+  "classification": {
+    "training_loop_completed": true,
+    "early_stop_epoch": 12,
+    "best_epoch": 8,
+    "best_val_loss": 4.259528700692616,
+    "original_child_exit_evidence": "absent: supervisor.exit.txt missing, wrapper.err.log 0 bytes, no captured traceback",
+    "backfilled_exit_code": 0,
+    "backfill_note": "exit_code 0 in finished.json was written later by eval_from_checkpoint; it is a backfilled convention, not the original child exit code",
+    "disconnect_phase": "post-training Test-ID / Test-OOD evaluation",
+    "verdict": "epoch loop completed normally; original child disconnected during post-training eval before the final bundle save was reached. Not a nonzero training exit; not a logged in-process exception.",
+    "arm_not_failed": true,
+    "arm_not_failed_note": "Test metrics are usable (both_metrics.json exists). Only the reproducible final bundle both.pt is missing; best-state snapshot epoch_08.pt is present. Do not delete A06 from results tables."
+  },
+  "disk_evidence": {
+    "supervisor_exit_txt": "absent",
+    "finished_json": {
+      "exit_code": 0,
+      "finished_at": "2026-12-05T16:31:35+08:00",
+      "finished_by": "eval_from_checkpoint",
+      "checkpoint": "epoch_08.pt",
+      "exit_reason": "training_completed_then_disconnected_during_eval",
+      "backfilled": true,
+      "clock_released": true,
+      "source": "thermal/finished.json"
+    },
+    "heartbeat": {
+      "child_pid": 29124,
+      "t_s": 5098.3,
+      "thermal_state": "ok",
+      "crit_strikes": 0,
+      "source": "thermal/heartbeat.json"
+    },
+    "metrics": {
+      "paused": false,
+      "test_id_perplexity": 89.8518,
+      "test_id_n": 824923,
+      "test_ood_perplexity": 99.1439,
+      "test_ood_n": 554203,
+      "source": "results/both_metrics.json"
+    },
+    "history": {
+      "epochs": 12,
+      "best_epoch": 8,
+      "source": "results/both_history.json"
+    },
+    "checkpoints_on_disk": {
+      "present": ["epoch_01.pt", "epoch_02.pt", "epoch_03.pt", "epoch_04.pt", "epoch_05.pt", "epoch_06.pt", "epoch_07.pt", "epoch_08.pt", "epoch_09.pt", "epoch_10.pt", "epoch_11.pt"],
+      "missing": ["epoch_12.pt", "both.pt"],
+      "tmp_sibling_left": false
+    },
+    "training_log_tail": [
+      "Epoch 12/30 | train 4.1504 | val 4.2839 | val ppl 72.52 | word ppl 116.59 | 6m 58s",
+      "[Early stopping] No improvement for 4 epochs.",
+      "[Eval] Test-ID",
+      "[Eval] Test-OOD"
+    ],
+    "queue_state": {
+      "status": "done",
+      "exit_code": 0,
+      "exit_source": "thermal/finished.json",
+      "checkpoint": "runs/2026-12-03-corpus-v2/a06-tied256-copyresid-s42/checkpoints/epoch_08.pt",
+      "early_stop_epoch": 12,
+      "best_epoch": 8,
+      "pause_count": 0
+    },
+    "registry_state": {
+      "status": "done",
+      "exit_code": 0
+    }
+  },
+  "code_map": [
+    {
+      "step": "early_stop_break",
+      "location": "code/nwlm/training.py:616-619",
+      "behavior": "On patience exhaustion the loop breaks before the epoch checkpoint payload is built."
+    },
+    {
+      "step": "epoch_snapshot_save",
+      "location": "code/nwlm/training.py:637-638",
+      "behavior": "epoch_NN.pt written after the break check; an early-stop break skips this for the final epoch."
+    },
+    {
+      "step": "restore_best_state",
+      "location": "code/nwlm/training.py:653-654",
+      "behavior": "model.load_state_dict(best_state) after the loop."
+    },
+    {
+      "step": "history_plot_save",
+      "location": "code/nwlm/training.py:656-658",
+      "behavior": "History JSON and training plot persisted."
+    },
+    {
+      "step": "post_training_eval",
+      "location": "code/nwlm/training.py:660-662",
+      "behavior": "evaluate_variant runs Test-ID then Test-OOD."
+    },
+    {
+      "step": "final_bundle_save",
+      "location": "code/nwlm/training.py:678-694",
+      "behavior": "torch.save both.pt; reached only after evaluate_variant returns."
+    },
+    {
+      "step": "metrics_json_save",
+      "location": "code/nwlm/training.py:695-696",
+      "behavior": "both_metrics.json written after the bundle."
+    },
+    {
+      "step": "backfill_tool_no_bundle",
+      "location": "code/tools/eval_from_checkpoint.py:228-264,182-209",
+      "behavior": "eval_from_checkpoint rewrites metrics JSON and finished.json only; it does not repack both.pt."
+    }
+  ],
+  "both_pt_save_condition": "The trainer must finish evaluate_variant without the process dying; the bundle is serialized on the normal completion path after eval. It is not written on the pause break and not written if the process disconnects during eval.",
+  "why_a06_missed_it": "Training reached the eval phase (both eval prints appear in the log), but the child disconnected before evaluate_variant returned, so execution never reached training.py:679. The later eval_from_checkpoint backfill restored metrics from epoch_08.pt but does not write both.pt.",
+  "common_cause_assessment": {
+    "main_arms_surveyed": 10,
+    "other_main_arms_with_both_pt": 9,
+    "main_arms_missing_both_pt": ["A06_tied256_copyresid_s42"],
+    "non_arm_missing_dirs": [
+      "a11-tied256-copyctx-s42.attempt01-polluted",
+      "a11-tied256-copyctx-s42.attempt02-nullarm",
+      "s1a-inter-serial",
+      "s1b-inter-resgate",
+      "s2-copy-lemma",
+      "s4-stack"
+    ],
+    "second_exit_zero_arm_without_bundle": false,
+    "instance_reading": "single hit among main arms",
+    "latent_common_cause": "The bundle save sits after the expensive eval, so any arm that disconnects or is killed during eval loses its both.pt even though training completed. A06 is the first arm to hit this ordering gap."
+  },
+  "survey": [
+    {"arm": "A01_tied256_base_s42", "both_pt_present": true, "size_bytes": 38720655, "mtime": "2026-12-03T22:33:48+08:00"},
+    {"arm": "A02_untied256_base_s42", "both_pt_present": true, "size_bytes": 67579980, "mtime": "2026-12-03T20:46:58+08:00"},
+    {"arm": "A03_untied128_base_s42", "both_pt_present": true, "size_bytes": 51444300, "mtime": "2026-12-04T15:47:22+08:00"},
+    {"arm": "A04_tied256_base_s43", "both_pt_present": true, "size_bytes": 38720463, "mtime": "2026-12-04T17:18:41+08:00"},
+    {"arm": "A05_tied256_copyembed_s42", "both_pt_present": true, "size_bytes": 38456725, "mtime": "2026-12-04T18:57:42+08:00"},
+    {"arm": "A06_tied256_copyresid_s42", "both_pt_present": false, "size_bytes": null, "mtime": null},
+    {"arm": "A07_tied256_interlyr_s42", "both_pt_present": true, "size_bytes": 39246275, "mtime": "2026-12-04T21:35:18+08:00"},
+    {"arm": "A08_tied256_interlyr_s43", "both_pt_present": true, "size_bytes": 39246723, "mtime": "2026-12-06T13:36:33+08:00"},
+    {"arm": "A11_tied256_copyctx_s42", "both_pt_present": true, "size_bytes": 39049984, "mtime": "2026-12-05T21:01:20+08:00"},
+    {"arm": "A14_tied256_copyctx_s43", "both_pt_present": true, "size_bytes": 39050176, "mtime": "2026-12-06T00:49:18+08:00"}
+  ],
+  "fix_judgment": {
+    "root_ordering": "Final bundle persistence (training.py:678-694) happens after evaluate_variant (training.py:660-662); an eval-phase disconnect leaves no bundle.",
+    "candidate_change": "Persist the best-state bundle before eval (right after the best-state restore at training.py:653-654), or write the bundle once before eval and again after eval; do not rely on a post-eval-only save.",
+    "retroactive_impact": "None on already-finished arms; reordering code does not touch existing bundles.",
+    "a06_repack_option": "A06 bundle could be repacked offline from epoch_08.pt (payload carries best_state_dict) if a reproducible bundle is required; backfill decision belongs to the owner.",
+    "change_made": false
+  }
+}

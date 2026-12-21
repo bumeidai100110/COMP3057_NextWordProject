@@ -1,0 +1,31 @@
+{
+  "label": "+M2 pointer-copy (A17 vs A15) [test_ood]",
+  "metric": "word_target perplexity",
+  "point": {
+    "baseline_ppl": 175.4674,
+    "candidate_ppl": 169.7584,
+    "delta_pct": -3.2535
+  },
+  "interval": {
+    "method": "paired percentile bootstrap",
+    "iterations": 1000,
+    "seed": 20261208,
+    "low_pct": -3.56,
+    "high_pct": -2.9535,
+    "crosses_zero": false,
+    "width_pct": 0.6065
+  },
+  "replicates": {
+    "mean_pct": -3.2585,
+    "sd_pct": 0.1509
+  },
+  "sample": {
+    "word_targets": 467387,
+    "split": "test_ood"
+  },
+  "inputs": {
+    "baseline": "runs/2026-12-08-v2-bootstrap/token_losses/a15_test_ood.npz",
+    "candidate": "runs/2026-12-08-v2-bootstrap/token_losses/a17_test_ood.npz"
+  },
+  "verdict": "resolved: interval excludes zero"
+}

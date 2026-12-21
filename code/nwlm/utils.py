@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 import json
+import os
 import random
 import time
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import torch
+
+
+def force_cpu() -> bool:
+    """True when the run is pinned to CPU via the ``NWLM_FORCE_CPU`` switch."""
+    return os.environ.get("NWLM_FORCE_CPU", "") == "1"
 
 
 def set_seed(seed: int) -> None:
@@ -22,6 +29,8 @@ def set_seed(seed: int) -> None:
 
 
 def get_device() -> torch.device:
+    if force_cpu():
+        return torch.device("cpu")
     if torch.cuda.is_available():
         return torch.device("cuda")
     if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
@@ -35,11 +44,30 @@ def ensure_dir(path: str | Path) -> Path:
     return path
 
 
+def jsonable(value: Any) -> Any:
+    """Return a JSON-encodable copy, converting ``Path`` objects to ``str``.
+
+    Recurses through dicts, lists and tuples so a nested ``Path`` that leaked
+    into a config snapshot, manifest, metrics payload or stats block cannot
+    break ``json.dump``. Values already encodable are returned unchanged.
+    """
+    if isinstance(value, Path):
+        return str(value)
+    if isinstance(value, dict):
+        return {
+            str(key) if isinstance(key, Path) else key: jsonable(item)
+            for key, item in value.items()
+        }
+    if isinstance(value, (list, tuple)):
+        return [jsonable(item) for item in value]
+    return value
+
+
 def save_json(data, path: str | Path) -> None:
     path = Path(path)
     ensure_dir(path.parent)
     with path.open("w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+        json.dump(jsonable(data), f, indent=2, ensure_ascii=False)
 
 
 def load_json(path: str | Path):

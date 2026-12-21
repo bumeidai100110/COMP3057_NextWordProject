@@ -1,0 +1,3 @@
+[AUDIT] subset data/corpus/subsets/half_4245162_seed42.json sha256 E8F8D36EF6E5C4F5C135B0097D5E6BB170113187574195928B5E6B697FAD6190
+[AUDIT] subset books 21; data_stats files 11 identical=True sha256 5EFB2E66E0793D9619A6890EAB54EA308F471BC60D2AB66FDFAA86B8A6244D5D
+[PASS] queue / registry / disk agree; report: D:\Desktop\作业\COMP3057\3057Project\runs\tests\reconcile_state_report.json

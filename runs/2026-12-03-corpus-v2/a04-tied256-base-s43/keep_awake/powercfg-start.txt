@@ -1,0 +1,18 @@
+DISPLAY:
+无。
+
+SYSTEM:
+[PROCESS] \Device\HarddiskVolume5\Anything\python\python.exe
+
+AWAYMODE:
+无。
+
+执行:
+无。
+
+PERFBOOST:
+无。
+
+ACTIVELOCKSCREEN:
+无。
+

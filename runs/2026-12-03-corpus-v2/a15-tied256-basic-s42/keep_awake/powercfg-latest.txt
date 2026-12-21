@@ -1,0 +1,19 @@
+DISPLAY:
+[PROCESS] \Device\HarddiskVolume5\Anything\python\python.exe
+
+SYSTEM:
+[PROCESS] \Device\HarddiskVolume5\文件\百度网盘\BaiduNetdisk\module\BrowserEngine\BaiduNetdiskUnite.exe
+[PROCESS] \Device\HarddiskVolume5\Anything\python\python.exe
+
+AWAYMODE:
+无。
+
+执行:
+无。
+
+PERFBOOST:
+无。
+
+ACTIVELOCKSCREEN:
+无。
+

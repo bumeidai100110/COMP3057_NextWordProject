@@ -1,0 +1,100 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "it",
+      "probability": 0.2541
+    },
+    {
+      "word": "the",
+      "probability": 0.15
+    },
+    {
+      "word": "mr",
+      "probability": 0.0523
+    },
+    {
+      "word": "i",
+      "probability": 0.0353
+    },
+    {
+      "word": "you",
+      "probability": 0.0343
+    }
+  ],
+  "mean_p_generate": 0.9493635296821594,
+  "copy_diagnostic": {
+    "argmax_position": 0,
+    "surface_token": "it",
+    "decoded_token": "it",
+    "weight": 0.6952309012413025
+  },
+  "continuation": {
+    "text": "miss marjoribanks was in his way . she had a right to make out of her the greatest encouragement . she had not been a person to tell her what he had to do with her . he had never",
+    "full_text": "it is a truth universally acknowledged that miss marjoribanks was in his way . she had a right to make out of her the greatest encouragement . she had not been a person to tell her what he had to do with her . he had never",
+    "continuation_tokens": [
+      "miss",
+      "marjoribanks",
+      "was",
+      "in",
+      "his",
+      "way",
+      ".",
+      "she",
+      "had",
+      "a",
+      "right",
+      "to",
+      "make",
+      "out",
+      "of",
+      "her",
+      "the",
+      "greatest",
+      "encouragement",
+      ".",
+      "she",
+      "had",
+      "not",
+      "been",
+      "a",
+      "person",
+      "to",
+      "tell",
+      "her",
+      "what",
+      "he",
+      "had",
+      "to",
+      "do",
+      "with",
+      "her",
+      ".",
+      "he",
+      "had",
+      "never"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "40",
+    "--temperature",
+    "0.8",
+    "--top-k",
+    "10",
+    "--seed",
+    "1234",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__sampled.json"
+  ]
+}

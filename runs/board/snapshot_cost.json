@@ -1,0 +1,43 @@
+{
+  "cost": {
+    "build_snapshot_ms": 141.6545,
+    "render_html_ms": 1.1484,
+    "total_ms": 142.8029,
+    "nvidia_smi_calls": 1,
+    "host": {
+      "gpu_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "mem_total_mib": 12282,
+      "clock_mhz": 270,
+      "temp_c": 57.82,
+      "power_w": 7.7,
+      "util_pct": 35,
+      "locked": false
+    },
+    "arm_count": 19,
+    "gate_count": 11,
+    "drift_count": 0
+  },
+  "drift_proof": {
+    "fixture": "temporary queue/registry/run-dir copy under the OS temp dir, removed before exit",
+    "detected_drift": {
+      "kind": "queue_status",
+      "arm": "FAKE_arm",
+      "claimed": "done",
+      "derived": "eval_pending",
+      "evidence": "runs/v2/fake-arm"
+    },
+    "red_banner_rendered": true,
+    "banner_marker": ".banner red rule + renderDrift binding"
+  },
+  "verify_proof": {
+    "clean_verify_diffs": [],
+    "snapshot_perturbation_detected": true,
+    "page_perturbation_detected": true,
+    "snapshot_diff": [
+      "arms section differs"
+    ],
+    "page_diff": [
+      "arms section differs"
+    ]
+  }
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import ssl
 import urllib.error
@@ -15,6 +16,8 @@ from torch.utils.data import DataLoader, Dataset
 
 from .config import (
     BOOKS,
+    CORPUS_MANIFEST,
+    DATA_DIR,
     TEST_BOOKS,
     TRAIN_BOOKS,
     TRAIN_RATIO,
@@ -22,6 +25,10 @@ from .config import (
     Book,
     Config,
 )
+from .corpus import Corpus
+from .corpus_gate import load_subset
+from .errors import DataError
+from .lemma_map import LemmaMap, load_lemma_map
 
 PAD_TOKEN = "<pad>"
 UNK_TOKEN = "<unk>"
@@ -38,6 +45,13 @@ END_RE = re.compile(
 )
 TOKEN_RE = re.compile(r"[a-z]+(?:'[a-z]+)?|\d+|[.,!?;:\"'()\-]", re.IGNORECASE)
 PUNCT_TOKENS = frozenset(".,!?;:\"'()-")
+
+# Corpus contract version implemented by this pipeline. "v2": the 40-book
+# manifest drives the arm: the vocabulary is frozen from all 38 train books,
+# each train book is split 80/10/10 positionally, Test-ID covers all 38 train
+# books and Test-OOD is the two role=test books. The legacy v1 entry point
+# (no manifest, no subset) remains available for the archived 8/2 corpus.
+CORPUS_CONTRACT = "v2"
 
 PROPER_NOUN_STOPLIST = {
     "the",
@@ -74,7 +88,7 @@ class Segment:
 @dataclass
 class DataBundle:
     cfg: Config
-    vocab: "Vocabulary"
+    vocab: Vocabulary
     train_segments: list[Segment]
     val_segments: list[Segment]
     test_id_segments: list[Segment]
@@ -82,6 +96,7 @@ class DataBundle:
     proper_noun_ids: set[int]
     stats: dict
     token_counts: torch.Tensor
+    lemma_map: LemmaMap | None = None
 
 
 class Vocabulary:
@@ -99,7 +114,7 @@ class Vocabulary:
                 self.token_counts[idx] = count
 
     @classmethod
-    def from_itos(cls, itos: list[str], token_counts: list[int] | None = None) -> "Vocabulary":
+    def from_itos(cls, itos: list[str], token_counts: list[int] | None = None) -> Vocabulary:
         obj = cls.__new__(cls)
         obj.itos = list(itos)
         obj.stoi = {word: idx for idx, word in enumerate(obj.itos)}
@@ -146,8 +161,13 @@ def _download_bytes(url: str, timeout: int = 60) -> bytes:
         try:
             with urllib.request.urlopen(request, timeout=timeout, context=context) as response:
                 return response.read()
-        except Exception:
-            raise RuntimeError(f"Could not download {url}: {first_error}") from first_error
+        except Exception as second_error:
+            raise DataError(
+                f"Could not download {url}: {first_error}. Expected: a reachable "
+                "text source. Actual: download failed after the unverified-context "
+                "fallback. Next step: check the network/proxy or supply the book "
+                "file under the data directory."
+            ) from second_error
 
 
 def download_books(
@@ -176,7 +196,7 @@ def download_books(
 
 def clean_gutenberg_text(raw_text: str) -> str:
     start = START_RE.search(raw_text)
-    text = raw_text[start.end():] if start else raw_text
+    text = raw_text[start.end() :] if start else raw_text
 
     end = END_RE.search(text)
     if end:
@@ -210,9 +230,7 @@ def _is_sentence_start(tokens: list[str], index: int) -> bool:
     previous = tokens[index - 1]
     if previous in {".", "!", "?"}:
         return True
-    if previous in {'"', "'"} and index >= 2 and tokens[index - 2] in {".", "!", "?"}:
-        return True
-    return False
+    return previous in {'"', "'"} and index >= 2 and tokens[index - 2] in {".", "!", "?"}
 
 
 def tokenize_with_proper_flags(raw_text: str) -> tuple[list[str], list[bool]]:
@@ -234,7 +252,7 @@ def read_cleaned_book(book: Book, data_dir: str | Path) -> str:
     return clean_gutenberg_text(raw_text)
 
 
-def punctuation_ids(vocab: "Vocabulary") -> set[int]:
+def punctuation_ids(vocab: Vocabulary) -> set[int]:
     """Vocabulary ids of punctuation tokens, used for word-only metrics."""
     return {vocab.stoi[token] for token in PUNCT_TOKENS if token in vocab.stoi}
 
@@ -281,9 +299,7 @@ def _build_segments(cfg: Config, data_dir: str | Path) -> tuple[list[Segment], .
     for book in TEST_BOOKS:
         cleaned = read_cleaned_book(book, data_dir)
         tokens = tokenize(cleaned)
-        test_ood_segments.append(
-            _truncate(Segment(book.book_id, book.title, tokens), eval_limit)
-        )
+        test_ood_segments.append(_truncate(Segment(book.book_id, book.title, tokens), eval_limit))
 
     return train_segments, val_segments, test_id_segments, test_ood_segments
 
@@ -304,8 +320,12 @@ def _extra_train_segments(cfg: Config, data_dir: str | Path) -> list[Segment]:
     for book_id in cfg.extra_train_ids:
         path = extra_dir / f"pg{book_id}.txt"
         if not path.exists():
-            raise FileNotFoundError(
-                f"[Data] extra training book pg{book_id}.txt is not in {extra_dir.as_posix()}"
+            raise DataError(
+                f"extra training book pg{book_id}.txt is not in "
+                f"{extra_dir.as_posix()}. Expected: an existing plain-text file. "
+                f"Actual: missing path {path.as_posix()}. Next step: place the "
+                "book under the extra data directory or remove its id from "
+                "extra_train_ids."
             )
         cleaned = clean_gutenberg_text(path.read_text(encoding="utf-8", errors="replace"))
         tokens = tokenize(cleaned)
@@ -333,14 +353,12 @@ def _collect_proper_nouns(data_dir: str | Path) -> set[str]:
         cleaned = read_cleaned_book(book, data_dir)
         tokens, flags = tokenize_with_proper_flags(cleaned)
         train_cut = int(len(tokens) * TRAIN_RATIO)
-        for token, flag in zip(tokens[:train_cut], flags[:train_cut]):
+        for token, flag in zip(tokens[:train_cut], flags[:train_cut], strict=True):
             total[token] += 1
             if flag:
                 capitalised[token] += 1
     return {
-        token
-        for token, count in total.items()
-        if count >= 1 and capitalised[token] / count >= 0.9
+        token for token, count in total.items() if count >= 1 and capitalised[token] / count >= 0.9
     }
 
 
@@ -367,7 +385,7 @@ def prepare_data(cfg: Config, download: bool = False, verbose: bool = True) -> D
         for book in missing:
             lines.append(f"  - {book.title} ({book.book_id}): {book.download_url}")
         lines.append("Run with --download or download these files into the data directory.")
-        raise FileNotFoundError("\n".join(lines))
+        raise DataError("\n".join(lines))
 
     base_train_segments, val_segments, test_id_segments, test_ood_segments = _build_segments(
         cfg, cfg.data_dir
@@ -444,11 +462,243 @@ def prepare_data(cfg: Config, download: bool = False, verbose: bool = True) -> D
     )
 
 
+# ---------------------------------------------------------------------------
+# v2 manifest-driven corpus pipeline
+# ---------------------------------------------------------------------------
+
+
+def _default_vocab_path(min_freq: int) -> Path:
+    """Frozen vocabulary default location for a given min_freq."""
+    return DATA_DIR / "corpus" / f"vocab_mf{min_freq}.json"
+
+
+#: Current signed-off lemma-map product. The A13 arm reads its lemma label size
+#: L from this artifact; the path is overridable via ``--lemma-map-path``.
+DEFAULT_LEMMA_MAP_PATH = DATA_DIR.parent / "runs" / "2026-12-06-lemma-map-v5"
+
+
+def _load_frozen_vocab(
+    vocab_path: Path,
+    expected_manifest_sha: str,
+    min_freq: int,
+) -> Vocabulary:
+    """Load the frozen v2 vocabulary fail-closed.
+
+    A missing file, corrupt JSON, a ``manifest_sha256`` that does not match the
+    current manifest, or a ``min_freq`` mismatch raises :class:`DataError`. The
+    training path never rebuilds a vocabulary in place.
+    """
+    if not vocab_path.exists():
+        raise DataError(
+            f"frozen vocabulary missing: {vocab_path}. Expected: a vocab file "
+            "produced by tools/freeze_vocab.py. Actual: file not found. Next "
+            "step: freeze the vocabulary before launching this arm; do not "
+            "rebuild it at training time."
+        )
+    try:
+        payload = json.loads(vocab_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise DataError(f"frozen vocabulary corrupt: {vocab_path}: {error}") from error
+
+    if payload.get("manifest_sha256") != expected_manifest_sha:
+        raise DataError(
+            "frozen vocabulary manifest_sha256 mismatch: refusing to start. "
+            f"vocab={vocab_path} recorded={payload.get('manifest_sha256')!r} "
+            f"current={expected_manifest_sha!r}. Next step: re-freeze the "
+            "vocabulary against the current manifest."
+        )
+    if int(payload.get("min_freq", -1)) != min_freq:
+        raise DataError(
+            f"frozen vocabulary min_freq={payload.get('min_freq')!r} does not "
+            f"match cfg.min_freq={min_freq}; refusing to start."
+        )
+    itos = payload.get("itos")
+    if not isinstance(itos, list) or not itos:
+        raise DataError(f"frozen vocabulary {vocab_path} has no itos list")
+    return Vocabulary.from_itos(itos, token_counts=payload.get("token_counts"))
+
+
+def _collect_proper_nouns_v2(corpus: Corpus, selected_ids: list[int]) -> set[str]:
+    """Capitalisation-based proper noun set over the selected train books.
+
+    Only the training slice of each selected book is scanned, so no
+    capitalisation evidence leaks from validation or Test-ID windows.
+    """
+    capitalised: Counter = Counter()
+    total: Counter = Counter()
+    for ebook_id in selected_ids:
+        meta = corpus.book(ebook_id)
+        raw = meta.resolved_path(corpus.root).read_text(encoding="utf-8", errors="replace")
+        tokens, flags = tokenize_with_proper_flags(clean_gutenberg_text(raw))
+        train_cut = int(len(tokens) * TRAIN_RATIO)
+        for token, flag in zip(tokens[:train_cut], flags[:train_cut], strict=True):
+            total[token] += 1
+            if flag:
+                capitalised[token] += 1
+    return {
+        token for token, count in total.items() if count >= 1 and capitalised[token] / count >= 0.9
+    }
+
+
+def prepare_data_v2(
+    cfg: Config,
+    verbose: bool = True,
+    root: Path | None = None,
+) -> DataBundle:
+    """Build the v2 DataBundle from the 40-book manifest.
+
+    ``root`` overrides the corpus file root (test injection only); production
+    loads books relative to the repository root.
+
+    Semantics:
+      * The vocabulary is read from the frozen file; test books never enter the
+        count.
+      * ``train`` / ``val`` streams come only from the selected books: each
+        selected book contributes its 80% slice to train and its 10% slice to
+        val. Unselected books contribute no train/val token.
+      * Test-ID is fixed: the 10% slice of every one of the 38 train books,
+        identical for every arm, so arms are comparable on the same set.
+      * Test-OOD is the full text of the two role=test books, fixed.
+    """
+    manifest_path = Path(cfg.corpus_manifest) if cfg.corpus_manifest else CORPUS_MANIFEST
+    corpus = Corpus.load(manifest_path, root=root)
+
+    if cfg.subset_file:
+        subset = load_subset(cfg.subset_file)
+        selected_ids = list(subset["ids"])
+    else:
+        selected_ids = [book.ebook_id for book in corpus.train_books]
+
+    # Data-layer fail-closed: every selected id must be present and a train
+    # book. The launcher gate additionally runs ``check_training_ids`` against
+    # the 40-book manifest before this point.
+    for ebook_id in selected_ids:
+        book = corpus.get(ebook_id)
+        if book is None:
+            raise DataError(f"subset id {ebook_id} is not listed in the corpus manifest")
+        if book.role != "train":
+            raise DataError(
+                f"subset id {ebook_id} is a test book; test books must not enter the training set"
+            )
+
+    vocab_path = Path(cfg.vocab_file) if cfg.vocab_file else _default_vocab_path(cfg.min_freq)
+    vocab = _load_frozen_vocab(vocab_path, corpus.manifest_sha256, cfg.min_freq)
+
+    train_tokens_by_id: dict[int, list[str]] = {
+        book.ebook_id: corpus.read_tokens(book) for book in corpus.train_books
+    }
+    ood_tokens_by_id: dict[int, list[str]] = {
+        book.ebook_id: corpus.read_tokens(book) for book in corpus.test_books
+    }
+
+    train_segments: list[Segment] = []
+    val_segments: list[Segment] = []
+    for ebook_id in selected_ids:
+        tokens = train_tokens_by_id[ebook_id]
+        train_end = int(len(tokens) * TRAIN_RATIO)
+        val_end = int(len(tokens) * (TRAIN_RATIO + VAL_RATIO))
+        meta = corpus.book(ebook_id)
+        train_segments.append(Segment(ebook_id, meta.title, tokens[:train_end]))
+        val_segments.append(Segment(ebook_id, meta.title, tokens[train_end:val_end]))
+
+    # Test-ID is fixed across arms: every train book's 10% tail, not just the
+    # selected subset.
+    test_id_segments: list[Segment] = []
+    for meta in corpus.train_books:
+        tokens = train_tokens_by_id[meta.ebook_id]
+        val_end = int(len(tokens) * (TRAIN_RATIO + VAL_RATIO))
+        test_id_segments.append(Segment(meta.ebook_id, meta.title, tokens[val_end:]))
+
+    test_ood_segments: list[Segment] = [
+        Segment(meta.ebook_id, meta.title, ood_tokens_by_id[meta.ebook_id])
+        for meta in corpus.test_books
+    ]
+
+    for segments in (
+        train_segments,
+        val_segments,
+        test_id_segments,
+        test_ood_segments,
+    ):
+        for segment in segments:
+            segment.ids = vocab.encode(segment.raw)
+
+    proper_types = _collect_proper_nouns_v2(corpus, selected_ids)
+    proper_noun_ids = {vocab.stoi[word] for word in proper_types if word in vocab.stoi}
+
+    lemma_map = None
+    if cfg.lemma_form:
+        map_path = cfg.lemma_map_path or DEFAULT_LEMMA_MAP_PATH
+        lemma_map = load_lemma_map(map_path, vocab)
+
+    stats = {
+        "corpus": {
+            "contract": CORPUS_CONTRACT,
+            "manifest": str(manifest_path),
+            "manifest_sha256": corpus.manifest_sha256,
+            "train_books": len(corpus.train_books),
+            "test_books": len(corpus.test_books),
+            "selected_ids": selected_ids,
+            "vocab_file": str(vocab_path),
+        },
+        "context_len": cfg.context_len,
+        "min_freq": cfg.min_freq,
+        "vocab_size": vocab.vocab_size,
+        "splits": {
+            "train": {
+                "tokens": sum(len(segment.ids) for segment in train_segments),
+                "books": len(train_segments),
+            },
+            "val": _oov_stats(val_segments, vocab),
+            "test_id": _oov_stats(test_id_segments, vocab),
+            "test_ood": _oov_stats(test_ood_segments, vocab),
+        },
+    }
+
+    if verbose:
+        print(
+            f"[Data] v2 corpus: {len(corpus.train_books)} train / "
+            f"{len(corpus.test_books)} test books"
+        )
+        print(f"[Data] Vocabulary: {vocab.vocab_size:,} types (min_freq={cfg.min_freq})")
+        for name in ("train", "val", "test_id", "test_ood"):
+            split = stats["splits"][name]
+            if "oov_rate" in split:
+                print(
+                    f"[Data] {name:>7}: {split['tokens']:,} tokens, "
+                    f"OOV {split['oov']:,} ({100 * split['oov_rate']:.2f}%)"
+                )
+            else:
+                print(f"[Data] {name:>7}: {split['tokens']:,} tokens")
+
+    return DataBundle(
+        cfg=cfg,
+        vocab=vocab,
+        train_segments=train_segments,
+        val_segments=val_segments,
+        test_id_segments=test_id_segments,
+        test_ood_segments=test_ood_segments,
+        proper_noun_ids=proper_noun_ids,
+        stats=stats,
+        token_counts=vocab.token_counts,
+        lemma_map=lemma_map,
+    )
+
+
 class NextWordDataset(Dataset):
-    def __init__(self, segments: list[Segment], context_len: int, return_raw: bool = False):
+    def __init__(
+        self,
+        segments: list[Segment],
+        context_len: int,
+        return_raw: bool = False,
+        lemma_map: LemmaMap | None = None,
+        open_vocab_copy: bool = False,
+    ):
         self.segments = segments
         self.context_len = context_len
         self.return_raw = return_raw
+        self.lemma_map = lemma_map
+        self.open_vocab_copy = open_vocab_copy
         self.index: list[tuple[int, int]] = []
         for segment_index, segment in enumerate(segments):
             for start in range(len(segment.ids) - context_len):
@@ -464,15 +714,46 @@ class NextWordDataset(Dataset):
         target = segment.ids[start + self.context_len]
         context_tensor = torch.tensor(context, dtype=torch.long)
         target_tensor = torch.tensor(target, dtype=torch.long)
+        oov_match = None
+        if self.open_vocab_copy and not self.return_raw:
+            oov_match = torch.zeros(self.context_len, dtype=torch.bool)
+            if target == UNK_ID:
+                target_raw = segment.raw[start + self.context_len]
+                ctx_raw = segment.raw[start : start + self.context_len]
+                for idx, tok in enumerate(ctx_raw):
+                    if tok == target_raw:
+                        oov_match[idx] = True
+        lemma_target = (
+            torch.tensor(self.lemma_map.lemma_target[target], dtype=torch.long)
+            if self.lemma_map is not None
+            else None
+        )
+        lemma_mask = (
+            torch.tensor(self.lemma_map.lemma_mask[target], dtype=torch.long)
+            if self.lemma_map is not None
+            else None
+        )
+        lemma_fallback = (
+            torch.tensor(self.lemma_map.fallback[target], dtype=torch.long)
+            if self.lemma_map is not None
+            else None
+        )
         if not self.return_raw:
-            return context_tensor, target_tensor
-        return (
-            context_tensor,
-            target_tensor,
+            if self.lemma_map is None:
+                if oov_match is not None:
+                    return context_tensor, target_tensor, oov_match
+                return context_tensor, target_tensor
+            if oov_match is not None:
+                return context_tensor, target_tensor, lemma_target, lemma_mask, lemma_fallback, oov_match
+            return context_tensor, target_tensor, lemma_target, lemma_mask, lemma_fallback
+        raw = (
             segment.raw[start + self.context_len],
             " ".join(segment.raw[start : start + self.context_len]),
             segment.book_id,
         )
+        if self.lemma_map is None:
+            return context_tensor, target_tensor, *raw
+        return context_tensor, target_tensor, *raw, lemma_target, lemma_mask, lemma_fallback
 
 
 def make_loader(

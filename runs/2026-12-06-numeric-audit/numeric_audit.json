@@ -1,0 +1,172 @@
+{
+  "audit_meta": {
+    "task": "T-0025 round 5",
+    "generated": "2026-12-06",
+    "interpreter": "D:\\Anything\\python\\python.exe",
+    "scope": "read-only recomputation; only this audit directory was written. No training launched, no clock lock, no edits to code/, report/, data/ or state/training_queue.json.",
+    "denominator_convention": "Family A = both_metrics.test_*.n (PPL / Top-1 / Top-5). Family C = rank_stats n (rank medians / MRR). copy_oov is a Family-A extended-vocab diagnostic slice over OOV targets present in context.",
+    "rounding": "all recomputed figures reported to four decimals"
+  },
+  "claims": [
+    {
+      "id": "A1_old_four_variant_chain",
+      "topic": "old contract four-variant PPL / Top-1 chain",
+      "claim": "ID PPL: basic 80.7691 -> attn 77.4846 (-3.2846 vs basic) -> copy 78.4053 (-2.3638) -> both 75.8610 (-4.9081); OOD PPL: basic 89.5710 -> attn 84.3631 (-5.2079) -> copy 82.5733 (-6.9977) -> both 80.5277 (-9.0433); ID Top-1 0.2225 / 0.2267 / 0.2251 / 0.2275.",
+      "verdict": "confirmed",
+      "computed": {
+        "test_id_ppl": {"basic": 80.7691, "attn": 77.4846, "copy": 78.4053, "both": 75.8610},
+        "test_id_delta_vs_basic": {"attn": -3.2846, "copy": -2.3638, "both": -4.9081},
+        "test_ood_ppl": {"basic": 89.5710, "attn": 84.3631, "copy": 82.5733, "both": 80.5277},
+        "test_ood_delta_vs_basic": {"attn": -5.2079, "copy": -6.9977, "both": -9.0433},
+        "test_id_top1": {"basic": 0.2225, "attn": 0.2267, "copy": 0.2251, "both": 0.2275},
+        "raw_attn_id_delta": -3.2845640275197923
+      },
+      "source": "runs/2026-11-24-four-variant/results/comparison.json#<variant>.test_id.perplexity, .test_ood.perplexity, .test_id.top1",
+      "note": "Deltas are computed against the basic baseline, not as consecutive-step differences. The attn ID delta recomputes to -3.2846 (raw -3.2845640); the quoted -3.2845 is one last-digit off. All four ID PPL, all four OOD PPL and all four Top-1 values match to four decimals."
+    },
+    {
+      "id": "A2_old_contract_fields",
+      "topic": "old contract configuration check",
+      "claim": "seed=42, embed_dim=128, hidden_dim=256, context_len=32, vocab=10,624, n_id=122,650, n_ood=325,122.",
+      "verdict": "confirmed",
+      "computed": {
+        "seed": {"expected": 42, "observed": 42, "match": true},
+        "embed_dim": {"expected": 128, "observed": 128, "match": true},
+        "hidden_dim": {"expected": 256, "observed": 256, "match": true},
+        "context_len": {"expected": 32, "observed": 32, "match": true},
+        "vocab": {"expected": 10624, "observed": 10624, "match": true},
+        "n_id": {"expected": 122650, "observed": 122650, "match": true},
+        "n_ood": {"expected": 325122, "observed": 325122, "match": true}
+      },
+      "source": "comparison.json#<variant>.config.seed / embed_dim / hidden_dim / context_len; comparison.json#<variant>.test_id.n, .test_ood.n; runs/2026-11-24-four-variant/results/data_stats.json#vocab_size",
+      "note": "All four variants carry the same config block; no field disagrees."
+    },
+    {
+      "id": "A3_old_vs_v2_noncomparable",
+      "topic": "cross-contract comparability",
+      "claim": "The old four-variant numbers are under a different contract from v2 (vocab / embed / data scale / denominators differ) and must not be listed beside v2 numbers, mixed by denominator, or compared as deltas.",
+      "verdict": "confirmed",
+      "computed": {
+        "old_contract": {"min_freq": 3, "embed_dim": 128, "vocab_size": 10624, "train_books": 8, "test_id_n": 122650, "test_ood_n": 325122},
+        "v2_contract": {"min_freq": 4, "embed_dim": 256, "vocab_size": 28181, "selected_book_subset": 21, "test_id_n": 824923, "test_ood_n": 554203}
+      },
+      "source": "old: comparison.json#config, data_stats.json; v2: runs/DENOMINATORS.md sections 0.3, 2, 3; both_metrics.json#test_id.n / test_ood.n",
+      "note": "Vocabulary, embedding width, corpus size and evaluation denominators all differ. No old-vs-v2 PPL gap, Top-1 gap or rank comparison is admissible."
+    },
+    {
+      "id": "B4_copy_oov_share",
+      "topic": "copy-OOV subset token share of Test-ID denominator",
+      "claim": "copy_oov subset n=552 against Test-ID n=824,923; share 0.06692%.",
+      "verdict": "confirmed",
+      "computed": {
+        "numerator_n_subset": 552,
+        "denominator_n": 824923,
+        "fraction": 0.0006691534,
+        "share_percent": 0.06692,
+        "share_percent_4dp": 0.0669
+      },
+      "source": "both_metrics.json#copy_oov.n; both_metrics.json#test_id.n; runs/DENOMINATORS.md section 2 (Family-A n 824,923)",
+      "note": "Numerator = positions in the copy_oov diagnostic slice (552 OOV targets that appear in context). Denominator = Family-A Test-ID n 824,923. Excluded from the rank denominator: 1,216 first-32 context-prefix tokens (38 segments x 32) and 3,815 OOV targets that stay in Family-A but are dropped from the Family-C overall rank set. The 552 copy_oov positions are a slice of those 3,815 OOV targets."
+    },
+    {
+      "id": "B5_copy_bound_decomposition",
+      "topic": "attributable overall PPL movement from the copy-OOV improvement (A01 -> A11)",
+      "claim": "The copy benefit upper bound on overall PPL is -0.038%.",
+      "verdict": "refuted",
+      "computed": {
+        "subset_ppl_A01": 443.0945,
+        "subset_ppl_A11": 231.7541,
+        "ln_ratio": 0.6481,
+        "subset_share_f": 0.0006691534,
+        "f_times_delta_ln": 0.0004340,
+        "overall_ppl_rate_exp_minus_f_dln_minus_1": -0.00043359,
+        "overall_ppl_change_percent": -0.0434,
+        "linear_approx_percent": -0.04337,
+        "formula": "PPL1/PPL0 = exp(-f * ln(ppl0/ppl1)); rate = exp(-f * ln(ppl0/ppl1)) - 1"
+      },
+      "source": "both_metrics.json#copy_oov.perplexity (A01 443.0945080704225, A11 231.75414175693174); both_metrics.json#test_id.n; runs/DENOMINATORS.md section 2",
+      "note": "Reproduced value is about -0.0434% (exponential form -0.04336%, linear approximation -0.04337%), not -0.038%; the quoted -0.038% does not reproduce. Decomposition assumes ceteris paribus: only these 552 positions move from A01 loss to A11 loss and every other Family-A target keeps its A01 loss. Overall NLL is token-weighted, L = sum(n_s * L_s) / N, so Delta L = -f * (L_s0 - L_s1). This is an attribution upper bound under that assumption, not the measured A11 overall delta (measured A11-A01: ID +0.0748, OOD -1.2439). The 0.067% figure cited as the bound is the subset token share f, not the PPL movement; the two must not be conflated."
+    },
+    {
+      "id": "B6_a14_vs_a04_direction",
+      "topic": "A14 copy-ctx arm on the copy-OOV subset and overall deltas vs A04 base",
+      "claim": "A14 loses to A04 on the subset it should win; A14-A04 overall delta ID +0.4135, OOD +1.0937.",
+      "verdict": "confirmed",
+      "computed": {
+        "subset_ppl_A04": 229.4990,
+        "subset_ppl_A14": 235.6034,
+        "subset_delta_A14_minus_A04": 6.1045,
+        "subset_direction": "A14 worse on copy_oov",
+        "overall_id_ppl_A04": 89.9983,
+        "overall_id_ppl_A14": 90.4118,
+        "overall_id_delta": 0.4135,
+        "overall_ood_ppl_A04": 98.2480,
+        "overall_ood_ppl_A14": 99.3417,
+        "overall_ood_delta": 1.0937
+      },
+      "source": "both_metrics.json#copy_oov.perplexity, #test_id.perplexity, #test_ood.perplexity (a04-tied256-base-s43, a14-tied256-copyctx-s43)",
+      "note": "Direction confirmed: the seed-43 copy-context arm is worse than the seed-43 base both on the 552-position copy-OOV subset (+6.1045 PPL) and overall (+0.4135 ID, +1.0937 OOD)."
+    },
+    {
+      "id": "C7_tied_bvl_ranking",
+      "topic": "v2 tied-arm best_val_loss ranking; is A08 the lowest?",
+      "claim": "A08 best_val_loss 4.2563 is the lowest of the whole v2 tied set.",
+      "verdict": "refuted",
+      "computed": {
+        "ranking_lowest_first": [
+          {"rank": 1, "arm": "A07", "best_val_loss": 4.2543},
+          {"rank": 2, "arm": "A08", "best_val_loss": 4.2563},
+          {"rank": 3, "arm": "A14", "best_val_loss": 4.2586},
+          {"rank": 4, "arm": "A06", "best_val_loss": 4.2595},
+          {"rank": 5, "arm": "A01", "best_val_loss": 4.2602},
+          {"rank": 6, "arm": "A11", "best_val_loss": 4.2612},
+          {"rank": 7, "arm": "A04", "best_val_loss": 4.2619},
+          {"rank": 8, "arm": "A05", "best_val_loss": 4.2799}
+        ],
+        "A08_rank": 2,
+        "lowest_arm": "A07",
+        "lowest_best_val_loss": 4.2543
+      },
+      "source": "both_metrics.json#best_val_loss for a01, a04, a05, a06, a07, a08, a11, a14",
+      "note": "A08 is the second lowest, not the lowest; A07 4.2543 is lower. The qualitative val-good / test-bad pattern for A08 stands, but the 'whole-set lowest' statement must be corrected to second-lowest. A05 best_val_loss on disk is 4.2799 (the prompt left this value open)."
+    },
+    {
+      "id": "C8_seed_pair_delta",
+      "topic": "A01 (seed 42) vs A04 (seed 43), same base architecture",
+      "claim": "ID 89.9983 - 89.7428 = 0.2555; OOD 98.2480 - 98.6212 = -0.3732 (absolute 0.3732).",
+      "verdict": "confirmed",
+      "computed": {
+        "id_ppl_A01": 89.7428,
+        "id_ppl_A04": 89.9983,
+        "id_delta_A04_minus_A01": 0.2555,
+        "ood_ppl_A01": 98.6212,
+        "ood_ppl_A04": 98.2480,
+        "ood_delta_A04_minus_A01": -0.3731,
+        "raw_ood_delta": -0.3731221001468583,
+        "raw_id_delta": 0.2554875076874623
+      },
+      "source": "both_metrics.json#test_id.perplexity, #test_ood.perplexity (a01-tied256-base-s42, a04-tied256-base-s43)",
+      "note": "ID delta +0.2555 matches. OOD delta recomputes to -0.3731 (raw -0.3731221); the quoted -0.3732 is one last-digit off. The ID expression in the prompt (98.9983) is a typo for 89.9983. This is the only seed pair in v2: it shows the seed shift moves base PPL by roughly +0.26 ID / 0.37 OOD, but with one pair no variance or confidence interval can be estimated."
+    },
+    {
+      "id": "C9_interlayer_mirror_delta",
+      "topic": "interlayer vs base mirror: A07-A01 (seed 42), A08-A04 (seed 43)",
+      "claim": "A07-A01 = -0.7662 ID / -0.8132 OOD; A08-A04 = +0.7669 ID / +1.9710 OOD.",
+      "verdict": "confirmed",
+      "computed": {
+        "A07_minus_A01_id": -0.7662,
+        "A07_minus_A01_ood": -0.8132,
+        "A08_minus_A04_id": 0.7669,
+        "A08_minus_A04_ood": 1.9710,
+        "source_ppl": {
+          "A01": {"id": 89.7428, "ood": 98.6212},
+          "A07": {"id": 88.9766, "ood": 97.8080},
+          "A04": {"id": 89.9983, "ood": 98.2480},
+          "A08": {"id": 90.7652, "ood": 100.2190}
+        }
+      },
+      "source": "both_metrics.json#test_id.perplexity, #test_ood.perplexity (a01, a07, a04, a08)",
+      "note": "Mirror relation holds numerically: interlayer improves over base on seed 42 (-0.7662 ID, -0.8132 OOD) but worsens over base on seed 43 (+0.7669 ID, +1.9710 OOD). Only two seed points are involved; this is a directional mirror, not a variance estimate."
+    }
+  ]
+}

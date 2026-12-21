@@ -1,0 +1,12 @@
+{
+  "sampled_at": "2026-12-04T14:20:57+08:00",
+  "source": "operator nvidia-smi --query-gpu after runner relaunch",
+  "sm_mhz": 1905,
+  "max_sm_mhz": 3105,
+  "temp_c": 78.12,
+  "power_w": 74.87,
+  "util_pct": 65.0,
+  "vram_used_mib": 1768,
+  "expected_lock_mhz": 1900,
+  "verdict": "locked (sm sits at the 1900 step, far below max boost 3105)"
+}

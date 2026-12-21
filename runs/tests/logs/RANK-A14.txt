@@ -1,0 +1,19 @@
+[Save] A14_tied256_copyctx_s43: D:\Desktop\作业\COMP3057\3057Project\runs\2026-12-03-corpus-v2\a14-tied256-copyctx-s43\results\rank_stats.json (4 records)
+{
+  "id_overall": {
+    "n": 821108,
+    "mask_rule": "Included: in-vocab target positions from the fixed NextWordDataset windows. Excluded: PAD targets; OOV targets whose raw token is not in vocab.stoi; the first token of each segment (never emitted as a target by NextWordDataset)."
+  },
+  "id_word": {
+    "n": 684360,
+    "mask_rule": "Included: overall positions whose target id is not a punctuation id (same punctuation_ids set as the existing word_target subset). Excluded: everything excluded from overall, plus punctuation targets."
+  },
+  "ood_overall": {
+    "n": 541736,
+    "mask_rule": "Included: in-vocab target positions from the fixed NextWordDataset windows. Excluded: PAD targets; OOV targets whose raw token is not in vocab.stoi; the first token of each segment (never emitted as a target by NextWordDataset)."
+  },
+  "ood_word": {
+    "n": 454920,
+    "mask_rule": "Included: overall positions whose target id is not a punctuation id (same punctuation_ids set as the existing word_target subset). Excluded: everything excluded from overall, plus punctuation targets."
+  }
+}

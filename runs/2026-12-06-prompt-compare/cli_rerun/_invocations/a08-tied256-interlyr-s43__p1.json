@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "it",
+      "probability": 0.2541
+    },
+    {
+      "word": "the",
+      "probability": 0.15
+    },
+    {
+      "word": "mr",
+      "probability": 0.0523
+    },
+    {
+      "word": "i",
+      "probability": 0.0353
+    },
+    {
+      "word": "you",
+      "probability": 0.0343
+    }
+  ],
+  "mean_p_generate": 0.9231359601020813,
+  "copy_diagnostic": {
+    "argmax_position": 0,
+    "surface_token": "it",
+    "decoded_token": "it",
+    "weight": 0.6952309012413025
+  },
+  "continuation": {
+    "text": "it is a truth to be supposed that it is a truth to be supposed that it is a truth to be a matter of course . \" \" i",
+    "full_text": "it is a truth universally acknowledged that it is a truth to be supposed that it is a truth to be supposed that it is a truth to be a matter of course . \" \" i",
+    "continuation_tokens": [
+      "it",
+      "is",
+      "a",
+      "truth",
+      "to",
+      "be",
+      "supposed",
+      "that",
+      "it",
+      "is",
+      "a",
+      "truth",
+      "to",
+      "be",
+      "supposed",
+      "that",
+      "it",
+      "is",
+      "a",
+      "truth",
+      "to",
+      "be",
+      "a",
+      "matter",
+      "of",
+      "course",
+      ".",
+      "\"",
+      "\"",
+      "i"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__p1.json"
+  ]
+}

@@ -1,0 +1,22 @@
+[Thermal] cooldown check: 57.67 C | util 0.0% | power 7.26 W | mem 1565.0 MiB at 0.0 s
+[Thermal] cooldown check: 57.46 C | util 27.0% | power 16.63 W | mem 1450.0 MiB at 64.1 s
+[Thermal] cooldown check: 58.29 C | util 38.0% | power 8.5 W | mem 1782.0 MiB at 124.1 s
+[Thermal] sampling started | idle before launch: {'temperature_c': 58.29, 'power_w': 8.5, 'clock_mhz': 330.0, 'utilisation_pct': 38.0, 'memory_mib': 1782.0}
+[Data] v2 corpus: 38 train / 2 test books
+[Data] Vocabulary: 28,181 types (min_freq=4)
+[Data]   train: 3,396,125 tokens
+[Data]     val: 424,514 tokens, OOV 1,672 (0.39%)
+[Data] test_id: 826,139 tokens, OOV 3,817 (0.46%)
+[Data] test_ood: 554,267 tokens, OOV 12,472 (2.25%)
+==============================================================================
+Variant: both | device: cuda
+Model parameters: 9,561,112 | context: 32 | vocab: 28,181
+Train windows: 3,395,453 | Val windows: 423,842 | Test-ID: 824,923 | Test-OOD: 554,203
+==============================================================================
+  epoch 01 | batch   200/26527 | loss 7.0288
+  epoch 01 | batch   400/26527 | loss 6.7054
+  epoch 01 | batch   600/26527 | loss 6.5208
+  epoch 01 | batch   800/26527 | loss 5.4891
+  epoch 01 | batch  1000/26527 | loss 5.8421
+  epoch 01 | batch  1200/26527 | loss 6.1686
+  epoch 01 | batch  1400/26527 | loss 5.8187

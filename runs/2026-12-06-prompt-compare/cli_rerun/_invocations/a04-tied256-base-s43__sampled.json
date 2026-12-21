@@ -1,0 +1,100 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "the",
+      "probability": 0.1376
+    },
+    {
+      "word": "she",
+      "probability": 0.1215
+    },
+    {
+      "word": "it",
+      "probability": 0.1092
+    },
+    {
+      "word": "a",
+      "probability": 0.0802
+    },
+    {
+      "word": "mrs",
+      "probability": 0.0548
+    }
+  ],
+  "mean_p_generate": 0.8856919595971704,
+  "copy_diagnostic": {
+    "argmax_position": 0,
+    "surface_token": "it",
+    "decoded_token": "it",
+    "weight": 0.5463506579399109
+  },
+  "continuation": {
+    "text": "miss garth are not able to be able to speak that you have any right to know . \" \" i have been very sorry , \" said mr . gibson , with a sudden solemnity . \" i am",
+    "full_text": "it is a truth universally acknowledged that miss garth are not able to be able to speak that you have any right to know . \" \" i have been very sorry , \" said mr . gibson , with a sudden solemnity . \" i am",
+    "continuation_tokens": [
+      "miss",
+      "garth",
+      "are",
+      "not",
+      "able",
+      "to",
+      "be",
+      "able",
+      "to",
+      "speak",
+      "that",
+      "you",
+      "have",
+      "any",
+      "right",
+      "to",
+      "know",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "have",
+      "been",
+      "very",
+      "sorry",
+      ",",
+      "\"",
+      "said",
+      "mr",
+      ".",
+      "gibson",
+      ",",
+      "with",
+      "a",
+      "sudden",
+      "solemnity",
+      ".",
+      "\"",
+      "i",
+      "am"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "40",
+    "--temperature",
+    "0.8",
+    "--top-k",
+    "10",
+    "--seed",
+    "1234",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__sampled.json"
+  ]
+}

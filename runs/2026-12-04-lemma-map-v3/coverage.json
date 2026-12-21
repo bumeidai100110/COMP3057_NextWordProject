@@ -1,0 +1,166 @@
+{
+  "determinism": {
+    "byte_identical": true,
+    "map_sha256_a": "86f877a68a92c26b678a2634ed4257b9645f6fd41f73f4fd94cbfb2434b7f18d",
+    "map_sha256_b": "86f877a68a92c26b678a2634ed4257b9645f6fd41f73f4fd94cbfb2434b7f18d"
+  },
+  "gate": {
+    "degraded_token_share_of_corpus": 0.3012,
+    "degraded_tokens": 2488071,
+    "denominator": 8261242,
+    "passed": false,
+    "threshold": 0.1
+  },
+  "lemma_vocab": {
+    "cluster_size_histogram": {
+      "1": 11116,
+      "11-20": 1,
+      "2": 3620,
+      "3": 1344,
+      "4": 973,
+      "5": 253,
+      "6-10": 72
+    },
+    "cluster_size_quantiles": {
+      "max": 11,
+      "median": 1.0,
+      "min": 1,
+      "p25": 1.0,
+      "p75": 2.0,
+      "p90": 3.0,
+      "p95": 4.0
+    },
+    "max_cluster": {
+      "lemma": "be",
+      "lemma_id": 799,
+      "size": 11,
+      "surfaces": [
+        "aren't",
+        "be",
+        "be's",
+        "been",
+        "being",
+        "is",
+        "isn't",
+        "was",
+        "wasn't",
+        "were",
+        "weren't"
+      ]
+    },
+    "multi_surface_lemmas": 6263,
+    "single_surface_lemmas": 11116,
+    "size": 17379
+  },
+  "spotcheck": {
+    "high_n": 30,
+    "low_n": 30,
+    "seed": 42
+  },
+  "vocab": {
+    "V": 28181,
+    "min_freq": 4,
+    "non_word_breakdown": {
+      "digits": 80,
+      "other_non_word": 0,
+      "punctuation": 11,
+      "roman_numerals": 78,
+      "special_tokens": 2
+    },
+    "non_word_types": 171,
+    "word_types": 28010
+  },
+  "word_coverage": {
+    "admitted_ratio": 0.8623,
+    "admitted_share_of_vocab": 0.8571,
+    "admitted_types": 24154,
+    "contraction": {
+      "tokens": 48615,
+      "types": 83
+    },
+    "degraded_identity_ratio": 0.1377,
+    "degraded_identity_types": 3856,
+    "degraded_share_of_vocab": 0.1368,
+    "degraded_suffix_breakdown": {
+      "-ed/-d": {
+        "tokens": 231050,
+        "types": 559
+      },
+      "-er": {
+        "tokens": 109668,
+        "types": 116
+      },
+      "-est": {
+        "tokens": 435,
+        "types": 7
+      },
+      "-ing": {
+        "tokens": 12712,
+        "types": 129
+      },
+      "-ly": {
+        "tokens": 1134,
+        "types": 47
+      },
+      "-s": {
+        "tokens": 42584,
+        "types": 530
+      },
+      "bare/other": {
+        "tokens": 2088081,
+        "types": 2357
+      },
+      "contraction": {
+        "tokens": 2407,
+        "types": 111
+      }
+    },
+    "degraded_token_share": 0.363,
+    "degraded_token_share_of_corpus": 0.3012,
+    "degraded_tokens": 2488071,
+    "different_lemma_types": 11215,
+    "form_breakdown": {
+      "'s": 825,
+      "base": 16795,
+      "contraction": 83,
+      "ed": 2449,
+      "er": 490,
+      "est": 196,
+      "ing": 2083,
+      "irregular-past": 231,
+      "ly": 1046,
+      "s": 3812
+    },
+    "non_base_family_link_types": 11215,
+    "reclaimed_since_v2": {
+      "by_source": {
+        "contraction": 72,
+        "rule-fallback": 595
+      },
+      "tokens": 51097,
+      "types": 667
+    },
+    "self_lemma_types": 16795,
+    "source_breakdown": {
+      "auxiliary": 14,
+      "contraction": 83,
+      "ed-adjective": 9,
+      "identity": 3856,
+      "modal": 10,
+      "noun-dominant": 4,
+      "oracle": 19439,
+      "plural-only": 11,
+      "possessive": 825,
+      "possessive-identity": 21,
+      "proper-noun": 1935,
+      "rule-fallback": 1802,
+      "verb-head": 1
+    },
+    "suffix_fallback": {
+      "tokens": 151311,
+      "types": 1802
+    },
+    "word_tokens_total": 6854206,
+    "word_types": 28010
+  }
+}

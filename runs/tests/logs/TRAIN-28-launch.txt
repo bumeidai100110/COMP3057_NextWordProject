@@ -1,0 +1,3 @@
+=== EVAL-42: dumps, four paired bootstraps and the gate for the extended 40-book arm (2026-11-30T00:34:51) ===
+Merged gate written: runs\2026-11-29-b3-40books-ext20\gate_40ext.json | proceed False
+EVAL-42 finished: stop at 20 books (still, after the extension)

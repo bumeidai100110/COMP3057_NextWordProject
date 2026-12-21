@@ -1,0 +1,739 @@
+<!-- ARCHIVED 2026-12-06 by T-0029 (t29-board). This was the last hand-maintained dashboard: it loaded a remote font stylesheet from miaoda.feishu.cn (external dependency, not self-contained, fails the file:// acceptance) and carried hand-copied figures. It is replaced by code/tools/status_snapshot.py, a renderer that recomputes every number from disk facts and rewrites report/dashboard.html. This file is evidence only: do not edit, do not delete. The earlier dashboard_published.html was left untouched. -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMP3057 · 结论栈与实验看板</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#0a0c10; --panel:#11151b; --panel2:#151a22; --line:#1f2632; --line2:#2a3342;
+  --text:#e6e8ec; --dim:#8b95a5; --dim2:#6b7686;
+  --accent:#4fd1c5; --warn:#f0b429; --bad:#ef6a6a; --good:#68d391; --info:#7aa2f7;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* header + nav */
+header{position:sticky;top:0;z-index:50;background:rgba(10,12,16,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;padding:13px 0;flex-wrap:wrap}
+.hd h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.hd .upd{font-family:var(--mono);font-size:11.5px;color:var(--dim2);white-space:nowrap}
+.hd .sp{flex:1}
+.hd .live{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dim);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(104,211,145,.15)}
+.dot.idle{background:var(--warn);box-shadow:0 0 0 3px rgba(240,180,41,.15)}
+nav{position:sticky;top:57px;z-index:49;background:rgba(10,12,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nv{display:flex;gap:4px;overflow-x:auto;padding:0;scrollbar-width:none}
+.nv::-webkit-scrollbar{display:none}
+.nv a{display:block;padding:10px 13px;font-size:13px;color:var(--dim);border-bottom:2px solid transparent;white-space:nowrap}
+.nv a:hover{color:var(--text);text-decoration:none}
+.nv a.on{color:var(--accent);border-bottom-color:var(--accent)}
+
+section{padding:44px 0 10px}
+h2{font-size:20px;margin:0 0 6px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
+h2 .num{font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid rgba(79,209,197,.35);border-radius:4px;padding:1px 7px;font-weight:400}
+.lead{color:var(--dim);font-size:13.5px;margin:0 0 22px;max-width:900px}
+h3{font-size:15px;margin:26px 0 10px;color:var(--text);font-weight:600}
+
+/* cards */
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px 18px}
+.card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.5px;color:var(--accent);text-transform:uppercase}
+.card h4{margin:6px 0 8px;font-size:15.5px;font-weight:600}
+.card p{margin:0 0 9px;font-size:13.5px;color:#c3cad5}
+.card .kv{display:flex;gap:8px;font-size:12.5px;color:var(--dim);margin-top:7px}
+.card .kv b{color:var(--text);font-weight:500;font-family:var(--mono);font-size:12px}
+
+/* status pills */
+.pill{display:inline-block;font-size:11px;padding:1.5px 8px;border-radius:999px;border:1px solid;font-family:var(--mono);white-space:nowrap}
+.p-done{color:var(--good);border-color:rgba(104,211,145,.35);background:rgba(104,211,145,.08)}
+.p-run{color:var(--warn);border-color:rgba(240,180,41,.35);background:rgba(240,180,41,.08)}
+.p-plan{color:var(--dim);border-color:var(--line2);background:rgba(255,255,255,.03)}
+.p-bad{color:var(--bad);border-color:rgba(239,106,106,.35);background:rgba(239,106,106,.08)}
+.p-info{color:var(--info);border-color:rgba(122,162,247,.35);background:rgba(122,162,247,.08)}
+
+/* control panel */
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr) 1.15fr;gap:12px;align-items:stretch}
+.cbtn{display:block;text-align:left;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:14px 16px;cursor:pointer;color:var(--text);font-family:var(--sans);transition:border-color .15s,background .15s,transform .08s}
+.cbtn:hover{border-color:#3a4757;background:var(--panel2)}
+.cbtn:active{transform:translateY(1px)}
+.cbtn span{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}
+.cbtn em{display:block;font-style:normal;font-size:11.5px;color:var(--dim2)}
+.cbtn.go{border-color:rgba(104,211,145,.3)}
+.cbtn.go:hover{background:rgba(104,211,145,.07)}
+.cbtn.go span{color:var(--good)}
+.cbtn.halt{border-color:rgba(239,106,106,.3)}
+.cbtn.halt:hover{background:rgba(239,106,106,.07)}
+.cbtn.halt span{color:var(--bad)}
+.cbtn.soft{border-color:rgba(240,180,41,.3)}
+.cbtn.soft:hover{background:rgba(240,180,41,.07)}
+.cbtn.soft span{color:var(--warn)}
+.cbtn:disabled{opacity:.45;cursor:not-allowed}
+.cstat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-content:center}
+.cstat .lbl{font-size:11px;color:var(--dim2);white-space:nowrap}
+.cstat .val{font-family:var(--mono);font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qbar{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.qchip{font-size:11.5px;font-family:var(--mono);border:1px solid var(--line2);border-radius:6px;padding:3px 9px;color:var(--dim);white-space:nowrap}
+.qchip.done{color:var(--good);border-color:rgba(104,211,145,.3)}
+.qchip.cur{color:var(--warn);border-color:rgba(240,180,41,.45);background:rgba(240,180,41,.08)}
+@media(max-width:900px){.ctrl{grid-template-columns:1fr}}
+
+/* tables */
+.tbl-wrap{border:1px solid var(--line);border-radius:10px;overflow:auto;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+thead th{position:sticky;top:0;background:var(--panel2);text-align:left;padding:10px 12px;font-weight:500;color:var(--dim);font-size:12px;border-bottom:1px solid var(--line2);white-space:nowrap}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+td.num,th.num{font-family:var(--mono);font-size:12px;text-align:right;white-space:nowrap}
+td.name{font-family:var(--mono);font-size:12.5px;color:var(--text)}
+td .sub{display:block;font-size:11.5px;color:var(--dim2);margin-top:2px}
+.best{color:var(--good)}
+.dim{color:var(--dim2)}
+.filters{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.filters button{background:transparent;border:1px solid var(--line2);color:var(--dim);font-size:12px;padding:4px 11px;border-radius:6px;cursor:pointer;font-family:var(--sans)}
+.filters button.on{color:var(--accent);border-color:rgba(79,209,197,.45);background:rgba(79,209,197,.07)}
+
+/* chain */
+.chain{position:relative;padding-left:26px;margin-top:8px}
+.chain:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--accent),var(--line2))}
+.step{position:relative;margin-bottom:20px}
+.step:before{content:"";position:absolute;left:-23px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.step.pend:before{border-color:var(--line2)}
+.step .st{font-size:14.5px;font-weight:600;margin-bottom:3px}
+.step .sd{font-size:13px;color:var(--dim);margin:0}
+.step .ev{font-family:var(--mono);font-size:11.5px;color:var(--accent);margin-top:5px;display:block}
+.step.pend .ev{color:var(--dim2)}
+
+/* open questions */
+.q{border-left:2px solid var(--line2);padding:0 0 0 14px;margin-bottom:16px}
+.q .qt{font-size:14px;font-weight:500;margin-bottom:3px}
+.q .qm{font-size:12.5px;color:var(--dim)}
+.q .qm b{color:var(--accent);font-family:var(--mono);font-weight:400;font-size:11.5px}
+
+/* refs */
+.refs{counter-reset:r;list-style:none;padding:0;margin:0}
+.refs li{counter-increment:r;position:relative;padding:9px 0 9px 34px;border-bottom:1px solid var(--line);font-size:13px;color:#c3cad5;text-indent:0}
+.refs li:last-child{border-bottom:none}
+.refs li:before{content:counter(r);position:absolute;left:0;top:9px;font-family:var(--mono);font-size:11px;color:var(--dim2)}
+.refs li .au{color:var(--text)}
+.refs li .ti{font-style:italic}
+.refs li a{font-size:11.5px;font-family:var(--mono);word-break:break-all}
+
+.note{background:rgba(122,162,247,.06);border:1px solid rgba(122,162,247,.22);border-radius:8px;padding:13px 15px;font-size:13px;color:#c3cad5}
+.note b{color:var(--info)}
+.warnbox{background:rgba(240,180,41,.06);border:1px solid rgba(240,180,41,.25);border-radius:8px;padding:13px 15px;font-size:13px;color:#c3cad5}
+.warnbox b{color:var(--warn)}
+code{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px;color:#d7dde6}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0 40px;color:var(--dim2);font-size:12px}
+@media(max-width:900px){.g3,.g2{grid-template-columns:1fr}.hd h1{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <h1>COMP3057 · 结论栈与实验看板</h1>
+    <span class="upd" id="upd">—</span>
+    <span class="sp"></span>
+    <span class="live"><span class="dot" id="liveDot"></span><span id="liveTxt">—</span></span>
+  </div>
+  <nav><div class="wrap nv" id="nav"></div></nav>
+</header>
+
+<main class="wrap">
+
+<!-- ===== 0 控制台 ===== -->
+<section id="control">
+  <h2><span class="num">00</span>训练控制台</h2>
+  <p class="lead">队列一次只跑一臂，跑完自动接下一臂。按钮通过本机控制服务（<code>127.0.0.1:8765</code>）下发指令；服务离线时三个按钮禁用，并在下方给出启动命令。</p>
+  <div class="ctrl">
+    <button id="btnStart" class="cbtn go"><span>开始训练</span><em>从队列取下一臂</em></button>
+    <button id="btnStop" class="cbtn halt"><span>立即停止</span><em>立即中止并解除锁频</em></button>
+    <button id="btnEpoch" class="cbtn soft"><span>完成该 epoch 后停止</span><em>保住当前检查点</em></button>
+    <div class="cstat">
+      <span class="lbl">服务</span><span id="csvc" class="val">离线</span>
+      <span class="lbl">当前臂</span><span id="ccur" class="val">—</span>
+      <span class="lbl">epoch</span><span id="cprog" class="val">—</span>
+      <span class="lbl">GPU 温度</span><span id="cgpu" class="val">—</span>
+      <span class="lbl">队列下一步</span><span id="cnext" class="val">—</span>
+      <span class="lbl">锁频</span><span id="clockmhz" class="val">1900 MHz</span>
+      <span class="lbl">热事件</span><span id="cinc" class="val">4 · 未降频</span>
+    </div>
+  </div>
+  <div class="qbar" id="qbar"></div>
+  <div id="coffline" class="warnbox" style="display:none;margin-top:10px">
+    <b>服务离线。</b>先在终端执行：
+    <code>powershell -NoProfile -ExecutionPolicy Bypass -File code\tools\control_plane.ps1</code>
+  </div>
+</section>
+
+<!-- ===== 1 当前状态 ===== -->
+<section id="status">
+  <h2><span class="num">01</span>当前状态</h2>
+  <p class="lead">这一页只回答四件事：三条支柱各自到哪一步、两个待定决策靠哪一臂定、现有模型排成什么样、以及整条逻辑链是怎么走到今天的。所有数字都可回溯到 <code>runs/</code> 下的 metrics JSON；引用口径不一的会标注。</p>
+  <div class="grid g3" id="statusCards"></div>
+</section>
+
+<!-- ===== 2 决策栈 ===== -->
+<section id="stack">
+  <h2><span class="num">02</span>结论栈：三支柱与消融设计</h2>
+  <p class="lead">三支柱不是并列的三个想法，而是「信息从哪来 → 怎么取词 → 以什么形态输出」的一条链：<b style="color:var(--text)">a 决定上下文表示有多深，b 决定能不能从原文取词，c 决定取到的词能不能变形</b>。任一环缺失，下一环的收益都会被主 softmax 吸收。</p>
+  <div class="grid" id="pillars" style="grid-template-columns:1fr"></div>
+</section>
+
+<!-- ===== 3 决策 ===== -->
+<section id="decisions">
+  <h2><span class="num">03</span>两个待定决策</h2>
+  <p class="lead">这两条必须由实测数字决定，不接受先验判断。判据写成可执行的比较规则，避免「看起来更好」。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th style="width:34px">#</th><th>决策</th><th>候选</th><th>判定规则</th><th>依赖臂</th><th>状态</th>
+      </tr></thead>
+      <tbody id="decisionRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 4 台账 ===== -->
+<section id="board">
+  <h2><span class="num">04</span>实验台账</h2>
+  <p class="lead">an <span class="dim">·</span> 词级 ppl 为 <code>test_id.subsets.word_target.perplexity</code>；未标注的 <code>ID/OOD</code> 为全部 token 口径。<b style="color:var(--warn)">UNRETAINED</b> 指该 run 的代码版本不可复现，数字只能作为历史记录，不能支撑结论。</p>
+  <div class="filters" id="filters"></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th style="width:150px">臂 / 变量</th><th>控制变量</th><th>语料</th><th class="num">轮数</th>
+        <th class="num">val loss</th><th class="num">Test-ID</th><th class="num">词级</th><th class="num">Test-OOD</th>
+        <th class="num">top-1</th><th class="num">top-5</th><th class="num">参数</th><th>状态</th>
+      </tr></thead>
+      <tbody id="runRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 5 逻辑链 ===== -->
+<section id="chain">
+  <h2><span class="num">05</span>项目成果逻辑链</h2>
+  <p class="lead">从四变体到今天的决策栈，中间每一步都由一个数字逼出来的，不是设计偏好。</p>
+  <div class="chain" id="chainBox"></div>
+</section>
+
+<!-- ===== 6 待验证 ===== -->
+<section id="open">
+  <h2><span class="num">06</span>仍需训练验证的结论</h2>
+  <p class="lead">每条都绑定「由哪一臂回答」和「什么样的数字才算回答」，否则不算闭环。</p>
+  <div class="grid g2" id="openBox"></div>
+</section>
+
+<!-- ===== 7 训练候选池 ===== -->
+<section id="plan">
+  <h2><span class="num">07</span>训练候选池：值得跑的臂</h2>
+  <p class="lead">只收「能改变某个结论」的臂。每条绑定它要回答的问题、预期方向和前置条件；没有失败判据的臂不进池。成本按半库 4.25M 词（4,245,162 token）/ 30 轮 ≈ 4.0 h 折算，随词量与结构复杂度放大，标 <b>估</b>；旧 4.5M / 6.2M 阶梯档位为历史口径。</p>
+  <div class="grid g3" id="planBudget"></div>
+  <div class="tbl-wrap" style="margin-top:14px">
+    <table>
+      <thead><tr>
+        <th style="width:52px">优先</th>
+        <th style="width:158px">臂 / 变量</th>
+        <th>要回答什么</th>
+        <th style="width:200px">预期方向 / 判据</th>
+        <th class="num" style="width:64px">估计</th>
+        <th style="width:164px">依赖</th>
+      </tr></thead>
+      <tbody id="planRows"></tbody>
+    </table>
+  </div>
+  <div class="warnbox" style="margin-top:14px">
+    <b>已用数字否掉、不要重提的三条：</b>分解输出层 / 组装支路（上限 0.285200%，实测 4.4250 倍恶化）；按 lemma 族裁剪词表（同覆盖率多花 16.0000%–17.0743%）；靠换词表提升 lemma top-1（只动 2/816）。
+  </div>
+</section>
+
+<!-- ===== 8 文献 ===== -->
+<section id="refs">
+  <h2><span class="num">08</span>参考文献（APA 7）</h2>
+  <p class="lead">只列被本页论证实际引用的条目。带链接的为可核验原文。</p>
+  <ol class="refs" id="refBox"></ol>
+</section>
+
+<!-- ===== 9 更新协议 ===== -->
+<section id="update">
+  <h2><span class="num">09</span>更新协议</h2>
+  <div class="note">
+    <b>这份看板是数据驱动的，不是手写静态页。</b>页面顶部的 <code>/* ===== DATA:BEGIN ===== */</code> 与 <code>END</code> 之间是唯一需要改动的地方：新增一臂就加一条 <code>runs</code> 记录，结论变化就改 <code>statusCards</code> 与 <code>decisions</code>，然后重新发布同一文件。
+  </div>
+  <div class="warnbox" style="margin-top:12px">
+    <b>口径纪律：</b>任何写进本页的数字，必须能指向 <code>runs/&lt;run&gt;/results/*.json</code> 的具体键名；无快照、无 commit 的 run 一律标 UNRETAINED，不允许进入「结论」栏。这条与仓库里的代码留存规则同源。
+  </div>
+</section>
+
+<footer>
+  <div>COMP3057 Topic 6 · Word-level next-word prediction · Wang Feiran (24262366) · HKBU</div>
+  <div style="margin-top:4px">Page generated from run metrics; all figures traceable to <code>runs/</code> JSON. Numbers reported to four decimals.</div>
+</footer>
+
+</main>
+
+<script>
+/* ===== DATA:BEGIN ===== */
+const DATA = {
+  updated: "2026-12-06 HKT",
+  live: {state: "idle", text: "A02/A01/A03/A04/A05/A07/A11/A14 已完成 · A06 补评估中（训练已结束）· S3 gated；copy-context 未复现"},
+  queue: [
+    {id:"A02_untied256_base_s42", name:"untied@256", st:"done"},
+    {id:"A01_tied256_base_s42", name:"tied@256", st:"done"},
+    {id:"A03_untied128_base_s42", name:"untied@128", st:"done"},
+    {id:"S1a", name:"层间 attn 串行（旧占位）", st:"superseded"},
+    {id:"S1b", name:"层间 attn 残差门控（旧占位）", st:"superseded"},
+    {id:"S2", name:"copy→lemma", st:"blocked"},
+    {id:"S3", name:"additive 输出", st:"gated"},
+    {id:"S4", name:"三支柱叠加", st:"blocked"},
+    {id:"A04_tied256_base_s43", name:"tied@256 seed43（A01 副本）", st:"done"},
+    {id:"A05_tied256_copyembed_s42", name:"copy 共享嵌入点积", st:"done"},
+    {id:"A06_tied256_copyresid_s42", name:"copy 零初始化残差", st:"eval_pending"},
+    {id:"A07_tied256_interlyr_s42", name:"层间注意力", st:"done"},
+    {id:"A11_tied256_copyctx_s42", name:"copy 键低秩上下文 (seed42)", st:"done"},
+    {id:"A14_tied256_copyctx_s43", name:"copy 键低秩上下文 (seed43)", st:"done"}
+  ],
+  planBudget: [
+    {tag:"P0 · 阻断", title:"3 臂 · 15.9 h", body:"不定案，后面所有对比都不成立。A02 与 A01 必须同语料、同配置、只差 tying；A03 用来剥掉宽度效应。", kv:[["合计","15.9 h"],["先决","语料定档"]]},
+    {tag:"P1 · 高价值", title:"3 臂 · 22.6 h", body:"直接回答三个还悬着的问题：词表多大、上下文多长、族级损失值不值。三臂都改结论，不改参数细节。", kv:[["合计","22.6 h"],["收益","改结论"]]},
+    {tag:"P2/P3 · 可选", title:"7 臂 · 51.4 h", body:"支柱 a/b 收尾与复现。两支柱在 ID 上可加性已达 96%，第三支柱边际收益低于预期，可按剩余窗口裁剪。", kv:[["合计","51.4 h"],["可裁","是"]]}
+  ],
+  trainingPlan: [
+    {pr:"P0", arm:"A02_untied256_base_s42", q:"所有 tying 与档案对比的基线。A02（原 C0）已完成：epoch 26 early stopping（exit 0），末 checkpoint epoch_25.pt", dir:"val 应回到 4.19–4.22；ID 在 122.8 量级", cost:"6.1 h", dep:"语料已定档：38 本训练 + 2 本测试（145 Middlemarch / 153 Jude）"},
+    {pr:"P0", arm:"A01_tied256_base_s42", q:"修好初始化后 tying 的真实方向（A1 已判 UNRETAINED）", dir:"省 2,719,744 参数；ID 优于 A02 才算正", cost:"5.6 h", dep:"与 A02 同语料同配置"},
+    {pr:"P0", arm:"A03_untied128_base_s42", q:"剥掉嵌入宽度效应，把 A1 的 −933,248 归因拆开", dir:"与 A02/A01 构成三格，缺一不可", cost:"4.2 h", dep:"同语料"},
+    {pr:"P1", arm:"V24K · mf=5", q:"加词表到底值不值：24,091 型 vs 现行 28,181 型", dir:"OOV 0.0057、覆盖 0.9926；ID 应降，幅度未知", cost:"7.5 h", dep:"词表定档（mf=4，V=28,181）"},
+    {pr:"P1", arm:"CTX48", q:"上下文 32→48 能否推动 lemma 0.2230 这个唯一短板", dir:"top-1 与词级 ppl 同向改善；OOD 更敏感", cost:"9.0 h", dep:"定档后的 V"},
+    {pr:"P1", arm:"AUX-LEM", q:"族级辅助损失 λ(−ln p(L*)) 的交换比有多大", dir:"lemma top-1 ↑ / ppl 略 ↑，量出比值", cost:"6.1 h", dep:"不改结构，可叠在 A02 上"},
+    {pr:"P2", arm:"S1a 层间串行", q:"支柱 a：attention 与 LSTM 的层间结合方式", dir:"两支柱 ID 可加性已 96%，预期增益 < 5.6907%", cost:"8.5 h", dep:"A02 定案"},
+    {pr:"P2", arm:"S1b 残差门控", q:"支柱 a 的第二形态，与 S1a 取优", dir:"优者进 S4", cost:"8.5 h", dep:"S1a"},
+    {pr:"P2", arm:"S2 copy→lemma", q:"支柱 b：copy 提名到 lemma 层", dir:"OOD 更敏感（copy 的 OOD 贡献 10.1824%）", cost:"7.5 h", dep:"A02 定案"},
+    {pr:"P3", arm:"S4 三支柱叠加", q:"三支柱是否仍然亚可加", dir:"OOD 增益 < 各支柱之和的 77% → 判为抢同一块信息", cost:"9.5 h", dep:"S1 优者 + S2"},
+    {pr:"P3", arm:"EQ43 等预算", q:"20 本固定 43 轮关早停，剥离早停效应", dir:"补齐 20@29 vs 40@43 的 2.66 倍算力差", cost:"4.4 h", dep:"无"},
+    {pr:"P3", arm:"A04_tied256_base_s43", q:"最优臂的种子方差", dir:"对照 Test-ID sd 0.1810", cost:"6.5 h", dep:"最优臂定案"},
+    {pr:"—", arm:"全量重算 · 非训练", q:"lemma/form 的置信区间：816 → 102,174 目标", dir:"把 0.0024 从 2 个样本变成区间", cost:"0.1 h", dep:"无"},
+    {pr:"P3", arm:"S3a / S3b", q:"调损失权重能否救 lemma", dir:"前提已被 2/816 动摇；先等上一行", cost:"6.5 h", dep:"全量重算"}
+  ],
+  statusCards: [
+    {tag:"P0 护栏", title:"代码留存与契约测试", body:"每个 run 起跑前必须写出 code_snapshot 与 sha256 manifest；tied 嵌入改用 uniform(-0.1,0.1)；六条契约测试全绿才允许起进程。", kv:[["状态","进行中"],["阻断","是"]]},
+    {tag:"P1 首个数", title:"组装路径离线重算", body:"用现有 m2.pt，把「两分布相乘」改成「logit 相加 + 单一 softmax」，并给 realize() 加词性条件，重算 1000 窗口。", kv:[["预计","1 h 内出数"],["占 GPU","否"]]},
+    {tag:"已定", title:"训练队列", body:"A02（原 C0，done）→ A01（原 C1，done）→ A03（原 T128，done）→ A04（原 seed43，A01 tied@256 副本，seed 43，done）→ A05（copy 共享嵌入点积，done）→ A07（层间注意力，done）；A06（copy 零初始化残差）训练结束、补评估中，非活臂。其后三条柱全部以 tied 为底座：tied+copy、tied+层间注意力、tied+lemma×form（映射重建中）——三条都还没进队列，flag 不存在前不许建臂。S1a / S1b 已被 A07 取代；S2 / S4 已阻断：机制未实现、args 无区分性 flag，跑起来只会是 A02 克隆；S3 维持 gated（additive 已判负，4.4250× 恶化）。每臂半库 4,245,162 token（实测 4,245,164），30 轮，固定 1900 MHz。", kv:[["词表","38 本训练流 · surface · mf=4 · V=28,181"],["OOV","训练流 0.4962% / Test-OOD 2.2502%"],["锁频","1900 MHz"],["有效臂","A02/A01/A03/A04/A05/A07/A11/A14 完成，A06 补评估"],["copyctx 判定","未复现：A14−A04 OOD +1.0937 反号"],["实测显存","12,281.5 MiB（约 12,282 MiB）"]]}
+  ],
+  pillars: [
+    {id:"a", tag:"pillar a · 上下文表示", title:"attention 与 LSTM 层间的结合方式", 
+     body:"现有 attn 是叠在顶层的 readout，只在最后一层之后做一次双视角注意力。真正待验证的是把注意力下沉到层间：第 l 层的隐状态在进入第 l+1 层前，先对同层历史位置做一次注意力聚合。文献里这是 LSTMN 的做法（Tran et al., 2016），但从未在本项目验证。三种候选结合方式：串行（先注意力再进 LSTM）、残差（注意力输出加到层输入）、门控（学习门决定注入比例）。",
+     kv:[["已有证据","attn 比 basic 好：125.0361 vs 130.2244（8 本 ID）"],["消融臂","S1a 串行 / S1b 残差门控"],["判据","Test-ID 相对 both 基线 ≥ 0.4%（噪声地板 2σ）"]]},
+    {id:"b", tag:"pillar b · 取词通路", title:"copy head 的设计与激活", 
+     body:"现有 copy 是 surface 级复制，p_gen 均值 0.8916——几乎永远走生成，copy 只在 OOV 边缘生效（OOV-copy top-1 0.0901，净 NLL 收益 0.0198 nats）。这与文献里摘要任务学出 p_gen≈0.17 的分布相反，说明门控没有被监督，退化到了先验。候选改法：copy 只提名 lemma，由 c 负责变形；门控加二分类辅助损失。",
+     kv:[["已有证据","copy 比 basic 好：127.6663 vs 130.2244；但 both 的增益主要来自 attention"],["消融臂","S2 copy 提名 lemma + 门控监督"],["判据","OOV 子集 top-1 提升，且总 ppl 不退化"]]},
+    {id:"c", tag:"pillar c · 输出形态", title:"选词 + 词形变化（组装解码）", 
+     body:"组装路径实测完全未激活：argmax 份额 0.0000，top-5 份额 0.0006，5000 条目里只有 3 条。三个独立原因叠加——组装词不在词表所以结构上赢不了 argmax；realize() 无词性条件，产出 ands / buted / forly 这类语法非法串，模型给 1e-10 是正确行为；两个分布相乘在概率空间必然低于单一 softmax。修法是把输出改成 logit 相加 + 单一 softmax（Reif et al., 2025），并用词性约束候选集。",
+     kv:[["已有证据","0.0006 entry-share / 0.0000 argmax；irregular-past 93.88% 不可组装"],["消融臂","P1 离线重算 → S3 additive 输出层"],["判据","OOV 与低频子集 ppl 下降，总 ppl 不退化"]]}
+  ],
+  decisions: [
+    {n:1, name:"是否采用 tying", opts:"tied@256 / untied@256", rule:"A01（原 C1）相对 A02（原 C0）的 Test-ID ppl 差值方向为负且幅度 > 0.4%（2σ 噪声地板）才采用；否则不采用，并保留「加宽嵌入本身是否有害」的独立结论。", dep:"A02, A01", st:"done"},
+    {n:2, name:"性价比词元量（旧 token 阶梯口径，已被 v2 半库预算取代）", opts:"4.5M / 6.2M / 8.1M", rule:"同架构下 best val 相对改善 ≥ 1% 才升级一档；< 1% 立即停在当前档并释放剩余预算。现行 v2 每臂半库预算 4,245,162 token。", dep:"best-stack @6.2M（旧口径）", st:"plan"}
+  ],
+  runs: [
+    {arm:"basic", sub:"【作废·8本四臂】8 本 · 30 轮 · seed42", corpus:"4.5M", ep:30, val:null, id:"130.2244", wt:null, ood:"147.1123", top1:"0.1676", top5:"0.3782", params:"5,900,289", st:"void"},
+    {arm:"attn", sub:"【作废·8本四臂】8 本 · 30 轮 · seed42", corpus:"4.5M", ep:30, val:null, id:"125.0361", wt:null, ood:"138.6625", top1:null, top5:null, params:"5,900,289", st:"void"},
+    {arm:"copy", sub:"【作废·8本四臂】8 本 · 30 轮 · seed42", corpus:"4.5M", ep:30, val:null, id:"127.6663", wt:null, ood:"136.1767", top1:null, top5:null, params:"5,900,289", st:"void"},
+    {arm:"both", sub:"【作废·8本四臂】8 本 · 30 轮 · seed42 · 主模型", corpus:"4.5M", ep:30, val:null, id:"122.8137", wt:null, ood:"132.1327", top1:null, top5:null, params:"5,900,289", st:"void"},
+    {arm:"20 books", sub:"【作废·20本】28 本 · 30 轮 · 基线", corpus:"4.5M", ep:30, val:"4.1534", id:"63.5699", wt:"100.5940", ood:"84.9374", top1:"0.2473", top5:"0.4886", params:"5,900,289", st:"void"},
+    {arm:"40 books", sub:"【作废·40本】48 本 · 30 轮", corpus:"8.1M", ep:30, val:"4.1456", id:"100.4825", wt:null, ood:"79.2477", top1:null, top5:null, params:"5,900,289", st:"void"},
+    {arm:"40 books ext", sub:"【作废·40本ext】48 本 · 50 轮上限 · 第 43 轮早停", corpus:"8.1M", ep:43, val:"4.1343", id:"97.4831", wt:null, ood:"77.8956", top1:null, top5:null, params:"5,900,289", st:"void"},
+    {arm:"seed43 / seed44", sub:"【作废·8本复现】8 本 · 30 轮 · 种子复现", corpus:"4.5M", ep:30, val:"4.3337", id:"75.4839", wt:"122.4570", ood:null, top1:null, top5:null, params:"5,900,289", st:"void"},
+    {arm:"A1 tie", sub:"【作废·A1 tie】tied + 嵌入 128→256 · 代码未留存", corpus:"4.5M", ep:30, val:null, id:"67.1070", wt:"105.5900", ood:"58.0800", top1:"0.2411", top5:"0.4782", params:"4,967,041", st:"untraced"},
+    {arm:"6.2M arm", sub:"【旧口径·39本 token 阶梯】停在 epoch 06", corpus:"6.2M", ep:6, val:"4.2142", id:null, wt:"106.2300", ood:null, top1:null, top5:null, params:"5,900,289", st:"paused"},
+    {arm:"A02_untied256_base_s42", sub:"（原 C0）对照：只加宽不共享（已完成，epoch 26 早停）", cv:"去 weight tying，输出层独立参数化", corpus:"半库 4.25M", ep:26, val:null, id:"95.9543", wt:"163.5557", ood:"106.2472", top1:"0.2444", top5:null, params:"16,693,526", st:"done"},
+    {arm:"A01_tied256_base_s42", sub:"（原 C1）修好初始化后的 tying，基线", cv:"基线：weight tying @256，seed 42", corpus:"半库 4.25M", ep:8, val:null, id:"89.7428", wt:"151.7408", ood:"98.6212", top1:"0.2426", top5:null, params:"9,479,190", st:"done"},
+    {arm:"A03_untied128_base_s42", sub:"（原 T128）保留 128 嵌入，剥掉宽度效应", cv:"去 tying 且嵌入宽度降到 128", corpus:"半库 4.25M", ep:20, val:null, id:"95.6737", wt:"164.4579", ood:"105.2286", top1:"0.2442", top5:null, params:"12,659,734", st:"done"},
+    {arm:"A04_tied256_base_s43", sub:"（原 seed43）A01 完整副本，seed 43", cv:"同 A01，仅换 seed 43", corpus:"半库 4.25M", ep:7, val:null, id:"89.9983", wt:"152.0686", ood:"98.2480", top1:"0.2410", top5:null, params:"9,479,190", st:"done"},
+    {arm:"A05_tied256_copyembed_s42", sub:"（原 C1_copy_embed）copy 打分换共享嵌入点积", cv:"copy 打分替换为共享嵌入点积", corpus:"半库 4.25M", ep:8, val:null, id:"92.3758", wt:"157.0536", ood:"101.2420", top1:"0.2391", top5:null, params:"9,413,398", st:"done"},
+    {arm:"A07_tied256_interlyr_s42", sub:"（原 C1_inter_甲）层间注意力", cv:"层间注意力 α 零初始化", corpus:"半库 4.25M", ep:7, val:null, id:"88.9766", wt:"148.8936", ood:"97.8080", top1:"0.2423", top5:null, params:"9,610,263", st:"done"},
+    {arm:"A11_tied256_copyctx_s42", sub:"copy 键补低秩上下文 U/V（r=32，零初始化）", cv:"copyctx：copy 键加低秩上下文", corpus:"半库 4.25M", ep:7, val:null, id:"89.8176", wt:"151.8039", ood:"97.3773", top1:"0.2427", top5:null, params:"9,561,112", st:"done"},
+    {arm:"A14_tied256_copyctx_s43", sub:"同 A11，seed 43 复现", cv:"copyctx，仅换 seed 43", corpus:"半库 4.25M", ep:9, val:null, id:"90.4118", wt:"153.1208", ood:"99.3417", top1:"0.2419", top5:null, params:"9,561,112", st:"done"},
+    {arm:"A06_tied256_copyresid_s42", sub:"（原 C1_copy_resid）copy 零初始化残差，补评估中", cv:"copy 打分零初始化残差", corpus:"半库 4.25M", ep:8, val:null, id:null, wt:null, ood:null, top1:null, top5:null, params:null, st:"eval_pending"},
+    {arm:"S1a/S1b 层间 attn", sub:"串行 / 残差门控（旧占位，已被 A07 取代）", cv:"层间注意力串行 / 残差门控", corpus:"半库 4.25M", ep:30, val:null, id:null, wt:null, ood:null, top1:null, top5:null, params:null, st:"superseded"},
+    {arm:"S2 copy→lemma", sub:"copy 提名 lemma + 门控监督", cv:"lemma 级 copy 提名", corpus:"半库 4.25M", ep:30, val:null, id:null, wt:null, ood:null, top1:null, top5:null, params:null, st:"blocked"},
+    {arm:"S3 additive 输出", sub:"组装并入同一 softmax（gated）", cv:"加法输出层", corpus:"半库 4.25M", ep:30, val:null, id:null, wt:null, ood:null, top1:null, top5:null, params:null, st:"gated"},
+    {arm:"S4 三支柱叠加", sub:"a+b+c 同时开", cv:"三支柱堆叠", corpus:"半库 4.25M", ep:30, val:null, id:null, wt:null, ood:null, top1:null, top5:null, params:null, st:"blocked"}
+  ],
+  chain: [
+    {t:"四变体排序成立（作废历史口径）", d:"attention 与 copy 各自有效，叠加最好（both 122.8137，basic 130.2244）。该结论来自作废的 8 本四臂契约，仅作历史记录，不进现行结论表。", ev:"【作废】8 本 · seed 42 · Test-ID 词级 ppl", thermal:"bad"},
+    {t:"加数据不是主杠杆（作废历史口径）", d:"20 本→40 本（词元 +79%），best val 只降 0.1895%、Test-ID −0.1109%，门禁不通过。该对比基于作废的 20/40 本口径，仅作历史记录。", ev:"【作废】4.1534 → 4.1456", thermal:"bad"},
+    {t:"算力投在时长上效率高 74 倍（作废历史口径）", d:"同样 40 本，30 轮→50 轮上限，Test-ID −3.0925%、OOD −8.2906%。该对比基于作废的 40 本 ext 口径，仅作历史记录。", ev:"【作废】100.4825 → 97.4831", thermal:"bad"},
+    {t:"词表吃掉 69.3% 的参数", d:"5,900,289 参数里约 4.09M 是嵌入与输出层，所以改输出结构的杠杆最大。", ev:"参数解剖（旧口径解剖）", thermal:"done"},
+    {t:"tying 第一轮不可归因（作废历史口径）", d:"A1 同时改了 tying 与嵌入宽度（128→256），且初始化尺度差 27.7 倍、代码未留存。变差 5.5% 为真，但病因未定；A1 tie 属作废结果。", ev:"【作废】67.1070 vs 63.5699", thermal:"bad"},
+    {t:"组装路径零激活", d:"0.0006 top-5 份额、0.0000 argmax；原因是结构（不在词表）+ 语法非法（无词性条件）+ 概率相乘稀释，三者叠加。", ev:"rule_assembly.json", thermal:"bad"},
+    {t:"收敛为三支柱 + 三决策", d:"a 层间 attention、b 取词通路、c 输出形态，各自单臂消融后再叠加；tying / 词元量 / 风格配比由数字定。", ev:"当前设计", thermal:"pend"},
+    {t:"copy-context 未复现", d:"同 seed 对照（ppl 越高越差）：A11−A01 ID +0.0748、OOD −1.2438（仅 seed 42 偏低）；A14−A04 ID +0.4135、OOD +1.0937（ID、OOD 均更差）。OOD 移动在 seed 43 反号，copy-context 不作正向结论；A11/A14 保留为非复现 / 负向行。两臂 ID/OOD overall 中位排名均为 6/7，与对照持平，PPL 差异来自长尾。", ev:"both_metrics.json + rank_stats.json（A01/A04/A11/A14）", thermal:"bad"}
+  ],
+  open: [
+    {q:"tying 在等宽条件下是否有害", m:"A02（原 C0）vs A01（原 C1），只差「共享」一个变量。<b>G-A</b>"},
+    {q:"attention 该以哪种方式进入 LSTM 层间", m:"串行 / 残差门控 两个变体对比 both 基线。<b>S1a, S1b</b>"},
+    {q:"copy 提名 lemma 是否优于复制 surface", m:"看 OOV 子集 top-1 与总 ppl 是否同时改善。<b>S2</b>"},
+    {q:"additive 输出层能否真正激活组装", m:"先离线重算看 assembled share 是否抬升，再决定是否值得训练。<b>P1 → S3</b>"},
+    {q:"三支柱叠加是否超过单支柱之和", m:"S4 与三条单臂分别比较，检验交互项。<b>S4</b>"},
+    {q:"加宽嵌入本身是正收益还是负收益", m:"A02（原 C0）与旧 20 本基线（128 宽，作废历史）比较。<b>A02</b>"},
+    {q:"6.2M 以上还有没有数据收益（旧 token 阶梯问题，已被 v2 半库预算取代）", m:"旧口径：同架构 4.5M vs 6.2M，Δval ≥ 1% 才继续。<b>旧 C 阶段</b>"},
+    {q:"AWD 正则是否仍是最大未开采杠杆", m:"文献里 68.9→57.3 几乎全靠这套正则，本项目一次没跑过。<b>缓冲日</b>"},
+    {q:"最优臂的种子稳健性", m:"seed 43 复跑；旧 20 本口径目前只有单 seed。<b>确认臂</b>"},
+    {q:"tying 在原始 128 宽度下是否有用", m:"A03（原 T128）用投影共享（输出 = E·P），把宽度彻底排除，才是与其余臂可直接比较的干净对照。<b>A03</b>"}
+  ],
+  refs: [
+    {au:"Alexandrescu, A., & Kirchhoff, K.", yr:"2006", ti:"Factored neural language models", src:"In Proceedings of the Human Language Technology Conference of the NAACL, Companion Volume: Short Papers. Association for Computational Linguistics.", url:"https://aclanthology.org/N06-2001/"},
+    {au:"Ataman, D., Aziz, W., & Birch, A.", yr:"2020", ti:"A latent morphology model for open-vocabulary neural machine translation", src:"In Proceedings of the 8th International Conference on Learning Representations (ICLR).", url:"https://arxiv.org/abs/1910.13890"},
+    {au:"Botha, J. A., & Blunsom, P.", yr:"2014", ti:"Compositional morphology for word representations and language modelling", src:"In Proceedings of the 31st International Conference on Machine Learning (ICML), 1899–1907.", url:"https://arxiv.org/abs/1405.4273"},
+    {au:"Cotterell, R., Kruszewski, G., & Schütze, H.", yr:"2016", ti:"Morphological inflection generation using character sequence to sequence learning", src:"In Proceedings of NAACL-HLT 2016, 634–643.", url:"https://arxiv.org/abs/1512.06110"},
+    {au:"García-Martínez, M., Civera, J., & Oncina, J.", yr:"2017", ti:"Word representations in factored neural machine translation", src:"In Proceedings of the Second Conference on Machine Translation (WMT), 20–31.", url:"https://aclanthology.org/W17-4703/"},
+    {au:"Gu, J., Lu, Z., Li, H., & Li, V. O. K.", yr:"2016", ti:"Incorporating copying mechanism in sequence-to-sequence learning", src:"In Proceedings of ACL 2016, 1631–1640.", url:"https://aclanthology.org/P16-1154/"},
+    {au:"Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., et al.", yr:"2022", ti:"Training compute-optimal large language models", src:"In Advances in Neural Information Processing Systems (NeurIPS), 35.", url:"https://arxiv.org/abs/2203.15556"},
+    {au:"Inan, H., Khosravi, K., & Socher, R.", yr:"2017", ti:"Tying word vectors and word classifiers: A loss framework for language modeling", src:"In Proceedings of the 5th International Conference on Learning Representations (ICLR).", url:"https://arxiv.org/abs/1611.01462"},
+    {au:"Khandelwal, U., Levy, O., Jurafsky, D., Zettlemoyer, L., & Lewis, M.", yr:"2020", ti:"Generalization through memorization: Nearest neighbor language models", src:"In Proceedings of the 8th International Conference on Learning Representations (ICLR).", url:"https://arxiv.org/abs/1911.00172"},
+    {au:"Kim, Y., Jernite, Y., Sontag, D., & Rush, A. M.", yr:"2016", ti:"Character-aware neural language models", src:"In Proceedings of the Thirtieth AAAI Conference on Artificial Intelligence, 2741–2749.", url:"https://arxiv.org/abs/1508.06615"},
+    {au:"Merity, S., Keskar, N. S., & Socher, R.", yr:"2018", ti:"Regularizing and optimizing LSTM language models", src:"In Proceedings of the 6th International Conference on Learning Representations (ICLR).", url:"https://arxiv.org/abs/1708.02182"},
+    {au:"Press, O., & Wolf, L.", yr:"2017", ti:"Using the output embedding to improve language models", src:"In Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics (EACL), 157–163.", url:"https://arxiv.org/abs/1608.05859"},
+    {au:"Reif, Y., Kaplan, G., & Schwartz, R.", yr:"2025", ti:"Vocab diet: Reshaping the vocabulary of LLMs via vector arithmetic", src:"arXiv preprint arXiv:2510.17001.", url:"https://arxiv.org/abs/2510.17001"},
+    {au:"See, A., Liu, P. J., & Manning, C. D.", yr:"2017", ti:"Get to the point: Summarization with pointer-generator networks", src:"In Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (ACL), 1073–1083.", url:"https://arxiv.org/abs/1704.04368"},
+    {au:"Sennrich, R., & Haddow, B.", yr:"2016", ti:"Linguistic input features improve neural machine translation", src:"In Proceedings of the First Conference on Machine Translation (WMT), 83–91.", url:"https://arxiv.org/abs/1606.02892"},
+    {au:"Takase, S., Suzuki, J., & Nagata, M.", yr:"2018", ti:"Direct output connection for a high-rank language model", src:"In Proceedings of EMNLP 2018, 4599–4609.", url:"https://arxiv.org/abs/1808.10143"},
+    {au:"Tran, K., Bisazza, A., & Monz, C.", yr:"2016", ti:"Recurrent memory networks for language modeling", src:"In Proceedings of NAACL-HLT 2016, 321–331.", url:"https://arxiv.org/abs/1601.01272"},
+    {au:"Vinyals, O., Fortunato, M., & Jaitly, N.", yr:"2015", ti:"Pointer networks", src:"In Advances in Neural Information Processing Systems (NeurIPS), 28, 2692–2700.", url:"https://arxiv.org/abs/1506.03134"},
+    {au:"Vylomova, E., Cotterell, R., Baldwin, T., Cohn, T., & Eisner, J.", yr:"2019", ti:"Contextualization of morphological inflection", src:"In Proceedings of NAACL-HLT 2019, 1999–2009.", url:"https://arxiv.org/abs/1905.01420"},
+    {au:"Yang, Z., Dai, Z., Salakhutdinov, R., & Cohen, W. W.", yr:"2018", ti:"Breaking the softmax bottleneck: A high-rank RNN language model", src:"In Proceedings of the 6th International Conference on Learning Representations (ICLR).", url:"https://arxiv.org/abs/1711.03953"}
+  ]
+};
+/* ===== DATA:END ===== */
+
+/* ---------- render ---------- */
+const SECTIONS = [
+  ["control","控制台"],["status","当前状态"],["stack","结论栈"],["decisions","待定决策"],
+  ["board","实验台账"],["chain","逻辑链"],["open","待验证"],["plan","训练池"],["refs","文献"],["update","更新协议"]
+];
+
+const ST = {
+  done:{c:"p-done",t:"已完成"},
+  run:{c:"p-run",t:"进行中"},
+  paused:{c:"p-run",t:"已暂停"},
+  plan:{c:"p-plan",t:"待跑"},
+  blocked:{c:"p-bad",t:"机制未实现·已阻断"},
+  eval_pending:{c:"p-info",t:"补评估中"},
+  superseded:{c:"p-bad",t:"已被取代"},
+  untraced:{c:"p-bad",t:"UNRETAINED"},
+  void:{c:"p-bad",t:"作废历史"}
+};
+
+const nf = v => (v===null||v===undefined||v==="") ? '<span class="dim">—</span>' : v;
+
+function buildNav(){
+  document.getElementById("nav").innerHTML = SECTIONS
+    .map(([id,label])=>`<a href="#${id}" data-t="${id}"><span>${label}</span></a>`).join("");
+}
+
+function buildStatus(){
+  document.getElementById("upd").textContent = "更新于 " + DATA.updated;
+  document.getElementById("liveTxt").textContent = DATA.live.text;
+  document.getElementById("liveDot").className = "dot" + (DATA.live.state==="idle" ? " idle" : "");
+  document.getElementById("statusCards").innerHTML = DATA.statusCards.map(c=>`
+    <div class="card">
+      <span class="tag">${c.tag}</span>
+      <h4>${c.title}</h4>
+      <p>${c.body}</p>
+      ${c.kv.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join("")}
+    </div>`).join("");
+}
+
+function buildPillars(){
+  document.getElementById("pillars").innerHTML = DATA.pillars.map(p=>`
+    <div class="card">
+      <span class="tag">${p.tag}</span>
+      <h4>${p.id.toUpperCase()} · ${p.title}</h4>
+      <p>${p.body}</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        ${p.kv.map(([k,v])=>`<div style="border-top:1px solid var(--line2);padding-top:8px">
+          <div style="font-size:11px;color:var(--dim2);margin-bottom:3px">${k}</div>
+          <div style="font-size:12.5px;color:#cfd6e0">${v}</div></div>`).join("")}
+      </div>
+    </div>`).join("");
+}
+
+function buildDecisions(){
+  document.getElementById("decisionRows").innerHTML = DATA.decisions.map(d=>{
+    const s = ST[d.st] || ST.plan;
+    return `<tr>
+      <td class="num">${d.n}</td>
+      <td><span style="font-weight:500">${d.name}</span></td>
+      <td><span class="dim" style="font-family:var(--mono);font-size:12px">${d.opts}</span></td>
+      <td><span style="font-size:12.5px;color:#c3cad5">${d.rule}</span></td>
+      <td><span class="dim" style="font-family:var(--mono);font-size:11.5px">${d.dep}</span></td>
+      <td><span class="pill ${s.c}">${s.t}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+let runFilter = "all";
+function buildBoard(){
+  const states = ["all","done","run","plan","untraced","void"];
+  const labels = {all:"全部",done:"已完成",run:"进行中",plan:"待跑",untraced:"未留存",void:"作废历史"};
+  document.getElementById("filters").innerHTML = states.map(s=>
+    `<button data-f="${s}" class="${runFilter===s?"on":""}"><span>${labels[s]}</span></button>`).join("");
+  document.querySelectorAll("#filters button").forEach(b=>{
+    b.onclick = ()=>{ runFilter = b.dataset.f; buildBoard(); };
+  });
+  const rows = DATA.runs.filter(r=>{
+    if(runFilter==="all") return true;
+    if(runFilter==="run") return r.st==="run"||r.st==="paused";
+    return r.st===runFilter;
+  });
+  document.getElementById("runRows").innerHTML = rows.map(r=>{
+    const s = ST[r.st] || ST.plan;
+    const sub = r.sub ? `<span class="sub">${r.sub}</span>` : "";
+    const armCls = r.st==="untraced" ? "style='opacity:.72'" : "";
+    return `<tr ${armCls}>
+      <td class="name">${r.arm}${sub}</td>
+      <td><span class="dim" style="font-size:12px">${nf(r.cv)}</span></td>
+      <td><span class="dim" style="font-family:var(--mono);font-size:11.5px">${r.corpus}</span></td>
+      <td class="num">${nf(r.ep)}</td>
+      <td class="num">${nf(r.val)}</td>
+      <td class="num">${nf(r.id)}</td>
+      <td class="num">${nf(r.wt)}</td>
+      <td class="num">${nf(r.ood)}</td>
+      <td class="num">${nf(r.top1)}</td>
+      <td class="num">${nf(r.top5)}</td>
+      <td class="num">${nf(r.params)}</td>
+      <td><span class="pill ${s.c}">${s.t}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+function buildChain(){
+  document.getElementById("chainBox").innerHTML = DATA.chain.map(c=>`
+    <div class="step ${c.thermal==="pend"?"pend":""}">
+      <div class="st">${c.t}</div>
+      <p class="sd">${c.d}</p>
+      <span class="ev">${c.ev}</span>
+    </div>`).join("");
+}
+
+function buildOpen(){
+  document.getElementById("openBox").innerHTML = DATA.open.map(o=>`
+    <div class="q"><div class="qt">${o.q}</div><div class="qm">${o.m}</div></div>`).join("");
+}
+
+function buildPlan(){
+  document.getElementById("planBudget").innerHTML = DATA.planBudget.map(c=>`
+    <div class="card">
+      <span class="tag">${c.tag}</span>
+      <h4>${c.title}</h4>
+      <p>${c.body}</p>
+      ${c.kv.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join("")}
+    </div>`).join("");
+  document.getElementById("planRows").innerHTML = DATA.trainingPlan.map(r=>{
+    const pr = r.pr==="P0" ? `<b style="color:var(--warn)">P0</b>`
+             : r.pr==="P1" ? `<b>P1</b>`
+             : r.pr==="—"  ? `<span class="dim">—</span>`
+             : `<span class="dim">${r.pr}</span>`;
+    return `<tr>
+      <td>${pr}</td>
+      <td class="name">${r.arm}</td>
+      <td>${r.q}</td>
+      <td><span class="dim" style="font-size:12px">${r.dir}</span></td>
+      <td class="num">${r.cost}</td>
+      <td><span class="dim" style="font-size:12px">${r.dep}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+function buildRefs(){
+  document.getElementById("refBox").innerHTML = DATA.refs.map(r=>`
+    <li><span class="au">${r.au}</span> (${r.yr}). <span class="ti">${r.ti}</span>. ${r.src}
+    ${r.url?`<br><a href="${r.url}" target="_blank" rel="noopener">${r.url}</a>`:""}</li>`).join("");
+}
+
+/* ---------- control panel ---------- */
+// Same-origin: the panel is served by this control service, so the API base
+// stays an empty relative path. No hardcoded http://127.0.0.1:8765 URL here.
+const API = "";
+const REQUEST_TIMEOUT_MS = 8000;
+let API_OK = false;
+
+function stamp(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+}
+
+async function apiGet(){
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
+  try{
+    const r = await fetch(API + "/api/status", {
+      method: "GET", cache: "no-store", signal: ctrl.signal
+    });
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function apiPost(path){
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
+  try{
+    const r = await fetch(API + path, {method: "POST", signal: ctrl.signal});
+    const body = await r.json().catch(() => ({}));
+    if(!r.ok){
+      const err = new Error(body.reason || ("HTTP " + r.status));
+      err.status = r.status;
+      err.blockers = Array.isArray(body.blockers) ? body.blockers : [];
+      throw err;
+    }
+    return body;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function statusLabel(st){
+  const map = {
+    pending: "待跑", ABORTED: "已中止", PAUSED: "已暂停",
+    running: "进行中", done: "已完成", FAILED: "失败", gated: "门禁"
+  };
+  return map[st] || st || "未知";
+}
+
+function paintQueue(liveQueue, curId){
+  const source = (API_OK && Array.isArray(liveQueue) && liveQueue.length)
+    ? liveQueue.map(q => ({id: q.id, st: q.status}))
+    : DATA.queue;
+  document.getElementById("qbar").innerHTML = source.map(q => {
+    let cls = "";
+    if(q.id === curId) cls = "cur";
+    else if(q.st === "done" || q.st === "FAILED") cls = "done";
+    return `<span class="qchip ${cls}">${q.id} · ${statusLabel(q.st)}</span>`;
+  }).join("");
+}
+
+function setStat(service, cur, epoch, gpu, next, lockMhz, incident){
+  if(service !== null) document.getElementById("csvc").textContent = service;
+  if(cur !== null) document.getElementById("ccur").textContent = cur;
+  if(epoch !== null) document.getElementById("cprog").textContent = epoch;
+  if(gpu !== null) document.getElementById("cgpu").textContent = gpu;
+  if(next !== null) document.getElementById("cnext").textContent = next;
+  if(lockMhz !== null) document.getElementById("clockmhz").textContent = lockMhz + " MHz";
+  if(incident !== null) document.getElementById("cinc").textContent = incident;
+}
+
+function nextArmText(nextArm){
+  if(!nextArm) return "—";
+  if(nextArm.status === "ABORTED" || nextArm.status === "PAUSED"){
+    return `${nextArm.id} · 从 ${nextArm.status} 恢复`;
+  }
+  return `${nextArm.id} · ${statusLabel(nextArm.status)}`;
+}
+
+function setButtons(enabled){
+  ["btnStart", "btnStop", "btnEpoch"].forEach(id => {
+    const b = document.getElementById(id);
+    if(b) b.disabled = !enabled;
+  });
+  document.getElementById("coffline").style.display = enabled ? "none" : "block";
+}
+
+async function refresh(){
+  try{
+    const s = await apiGet();
+    API_OK = true;
+    const gpu = (s.gpu && s.gpu.available)
+      ? (s.gpu.temperature_c != null ? s.gpu.temperature_c + " C" : "无数据")
+      : "无数据";
+    const epoch = s.epoch != null ? `第 ${s.epoch} 轮` : "—";
+    const th = s.thermal || {};
+    const lockMhz = th.lock_mhz != null ? th.lock_mhz : 1900;
+    const inc = th.incident_count != null
+      ? `${th.incident_count} · ${th.derated_to == null ? "未降频" : "降至 " + th.derated_to}`
+      : "3 · 未降频";
+    setStat("在线", s.arm_id || "—", epoch, gpu, nextArmText(s.next_arm), lockMhz, inc);
+    paintQueue(s.queue, s.arm_id || null);
+    setButtons(true);
+  }catch(e){
+    API_OK = false;
+    setStat("离线", "—", "—", "—", "—");
+    paintQueue(null, null);
+    setButtons(false);
+  }
+}
+
+function failureText(e){
+  if(e && e.name === "AbortError") return `超时（${REQUEST_TIMEOUT_MS / 1000}s）`;
+  if(e && e.message) return e.message;
+  return String(e);
+}
+
+async function act(path, btn){
+  if(!API_OK) return;
+  btn.disabled = true;
+  const em = btn.querySelector("em");
+  const old = em.textContent;
+  em.textContent = "下发中…";
+  let hold = 3000;
+  try{
+    const res = await apiPost(path);
+    const arm = res.arm_id ? ` [${res.arm_id}]` : "";
+    em.textContent = `成功${arm} · ${res.reason || "已下发"} · ${stamp()}`;
+  }catch(e){
+    const blockers = (e && Array.isArray(e.blockers)) ? e.blockers : [];
+    const head = blockers.length ? blockers[0] : "";
+    const cut = head.length > 110 ? head.slice(0, 110) + "…" : head;
+    em.textContent = `失败 · ${failureText(e)}${cut ? "｜" + cut : ""} · ${stamp()}`;
+    if(blockers.length) em.title = blockers.join("\n");
+    hold = 12000;
+  }
+  setTimeout(() => { em.textContent = old; em.removeAttribute("title"); }, hold);
+  refresh();
+}
+
+function buildControl(){
+  const bS = document.getElementById("btnStart");
+  const bT = document.getElementById("btnStop");
+  const bE = document.getElementById("btnEpoch");
+  if(!bS) return;
+  bS.onclick = () => act("/api/start", bS);
+  bT.onclick = () => act("/api/stop", bT);
+  bE.onclick = () => act("/api/stop-after-epoch", bE);
+  refresh();
+  setInterval(refresh, 5000);
+}
+
+function spy(){
+  const secs = SECTIONS.map(([id])=>document.getElementById(id)).filter(Boolean);
+  const links = [...document.querySelectorAll("#nav a")];
+  const onScroll = ()=>{
+    let cur = secs[0]?.id;
+    for(const s of secs){ if(s.getBoundingClientRect().top <= 140) cur = s.id; }
+    links.forEach(a=>a.classList.toggle("on", a.dataset.t===cur));
+  };
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+}
+
+buildNav(); buildControl(); buildStatus(); buildPillars(); buildDecisions();
+buildBoard(); buildChain(); buildOpen(); buildPlan(); buildRefs(); spy();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a03-untied128-base-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "it",
+      "probability": 0.1584
+    },
+    {
+      "word": "the",
+      "probability": 0.1076
+    },
+    {
+      "word": "i",
+      "probability": 0.0597
+    },
+    {
+      "word": "there",
+      "probability": 0.0436
+    },
+    {
+      "word": "a",
+      "probability": 0.0337
+    }
+  ],
+  "mean_p_generate": 0.8972343854606152,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.6042711138725281
+  },
+  "continuation": {
+    "text": "mr . glascock had never been a man of any sort ; and , as he went out , the man had never been at the house ; but he did not think of anything else . but he did",
+    "full_text": "it is a truth universally acknowledged that mr . glascock had never been a man of any sort ; and , as he went out , the man had never been at the house ; but he did not think of anything else . but he did",
+    "continuation_tokens": [
+      "mr",
+      ".",
+      "glascock",
+      "had",
+      "never",
+      "been",
+      "a",
+      "man",
+      "of",
+      "any",
+      "sort",
+      ";",
+      "and",
+      ",",
+      "as",
+      "he",
+      "went",
+      "out",
+      ",",
+      "the",
+      "man",
+      "had",
+      "never",
+      "been",
+      "at",
+      "the",
+      "house",
+      ";",
+      "but",
+      "he",
+      "did",
+      "not",
+      "think",
+      "of",
+      "anything",
+      "else",
+      ".",
+      "but",
+      "he",
+      "did"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a03-untied128-base-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "40",
+    "--temperature",
+    "0.8",
+    "--top-k",
+    "10",
+    "--seed",
+    "1234",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__sampled.json"
+  ]
+}

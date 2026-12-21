@@ -1,0 +1,100 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "it",
+      "probability": 0.1402
+    },
+    {
+      "word": "the",
+      "probability": 0.1065
+    },
+    {
+      "word": "she",
+      "probability": 0.094
+    },
+    {
+      "word": "you",
+      "probability": 0.0651
+    },
+    {
+      "word": "i",
+      "probability": 0.0621
+    }
+  ],
+  "mean_p_generate": 0.9395764544606209,
+  "copy_diagnostic": {
+    "argmax_position": 0,
+    "surface_token": "it",
+    "decoded_token": "it",
+    "weight": 0.4290046989917755
+  },
+  "continuation": {
+    "text": "mr . boldwood has come to be a fool ; but it would be a very different thing . it is not a matter of course that she is to go and look at him . \" \" you would",
+    "full_text": "it is a truth universally acknowledged that mr . boldwood has come to be a fool ; but it would be a very different thing . it is not a matter of course that she is to go and look at him . \" \" you would",
+    "continuation_tokens": [
+      "mr",
+      ".",
+      "boldwood",
+      "has",
+      "come",
+      "to",
+      "be",
+      "a",
+      "fool",
+      ";",
+      "but",
+      "it",
+      "would",
+      "be",
+      "a",
+      "very",
+      "different",
+      "thing",
+      ".",
+      "it",
+      "is",
+      "not",
+      "a",
+      "matter",
+      "of",
+      "course",
+      "that",
+      "she",
+      "is",
+      "to",
+      "go",
+      "and",
+      "look",
+      "at",
+      "him",
+      ".",
+      "\"",
+      "\"",
+      "you",
+      "would"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "40",
+    "--temperature",
+    "0.8",
+    "--top-k",
+    "10",
+    "--seed",
+    "1234",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__sampled.json"
+  ]
+}

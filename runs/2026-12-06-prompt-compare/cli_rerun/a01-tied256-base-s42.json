@@ -1,0 +1,498 @@
+{
+  "arm_id": "a01-tied256-base-s42",
+  "checkpoint": "runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+  "epoch_checkpoint": null,
+  "source": "code/predict.py CLI",
+  "status": "ok",
+  "error": null,
+  "provenance": null,
+  "greedy_settings": {
+    "temperature": 0.0,
+    "top_k": 0,
+    "max_len": 30
+  },
+  "sampled_settings": {
+    "temperature": 0.8,
+    "top_k": 10,
+    "max_len": 40,
+    "seed": 1234
+  },
+  "greedy_prompts": [
+    {
+      "prompt_id": 1,
+      "prompt": "it is a truth universally acknowledged that",
+      "top5": [
+        {
+          "word": "the",
+          "probability": 0.1517
+        },
+        {
+          "word": "mr",
+          "probability": 0.0792
+        },
+        {
+          "word": "it",
+          "probability": 0.0773
+        },
+        {
+          "word": "a",
+          "probability": 0.0654
+        },
+        {
+          "word": "she",
+          "probability": 0.0642
+        }
+      ],
+      "mean_p_generate": 0.8673228378097216,
+      "copy_diagnostic": {
+        "argmax_position": 2,
+        "surface_token": "a",
+        "decoded_token": "a",
+        "weight": 0.8474501371383667
+      },
+      "continuation": {
+        "text": "the admiral is not the most agreeable of the party . \" \" i am sure i am very glad to see you , \" said miss crawford , with",
+        "full_text": "it is a truth universally acknowledged that the admiral is not the most agreeable of the party . \" \" i am sure i am very glad to see you , \" said miss crawford , with",
+        "continuation_tokens": [
+          "the",
+          "admiral",
+          "is",
+          "not",
+          "the",
+          "most",
+          "agreeable",
+          "of",
+          "the",
+          "party",
+          ".",
+          "\"",
+          "\"",
+          "i",
+          "am",
+          "sure",
+          "i",
+          "am",
+          "very",
+          "glad",
+          "to",
+          "see",
+          "you",
+          ",",
+          "\"",
+          "said",
+          "miss",
+          "crawford",
+          ",",
+          "with"
+        ]
+      }
+    },
+    {
+      "prompt_id": 2,
+      "prompt": "pip was a young orphan",
+      "top5": [
+        {
+          "word": ",",
+          "probability": 0.2199
+        },
+        {
+          "word": ".",
+          "probability": 0.1754
+        },
+        {
+          "word": "of",
+          "probability": 0.1699
+        },
+        {
+          "word": "to",
+          "probability": 0.1309
+        },
+        {
+          "word": ";",
+          "probability": 0.0678
+        }
+      ],
+      "mean_p_generate": 0.8182703614234924,
+      "copy_diagnostic": {
+        "argmax_position": 2,
+        "surface_token": "a",
+        "decoded_token": "a",
+        "weight": 0.7665690183639526
+      },
+      "continuation": {
+        "text": ", and a little young man , and a little young man , and a little boy , and a little boy , and a little boy , and a",
+        "full_text": "pip was a young orphan , and a little young man , and a little young man , and a little boy , and a little boy , and a little boy , and a",
+        "continuation_tokens": [
+          ",",
+          "and",
+          "a",
+          "little",
+          "young",
+          "man",
+          ",",
+          "and",
+          "a",
+          "little",
+          "young",
+          "man",
+          ",",
+          "and",
+          "a",
+          "little",
+          "boy",
+          ",",
+          "and",
+          "a",
+          "little",
+          "boy",
+          ",",
+          "and",
+          "a",
+          "little",
+          "boy",
+          ",",
+          "and",
+          "a"
+        ]
+      }
+    },
+    {
+      "prompt_id": 3,
+      "prompt": "mr. casaubon had never been a man of",
+      "top5": [
+        {
+          "word": "the",
+          "probability": 0.1478
+        },
+        {
+          "word": "his",
+          "probability": 0.1454
+        },
+        {
+          "word": "a",
+          "probability": 0.0906
+        },
+        {
+          "word": "her",
+          "probability": 0.0187
+        },
+        {
+          "word": "any",
+          "probability": 0.0178
+        }
+      ],
+      "mean_p_generate": 0.8141164367397626,
+      "copy_diagnostic": {
+        "argmax_position": 6,
+        "surface_token": "a",
+        "decoded_token": "a",
+        "weight": 0.8649738430976868
+      },
+      "continuation": {
+        "text": "the world . \" \" i am sure i am very glad to see him . \" \" i am sure i am very glad to see him . \"",
+        "full_text": "mr . casaubon had never been a man of the world . \" \" i am sure i am very glad to see him . \" \" i am sure i am very glad to see him . \"",
+        "continuation_tokens": [
+          "the",
+          "world",
+          ".",
+          "\"",
+          "\"",
+          "i",
+          "am",
+          "sure",
+          "i",
+          "am",
+          "very",
+          "glad",
+          "to",
+          "see",
+          "him",
+          ".",
+          "\"",
+          "\"",
+          "i",
+          "am",
+          "sure",
+          "i",
+          "am",
+          "very",
+          "glad",
+          "to",
+          "see",
+          "him",
+          ".",
+          "\""
+        ]
+      }
+    },
+    {
+      "prompt_id": 4,
+      "prompt": "the word was quite new to her, and she repeated it aloud:",
+      "top5": [
+        {
+          "word": "\"",
+          "probability": 0.6668
+        },
+        {
+          "word": "she",
+          "probability": 0.0727
+        },
+        {
+          "word": "the",
+          "probability": 0.052
+        },
+        {
+          "word": "and",
+          "probability": 0.0464
+        },
+        {
+          "word": "'",
+          "probability": 0.0269
+        }
+      ],
+      "mean_p_generate": 0.8872340217232704,
+      "copy_diagnostic": {
+        "argmax_position": 9,
+        "surface_token": "she",
+        "decoded_token": "she",
+        "weight": 0.39277106523513794
+      },
+      "continuation": {
+        "text": "\" i am sure i am not the only person to be able to be the only person in the world . \" \" i am sure i am very",
+        "full_text": "the word was quite new to her , and she repeated it aloud : \" i am sure i am not the only person to be able to be the only person in the world . \" \" i am sure i am very",
+        "continuation_tokens": [
+          "\"",
+          "i",
+          "am",
+          "sure",
+          "i",
+          "am",
+          "not",
+          "the",
+          "only",
+          "person",
+          "to",
+          "be",
+          "able",
+          "to",
+          "be",
+          "the",
+          "only",
+          "person",
+          "in",
+          "the",
+          "world",
+          ".",
+          "\"",
+          "\"",
+          "i",
+          "am",
+          "sure",
+          "i",
+          "am",
+          "very"
+        ]
+      }
+    }
+  ],
+  "sampled": {
+    "prompt_id": 1,
+    "result": {
+      "prompt_id": 1,
+      "top5": [
+        {
+          "word": "the",
+          "probability": 0.1517
+        },
+        {
+          "word": "mr",
+          "probability": 0.0792
+        },
+        {
+          "word": "it",
+          "probability": 0.0773
+        },
+        {
+          "word": "a",
+          "probability": 0.0654
+        },
+        {
+          "word": "she",
+          "probability": 0.0642
+        }
+      ],
+      "mean_p_generate": 0.946292158961296,
+      "copy_diagnostic": {
+        "argmax_position": 2,
+        "surface_token": "a",
+        "decoded_token": "a",
+        "weight": 0.8474501371383667
+      },
+      "continuation": {
+        "text": "miss crawford could not help her , and she felt a great deal too much to think of that ; but she had not thought of it in a very short tone . \" i have been to think of",
+        "full_text": "it is a truth universally acknowledged that miss crawford could not help her , and she felt a great deal too much to think of that ; but she had not thought of it in a very short tone . \" i have been to think of",
+        "continuation_tokens": [
+          "miss",
+          "crawford",
+          "could",
+          "not",
+          "help",
+          "her",
+          ",",
+          "and",
+          "she",
+          "felt",
+          "a",
+          "great",
+          "deal",
+          "too",
+          "much",
+          "to",
+          "think",
+          "of",
+          "that",
+          ";",
+          "but",
+          "she",
+          "had",
+          "not",
+          "thought",
+          "of",
+          "it",
+          "in",
+          "a",
+          "very",
+          "short",
+          "tone",
+          ".",
+          "\"",
+          "i",
+          "have",
+          "been",
+          "to",
+          "think",
+          "of"
+        ]
+      }
+    }
+  },
+  "commands": [
+    {
+      "decoding": "greedy",
+      "argv": [
+        "D:\\Anything\\python\\python.exe",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+        "--checkpoint",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+        "--prompt",
+        "it is a truth universally acknowledged that",
+        "--device",
+        "cuda",
+        "--generate",
+        "--max-len",
+        "30",
+        "--temperature",
+        "0.0",
+        "--top-k",
+        "0",
+        "--json",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p1.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "decoding": "greedy",
+      "argv": [
+        "D:\\Anything\\python\\python.exe",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+        "--checkpoint",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+        "--prompt",
+        "pip was a young orphan",
+        "--device",
+        "cuda",
+        "--generate",
+        "--max-len",
+        "30",
+        "--temperature",
+        "0.0",
+        "--top-k",
+        "0",
+        "--json",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p2.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "decoding": "greedy",
+      "argv": [
+        "D:\\Anything\\python\\python.exe",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+        "--checkpoint",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+        "--prompt",
+        "mr. casaubon had never been a man of",
+        "--device",
+        "cuda",
+        "--generate",
+        "--max-len",
+        "30",
+        "--temperature",
+        "0.0",
+        "--top-k",
+        "0",
+        "--json",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p3.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "decoding": "greedy",
+      "argv": [
+        "D:\\Anything\\python\\python.exe",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+        "--checkpoint",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+        "--prompt",
+        "the word was quite new to her, and she repeated it aloud:",
+        "--device",
+        "cuda",
+        "--generate",
+        "--max-len",
+        "30",
+        "--temperature",
+        "0.0",
+        "--top-k",
+        "0",
+        "--json",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__p4.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "decoding": "sampled",
+      "argv": [
+        "D:\\Anything\\python\\python.exe",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+        "--checkpoint",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+        "--prompt",
+        "it is a truth universally acknowledged that",
+        "--device",
+        "cuda",
+        "--generate",
+        "--max-len",
+        "40",
+        "--temperature",
+        "0.8",
+        "--top-k",
+        "10",
+        "--seed",
+        "1234",
+        "--json",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a01-tied256-base-s42__sampled.json"
+      ],
+      "returncode": 0
+    }
+  ]
+}

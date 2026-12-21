@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "the word was quite new to her, and she repeated it aloud:",
+  "top5": [
+    {
+      "word": "\"",
+      "probability": 0.4209
+    },
+    {
+      "word": "she",
+      "probability": 0.0942
+    },
+    {
+      "word": "and",
+      "probability": 0.0837
+    },
+    {
+      "word": "but",
+      "probability": 0.0656
+    },
+    {
+      "word": "'",
+      "probability": 0.0577
+    }
+  ],
+  "mean_p_generate": 0.9037410736083984,
+  "copy_diagnostic": {
+    "argmax_position": 9,
+    "surface_token": "she",
+    "decoded_token": "she",
+    "weight": 0.5435827970504761
+  },
+  "continuation": {
+    "text": "\" i am sure i am not so much obliged to you , \" said she , \" that i am not to be obliged to be obliged to be",
+    "full_text": "the word was quite new to her , and she repeated it aloud : \" i am sure i am not so much obliged to you , \" said she , \" that i am not to be obliged to be obliged to be",
+    "continuation_tokens": [
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "so",
+      "much",
+      "obliged",
+      "to",
+      "you",
+      ",",
+      "\"",
+      "said",
+      "she",
+      ",",
+      "\"",
+      "that",
+      "i",
+      "am",
+      "not",
+      "to",
+      "be",
+      "obliged",
+      "to",
+      "be",
+      "obliged",
+      "to",
+      "be"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "the word was quite new to her, and she repeated it aloud:",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__p4.json"
+  ]
+}

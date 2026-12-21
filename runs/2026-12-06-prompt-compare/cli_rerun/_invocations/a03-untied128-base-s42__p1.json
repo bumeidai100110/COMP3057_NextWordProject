@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a03-untied128-base-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "it",
+      "probability": 0.1584
+    },
+    {
+      "word": "the",
+      "probability": 0.1076
+    },
+    {
+      "word": "i",
+      "probability": 0.0597
+    },
+    {
+      "word": "there",
+      "probability": 0.0436
+    },
+    {
+      "word": "a",
+      "probability": 0.0337
+    }
+  ],
+  "mean_p_generate": 0.8845311234394709,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.6042711138725281
+  },
+  "continuation": {
+    "text": "it is a great deal better than a man . \" \" i am sure it is a very great thing to be sure , \" said mrs . trevelyan",
+    "full_text": "it is a truth universally acknowledged that it is a great deal better than a man . \" \" i am sure it is a very great thing to be sure , \" said mrs . trevelyan",
+    "continuation_tokens": [
+      "it",
+      "is",
+      "a",
+      "great",
+      "deal",
+      "better",
+      "than",
+      "a",
+      "man",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "it",
+      "is",
+      "a",
+      "very",
+      "great",
+      "thing",
+      "to",
+      "be",
+      "sure",
+      ",",
+      "\"",
+      "said",
+      "mrs",
+      ".",
+      "trevelyan"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a03-untied128-base-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a03-untied128-base-s42__p1.json"
+  ]
+}

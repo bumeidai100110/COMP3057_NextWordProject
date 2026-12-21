@@ -1,0 +1,7 @@
+2026-12-06T03:02:18+08:00 source=t28-gpu-T0028 command=start arm=A08_tied256_interlyr_s43 pid=26164
+2026-12-06T03:13:29+08:00 source=cli command=stop-after-epoch arm=A08_tied256_interlyr_s43 pid=-
+2026-12-06T12:07:31+08:00 source=t30-gpu-T0030 command=start arm=- pid=-
+2026-12-06T12:10:57+08:00 source=t30-gpu-T0030 command=start arm=A08_tied256_interlyr_s43 pid=12272
+2026-12-06T19:07:12+08:00 source=cli command=start arm=A15_tied256_basic_s42 pid=3624
+2026-12-06T23:30:31+08:00 source=cli command=start arm=- pid=-
+2026-12-06T23:39:47+08:00 source=cli command=start arm=A16_tied256_attn_s42 pid=33664

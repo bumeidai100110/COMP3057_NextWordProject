@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "the",
+      "probability": 0.1376
+    },
+    {
+      "word": "she",
+      "probability": 0.1215
+    },
+    {
+      "word": "it",
+      "probability": 0.1092
+    },
+    {
+      "word": "a",
+      "probability": 0.0802
+    },
+    {
+      "word": "mrs",
+      "probability": 0.0548
+    }
+  ],
+  "mean_p_generate": 0.8822073400020599,
+  "copy_diagnostic": {
+    "argmax_position": 0,
+    "surface_token": "it",
+    "decoded_token": "it",
+    "weight": 0.5463506579399109
+  },
+  "continuation": {
+    "text": "the truth is that the truth is that the truth is that the truth is that the truth is that the truth is that the truth is that the truth",
+    "full_text": "it is a truth universally acknowledged that the truth is that the truth is that the truth is that the truth is that the truth is that the truth is that the truth is that the truth",
+    "continuation_tokens": [
+      "the",
+      "truth",
+      "is",
+      "that",
+      "the",
+      "truth",
+      "is",
+      "that",
+      "the",
+      "truth",
+      "is",
+      "that",
+      "the",
+      "truth",
+      "is",
+      "that",
+      "the",
+      "truth",
+      "is",
+      "that",
+      "the",
+      "truth",
+      "is",
+      "that",
+      "the",
+      "truth",
+      "is",
+      "that",
+      "the",
+      "truth"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p1.json"
+  ]
+}

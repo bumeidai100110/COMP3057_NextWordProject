@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "the word was quite new to her, and she repeated it aloud:",
+  "top5": [
+    {
+      "word": "\"",
+      "probability": 0.5009
+    },
+    {
+      "word": "she",
+      "probability": 0.0771
+    },
+    {
+      "word": "but",
+      "probability": 0.0532
+    },
+    {
+      "word": "'",
+      "probability": 0.0443
+    },
+    {
+      "word": "and",
+      "probability": 0.0419
+    }
+  ],
+  "mean_p_generate": 0.8055168271064759,
+  "copy_diagnostic": {
+    "argmax_position": 9,
+    "surface_token": "she",
+    "decoded_token": "she",
+    "weight": 0.42054441571235657
+  },
+  "continuation": {
+    "text": "\" i don't know what i have done , \" said mrs . dodd . \" i don't know what i have done , \" said the doctor . \"",
+    "full_text": "the word was quite new to her , and she repeated it aloud : \" i don't know what i have done , \" said mrs . dodd . \" i don't know what i have done , \" said the doctor . \"",
+    "continuation_tokens": [
+      "\"",
+      "i",
+      "don't",
+      "know",
+      "what",
+      "i",
+      "have",
+      "done",
+      ",",
+      "\"",
+      "said",
+      "mrs",
+      ".",
+      "dodd",
+      ".",
+      "\"",
+      "i",
+      "don't",
+      "know",
+      "what",
+      "i",
+      "have",
+      "done",
+      ",",
+      "\"",
+      "said",
+      "the",
+      "doctor",
+      ".",
+      "\""
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a04-tied256-base-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "the word was quite new to her, and she repeated it aloud:",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a04-tied256-base-s43__p4.json"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "the word was quite new to her, and she repeated it aloud:",
+  "top5": [
+    {
+      "word": "\"",
+      "probability": 0.4244
+    },
+    {
+      "word": "and",
+      "probability": 0.0931
+    },
+    {
+      "word": "she",
+      "probability": 0.0734
+    },
+    {
+      "word": "but",
+      "probability": 0.0466
+    },
+    {
+      "word": "it",
+      "probability": 0.0464
+    }
+  ],
+  "mean_p_generate": 0.8585362076759339,
+  "copy_diagnostic": {
+    "argmax_position": 8,
+    "surface_token": "and",
+    "decoded_token": "and",
+    "weight": 0.41479453444480896
+  },
+  "continuation": {
+    "text": "\" i am sure you will not be able to make me happy . \" \" i am sure i am not sure of that . \" \" i am",
+    "full_text": "the word was quite new to her , and she repeated it aloud : \" i am sure you will not be able to make me happy . \" \" i am sure i am not sure of that . \" \" i am",
+    "continuation_tokens": [
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "you",
+      "will",
+      "not",
+      "be",
+      "able",
+      "to",
+      "make",
+      "me",
+      "happy",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am",
+      "sure",
+      "i",
+      "am",
+      "not",
+      "sure",
+      "of",
+      "that",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "am"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "the word was quite new to her, and she repeated it aloud:",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__p4.json"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "attempt": "02 (resume from epoch_12.pt)",
+  "sampled_at": "2026-12-04T14:22:42+08:00",
+  "device_side": {
+    "lock_requested_mhz": 1900,
+    "sm_mhz": 1905,
+    "max_sm_mhz": 3105,
+    "temp_c": 79.21,
+    "power_w": 78.24,
+    "util_pct": 63.0,
+    "verdict": "locked to the 1900 step; sm sits far below the 3105 MHz max boost"
+  },
+  "contract_field": {
+    "path": "runs/2026-12-03-corpus-v2/a03-untied128-base-s42/launch_contract.json",
+    "COMP3057_LOCK_MHZ": "0",
+    "status": "RECORD DEFECT, not device state",
+    "cause": "the resume path resolved the lock through thermal_state.resolve_lock_mhz, which returns None once clock locking was retired; the arm-level lock_mhz was never forwarded, so the contract recorded 0 while arch_arm.ps1 still applied its fixed 1900 default via gpu_thermal_log.py --lock-mhz",
+    "fix": "train_queue._resolve_arm_lock now prefers arm['lock_mhz']; arch_arm.ps1 honours COMP3057_LOCK_MHZ; regression covered by ResumeLockPassthroughTests",
+    "bound_at": "next runner start (the running runner process still loads the pre-fix module)"
+  },
+  "attempt02_clock_lock_authority": {
+    "source": "gpu_thermal_log.py issues -lgc only when --lock-mhz > 0 and records the requested/actual pair in thermal-attempt02.json",
+    "expected": "enabled=true, requested_mhz=1900, actual_mhz~=1905, acquired=true",
+    "note": "where attempt02 and the contract disagree, attempt02 is authoritative"
+  }
+}

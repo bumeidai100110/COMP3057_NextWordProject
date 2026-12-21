@@ -1,0 +1,2126 @@
+{
+  "oov_comparisons": [
+    {
+      "book_id": 145,
+      "title": "Middlemarch",
+      "target": "lydgate",
+      "prompt": "a reason for detesting each other . \" \" not when they are interesting and agreeable . i hear that mr . lydgate is both . \" \" oh , mr .",
+      "context_tokens": [
+        "a",
+        "reason",
+        "for",
+        "detesting",
+        "each",
+        "other",
+        ".",
+        "\"",
+        "\"",
+        "not",
+        "when",
+        "they",
+        "are",
+        "interesting",
+        "and",
+        "agreeable",
+        ".",
+        "i",
+        "hear",
+        "that",
+        "mr",
+        ".",
+        "lydgate",
+        "is",
+        "both",
+        ".",
+        "\"",
+        "\"",
+        "oh",
+        ",",
+        "mr",
+        "."
+      ],
+      "models": {
+        "A15_basic": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "glascock",
+              "probability": 0.07330537587404251
+            },
+            {
+              "word": "burgess",
+              "probability": 0.06564612686634064
+            },
+            {
+              "word": "crawley",
+              "probability": 0.05652426555752754
+            },
+            {
+              "word": "robarts",
+              "probability": 0.04857352748513222
+            },
+            {
+              "word": "gibson",
+              "probability": 0.04649599269032478
+            }
+          ],
+          "mean_p_generate": null,
+          "copy_diagnostic": null,
+          "copy_attention": null
+        },
+        "A01_both": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "thorpe",
+              "probability": 0.08235245943069458
+            },
+            {
+              "word": "morland",
+              "probability": 0.05625714734196663
+            },
+            {
+              "word": "darcy",
+              "probability": 0.03987186774611473
+            },
+            {
+              "word": "bingley",
+              "probability": 0.03491999953985214
+            },
+            {
+              "word": "gibson",
+              "probability": 0.032709553837776184
+            }
+          ],
+          "mean_p_generate": 0.7476376295089722,
+          "copy_diagnostic": {
+            "argmax_position": 22,
+            "surface_token": "lydgate",
+            "decoded_token": "<unk>",
+            "weight": 0.9896289706230164
+          },
+          "copy_attention": [
+            9.1e-05,
+            1e-06,
+            0.000141,
+            0.001191,
+            0.000633,
+            2e-05,
+            4.2e-05,
+            1.3e-05,
+            1.2e-05,
+            0.00078,
+            1.3e-05,
+            8.4e-05,
+            5.1e-05,
+            7e-06,
+            0.001883,
+            0.000105,
+            2.6e-05,
+            7.8e-05,
+            2e-06,
+            8.1e-05,
+            0.000463,
+            1.4e-05,
+            0.989629,
+            0.000347,
+            0.000393,
+            1.6e-05,
+            0.00021,
+            2.2e-05,
+            0.000114,
+            0.000533,
+            0.002936,
+            7.1e-05
+          ]
+        },
+        "A20_full38": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "armadale",
+              "probability": 0.021363887935876846
+            },
+            {
+              "word": "darcy",
+              "probability": 0.020610680803656578
+            },
+            {
+              "word": "crawford",
+              "probability": 0.01942942477762699
+            },
+            {
+              "word": "knightley",
+              "probability": 0.01848752796649933
+            },
+            {
+              "word": "rochester",
+              "probability": 0.01644246093928814
+            }
+          ],
+          "mean_p_generate": 0.4464472532272339,
+          "copy_diagnostic": {
+            "argmax_position": 22,
+            "surface_token": "lydgate",
+            "decoded_token": "<unk>",
+            "weight": 0.9683634042739868
+          },
+          "copy_attention": [
+            0.008304,
+            1e-05,
+            0.00082,
+            0.004086,
+            0.013034,
+            7.6e-05,
+            2.2e-05,
+            0.000131,
+            7.7e-05,
+            0.000128,
+            0.000366,
+            8.4e-05,
+            2.1e-05,
+            3.1e-05,
+            0.000301,
+            0.000102,
+            3.3e-05,
+            0.000249,
+            1.1e-05,
+            0.0001,
+            0.000612,
+            1.3e-05,
+            0.968363,
+            0.000879,
+            0.000202,
+            5.4e-05,
+            7.4e-05,
+            4.7e-05,
+            1e-06,
+            6.3e-05,
+            0.001695,
+            1.1e-05
+          ]
+        },
+        "A21v2_openvocab": {
+          "open_vocab": true,
+          "top5": [
+            {
+              "word": "lydgate",
+              "probability": 0.436223566532135
+            },
+            {
+              "word": "knightley",
+              "probability": 0.06008626148104668
+            },
+            {
+              "word": "gibson",
+              "probability": 0.04609140381217003
+            },
+            {
+              "word": "elton",
+              "probability": 0.02583819068968296
+            },
+            {
+              "word": "weston",
+              "probability": 0.02033260464668274
+            }
+          ],
+          "mean_p_generate": 0.5634453892707825,
+          "copy_diagnostic": {
+            "argmax_position": 22,
+            "surface_token": "lydgate",
+            "decoded_token": "<unk>",
+            "weight": 0.9992417097091675
+          },
+          "copy_attention": [
+            6.3e-05,
+            0.0,
+            2e-06,
+            0.000529,
+            9e-05,
+            4e-06,
+            0.0,
+            0.0,
+            0.0,
+            5.3e-05,
+            4e-06,
+            0.0,
+            0.0,
+            0.0,
+            1e-06,
+            0.0,
+            0.0,
+            1e-06,
+            0.0,
+            4e-06,
+            1e-06,
+            0.0,
+            0.999242,
+            2e-06,
+            2e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1e-06,
+            0.0
+          ]
+        },
+        "A21v2_closedvocab": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "knightley",
+              "probability": 0.06008626148104668
+            },
+            {
+              "word": "gibson",
+              "probability": 0.04609140381217003
+            },
+            {
+              "word": "elton",
+              "probability": 0.02583819068968296
+            },
+            {
+              "word": "weston",
+              "probability": 0.02033260464668274
+            },
+            {
+              "word": "barfoot",
+              "probability": 0.02002023532986641
+            }
+          ],
+          "mean_p_generate": 0.5634453892707825,
+          "copy_diagnostic": {
+            "argmax_position": 22,
+            "surface_token": "lydgate",
+            "decoded_token": "<unk>",
+            "weight": 0.9992417097091675
+          },
+          "copy_attention": [
+            6.3e-05,
+            0.0,
+            2e-06,
+            0.000529,
+            9e-05,
+            4e-06,
+            0.0,
+            0.0,
+            0.0,
+            5.3e-05,
+            4e-06,
+            0.0,
+            0.0,
+            0.0,
+            1e-06,
+            0.0,
+            0.0,
+            1e-06,
+            0.0,
+            4e-06,
+            1e-06,
+            0.0,
+            0.999242,
+            2e-06,
+            2e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1e-06,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "book_id": 145,
+      "title": "Middlemarch",
+      "target": "waule",
+      "prompt": "mrs . waule in it , i understand how yellow can have been worn for mourning . that gig seems to me more funereal than a hearse . but then mrs .",
+      "context_tokens": [
+        "mrs",
+        ".",
+        "waule",
+        "in",
+        "it",
+        ",",
+        "i",
+        "understand",
+        "how",
+        "yellow",
+        "can",
+        "have",
+        "been",
+        "worn",
+        "for",
+        "mourning",
+        ".",
+        "that",
+        "gig",
+        "seems",
+        "to",
+        "me",
+        "more",
+        "funereal",
+        "than",
+        "a",
+        "hearse",
+        ".",
+        "but",
+        "then",
+        "mrs",
+        "."
+      ],
+      "models": {
+        "A15_basic": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "bute",
+              "probability": 0.17834371328353882
+            },
+            {
+              "word": "wragge",
+              "probability": 0.07974182814359665
+            },
+            {
+              "word": "dodd",
+              "probability": 0.06751086562871933
+            },
+            {
+              "word": "lecount",
+              "probability": 0.06462674587965012
+            },
+            {
+              "word": "crawley",
+              "probability": 0.032672036439180374
+            }
+          ],
+          "mean_p_generate": null,
+          "copy_diagnostic": null,
+          "copy_attention": null
+        },
+        "A01_both": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "sedley",
+              "probability": 0.15581120550632477
+            },
+            {
+              "word": "poyser",
+              "probability": 0.09301027655601501
+            },
+            {
+              "word": "french",
+              "probability": 0.04045867547392845
+            },
+            {
+              "word": "o'dowd",
+              "probability": 0.0287206768989563
+            },
+            {
+              "word": "wragge",
+              "probability": 0.028264161199331284
+            }
+          ],
+          "mean_p_generate": 0.6645140051841736,
+          "copy_diagnostic": {
+            "argmax_position": 2,
+            "surface_token": "waule",
+            "decoded_token": "<unk>",
+            "weight": 0.9994292855262756
+          },
+          "copy_attention": [
+            2.2e-05,
+            2e-06,
+            0.999429,
+            0.000107,
+            9.4e-05,
+            1.1e-05,
+            3e-06,
+            3e-06,
+            9e-06,
+            7e-06,
+            2.6e-05,
+            7e-06,
+            2e-06,
+            3e-06,
+            3e-06,
+            2.4e-05,
+            5e-06,
+            2.5e-05,
+            2.7e-05,
+            3.8e-05,
+            6e-06,
+            8e-05,
+            3e-06,
+            1e-06,
+            1e-06,
+            0.0,
+            5e-06,
+            1e-06,
+            2e-06,
+            5e-06,
+            4.2e-05,
+            6e-06
+          ]
+        },
+        "A20_full38": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "wragge",
+              "probability": 0.031638726592063904
+            },
+            {
+              "word": "peckover",
+              "probability": 0.018846673890948296
+            },
+            {
+              "word": "berry",
+              "probability": 0.01798345148563385
+            },
+            {
+              "word": "widdowson",
+              "probability": 0.0178182665258646
+            },
+            {
+              "word": "poyser",
+              "probability": 0.01708083786070347
+            }
+          ],
+          "mean_p_generate": 0.4959835708141327,
+          "copy_diagnostic": {
+            "argmax_position": 2,
+            "surface_token": "waule",
+            "decoded_token": "<unk>",
+            "weight": 0.999420166015625
+          },
+          "copy_attention": [
+            7.7e-05,
+            1e-06,
+            0.99942,
+            4e-06,
+            0.000204,
+            1e-06,
+            2e-06,
+            1e-06,
+            1e-06,
+            7e-05,
+            0.0,
+            2e-06,
+            7e-06,
+            2e-06,
+            6e-06,
+            2.1e-05,
+            1e-06,
+            9e-06,
+            7.5e-05,
+            2e-06,
+            1e-05,
+            5e-06,
+            0.0,
+            2.9e-05,
+            0.0,
+            2e-06,
+            3e-06,
+            0.0,
+            1.7e-05,
+            2e-05,
+            7e-06,
+            1e-06
+          ]
+        },
+        "A21v2_openvocab": {
+          "open_vocab": true,
+          "top5": [
+            {
+              "word": "waule",
+              "probability": 0.38119736313819885
+            },
+            {
+              "word": "joe",
+              "probability": 0.045904647558927536
+            },
+            {
+              "word": "o'dowd",
+              "probability": 0.04105988144874573
+            },
+            {
+              "word": "bute",
+              "probability": 0.03661003336310387
+            },
+            {
+              "word": "newcome",
+              "probability": 0.03496704623103142
+            }
+          ],
+          "mean_p_generate": 0.6187765598297119,
+          "copy_diagnostic": {
+            "argmax_position": 2,
+            "surface_token": "waule",
+            "decoded_token": "<unk>",
+            "weight": 0.9999315738677979
+          },
+          "copy_attention": [
+            0.0,
+            0.0,
+            0.999932,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            6.3e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "A21v2_closedvocab": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "joe",
+              "probability": 0.045904647558927536
+            },
+            {
+              "word": "o'dowd",
+              "probability": 0.04105988144874573
+            },
+            {
+              "word": "bute",
+              "probability": 0.03661003336310387
+            },
+            {
+              "word": "newcome",
+              "probability": 0.03496704623103142
+            },
+            {
+              "word": "reed",
+              "probability": 0.023906050249934196
+            }
+          ],
+          "mean_p_generate": 0.6187765598297119,
+          "copy_diagnostic": {
+            "argmax_position": 2,
+            "surface_token": "waule",
+            "decoded_token": "<unk>",
+            "weight": 0.9999315738677979
+          },
+          "copy_attention": [
+            0.0,
+            0.0,
+            0.999932,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            6.3e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "book_id": 145,
+      "title": "Middlemarch",
+      "target": "taxing",
+      "prompt": "going forward . \" well , but now , casaubon , such deep studies , classics , mathematics , that kind of thing , are too taxing for a woman - too",
+      "context_tokens": [
+        "going",
+        "forward",
+        ".",
+        "\"",
+        "well",
+        ",",
+        "but",
+        "now",
+        ",",
+        "casaubon",
+        ",",
+        "such",
+        "deep",
+        "studies",
+        ",",
+        "classics",
+        ",",
+        "mathematics",
+        ",",
+        "that",
+        "kind",
+        "of",
+        "thing",
+        ",",
+        "are",
+        "too",
+        "taxing",
+        "for",
+        "a",
+        "woman",
+        "-",
+        "too"
+      ],
+      "models": {
+        "A15_basic": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": ".",
+              "probability": 0.16514043509960175
+            },
+            {
+              "word": ",",
+              "probability": 0.15791206061840057
+            },
+            {
+              "word": "-",
+              "probability": 0.07574954628944397
+            },
+            {
+              "word": "much",
+              "probability": 0.0518949069082737
+            },
+            {
+              "word": ";",
+              "probability": 0.026235252618789673
+            }
+          ],
+          "mean_p_generate": null,
+          "copy_diagnostic": null,
+          "copy_attention": null
+        },
+        "A01_both": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "deep",
+              "probability": 0.09692218154668808
+            },
+            {
+              "word": "much",
+              "probability": 0.0699603259563446
+            },
+            {
+              "word": ",",
+              "probability": 0.0604117177426815
+            },
+            {
+              "word": ".",
+              "probability": 0.04213244840502739
+            },
+            {
+              "word": "-",
+              "probability": 0.013119473122060299
+            }
+          ],
+          "mean_p_generate": 0.649228572845459,
+          "copy_diagnostic": {
+            "argmax_position": 26,
+            "surface_token": "taxing",
+            "decoded_token": "<unk>",
+            "weight": 0.5339766144752502
+          },
+          "copy_attention": [
+            5.3e-05,
+            0.000363,
+            0.022855,
+            1.9e-05,
+            0.002803,
+            0.03817,
+            7.9e-05,
+            0.000622,
+            0.041827,
+            0.001029,
+            0.015244,
+            0.000313,
+            0.272864,
+            0.004942,
+            0.022604,
+            0.001029,
+            0.008877,
+            0.000121,
+            0.001483,
+            2.3e-05,
+            0.000491,
+            0.001518,
+            0.000146,
+            0.005934,
+            5.1e-05,
+            3.1e-05,
+            0.533977,
+            0.008662,
+            0.001459,
+            0.001025,
+            0.01118,
+            0.000206
+          ]
+        },
+        "A20_full38": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": ",",
+              "probability": 0.08911356329917908
+            },
+            {
+              "word": "much",
+              "probability": 0.06943313777446747
+            },
+            {
+              "word": "deep",
+              "probability": 0.03822376951575279
+            },
+            {
+              "word": ".",
+              "probability": 0.03090829774737358
+            },
+            {
+              "word": "well",
+              "probability": 0.023941049352288246
+            }
+          ],
+          "mean_p_generate": 0.5210177302360535,
+          "copy_diagnostic": {
+            "argmax_position": 26,
+            "surface_token": "taxing",
+            "decoded_token": "<unk>",
+            "weight": 0.7164589762687683
+          },
+          "copy_attention": [
+            0.000241,
+            0.000304,
+            0.033132,
+            0.000134,
+            0.00027,
+            0.015364,
+            0.000307,
+            0.000118,
+            0.009555,
+            0.000362,
+            0.014851,
+            0.000238,
+            0.079253,
+            0.00304,
+            0.049312,
+            0.000269,
+            0.010042,
+            0.000313,
+            0.015539,
+            6.9e-05,
+            0.011302,
+            0.003163,
+            0.000404,
+            0.018837,
+            8e-05,
+            0.003258,
+            0.716459,
+            0.000847,
+            0.001508,
+            0.001255,
+            0.009896,
+            0.000276
+          ]
+        },
+        "A21v2_openvocab": {
+          "open_vocab": true,
+          "top5": [
+            {
+              "word": "taxing",
+              "probability": 0.34256434440612793
+            },
+            {
+              "word": "much",
+              "probability": 0.10839085280895233
+            },
+            {
+              "word": "well",
+              "probability": 0.024239059537649155
+            },
+            {
+              "word": "good",
+              "probability": 0.02155524678528309
+            },
+            {
+              "word": ",",
+              "probability": 0.020921312272548676
+            }
+          ],
+          "mean_p_generate": 0.648257315158844,
+          "copy_diagnostic": {
+            "argmax_position": 26,
+            "surface_token": "taxing",
+            "decoded_token": "<unk>",
+            "weight": 0.9739061594009399
+          },
+          "copy_attention": [
+            0.000902,
+            3e-06,
+            0.001663,
+            2e-06,
+            0.001351,
+            0.000389,
+            4.4e-05,
+            0.000414,
+            0.000429,
+            0.000571,
+            0.001003,
+            0.000173,
+            0.012206,
+            0.000223,
+            0.001561,
+            0.000135,
+            0.000687,
+            2.5e-05,
+            2.2e-05,
+            1.5e-05,
+            0.000245,
+            2.7e-05,
+            1e-05,
+            0.001435,
+            8.9e-05,
+            8.1e-05,
+            0.973906,
+            0.000369,
+            7.6e-05,
+            0.000107,
+            0.001712,
+            0.000127
+          ]
+        },
+        "A21v2_closedvocab": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "much",
+              "probability": 0.10839085280895233
+            },
+            {
+              "word": "well",
+              "probability": 0.024239059537649155
+            },
+            {
+              "word": "good",
+              "probability": 0.02155524678528309
+            },
+            {
+              "word": ",",
+              "probability": 0.020921312272548676
+            },
+            {
+              "word": "late",
+              "probability": 0.01513134129345417
+            }
+          ],
+          "mean_p_generate": 0.648257315158844,
+          "copy_diagnostic": {
+            "argmax_position": 26,
+            "surface_token": "taxing",
+            "decoded_token": "<unk>",
+            "weight": 0.9739061594009399
+          },
+          "copy_attention": [
+            0.000902,
+            3e-06,
+            0.001663,
+            2e-06,
+            0.001351,
+            0.000389,
+            4.4e-05,
+            0.000414,
+            0.000429,
+            0.000571,
+            0.001003,
+            0.000173,
+            0.012206,
+            0.000223,
+            0.001561,
+            0.000135,
+            0.000687,
+            2.5e-05,
+            2.2e-05,
+            1.5e-05,
+            0.000245,
+            2.7e-05,
+            1e-05,
+            0.001435,
+            8.9e-05,
+            8.1e-05,
+            0.973906,
+            0.000369,
+            7.6e-05,
+            0.000107,
+            0.001712,
+            0.000127
+          ]
+        }
+      }
+    },
+    {
+      "book_id": 153,
+      "title": "Jude the Obscure",
+      "target": "phillotson",
+      "prompt": "you know anything of him - mr . phillotson ? a parson somewhere about the county i think he is . \" \" no - i only know of one mr .",
+      "context_tokens": [
+        "you",
+        "know",
+        "anything",
+        "of",
+        "him",
+        "-",
+        "mr",
+        ".",
+        "phillotson",
+        "?",
+        "a",
+        "parson",
+        "somewhere",
+        "about",
+        "the",
+        "county",
+        "i",
+        "think",
+        "he",
+        "is",
+        ".",
+        "\"",
+        "\"",
+        "no",
+        "-",
+        "i",
+        "only",
+        "know",
+        "of",
+        "one",
+        "mr",
+        "."
+      ],
+      "models": {
+        "A15_basic": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "sowerby",
+              "probability": 0.06666737794876099
+            },
+            {
+              "word": "gibson",
+              "probability": 0.06336614489555359
+            },
+            {
+              "word": "glascock",
+              "probability": 0.05267203971743584
+            },
+            {
+              "word": "crawley",
+              "probability": 0.03906955197453499
+            },
+            {
+              "word": "robarts",
+              "probability": 0.027757221832871437
+            }
+          ],
+          "mean_p_generate": null,
+          "copy_diagnostic": null,
+          "copy_attention": null
+        },
+        "A01_both": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "sowerby",
+              "probability": 0.06552169471979141
+            },
+            {
+              "word": "robarts",
+              "probability": 0.05927913635969162
+            },
+            {
+              "word": "springrove",
+              "probability": 0.025878719985485077
+            },
+            {
+              "word": "supplehouse",
+              "probability": 0.017926113680005074
+            },
+            {
+              "word": "stanbury",
+              "probability": 0.01667085476219654
+            }
+          ],
+          "mean_p_generate": 0.561661958694458,
+          "copy_diagnostic": {
+            "argmax_position": 8,
+            "surface_token": "phillotson",
+            "decoded_token": "<unk>",
+            "weight": 0.9985862970352173
+          },
+          "copy_attention": [
+            5.9e-05,
+            3e-06,
+            3e-06,
+            4e-06,
+            7e-06,
+            1.2e-05,
+            6.3e-05,
+            2.9e-05,
+            0.998586,
+            8e-06,
+            0.000777,
+            7e-06,
+            3.1e-05,
+            1.4e-05,
+            4.7e-05,
+            2e-06,
+            7.7e-05,
+            5e-06,
+            2e-06,
+            3.9e-05,
+            3.2e-05,
+            9.2e-05,
+            2e-06,
+            7e-06,
+            1.3e-05,
+            1.9e-05,
+            3e-06,
+            1e-06,
+            6e-06,
+            6e-06,
+            3.6e-05,
+            8e-06
+          ]
+        },
+        "A20_full38": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "glascock",
+              "probability": 0.025407033041119576
+            },
+            {
+              "word": "armadale",
+              "probability": 0.024127541109919548
+            },
+            {
+              "word": "smith",
+              "probability": 0.014945396222174168
+            },
+            {
+              "word": "harold",
+              "probability": 0.01457242388278246
+            },
+            {
+              "word": "jaggers",
+              "probability": 0.013403509743511677
+            }
+          ],
+          "mean_p_generate": 0.5951812267303467,
+          "copy_diagnostic": {
+            "argmax_position": 8,
+            "surface_token": "phillotson",
+            "decoded_token": "<unk>",
+            "weight": 0.9990046620368958
+          },
+          "copy_attention": [
+            0.000212,
+            2e-06,
+            2e-06,
+            1.2e-05,
+            3.5e-05,
+            9e-06,
+            0.000144,
+            2e-06,
+            0.999005,
+            0.0,
+            4.4e-05,
+            4e-06,
+            7.1e-05,
+            1e-05,
+            9.1e-05,
+            1e-06,
+            1.9e-05,
+            1e-06,
+            0.00017,
+            2.9e-05,
+            4e-06,
+            1e-06,
+            1e-06,
+            1.4e-05,
+            0.0,
+            6.8e-05,
+            4e-06,
+            1e-06,
+            1e-06,
+            3e-06,
+            3.7e-05,
+            1e-06
+          ]
+        },
+        "A21v2_openvocab": {
+          "open_vocab": true,
+          "top5": [
+            {
+              "word": "phillotson",
+              "probability": 0.4298493266105652
+            },
+            {
+              "word": "sowerby",
+              "probability": 0.14846716821193695
+            },
+            {
+              "word": "robarts",
+              "probability": 0.04355030134320259
+            },
+            {
+              "word": "harold",
+              "probability": 0.026680707931518555
+            },
+            {
+              "word": "gibson",
+              "probability": 0.019859185442328453
+            }
+          ],
+          "mean_p_generate": 0.5701360106468201,
+          "copy_diagnostic": {
+            "argmax_position": 8,
+            "surface_token": "phillotson",
+            "decoded_token": "<unk>",
+            "weight": 0.9999657869338989
+          },
+          "copy_attention": [
+            0.0,
+            0.0,
+            1e-06,
+            0.0,
+            2e-06,
+            0.0,
+            5e-06,
+            0.0,
+            0.999966,
+            0.0,
+            6e-06,
+            0.0,
+            1e-06,
+            0.0,
+            3e-06,
+            1.1e-05,
+            0.0,
+            1e-06,
+            3e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "A21v2_closedvocab": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "sowerby",
+              "probability": 0.14846716821193695
+            },
+            {
+              "word": "robarts",
+              "probability": 0.04355030134320259
+            },
+            {
+              "word": "harold",
+              "probability": 0.026680707931518555
+            },
+            {
+              "word": "gibson",
+              "probability": 0.019859185442328453
+            },
+            {
+              "word": "fothergill",
+              "probability": 0.014935479499399662
+            }
+          ],
+          "mean_p_generate": 0.5701360106468201,
+          "copy_diagnostic": {
+            "argmax_position": 8,
+            "surface_token": "phillotson",
+            "decoded_token": "<unk>",
+            "weight": 0.9999657869338989
+          },
+          "copy_attention": [
+            0.0,
+            0.0,
+            1e-06,
+            0.0,
+            2e-06,
+            0.0,
+            5e-06,
+            0.0,
+            0.999966,
+            0.0,
+            6e-06,
+            0.0,
+            1e-06,
+            0.0,
+            3e-06,
+            1.1e-05,
+            0.0,
+            1e-06,
+            3e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "book_id": 153,
+      "title": "Jude the Obscure",
+      "target": "christminster",
+      "prompt": "lord , no ! you didn't grow up hereabout , or you wouldn't ask such as that . we've never had anything to do with folk in christminster , nor folk in",
+      "context_tokens": [
+        "lord",
+        ",",
+        "no",
+        "!",
+        "you",
+        "didn't",
+        "grow",
+        "up",
+        "hereabout",
+        ",",
+        "or",
+        "you",
+        "wouldn't",
+        "ask",
+        "such",
+        "as",
+        "that",
+        ".",
+        "we've",
+        "never",
+        "had",
+        "anything",
+        "to",
+        "do",
+        "with",
+        "folk",
+        "in",
+        "christminster",
+        ",",
+        "nor",
+        "folk",
+        "in"
+      ],
+      "models": {
+        "A15_basic": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "the",
+              "probability": 0.4111674129962921
+            },
+            {
+              "word": "a",
+              "probability": 0.07847514748573303
+            },
+            {
+              "word": "their",
+              "probability": 0.04470304399728775
+            },
+            {
+              "word": "our",
+              "probability": 0.026041503995656967
+            },
+            {
+              "word": "my",
+              "probability": 0.019370166584849358
+            }
+          ],
+          "mean_p_generate": null,
+          "copy_diagnostic": null,
+          "copy_attention": null
+        },
+        "A01_both": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "the",
+              "probability": 0.2268398106098175
+            },
+            {
+              "word": "a",
+              "probability": 0.07680731266736984
+            },
+            {
+              "word": "his",
+              "probability": 0.032298799604177475
+            },
+            {
+              "word": "any",
+              "probability": 0.024024678394198418
+            },
+            {
+              "word": "my",
+              "probability": 0.023474493995308876
+            }
+          ],
+          "mean_p_generate": 0.8462330102920532,
+          "copy_diagnostic": {
+            "argmax_position": 27,
+            "surface_token": "christminster",
+            "decoded_token": "<unk>",
+            "weight": 0.9118881821632385
+          },
+          "copy_attention": [
+            0.017562,
+            0.00021,
+            0.00148,
+            0.001129,
+            0.00538,
+            2.6e-05,
+            4.4e-05,
+            0.000177,
+            0.000122,
+            0.000473,
+            0.00024,
+            0.010341,
+            7e-06,
+            3e-05,
+            0.009477,
+            0.000534,
+            0.018191,
+            0.003823,
+            9.6e-05,
+            8.9e-05,
+            0.000746,
+            0.000362,
+            0.000268,
+            0.000356,
+            0.001782,
+            0.01,
+            0.002952,
+            0.911888,
+            0.001466,
+            5.5e-05,
+            0.000246,
+            0.000447
+          ]
+        },
+        "A20_full38": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "the",
+              "probability": 0.18978449702262878
+            },
+            {
+              "word": "a",
+              "probability": 0.1094515472650528
+            },
+            {
+              "word": "their",
+              "probability": 0.03773701190948486
+            },
+            {
+              "word": "that",
+              "probability": 0.02276884950697422
+            },
+            {
+              "word": "this",
+              "probability": 0.016652153804898262
+            }
+          ],
+          "mean_p_generate": 0.8836985230445862,
+          "copy_diagnostic": {
+            "argmax_position": 27,
+            "surface_token": "christminster",
+            "decoded_token": "<unk>",
+            "weight": 0.9658311009407043
+          },
+          "copy_attention": [
+            9.6e-05,
+            8.1e-05,
+            3.4e-05,
+            0.000149,
+            0.006723,
+            1e-06,
+            9e-06,
+            9e-06,
+            8.8e-05,
+            9.2e-05,
+            6e-06,
+            0.00228,
+            1.8e-05,
+            3e-06,
+            0.002735,
+            0.001439,
+            0.002268,
+            0.001213,
+            1.8e-05,
+            6.1e-05,
+            3.8e-05,
+            0.0007,
+            0.002419,
+            7e-05,
+            0.000209,
+            0.011792,
+            0.000152,
+            0.965831,
+            0.000531,
+            5e-06,
+            0.000841,
+            8.7e-05
+          ]
+        },
+        "A21v2_openvocab": {
+          "open_vocab": true,
+          "top5": [
+            {
+              "word": "christminster",
+              "probability": 0.3534250855445862
+            },
+            {
+              "word": "the",
+              "probability": 0.13771775364875793
+            },
+            {
+              "word": "that",
+              "probability": 0.036555130034685135
+            },
+            {
+              "word": "their",
+              "probability": 0.027190590277314186
+            },
+            {
+              "word": "our",
+              "probability": 0.019152190536260605
+            }
+          ],
+          "mean_p_generate": 0.6462057828903198,
+          "copy_diagnostic": {
+            "argmax_position": 27,
+            "surface_token": "christminster",
+            "decoded_token": "<unk>",
+            "weight": 0.9989566802978516
+          },
+          "copy_attention": [
+            4e-06,
+            0.0,
+            5.3e-05,
+            0.0,
+            1.5e-05,
+            0.0,
+            1.3e-05,
+            1e-06,
+            4e-05,
+            1e-06,
+            0.0,
+            1.6e-05,
+            0.0,
+            1e-06,
+            0.000222,
+            4e-06,
+            8.7e-05,
+            0.0,
+            0.0,
+            0.0,
+            4e-06,
+            1.2e-05,
+            0.0,
+            1e-06,
+            2e-06,
+            0.000153,
+            3e-06,
+            0.998957,
+            3.9e-05,
+            0.0,
+            0.000371,
+            0.0
+          ]
+        },
+        "A21v2_closedvocab": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "the",
+              "probability": 0.13771775364875793
+            },
+            {
+              "word": "that",
+              "probability": 0.036555130034685135
+            },
+            {
+              "word": "their",
+              "probability": 0.027190590277314186
+            },
+            {
+              "word": "our",
+              "probability": 0.019152190536260605
+            },
+            {
+              "word": "a",
+              "probability": 0.01653539575636387
+            }
+          ],
+          "mean_p_generate": 0.6462057828903198,
+          "copy_diagnostic": {
+            "argmax_position": 27,
+            "surface_token": "christminster",
+            "decoded_token": "<unk>",
+            "weight": 0.9989566802978516
+          },
+          "copy_attention": [
+            4e-06,
+            0.0,
+            5.3e-05,
+            0.0,
+            1.5e-05,
+            0.0,
+            1.3e-05,
+            1e-06,
+            4e-05,
+            1e-06,
+            0.0,
+            1.6e-05,
+            0.0,
+            1e-06,
+            0.000222,
+            4e-06,
+            8.7e-05,
+            0.0,
+            0.0,
+            0.0,
+            4e-06,
+            1.2e-05,
+            0.0,
+            1e-06,
+            2e-06,
+            0.000153,
+            3e-06,
+            0.998957,
+            3.9e-05,
+            0.0,
+            0.000371,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "book_id": 153,
+      "title": "Jude the Obscure",
+      "target": "aldbrickham",
+      "prompt": "surely ? \" \" yes , enough as country notions go . but in town the men expect more , and when i was barmaid at aldbrickham - \" \" barmaid at",
+      "context_tokens": [
+        "surely",
+        "?",
+        "\"",
+        "\"",
+        "yes",
+        ",",
+        "enough",
+        "as",
+        "country",
+        "notions",
+        "go",
+        ".",
+        "but",
+        "in",
+        "town",
+        "the",
+        "men",
+        "expect",
+        "more",
+        ",",
+        "and",
+        "when",
+        "i",
+        "was",
+        "barmaid",
+        "at",
+        "aldbrickham",
+        "-",
+        "\"",
+        "\"",
+        "barmaid",
+        "at"
+      ],
+      "models": {
+        "A15_basic": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "the",
+              "probability": 0.2147168070077896
+            },
+            {
+              "word": "this",
+              "probability": 0.03359270095825195
+            },
+            {
+              "word": "that",
+              "probability": 0.025339841842651367
+            },
+            {
+              "word": "a",
+              "probability": 0.024018293246626854
+            },
+            {
+              "word": "all",
+              "probability": 0.020859098061919212
+            }
+          ],
+          "mean_p_generate": null,
+          "copy_diagnostic": null,
+          "copy_attention": null
+        },
+        "A01_both": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "the",
+              "probability": 0.26412490010261536
+            },
+            {
+              "word": "all",
+              "probability": 0.05462061986327171
+            },
+            {
+              "word": "once",
+              "probability": 0.04225655645132065
+            },
+            {
+              "word": "a",
+              "probability": 0.02362957037985325
+            },
+            {
+              "word": "your",
+              "probability": 0.020752016454935074
+            }
+          ],
+          "mean_p_generate": 0.64994877576828,
+          "copy_diagnostic": {
+            "argmax_position": 26,
+            "surface_token": "aldbrickham",
+            "decoded_token": "<unk>",
+            "weight": 0.6115193963050842
+          },
+          "copy_attention": [
+            8.1e-05,
+            2e-06,
+            1e-06,
+            2e-06,
+            7e-06,
+            9.9e-05,
+            8e-06,
+            1.5e-05,
+            0.013242,
+            5.6e-05,
+            8e-06,
+            1.2e-05,
+            1.3e-05,
+            0.000217,
+            0.027401,
+            0.343647,
+            0.000239,
+            1e-06,
+            3.5e-05,
+            0.00011,
+            1.1e-05,
+            6.2e-05,
+            4.2e-05,
+            7e-06,
+            0.000594,
+            5e-06,
+            0.611519,
+            0.001558,
+            4e-06,
+            2e-06,
+            0.000994,
+            5e-06
+          ]
+        },
+        "A20_full38": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "the",
+              "probability": 0.17061004042625427
+            },
+            {
+              "word": "all",
+              "probability": 0.03530308976769447
+            },
+            {
+              "word": "once",
+              "probability": 0.034651901572942734
+            },
+            {
+              "word": "this",
+              "probability": 0.03298741579055786
+            },
+            {
+              "word": "home",
+              "probability": 0.028401639312505722
+            }
+          ],
+          "mean_p_generate": 0.9097291827201843,
+          "copy_diagnostic": {
+            "argmax_position": 26,
+            "surface_token": "aldbrickham",
+            "decoded_token": "<unk>",
+            "weight": 0.9720598459243774
+          },
+          "copy_attention": [
+            1.5e-05,
+            2e-06,
+            1e-06,
+            0.0,
+            1e-06,
+            1.3e-05,
+            7e-06,
+            2.1e-05,
+            0.000102,
+            4.2e-05,
+            8e-06,
+            7.2e-05,
+            5e-06,
+            6e-06,
+            0.00782,
+            0.016548,
+            0.000358,
+            1.8e-05,
+            0.000114,
+            0.000228,
+            2.2e-05,
+            1.2e-05,
+            1e-05,
+            0.0,
+            0.000835,
+            2.7e-05,
+            0.97206,
+            0.001299,
+            4e-06,
+            0.0,
+            0.000348,
+            4e-06
+          ]
+        },
+        "A21v2_openvocab": {
+          "open_vocab": true,
+          "top5": [
+            {
+              "word": "aldbrickham",
+              "probability": 0.3058188557624817
+            },
+            {
+              "word": "the",
+              "probability": 0.14470213651657104
+            },
+            {
+              "word": "least",
+              "probability": 0.09489081799983978
+            },
+            {
+              "word": "a",
+              "probability": 0.0477282740175724
+            },
+            {
+              "word": "this",
+              "probability": 0.03431009501218796
+            }
+          ],
+          "mean_p_generate": 0.6880149245262146,
+          "copy_diagnostic": {
+            "argmax_position": 26,
+            "surface_token": "aldbrickham",
+            "decoded_token": "<unk>",
+            "weight": 0.9802355766296387
+          },
+          "copy_attention": [
+            3.1e-05,
+            0.0,
+            1e-06,
+            1e-06,
+            0.000293,
+            2e-06,
+            0.000124,
+            1e-06,
+            0.001178,
+            2.3e-05,
+            2.6e-05,
+            2e-06,
+            3.9e-05,
+            1e-06,
+            0.003638,
+            0.013778,
+            1.4e-05,
+            1e-06,
+            9.8e-05,
+            0.0,
+            1e-06,
+            1e-06,
+            0.0,
+            0.0,
+            3.1e-05,
+            0.0,
+            0.980236,
+            0.000261,
+            9e-06,
+            2e-06,
+            0.000207,
+            0.0
+          ]
+        },
+        "A21v2_closedvocab": {
+          "open_vocab": false,
+          "top5": [
+            {
+              "word": "the",
+              "probability": 0.14470213651657104
+            },
+            {
+              "word": "least",
+              "probability": 0.09489081799983978
+            },
+            {
+              "word": "a",
+              "probability": 0.0477282740175724
+            },
+            {
+              "word": "this",
+              "probability": 0.03431009501218796
+            },
+            {
+              "word": "any",
+              "probability": 0.030683426186442375
+            }
+          ],
+          "mean_p_generate": 0.6880149245262146,
+          "copy_diagnostic": {
+            "argmax_position": 26,
+            "surface_token": "aldbrickham",
+            "decoded_token": "<unk>",
+            "weight": 0.9802355766296387
+          },
+          "copy_attention": [
+            3.1e-05,
+            0.0,
+            1e-06,
+            1e-06,
+            0.000293,
+            2e-06,
+            0.000124,
+            1e-06,
+            0.001178,
+            2.3e-05,
+            2.6e-05,
+            2e-06,
+            3.9e-05,
+            1e-06,
+            0.003638,
+            0.013778,
+            1.4e-05,
+            1e-06,
+            9.8e-05,
+            0.0,
+            1e-06,
+            1e-06,
+            0.0,
+            0.0,
+            3.1e-05,
+            0.0,
+            0.980236,
+            0.000261,
+            9e-06,
+            2e-06,
+            0.000207,
+            0.0
+          ]
+        }
+      }
+    }
+  ],
+  "decoding_comparisons": [
+    {
+      "prompt": "dorothea looked earnestly at mr casaubon when she entered the library , for she knew that",
+      "strategies": {
+        "greedy": {
+          "text": "the old lady was not so much as to be seen in the room . \" i am sure you will not be so happy , \" said mrs . trevelyan . \" i am sure you will not be",
+          "distinct_1": 0.625,
+          "distinct_2": 0.7948717948717948,
+          "repeated_4gram": 0.16216216216216217,
+          "mean_p_generate": 0.8854842852801085,
+          "beam_score": null
+        },
+        "topk_sampling": {
+          "text": "the old lady was in the right of the room . \" you must tell me , miss , \" he said , \" that i am not to blame for your being so . \" \" yes , my",
+          "distinct_1": 0.75,
+          "distinct_2": 0.9487179487179487,
+          "repeated_4gram": 0.0,
+          "mean_p_generate": 0.8360489692538977,
+          "beam_score": null
+        },
+        "beam_w5_norep3": {
+          "text": "he was not in the least afraid of her . \" i am not afraid , \" said mr . gibson , \" that i should be very glad to see you . \" \" i should like to see",
+          "distinct_1": 0.65,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.0,
+          "mean_p_generate": 0.83928634673357,
+          "beam_score": -3.660588527568314
+        }
+      }
+    },
+    {
+      "prompt": "jude fawley stood beside the dark window looking toward the distant lights of christminster while",
+      "strategies": {
+        "greedy": {
+          "text": "the sun was shining . the sun was shining in the sky , and the sky was bright and bright . the sun was shining in the sky , and the sky was bright and bright . the sky was",
+          "distinct_1": 0.25,
+          "distinct_2": 0.41025641025641024,
+          "repeated_4gram": 0.43243243243243246,
+          "mean_p_generate": 0.8828186228871345,
+          "beam_score": null
+        },
+        "topk_sampling": {
+          "text": "the sun stood in front of the front door . the light of the room opened , and the figure and the door had closed , and the door closed in and the front door opened . mrs . lecount",
+          "distinct_1": 0.45,
+          "distinct_2": 0.7948717948717948,
+          "repeated_4gram": 0.0,
+          "mean_p_generate": 0.8751278460025788,
+          "beam_score": null
+        },
+        "beam_w5_norep3": {
+          "text": "the sun was shining in the air . \" i am not going to speak to you , \" he said , \" and i am going to be married . \" \" you are going to marry me ?",
+          "distinct_1": 0.625,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.0,
+          "mean_p_generate": 0.860874755680561,
+          "beam_score": -4.1795147806397885
+        }
+      }
+    },
+    {
+      "prompt": "elizabeth could not help smiling as mr darcy spoke of his long journey through",
+      "strategies": {
+        "greedy": {
+          "text": "the park . elizabeth was not at all surprised at the idea of her being in the house . she was not in the least surprised at her sister's absence . she was not in the least surprised at the",
+          "distinct_1": 0.475,
+          "distinct_2": 0.6923076923076923,
+          "repeated_4gram": 0.16216216216216217,
+          "mean_p_generate": 0.93501006513834,
+          "beam_score": null
+        },
+        "topk_sampling": {
+          "text": "the park . elizabeth had not heard that she was very kind . she had said that the colonel was a most agreeable girl , and that she was very angry , and had not a sense of the value",
+          "distinct_1": 0.6,
+          "distinct_2": 0.8717948717948718,
+          "repeated_4gram": 0.027027027027026973,
+          "mean_p_generate": 0.9048924431204796,
+          "beam_score": null
+        },
+        "beam_w5_norep3": {
+          "text": "the house . she was not in the least afraid of mr . darcy , but she could not but feel that he was not afraid of her . \" i am afraid , \" said she , \" that",
+          "distinct_1": 0.575,
+          "distinct_2": 0.9230769230769231,
+          "repeated_4gram": 0.0,
+          "mean_p_generate": 0.8575493086129427,
+          "beam_score": -3.8856112603938864
+        }
+      }
+    },
+    {
+      "prompt": "it was nearly midnight before the old gentleman opened the door and saw",
+      "strategies": {
+        "greedy": {
+          "text": "him . \" i am not going to be married , \" said the doctor . \" i am not going to be married . \" \" i am not going to be married , \" said the doctor .",
+          "distinct_1": 0.35,
+          "distinct_2": 0.4358974358974359,
+          "repeated_4gram": 0.45945945945945943,
+          "mean_p_generate": 0.7443829606287181,
+          "beam_score": null
+        },
+        "topk_sampling": {
+          "text": "him . and then the old gentleman sat down by the fire . the fire began to strike him and then the old woman to be a young lady , and she was not so much ashamed of her father",
+          "distinct_1": 0.725,
+          "distinct_2": 0.8974358974358975,
+          "repeated_4gram": 0.027027027027026973,
+          "mean_p_generate": 0.8982477322220802,
+          "beam_score": null
+        },
+        "beam_w5_norep3": {
+          "text": "him again . the old man and his wife were in the habit of speaking to each other , and the old lady , who had been in a state of excitement , was not in the least afraid of",
+          "distinct_1": 0.725,
+          "distinct_2": 0.9487179487179487,
+          "repeated_4gram": 0.0,
+          "mean_p_generate": 0.9211351260542869,
+          "beam_score": -4.463903313167497
+        }
+      }
+    }
+  ]
+}

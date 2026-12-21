@@ -1,0 +1,100 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "it is a truth universally acknowledged that",
+  "top5": [
+    {
+      "word": "the",
+      "probability": 0.1858
+    },
+    {
+      "word": "she",
+      "probability": 0.1556
+    },
+    {
+      "word": "mr",
+      "probability": 0.0941
+    },
+    {
+      "word": "he",
+      "probability": 0.0914
+    },
+    {
+      "word": "it",
+      "probability": 0.0861
+    }
+  ],
+  "mean_p_generate": 0.9652575343847275,
+  "copy_diagnostic": {
+    "argmax_position": 2,
+    "surface_token": "a",
+    "decoded_token": "a",
+    "weight": 0.39514246582984924
+  },
+  "continuation": {
+    "text": "she should be very well acquainted with her own own powers . her spirits were not at all acknowledged in the course of her conversation ; but when she was so happy as to have her own own , she",
+    "full_text": "it is a truth universally acknowledged that she should be very well acquainted with her own own powers . her spirits were not at all acknowledged in the course of her conversation ; but when she was so happy as to have her own own , she",
+    "continuation_tokens": [
+      "she",
+      "should",
+      "be",
+      "very",
+      "well",
+      "acquainted",
+      "with",
+      "her",
+      "own",
+      "own",
+      "powers",
+      ".",
+      "her",
+      "spirits",
+      "were",
+      "not",
+      "at",
+      "all",
+      "acknowledged",
+      "in",
+      "the",
+      "course",
+      "of",
+      "her",
+      "conversation",
+      ";",
+      "but",
+      "when",
+      "she",
+      "was",
+      "so",
+      "happy",
+      "as",
+      "to",
+      "have",
+      "her",
+      "own",
+      "own",
+      ",",
+      "she"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a07-tied256-interlyr-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "it is a truth universally acknowledged that",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "40",
+    "--temperature",
+    "0.8",
+    "--top-k",
+    "10",
+    "--seed",
+    "1234",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a07-tied256-interlyr-s42__sampled.json"
+  ]
+}

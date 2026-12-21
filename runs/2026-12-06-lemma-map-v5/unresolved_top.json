@@ -1,0 +1,669 @@
+{
+  "bucket_breakdown": {
+    "-ed/-d": {
+      "tokens": 9101,
+      "types": 492
+    },
+    "-er": {
+      "tokens": 2789,
+      "types": 67
+    },
+    "-est": {
+      "tokens": 93,
+      "types": 3
+    },
+    "-ing": {
+      "tokens": 801,
+      "types": 101
+    },
+    "-ly": {
+      "tokens": 209,
+      "types": 23
+    },
+    "-s": {
+      "tokens": 6041,
+      "types": 413
+    },
+    "bare/other": {
+      "tokens": 54686,
+      "types": 1526
+    },
+    "contraction": {
+      "tokens": 1389,
+      "types": 51
+    }
+  },
+  "coverage_curve": {
+    "top10": {
+      "cumulative_failure_tokens": 12954,
+      "share_of_failure_tokens": 0.1725,
+      "share_of_inflectable_tokens": 0.0038,
+      "types": 10
+    },
+    "top100": {
+      "cumulative_failure_tokens": 43104,
+      "share_of_failure_tokens": 0.5739,
+      "share_of_inflectable_tokens": 0.0126,
+      "types": 100
+    },
+    "top50": {
+      "cumulative_failure_tokens": 33447,
+      "share_of_failure_tokens": 0.4453,
+      "share_of_inflectable_tokens": 0.0098,
+      "types": 50
+    }
+  },
+  "denominator_tokens": 3409537,
+  "failure_token_share": 0.022,
+  "failure_tokens": 75109,
+  "failure_types": 2676,
+  "ruler": {
+    "denominator": "total inflectable word tokens",
+    "numerator": "unresolved identity tokens among inflectable words"
+  },
+  "schema_version": 1,
+  "source_run": "runs/2026-12-04-lemma-map-v4",
+  "top_types": [
+    {
+      "bucket": "bare/other",
+      "rank": 1,
+      "surface": "london",
+      "tokens": 2331
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 2,
+      "surface": "newcome",
+      "tokens": 1451
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 3,
+      "surface": "clive",
+      "tokens": 1379
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 4,
+      "surface": "morrow",
+      "tokens": 1361
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 5,
+      "surface": "john",
+      "tokens": 1249
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 6,
+      "surface": "crawley",
+      "tokens": 1082
+    },
+    {
+      "bucket": "-ed/-d",
+      "rank": 7,
+      "surface": "richard",
+      "tokens": 1080
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 8,
+      "surface": "trevelyan",
+      "tokens": 1029
+    },
+    {
+      "bucket": "-ed/-d",
+      "rank": 9,
+      "surface": "england",
+      "tokens": 1008
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 10,
+      "surface": "george",
+      "tokens": 984
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 11,
+      "surface": "philip",
+      "tokens": 953
+    },
+    {
+      "bucket": "-ed/-d",
+      "rank": 12,
+      "surface": "dodd",
+      "tokens": 905
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 13,
+      "surface": "osborne",
+      "tokens": 859
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 14,
+      "surface": "armadale",
+      "tokens": 766
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 15,
+      "surface": "english",
+      "tokens": 765
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 16,
+      "surface": "french",
+      "tokens": 741
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 17,
+      "surface": "christian",
+      "tokens": 702
+    },
+    {
+      "bucket": "-s",
+      "rank": 18,
+      "surface": "robarts",
+      "tokens": 696
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 19,
+      "surface": "lecount",
+      "tokens": 669
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 20,
+      "surface": "grandcourt",
+      "tokens": 665
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 21,
+      "surface": "thorpe",
+      "tokens": 646
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 22,
+      "surface": "archdeacon",
+      "tokens": 644
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 23,
+      "surface": "hardie",
+      "tokens": 566
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 24,
+      "surface": "proudie",
+      "tokens": 526
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 25,
+      "surface": "gresham",
+      "tokens": 517
+    },
+    {
+      "bucket": "contraction",
+      "rank": 26,
+      "surface": "ain't",
+      "tokens": 512
+    },
+    {
+      "bucket": "-ed/-d",
+      "rank": 27,
+      "surface": "crawford",
+      "tokens": 501
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 28,
+      "surface": "glascock",
+      "tokens": 496
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 29,
+      "surface": "william",
+      "tokens": 482
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 30,
+      "surface": "gibson",
+      "tokens": 462
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 31,
+      "surface": "bye",
+      "tokens": 460
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 32,
+      "surface": "blyth",
+      "tokens": 451
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 33,
+      "surface": "reardon",
+      "tokens": 423
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 34,
+      "surface": "county",
+      "tokens": 418
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 35,
+      "surface": "transome",
+      "tokens": 414
+    },
+    {
+      "bucket": "-er",
+      "rank": 36,
+      "surface": "poyser",
+      "tokens": 413
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 37,
+      "surface": "weston",
+      "tokens": 404
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 38,
+      "surface": "tis",
+      "tokens": 397
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 39,
+      "surface": "sensible",
+      "tokens": 383
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 40,
+      "surface": "sedley",
+      "tokens": 371
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 41,
+      "surface": "milroy",
+      "tokens": 359
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 42,
+      "surface": "knightley",
+      "tokens": 356
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 43,
+      "surface": "reflection",
+      "tokens": 353
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 44,
+      "surface": "linton",
+      "tokens": 349
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 45,
+      "surface": "elton",
+      "tokens": 320
+    },
+    {
+      "bucket": "-er",
+      "rank": 46,
+      "surface": "rochester",
+      "tokens": 320
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 47,
+      "surface": "lyon",
+      "tokens": 311
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 48,
+      "surface": "bennet",
+      "tokens": 308
+    },
+    {
+      "bucket": "-ed/-d",
+      "rank": 49,
+      "surface": "bashwood",
+      "tokens": 305
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 50,
+      "surface": "pedgift",
+      "tokens": 305
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 51,
+      "surface": "penniman",
+      "tokens": 303
+    },
+    {
+      "bucket": "-er",
+      "rank": 52,
+      "surface": "tozer",
+      "tokens": 300
+    },
+    {
+      "bucket": "-er",
+      "rank": 53,
+      "surface": "peckover",
+      "tokens": 289
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 54,
+      "surface": "ladyship",
+      "tokens": 286
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 55,
+      "surface": "warricombe",
+      "tokens": 264
+    },
+    {
+      "bucket": "-er",
+      "rank": 56,
+      "surface": "niver",
+      "tokens": 263
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 57,
+      "surface": "bingley",
+      "tokens": 261
+    },
+    {
+      "bucket": "-s",
+      "rank": 58,
+      "surface": "countess",
+      "tokens": 257
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 59,
+      "surface": "owen",
+      "tokens": 247
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 60,
+      "surface": "bertram",
+      "tokens": 243
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 61,
+      "surface": "brock",
+      "tokens": 233
+    },
+    {
+      "bucket": "-ed/-d",
+      "rank": 62,
+      "surface": "frankland",
+      "tokens": 233
+    },
+    {
+      "bucket": "-ed/-d",
+      "rank": 63,
+      "surface": "dashwood",
+      "tokens": 232
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 64,
+      "surface": "hewett",
+      "tokens": 227
+    },
+    {
+      "bucket": "-s",
+      "rank": 65,
+      "surface": "burgess",
+      "tokens": 222
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 66,
+      "surface": "irwine",
+      "tokens": 221
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 67,
+      "surface": "huntingdon",
+      "tokens": 211
+    },
+    {
+      "bucket": "-s",
+      "rank": 68,
+      "surface": "jaggers",
+      "tokens": 211
+    },
+    {
+      "bucket": "-s",
+      "rank": 69,
+      "surface": "jennings",
+      "tokens": 207
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 70,
+      "surface": "tilney",
+      "tokens": 197
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 71,
+      "surface": "churchill",
+      "tokens": 196
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 72,
+      "surface": "afore",
+      "tokens": 195
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 73,
+      "surface": "rectory",
+      "tokens": 192
+    },
+    {
+      "bucket": "-s",
+      "rank": 74,
+      "surface": "norris",
+      "tokens": 190
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 75,
+      "surface": "rushworth",
+      "tokens": 186
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 76,
+      "surface": "davilow",
+      "tokens": 185
+    },
+    {
+      "bucket": "contraction",
+      "rank": 77,
+      "surface": "d'urberville",
+      "tokens": 181
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 78,
+      "surface": "coachman",
+      "tokens": 178
+    },
+    {
+      "bucket": "-s",
+      "rank": 79,
+      "surface": "collins",
+      "tokens": 176
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 80,
+      "surface": "frock",
+      "tokens": 174
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 81,
+      "surface": "bygrave",
+      "tokens": 173
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 82,
+      "surface": "signora",
+      "tokens": 173
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 83,
+      "surface": "mackenzie",
+      "tokens": 167
+    },
+    {
+      "bucket": "-s",
+      "rank": 84,
+      "surface": "marquis",
+      "tokens": 158
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 85,
+      "surface": "daresay",
+      "tokens": 157
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 86,
+      "surface": "bute",
+      "tokens": 150
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 87,
+      "surface": "meyrick",
+      "tokens": 147
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 88,
+      "surface": "doria",
+      "tokens": 146
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 89,
+      "surface": "hobson",
+      "tokens": 145
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 90,
+      "surface": "destiny",
+      "tokens": 142
+    },
+    {
+      "bucket": "-ing",
+      "rank": 91,
+      "surface": "spalding",
+      "tokens": 142
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 92,
+      "surface": "etc",
+      "tokens": 138
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 93,
+      "surface": "gascoigne",
+      "tokens": 136
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 94,
+      "surface": "jazeph",
+      "tokens": 135
+    },
+    {
+      "bucket": "-ed/-d",
+      "rank": 95,
+      "surface": "archbold",
+      "tokens": 133
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 96,
+      "surface": "moxey",
+      "tokens": 133
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 97,
+      "surface": "robson",
+      "tokens": 132
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 98,
+      "surface": "beecham",
+      "tokens": 131
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 99,
+      "surface": "personage",
+      "tokens": 130
+    },
+    {
+      "bucket": "bare/other",
+      "rank": 100,
+      "surface": "gallery",
+      "tokens": 129
+    }
+  ],
+  "vocab_file": "data/corpus/vocab_mf4.json"
+}

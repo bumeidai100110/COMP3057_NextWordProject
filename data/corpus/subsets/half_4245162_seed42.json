@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "seed": 42,
+  "budget": 4245162,
+  "algorithm": "multi-restart seeded greedy (16 restarts; restart 0 fixed best-fit-decreasing) followed by deterministic 1-for-1, 1-for-2 and 2-for-1 swap local improvement; history best retained by (abs(delta), -tokens_total)",
+  "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+  "ids": [
+    27,
+    105,
+    121,
+    141,
+    507,
+    550,
+    599,
+    768,
+    1342,
+    1438,
+    2432,
+    2860,
+    2870,
+    3044,
+    3067,
+    4301,
+    4412,
+    4526,
+    5140,
+    29890,
+    41286
+  ],
+  "books": [
+    {
+      "ebook_id": 27,
+      "tokens": 169234,
+      "title": "Far from the Madding Crowd"
+    },
+    {
+      "ebook_id": 105,
+      "tokens": 98138,
+      "title": "Persuasion"
+    },
+    {
+      "ebook_id": 121,
+      "tokens": 92144,
+      "title": "Northanger Abbey"
+    },
+    {
+      "ebook_id": 141,
+      "tokens": 188086,
+      "title": "Mansfield Park"
+    },
+    {
+      "ebook_id": 507,
+      "tokens": 256930,
+      "title": "Adam Bede"
+    },
+    {
+      "ebook_id": 550,
+      "tokens": 85293,
+      "title": "Silas Marner"
+    },
+    {
+      "ebook_id": 599,
+      "tokens": 365100,
+      "title": "Vanity Fair"
+    },
+    {
+      "ebook_id": 768,
+      "tokens": 143741,
+      "title": "Wuthering Heights"
+    },
+    {
+      "ebook_id": 1342,
+      "tokens": 151589,
+      "title": "Pride and Prejudice"
+    },
+    {
+      "ebook_id": 1438,
+      "tokens": 319396,
+      "title": "No Name"
+    },
+    {
+      "ebook_id": 2432,
+      "tokens": 232244,
+      "title": "Barchester Towers"
+    },
+    {
+      "ebook_id": 2860,
+      "tokens": 250830,
+      "title": "Framley Parsonage"
+    },
+    {
+      "ebook_id": 2870,
+      "tokens": 78803,
+      "title": "Washington Square"
+    },
+    {
+      "ebook_id": 3044,
+      "tokens": 172805,
+      "title": "Desperate Remedies"
+    },
+    {
+      "ebook_id": 3067,
+      "tokens": 325889,
+      "title": "Hard Cash"
+    },
+    {
+      "ebook_id": 4301,
+      "tokens": 192374,
+      "title": "The Nether World"
+    },
+    {
+      "ebook_id": 4412,
+      "tokens": 208670,
+      "title": "The Ordeal of Richard Feverel, Complete"
+    },
+    {
+      "ebook_id": 4526,
+      "tokens": 191508,
+      "title": "Born In Exile"
+    },
+    {
+      "ebook_id": 5140,
+      "tokens": 414902,
+      "title": "He Knew He Was Right"
+    },
+    {
+      "ebook_id": 29890,
+      "tokens": 64434,
+      "title": "The Doctor's Family"
+    },
+    {
+      "ebook_id": 41286,
+      "tokens": 243054,
+      "title": "Miss Marjoribanks"
+    }
+  ],
+  "tokens_total": 4245164,
+  "delta": 2,
+  "delta_pct": 0.0,
+  "generated_at": "2026-12-03T10:28:51+08:00"
+}

@@ -1,0 +1,85 @@
+{
+  "original_bytes": 248187935,
+  "slim_bytes": 62043229,
+  "slim_ratio": 0.249985,
+  "zip_bytes": 227290526,
+  "zip_ratio": 0.9158,
+  "top_keys": [
+    "best_state_dict",
+    "best_val_loss",
+    "config",
+    "epoch",
+    "history",
+    "model_state_dict",
+    "optimizer_state_dict",
+    "patience_counter",
+    "rng",
+    "rnn_backend",
+    "schema_version",
+    "shuffle_generator",
+    "variant",
+    "version"
+  ],
+  "model_state_dict": {
+    "tensors": 11,
+    "elements": 15509525,
+    "bytes": 62038100
+  },
+  "optimizer_state_dict": {
+    "tensors": 33,
+    "elements": 31019061,
+    "bytes": 124076244
+  },
+  "best_state_dict": {
+    "tensors": 11,
+    "elements": 15509525,
+    "bytes": 62038100
+  },
+  "optimizer_byte_share_of_model": 2.000001,
+  "optimizer_byte_share_of_file": 0.499929,
+  "validation": {
+    "slim_loads": true,
+    "key_set_match": true,
+    "missing_keys": [],
+    "extra_keys": [],
+    "all_three_equal": true,
+    "samples": [
+      {
+        "key": "lstm.bias_hh_l1",
+        "shape": [
+          1024
+        ],
+        "dtype": "torch.float32",
+        "elements": 1024,
+        "equal": true
+      },
+      {
+        "key": "lstm.bias_hh_l0",
+        "shape": [
+          1024
+        ],
+        "dtype": "torch.float32",
+        "elements": 1024,
+        "equal": true
+      },
+      {
+        "key": "output.weight",
+        "shape": [
+          28181,
+          256
+        ],
+        "dtype": "torch.float32",
+        "elements": 7214336,
+        "equal": true
+      }
+    ]
+  },
+  "dropped_keys": [
+    "optimizer_state_dict",
+    "best_state_dict",
+    "patience_counter",
+    "history",
+    "rng",
+    "shuffle_generator"
+  ]
+}

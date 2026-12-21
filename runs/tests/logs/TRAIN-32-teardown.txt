@@ -1,0 +1,68 @@
+TRAIN-32-TEARDOWN — external process-tree teardown forensic record
+=====================================================================
+
+Arm:        runs/2026-12-02-arch-a2-awd-only/ (A2 AWD-only, 2x2 redesign)
+Record:     2026-12-02, after the interrupted run
+PIDs:       supervisor (arch_arm.ps1) 10788; train.py 41844
+Related:    runs/2026-12-02-arch-a2-awd-only/PARTIAL.md
+            runs/tests/logs/TRAIN-32.txt
+
+Scope
+-----
+This note records the signals available after the detached training subtree
+disappeared during epoch 8 (last training log write 2026-12-02T21:35:49+08:00).
+It is a forensic observation record, not a root-cause conclusion.
+
+Signals collected
+-----------------
+1. stderr: `wrapper.err.log` is 0 bytes. No Python traceback, no RuntimeError,
+   no CUDA error reached the error stream.
+2. Crash dumps: no WER report under `%LOCALAPPDATA%\CrashDumps` for the window.
+3. Application event log (21:25-21:40 +08:00): no Application Error entry;
+   only benign Security-SPP informational events.
+4. System event log (21:25-21:40 +08:00): no Kernel-Power event, no nvlddmkm /
+   display-driver reset event.
+5. Sleep/wake: no sleep or wake event at 21:35. The last Power-Troubleshooter
+   wake (event 1) and Kernel-Power sleep (event 42) were at 20:31:07 and
+   20:16:47 respectively; the host stayed awake through the interruption.
+6. Memory: physical memory was not exhausted after the event (free 3.0 GB of
+   15.6 GB); no resource-exhaustion event was logged.
+7. Thermal wrapper cleanup: `thermal/thermal-attempt01.json` does not exist. The
+   wrapper writes this record unconditionally in its post-child-exit path, so its
+   absence means the wrapper never reached its `finally`/record-write block.
+8. Supervisor exit: `supervisor.exit.txt` records `wrapper exit 125`. The 125
+   is the supervisor's fallback value used when the wrapper exit code could not
+   be read; it is not a training exit code.
+9. Subtree disappearance: the keep-awake companion's last heartbeat is
+   2026-12-02T21:35:09+08:00 (uptime 3577s). After the event, no python/CUDA
+   training process is listed by `nvidia-smi`; supervisor, wrapper, train child
+   and keep-awake were gone together.
+
+What was NOT observed
+---------------------
+- No CUDA out-of-memory, no second-backward graph error, no driver reset.
+- No over-threshold temperature: in-run samples peaked at 76 C, below the 85 C /
+  10-minute abort threshold.
+- No model-side exception that would have produced a traceback.
+
+Assessment
+----------
+The combined evidence (clean subtree disappearance with no error channel, no
+dump, no driver or power event, and the wrapper failing to reach its cleanup
+block) points to an **external whole process-tree teardown**, not a model or
+training crash.
+
+Root cause is not proven. Leading hypothesis: the detached launcher uses
+`CREATE_NEW_CONSOLE | CREATE_NEW_PROCESS_GROUP`, which shields the subtree from
+console close and console control events, but does NOT detach it from the
+spawning session's job object. If the host session or job recycled (for example
+on a client reconnect), the bound subtree was terminated together. This matches
+the clean-kill signature and the absence of any local crash record.
+
+Post-condition
+--------------
+GPU left P8 idle; clock lock released manually with `nvidia-smi -rgc` and
+verified back at idle 285 MHz; no training context retained. No training was
+resumed and no launcher code was changed. The partial checkpoints are retained
+for trend observation only; the formal A2 arm reruns fresh on 2026-12-04 with a
+retained code snapshot and supersedes this directory.

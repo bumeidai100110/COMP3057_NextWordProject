@@ -1,0 +1,51 @@
+﻿[2026-12-02T13:25:15] Hardware: RTX 4080 Laptop, VRAM 12,282 MiB (12 GB), default power cap 80 W
+[2026-12-02T13:25:15] RNN backend: cudnn (default, env unset)
+[2026-12-02T13:25:15] Resume caveat: under cuDNN a resumed leg is not bit-identical to an uninterrupted counterfactual (the between-layer dropout mask cache rebuilds each process); resume guarantees continue-from-checkpoint only, not equivalence to a never-died run.
+[2026-12-02T13:25:15] Pre-launch GPU check
+[2026-12-02T13:25:15] idle check: util 0% memory 1407 MiB temp 43 C clock 210 MHz compute-procs 0
+[2026-12-02T13:25:16] Keep-awake companion pid 41844 started
+[2026-12-02T13:25:18] keep-awake command line: "D:\Anything\python\python.exe" code\tools\keep_awake.py --log runs\2026-12-02-token-ladder\arm-6200k\keep_awake\keep_awake.log --requests-dir runs\2026-12-02-token-ladder\arm-6200k\keep_awake --interval 60 
+[2026-12-02T13:25:18] powercfg SYSTEM holder (start): SYSTEM:
+[2026-12-02T13:25:22] powercfg SYSTEM holder (post-start): SYSTEM:
+[2026-12-02T13:25:22] powercfg SYSTEM process: [PROCESS] \Device\HarddiskVolume5\Anything\python\python.exe
+[2026-12-02T13:25:22] powercfg DISPLAY request: none (screen may turn off)
+[2026-12-02T13:25:22] [Train] fresh start attempt 1
+[2026-12-02T13:25:22] [Backend] rnn_backend=cudnn (default, env unset)
+[2026-12-02T13:25:22] [Command] python code/train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 2432,1895,29890,4537,63569,7118,82,2590,219,1709,599,2664,3067,28629,917,153,40882,1438,4313,969,1366,2021,720,120,5658,4434,946,7469,821,421,766 --extra-data-dir D:\Desktop\作业\COMP3057\3057Project\data\candidates\_cache --output-dir runs\2026-12-02-token-ladder\arm-6200k\checkpoints --results-dir runs\2026-12-02-token-ladder\arm-6200k\results
+[2026-12-02T13:25:22] Wrapper pid 41156 launched (attempt 1)
+[2026-12-02T13:25:32] [Priority] pid 24840 (train.py) Normal -> High
+[2026-12-02T13:25:32] [Priority] pid 41156 (thermal wrapper) Normal -> High
+[2026-12-02T13:25:32] [Volume] data_stats train tokens 6351770 vs selection total_tokens 6351770; deviation 0%
+[2026-12-02T13:30:34] [Rate] window A (first 5 min): 4891.6522 batches/min
+[2026-12-02T13:35:56] [Epoch] epoch 01 | val 4.4349 | val word ppl 136.24 | elapsed 10m 8s | peak temp 72 C
+[2026-12-02T13:40:38] [Rate] window B (10-15 min): 5008.9041 batches/min
+[2026-12-02T13:45:40] [Epoch] epoch 02 | val 4.3289 | val word ppl 120.07 | elapsed 9m 52s | peak temp 73 C
+[2026-12-02T13:56:04] [Epoch] epoch 03 | val 4.279 | val word ppl 113.34 | elapsed 10m 20s | peak temp 75 C
+[2026-12-02T14:06:29] [Epoch] epoch 04 | val 4.2486 | val word ppl 110.81 | elapsed 10m 27s | peak temp 76 C
+[2026-12-02T14:16:12] [Epoch] epoch 05 | val 4.2271 | val word ppl 107.99 | elapsed 9m 43s | peak temp 76 C
+[2026-12-02T14:25:56] [Epoch] epoch 06 | val 4.2142 | val word ppl 106.23 | elapsed 9m 46s | peak temp 76 C
+[2026-12-02T14:26:06] ExitCode was null after refresh; fell back to both.pt judgment -> 125
+[2026-12-02T14:26:06] Wrapper exited code 125 (attempt 1)
+[2026-12-02T14:26:06] Death detected; will resume from epoch_06.pt on next attempt
+[2026-12-02T14:26:06] [Resume] from epoch_06 attempt 2
+[2026-12-02T14:26:06] [Backend] rnn_backend=cudnn (default, env unset)
+[2026-12-02T14:26:06] [Command] python code/train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 2432,1895,29890,4537,63569,7118,82,2590,219,1709,599,2664,3067,28629,917,153,40882,1438,4313,969,1366,2021,720,120,5658,4434,946,7469,821,421,766 --extra-data-dir D:\Desktop\作业\COMP3057\3057Project\data\candidates\_cache --output-dir runs\2026-12-02-token-ladder\arm-6200k\checkpoints --results-dir runs\2026-12-02-token-ladder\arm-6200k\results --resume D:\Desktop\作业\COMP3057\3057Project\runs\2026-12-02-token-ladder\arm-6200k\checkpoints\epoch_06.pt
+[2026-12-02T14:26:06] Wrapper pid 16816 launched (attempt 2)
+[2026-12-02T14:26:17] [Priority] pid 29024 (train.py) Normal -> High
+[2026-12-02T14:26:17] [Priority] pid 16816 (thermal wrapper) Normal -> High
+[2026-12-02T14:26:17] [Volume] data_stats train tokens 6351770 vs selection total_tokens 6351770; deviation 0%
+[2026-12-02T14:26:47] ExitCode was null after refresh; fell back to both.pt judgment -> 125
+[2026-12-02T14:26:47] Wrapper exited code 125 (attempt 2)
+[2026-12-02T14:26:47] Death detected; will resume from epoch_06.pt on next attempt
+[2026-12-02T14:26:47] [Resume] from epoch_06 attempt 3
+[2026-12-02T14:26:47] [Backend] rnn_backend=cudnn (default, env unset)
+[2026-12-02T14:26:47] [Command] python code/train.py --variant both --seed 42 --early-stop-metric all --extra-train-ids 2432,1895,29890,4537,63569,7118,82,2590,219,1709,599,2664,3067,28629,917,153,40882,1438,4313,969,1366,2021,720,120,5658,4434,946,7469,821,421,766 --extra-data-dir D:\Desktop\作业\COMP3057\3057Project\data\candidates\_cache --output-dir runs\2026-12-02-token-ladder\arm-6200k\checkpoints --results-dir runs\2026-12-02-token-ladder\arm-6200k\results --resume D:\Desktop\作业\COMP3057\3057Project\runs\2026-12-02-token-ladder\arm-6200k\checkpoints\epoch_06.pt
+[2026-12-02T14:26:47] Wrapper pid 40040 launched (attempt 3)
+[2026-12-02T14:26:57] [Priority] pid 41464 (train.py) Normal -> High
+[2026-12-02T14:26:57] [Priority] pid 40040 (thermal wrapper) Normal -> High
+[2026-12-02T14:26:57] [Volume] data_stats train tokens 6351770 vs selection total_tokens 6351770; deviation 0%
+[2026-12-02T14:31:59] [Rate] window A (first 5 min): 4643.5235 batches/min
+[2026-12-02T20:14:16] [Pause] User instruction received: stop the 6.2M arm at epoch_06.pt. No resume, no waiting on the external runs lease.
+[2026-12-02T20:14:16] [Pause] epoch_01.pt .. epoch_06.pt retained; the run stays resumable from epoch 7. best_val_loss at epoch 6 = 4.2141760585116534.
+[2026-12-02T20:14:16] [Pause] Deviation: runs/tests/TEST_LOG.md was rewritten while zone runs was leased by s_000XvjKCsUf / T-0024 (lock file mtime 14:46:39, holder process tree exited 18:28). agentops.py lock claim --zone runs was refused with exit 1; --force-set was not used; one user-authorized write was made without a lease.
+[2026-12-02T20:14:16] [Pause] Post-stop GPU check: no train.py, keep_awake or gpu_thermal_log process; no 1950 MHz lock held.

@@ -1,0 +1,470 @@
+{
+  "variant": "both",
+  "config": {
+    "data_dir": "/content/3057Project/data/books",
+    "output_dir": "runs/2026-12-03-corpus-v2/a13-tied256-lemmaform-s42/checkpoints",
+    "results_dir": "runs/2026-12-03-corpus-v2/a13-tied256-lemmaform-s42/results",
+    "context_len": 32,
+    "min_freq": 4,
+    "embed_dim": 256,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "attention_heads": 4,
+    "batch_size": 128,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "epochs": 30,
+    "patience": 4,
+    "grad_clip": 5.0,
+    "seed": 42,
+    "num_workers": 2,
+    "early_stop_metric": "all",
+    "copy_reads_readout": false,
+    "gen_max_len": 40,
+    "gen_temperature": 0.8,
+    "gen_top_k": 10,
+    "use_attention": true,
+    "use_copy": true,
+    "attention_view": "both",
+    "interlayer_attn": false,
+    "attn_temperature": false,
+    "attn_pos_encoding": false,
+    "attn_gate_l2": 0.0,
+    "morph_readout": "flat",
+    "smoke_test": false,
+    "max_train_tokens": null,
+    "max_eval_tokens": null,
+    "tie_weights": true,
+    "weight_drop": 0.0,
+    "embedding_dropout": 0.0,
+    "variational_dropout": 0.0,
+    "nt_asgd": false,
+    "nt_asgd_n": 5,
+    "randomized_bptt": false,
+    "rnn_min_len": 16,
+    "rnn_max_len": 32,
+    "ar_weight": 0.0,
+    "tar_weight": 0.0,
+    "doc_mixture": false,
+    "extra_train_ids": null,
+    "extra_data_dir": null,
+    "corpus_manifest": "data/corpus/manifest_v2.json",
+    "subset_file": "data/corpus/subsets/half_4245162_seed42.json",
+    "vocab_file": "data/corpus/vocab_mf4.json",
+    "tied_output_init": "uniform_01",
+    "learnable_logit_scale": false,
+    "optimizer_param_groups": false,
+    "asgd_exclude_norm_bias": false,
+    "zero_copy_pad": false,
+    "copy_embed_score": false,
+    "copy_embed_residual": false,
+    "copy_ctx_key": false,
+    "copy_aux_loss": 0.0,
+    "lemma_form": true,
+    "lemma_vocab_size": 17174,
+    "lemma_repr_dim": 64,
+    "lemma_loss_weight": 0.5,
+    "lemma_map_path": "runs/2026-12-06-lemma-map-v5/surface_to_lemma.json",
+    "raw_embed_dim": 256,
+    "resolved_embed_dim": 256
+  },
+  "parameters": 15008684,
+  "best_val_loss": 4.249939048150354,
+  "best_val_metric": "all",
+  "asgd_trigger_epoch": null,
+  "paused": false,
+  "test_id": {
+    "n": 824923,
+    "loss": 4.4908121021500715,
+    "perplexity": 89.19385099266925,
+    "top1": 0.24260688573357755,
+    "top5": 0.47793187970271167,
+    "subsets": {
+      "word_target": {
+        "n": 688175,
+        "loss": 4.998350774025204,
+        "perplexity": 148.16859399258277,
+        "top1": 0.19090928906164856,
+        "top5": 0.4032244705198532
+      },
+      "freq_0_2": {
+        "n": 3815,
+        "loss": 4.371527642878761,
+        "perplexity": 79.1644744194011,
+        "top1": 0.15203145478374835,
+        "top5": 0.42804718217562254
+      },
+      "freq_3_5": {
+        "n": 1873,
+        "loss": 18.28797959135741,
+        "perplexity": 87572676.16774426,
+        "top1": 0.002135611318739989,
+        "top5": 0.0069407367859049655
+      },
+      "freq_6_20": {
+        "n": 10927,
+        "loss": 14.603291169932627,
+        "perplexity": 2198511.657202585,
+        "top1": 0.0021048778255696897,
+        "top5": 0.007138281321497209
+      },
+      "freq_21_100": {
+        "n": 34373,
+        "loss": 10.798338167539033,
+        "perplexity": 48939.404430367475,
+        "top1": 0.006342187181799668,
+        "top5": 0.019026561545399005
+      },
+      "freq_101_plus": {
+        "n": 773935,
+        "loss": 4.03509595416854,
+        "perplexity": 56.54834602753064,
+        "top1": 0.2575242106895282,
+        "top5": 0.5063461401797309
+      },
+      "proper_noun": {
+        "n": 6852,
+        "loss": 10.194195930355432,
+        "perplexity": 26747.490380067316,
+        "top1": 0.08172796263864565,
+        "top5": 0.18739054290718038
+      },
+      "oov_context": {
+        "n": 90507,
+        "loss": 4.942135389105082,
+        "perplexity": 140.06903232332212,
+        "top1": 0.22493287811992443,
+        "top5": 0.44604284751455686
+      },
+      "oov_target": {
+        "n": 3815,
+        "loss": 4.371527642878761,
+        "perplexity": 79.1644744194011,
+        "top1": 0.15203145478374835,
+        "top5": 0.42804718217562254
+      }
+    },
+    "freq_coverage": {
+      "covered": 824923,
+      "total": 824923
+    },
+    "mention_positions": {
+      "early_mention": {
+        "n": 12975,
+        "loss": 4.061036551132769,
+        "perplexity": 58.03443557245229,
+        "top1": 0.1739499036608863,
+        "top5": 0.43552986512524083
+      },
+      "late_mention": {
+        "n": 1581,
+        "loss": 3.5980974077238246,
+        "perplexity": 36.52866912370873,
+        "top1": 0.2732447817836812,
+        "top5": 0.5547122074636306
+      }
+    }
+  },
+  "test_ood": {
+    "n": 554203,
+    "loss": 4.587380677488135,
+    "perplexity": 98.23677906669565,
+    "top1": 0.23339101376210522,
+    "top5": 0.46369471114375055,
+    "subsets": {
+      "word_target": {
+        "n": 467387,
+        "loss": 5.074529726241191,
+        "perplexity": 159.89697894210445,
+        "top1": 0.1835802022734907,
+        "top5": 0.3916133739278157
+      },
+      "freq_0_2": {
+        "n": 12467,
+        "loss": 5.006390816065555,
+        "perplexity": 149.3646775552834,
+        "top1": 0.09368733456324697,
+        "top5": 0.2751263335204941
+      },
+      "freq_3_5": {
+        "n": 2503,
+        "loss": 19.57983556729148,
+        "perplexity": 318723835.79628086,
+        "top1": 0.0007990411506192569,
+        "top5": 0.0023971234518577705
+      },
+      "freq_6_20": {
+        "n": 9302,
+        "loss": 14.758798963253126,
+        "perplexity": 2568413.531268597,
+        "top1": 0.0006450225757901526,
+        "top5": 0.0027950978284239946
+      },
+      "freq_21_100": {
+        "n": 23157,
+        "loss": 10.682365523331029,
+        "perplexity": 43580.51925149018,
+        "top1": 0.001856889925292568,
+        "top5": 0.006650256941745477
+      },
+      "freq_101_plus": {
+        "n": 506774,
+        "loss": 4.037814177260604,
+        "perplexity": 56.702266147359836,
+        "top1": 0.25282867708288115,
+        "top5": 0.49995658814382743
+      },
+      "proper_noun": {
+        "n": 1797,
+        "loss": 11.588979446463407,
+        "perplexity": 107902.08197401982,
+        "top1": 0.012799109627156371,
+        "top5": 0.036171396772398445
+      },
+      "oov_context": {
+        "n": 274953,
+        "loss": 4.640327696931549,
+        "perplexity": 103.57828430843999,
+        "top1": 0.23183962349928897,
+        "top5": 0.460867857415631
+      },
+      "oov_target": {
+        "n": 12467,
+        "loss": 5.006390816065555,
+        "perplexity": 149.3646775552834,
+        "top1": 0.09368733456324697,
+        "top5": 0.2751263335204941
+      }
+    },
+    "freq_coverage": {
+      "covered": 554203,
+      "total": 554203
+    },
+    "mention_positions": {
+      "early_mention": {
+        "n": 7728,
+        "loss": 4.228362666036863,
+        "perplexity": 68.60481117622965,
+        "top1": 0.15346790890269152,
+        "top5": 0.4050207039337474
+      },
+      "late_mention": {
+        "n": 810,
+        "loss": 2.9958606001909502,
+        "perplexity": 20.002566697423486,
+        "top1": 0.4012345679012346,
+        "top5": 0.662962962962963
+      }
+    }
+  },
+  "copy_oov": {
+    "n": 552,
+    "loss": 6.062631082466624,
+    "perplexity": 429.50401199641203,
+    "top1": 0.05615942028985507,
+    "top5": 0.19021739130434784
+  },
+  "copy_diagnostics": {
+    "mean_p_generate": 0.8732388812303543,
+    "mean_max_copy_attention": 0.47944579988718034,
+    "mean_copy_entropy": 1.6162072777748109
+  },
+  "generation": {
+    "mean_length": 40.0,
+    "distinct_1": 0.5625,
+    "distinct_2": 0.8333333333333333,
+    "repeated_4gram": 0.02702702702702703,
+    "unk_rate": 0.0,
+    "pad_rate": 0.0
+  },
+  "generation_examples": [
+    {
+      "prompt": "it is a truth universally acknowledged that",
+      "prompt_tokens": [
+        "it",
+        "is",
+        "a",
+        "truth",
+        "universally",
+        "acknowledged",
+        "that"
+      ],
+      "continuation": [
+        "one",
+        "should",
+        "think",
+        "to",
+        "be",
+        "acknowledged",
+        ",",
+        "or",
+        "that",
+        "one",
+        "should",
+        "be",
+        "a",
+        "very",
+        "bad",
+        "one",
+        ",",
+        "and",
+        "that",
+        "he",
+        "will",
+        "be",
+        "a",
+        "very",
+        "bad",
+        "one",
+        ".",
+        "he",
+        "is",
+        "to",
+        "be",
+        "a",
+        "bad",
+        "man",
+        ",",
+        "and",
+        "i",
+        "will",
+        "say",
+        "that"
+      ],
+      "text": "one should think to be acknowledged , or that one should be a very bad one , and that he will be a very bad one . he is to be a bad man , and i will say that",
+      "full_text": "it is a truth universally acknowledged that one should think to be acknowledged , or that one should be a very bad one , and that he will be a very bad one . he is to be a bad man , and i will say that",
+      "mean_p_generate": 0.8877904400229454,
+      "copy_diagnostic": {
+        "argmax_position": 2,
+        "surface_token": "a",
+        "decoded_token": "a",
+        "weight": 0.6652141213417053
+      }
+    },
+    {
+      "prompt": "pip was a young orphan",
+      "prompt_tokens": [
+        "pip",
+        "was",
+        "a",
+        "young",
+        "orphan"
+      ],
+      "continuation": [
+        "of",
+        "the",
+        "same",
+        ";",
+        "for",
+        "he",
+        "was",
+        "so",
+        "fond",
+        "of",
+        "his",
+        "own",
+        "mind",
+        "that",
+        "they",
+        "had",
+        "been",
+        "to",
+        "the",
+        "house",
+        "-",
+        "-",
+        "that",
+        "they",
+        "had",
+        "to",
+        "come",
+        "to",
+        "london",
+        ";",
+        "and",
+        "he",
+        "had",
+        "been",
+        "to",
+        "go",
+        "to",
+        "london",
+        ".",
+        "\""
+      ],
+      "text": "of the same ; for he was so fond of his own mind that they had been to the house - - that they had to come to london ; and he had been to go to london . \"",
+      "full_text": "pip was a young orphan of the same ; for he was so fond of his own mind that they had been to the house - - that they had to come to london ; and he had been to go to london . \"",
+      "mean_p_generate": 0.9048043206334114,
+      "copy_diagnostic": {
+        "argmax_position": 1,
+        "surface_token": "was",
+        "decoded_token": "was",
+        "weight": 0.2808365821838379
+      }
+    }
+  ],
+  "data": {
+    "corpus": {
+      "contract": "v2",
+      "manifest": "data/corpus/manifest_v2.json",
+      "manifest_sha256": "521d0fbc6f9790b00147f2227ba3852b813ff4e55d5e024fbf9d4fdc79a55b31",
+      "train_books": 38,
+      "test_books": 2,
+      "selected_ids": [
+        27,
+        105,
+        121,
+        141,
+        507,
+        550,
+        599,
+        768,
+        1342,
+        1438,
+        2432,
+        2860,
+        2870,
+        3044,
+        3067,
+        4301,
+        4412,
+        4526,
+        5140,
+        29890,
+        41286
+      ],
+      "vocab_file": "data/corpus/vocab_mf4.json"
+    },
+    "context_len": 32,
+    "min_freq": 4,
+    "vocab_size": 28181,
+    "splits": {
+      "train": {
+        "tokens": 3396125,
+        "books": 21
+      },
+      "val": {
+        "tokens": 424514,
+        "oov": 1672,
+        "oov_rate": 0.003938621576673561
+      },
+      "test_id": {
+        "tokens": 826139,
+        "oov": 3817,
+        "oov_rate": 0.00462028786923266
+      },
+      "test_ood": {
+        "tokens": 554267,
+        "oov": 12472,
+        "oov_rate": 0.02250179065324113
+      }
+    }
+  },
+  "lemma_head": {
+    "val_lemma_loss": 4.464243377714733,
+    "val_lemma_accuracy": 0.22253092638682745,
+    "lemma_target_fallback_tokens": 196857,
+    "lemma_vocab_size": 17174
+  }
+}

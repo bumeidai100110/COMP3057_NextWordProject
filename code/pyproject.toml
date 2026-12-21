@@ -1,0 +1,95 @@
+# Tooling configuration for the nwlm training path.
+# This file lives under code/ so the gates run against the training tree.
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["nwlm", "tools"]
+# Legacy one-off scripts (see agent.md "Legacy scripts") are not rewritten
+# under this standard. The two in-scope tools (snapshot_run_code.py,
+# golden_baseline.py) are checked explicitly even though tools/ is excluded
+# here to keep the bare gate green on the training path.
+exclude = [
+    "tools/",
+    "tests/",
+    "alpha_scan.py",
+    "bpe_train.py",
+    "build_morph_data.py",
+    "diagnose_dead_branch.py",
+    "diagnostics_stage4.py",
+    "evaluate_decode.py",
+    "evaluate_morph.py",
+    "inspect_data.py",
+    "predict.py",
+    "probe_readout.py",
+    "re_evaluate.py",
+    "redecode_morph_assembly.py",
+    "report_metrics.py",
+    "run_experiments.py",
+    "train_morph.py",
+    "nwlm/baselines.py",
+    "nwlm/generation.py",
+    "nwlm/bpe.py",
+    "nwlm/bpe_data.py",
+    "nwlm/morph_assembly.py",
+    "nwlm/morph_data.py",
+    "nwlm/morph_decode.py",
+    "nwlm/morph_model.py",
+    "nwlm/morphology.py",
+]
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes, I: isort, B: bugbear, UP: pyupgrade,
+# SIM: simplify. Annotation-style rules are enforced by mypy instead.
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.13"
+# Strict typing is the target state (see agent.md "Type strictness backlog").
+# The training path must NOT be module-exempted; the remaining 62 strict
+# findings are tracked there and cleared after C1 alongside the logging and
+# function-split pass. Until then this baseline keeps the gate green without
+# claiming strict compliance.
+strict = false
+disallow_untyped_defs = false
+disallow_any_generics = false
+files = "nwlm"
+explicit_package_bases = true
+
+# Per-module exemptions. Reason: these are historical / auxiliary modules that
+# predate the strict typing standard and are not on the training path. The seven
+# training-path files (config, models, training, data, evaluation, manifest,
+# train.py) are deliberately absent from this list.
+[[tool.mypy.overrides]]
+module = [
+    "nwlm.baselines",
+    "nwlm.bpe",
+    "nwlm.bpe_data",
+    "nwlm.generation",
+    "nwlm.morph_assembly",
+    "nwlm.morph_data",
+    "nwlm.morph_decode",
+    "nwlm.morph_model",
+    "nwlm.morphology",
+    "nwlm.provenance",
+    "nwlm.runtime_lock",
+    "nwlm.utils",
+]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = [
+    "tools.*",
+]
+ignore_errors = true
+reason = "Legacy one-off scripts are marked legacy in agent.md and are not refactored."
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

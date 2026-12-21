@@ -1,0 +1,31 @@
+{
+  "label": "Marginal M1 over M2 (A01 vs A17) [test_ood]",
+  "metric": "word_target perplexity",
+  "point": {
+    "baseline_ppl": 169.7584,
+    "candidate_ppl": 163.2843,
+    "delta_pct": -3.8137
+  },
+  "interval": {
+    "method": "paired percentile bootstrap",
+    "iterations": 1000,
+    "seed": 20261208,
+    "low_pct": -4.0773,
+    "high_pct": -3.5505,
+    "crosses_zero": false,
+    "width_pct": 0.5268
+  },
+  "replicates": {
+    "mean_pct": -3.8074,
+    "sd_pct": 0.1365
+  },
+  "sample": {
+    "word_targets": 467387,
+    "split": "test_ood"
+  },
+  "inputs": {
+    "baseline": "runs/2026-12-08-v2-bootstrap/token_losses/a17_test_ood.npz",
+    "candidate": "runs/2026-12-08-v2-bootstrap/token_losses/a01_test_ood.npz"
+  },
+  "verdict": "resolved: interval excludes zero"
+}

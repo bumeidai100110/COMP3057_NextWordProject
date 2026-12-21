@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "pip was a young orphan",
+  "top5": [
+    {
+      "word": ".",
+      "probability": 0.173
+    },
+    {
+      "word": "man",
+      "probability": 0.1075
+    },
+    {
+      "word": ",",
+      "probability": 0.1045
+    },
+    {
+      "word": ";",
+      "probability": 0.0608
+    },
+    {
+      "word": "woman",
+      "probability": 0.0551
+    }
+  ],
+  "mean_p_generate": 0.8282720203200976,
+  "copy_diagnostic": {
+    "argmax_position": 4,
+    "surface_token": "orphan",
+    "decoded_token": "orphan",
+    "weight": 0.6456983089447021
+  },
+  "continuation": {
+    "text": ". \" \" i don't know what you mean , \" said mrs . dodd . \" i don't know what you mean . \" \" i don't know what",
+    "full_text": "pip was a young orphan . \" \" i don't know what you mean , \" said mrs . dodd . \" i don't know what you mean . \" \" i don't know what",
+    "continuation_tokens": [
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "don't",
+      "know",
+      "what",
+      "you",
+      "mean",
+      ",",
+      "\"",
+      "said",
+      "mrs",
+      ".",
+      "dodd",
+      ".",
+      "\"",
+      "i",
+      "don't",
+      "know",
+      "what",
+      "you",
+      "mean",
+      ".",
+      "\"",
+      "\"",
+      "i",
+      "don't",
+      "know",
+      "what"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a08-tied256-interlyr-s43\\checkpoints\\both.pt",
+    "--prompt",
+    "pip was a young orphan",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a08-tied256-interlyr-s43__p2.json"
+  ]
+}

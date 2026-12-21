@@ -1,0 +1,78 @@
+{
+  "device": "cpu",
+  "elapsed_seconds": 10.269,
+  "variant": "both",
+  "anchor_expected_params": 15008684,
+  "observed_params": 15008684,
+  "params_match_anchor": true,
+  "param_breakdown": {
+    "embedding": 7214336,
+    "lstm": 1052672,
+    "readout": 855552,
+    "copy_head": 328449,
+    "output": 0,
+    "output_bias": 28181,
+    "doc_gate": 0,
+    "interlayer": 0,
+    "lemma_head": 4413718,
+    "lemma_embedding": 1099136,
+    "form_head": 16640,
+    "other": 0
+  },
+  "batches": [
+    {
+      "batch": 0,
+      "data_loss": 8.963694,
+      "lemma_aux_loss": 9.825965,
+      "total_loss": 13.876677,
+      "finite": true,
+      "eligible_mask_sum": 9,
+      "fallback_in_batch": 9
+    },
+    {
+      "batch": 1,
+      "data_loss": 6.804043,
+      "lemma_aux_loss": 9.667894,
+      "total_loss": 11.637991,
+      "finite": true,
+      "eligible_mask_sum": 9,
+      "fallback_in_batch": 9
+    }
+  ],
+  "all_losses_finite": true,
+  "lemma_head_grad": {
+    "present": true,
+    "frobenius": 1.726738,
+    "max_abs": 0.099316,
+    "nonzero": true
+  },
+  "form_head_grad": {
+    "present": true,
+    "frobenius": 0.006519,
+    "max_abs": 0.000306,
+    "nonzero": true
+  },
+  "mask_denominator": {
+    "batch_eligible_mask_sum": 18,
+    "data_eligible_tokens": 11610,
+    "mapped_tokens": 7635,
+    "fallback_tokens": 7065,
+    "masked_nonword_tokens": 3090,
+    "total_target_tokens": 14700,
+    "note": "Per-batch lemma CE denominator equals lemma_mask.sum() in that batch; data eligible = total - masked_nonword over the sliced stream."
+  },
+  "lemma_stats": {
+    "gate_passed": true,
+    "lemma_label_size": 17172,
+    "lemma_vocab_size": 17174,
+    "fallback_share": 0.4806,
+    "lemma_stats_path": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-07-a13-micro-smoke\\results\\lemma_stats.json"
+  },
+  "bundle": {
+    "path": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-07-a13-micro-smoke\\checkpoints\\both.pt",
+    "size_bytes": 60834667,
+    "reload_ok": true,
+    "has_lemma_head_weight": true,
+    "has_form_head_weight": true
+  }
+}

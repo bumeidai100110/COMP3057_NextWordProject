@@ -1,0 +1,16 @@
+{
+  "lemma_label_size": 17172,
+  "lemma_vocab_size": 17174,
+  "total_target_tokens": 14700,
+  "mapped_tokens": 7635,
+  "fallback_tokens": 7065,
+  "masked_nonword_tokens": 3090,
+  "fallback_share": 0.4806,
+  "gate_passed": true,
+  "smoke_sample": {
+    "marker": "a13_micro_smoke",
+    "max_train_tokens": 500,
+    "max_eval_tokens": 200,
+    "max_batches": 2
+  }
+}

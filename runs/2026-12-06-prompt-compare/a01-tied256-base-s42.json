@@ -1,0 +1,851 @@
+{
+  "arm_id": "a01-tied256-base-s42",
+  "run_dir": "runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42",
+  "checkpoint": "runs\\2026-12-03-corpus-v2\\a01-tied256-base-s42\\checkpoints\\both.pt",
+  "status": "ok",
+  "error": null,
+  "manifest": {
+    "variant": "both",
+    "seed": 42,
+    "use_attention": true,
+    "use_copy": true,
+    "copy_embed_score": null,
+    "copy_embed_residual": null,
+    "copy_ctx_key": null,
+    "interlayer_attn": null,
+    "tie_weights": true,
+    "hidden_dim": 256,
+    "embed_dim": 256
+  },
+  "metrics": {
+    "parameters": 9479190,
+    "best_val_loss": 4.2601975806169925,
+    "test_id": {
+      "n": 824923,
+      "loss": 4.496947873981673,
+      "perplexity": 89.742806521837,
+      "top1": 0.24264931393596736,
+      "top5": 0.4766711559745576,
+      "subsets": {
+        "word_target": {
+          "n": 688175,
+          "loss": 5.022173861224604,
+          "perplexity": 151.74080897584528,
+          "top1": 0.1857303738148,
+          "top5": 0.4012845569804192
+        },
+        "freq_0_2": {
+          "n": 3815,
+          "loss": 4.17027151990843,
+          "perplexity": 64.73302602675975,
+          "top1": 0.18112712975098297,
+          "top5": 0.4686762778505898
+        },
+        "freq_3_5": {
+          "n": 1873,
+          "loss": 18.360986533167523,
+          "perplexity": 94205255.9057134,
+          "top1": 0.002135611318739989,
+          "top5": 0.009610250934329953
+        },
+        "freq_6_20": {
+          "n": 10927,
+          "loss": 14.678301751356559,
+          "perplexity": 2369765.946199202,
+          "top1": 0.0022879106799670542,
+          "top5": 0.007870412739086665
+        },
+        "freq_21_100": {
+          "n": 34373,
+          "loss": 10.930940739520663,
+          "perplexity": 55878.82240565713,
+          "top1": 0.006196724173042795,
+          "top5": 0.01774648706833852
+        },
+        "freq_101_plus": {
+          "n": 773935,
+          "loss": 4.0355029682477666,
+          "perplexity": 56.571366685068895,
+          "top1": 0.257429887522854,
+          "top5": 0.504842137905638
+        },
+        "proper_noun": {
+          "n": 6852,
+          "loss": 9.847271160509516,
+          "perplexity": 18906.69101793238,
+          "top1": 0.08274956217162872,
+          "top5": 0.18345008756567427
+        },
+        "oov_context": {
+          "n": 90507,
+          "loss": 4.935291700793096,
+          "perplexity": 139.1137161954506,
+          "top1": 0.2260377650347487,
+          "top5": 0.4455898438794789
+        },
+        "oov_target": {
+          "n": 3815,
+          "loss": 4.17027151990843,
+          "perplexity": 64.73302602675975,
+          "top1": 0.18112712975098297,
+          "top5": 0.4686762778505898
+        }
+      },
+      "freq_coverage": {
+        "covered": 824923,
+        "total": 824923
+      },
+      "mention_positions": {
+        "early_mention": {
+          "n": 12975,
+          "loss": 4.034269149276125,
+          "perplexity": 56.501610901454924,
+          "top1": 0.166242774566474,
+          "top5": 0.4421579961464355
+        },
+        "late_mention": {
+          "n": 1581,
+          "loss": 3.5681862176633348,
+          "perplexity": 35.45223216836343,
+          "top1": 0.2726122707147375,
+          "top5": 0.5736875395319418
+        }
+      }
+    },
+    "test_ood": {
+      "n": 554203,
+      "loss": 4.591285762077584,
+      "perplexity": 98.6211520147203,
+      "top1": 0.23449710665586437,
+      "top5": 0.4630902394970796,
+      "subsets": {
+        "word_target": {
+          "n": 467387,
+          "loss": 5.09549283286248,
+          "perplexity": 163.2842966653779,
+          "top1": 0.17932676775348907,
+          "top5": 0.39084099472171885
+        },
+        "freq_0_2": {
+          "n": 12467,
+          "loss": 4.78552811825831,
+          "perplexity": 119.76459625507451,
+          "top1": 0.12424801475896366,
+          "top5": 0.31049971925884334
+        },
+        "freq_3_5": {
+          "n": 2503,
+          "loss": 19.732876218894077,
+          "perplexity": 371431946.23481905,
+          "top1": 0.0007990411506192569,
+          "top5": 0.001997602876548142
+        },
+        "freq_6_20": {
+          "n": 9302,
+          "loss": 14.714487714271241,
+          "perplexity": 2457088.6078185043,
+          "top1": 0.0008600301010535369,
+          "top5": 0.0035476241668458398
+        },
+        "freq_21_100": {
+          "n": 23157,
+          "loss": 10.874026069102852,
+          "perplexity": 52787.308374367036,
+          "top1": 0.0020296238718314117,
+          "top5": 0.005527486289242993
+        },
+        "freq_101_plus": {
+          "n": 506774,
+          "loss": 4.0388176746513915,
+          "perplexity": 56.75919528283254,
+          "top1": 0.2532746352417448,
+          "top5": 0.4984647989044426
+        },
+        "proper_noun": {
+          "n": 1797,
+          "loss": 11.704910639397754,
+          "perplexity": 121165.25533889969,
+          "top1": 0.009460211463550361,
+          "top5": 0.0333889816360601
+        },
+        "oov_context": {
+          "n": 274953,
+          "loss": 4.6465337606291355,
+          "perplexity": 104.22309654185221,
+          "top1": 0.2329525409797311,
+          "top5": 0.4599040563296272
+        },
+        "oov_target": {
+          "n": 12467,
+          "loss": 4.78552811825831,
+          "perplexity": 119.76459625507451,
+          "top1": 0.12424801475896366,
+          "top5": 0.31049971925884334
+        }
+      },
+      "freq_coverage": {
+        "covered": 554203,
+        "total": 554203
+      },
+      "mention_positions": {
+        "early_mention": {
+          "n": 7728,
+          "loss": 4.245175811812796,
+          "perplexity": 69.7680251086783,
+          "top1": 0.1379399585921325,
+          "top5": 0.4007505175983437
+        },
+        "late_mention": {
+          "n": 810,
+          "loss": 3.0976097407900256,
+          "perplexity": 22.144955785666305,
+          "top1": 0.36419753086419754,
+          "top5": 0.6432098765432098
+        }
+      }
+    }
+  },
+  "config": {
+    "variant_name": "both",
+    "use_attention": true,
+    "use_copy": true,
+    "context_len": 32
+  },
+  "copy_head_present": true,
+  "greedy_settings": {
+    "decoding": "greedy",
+    "temperature": 0.0,
+    "top_k": 0,
+    "max_len": 30,
+    "note": "temperature <= 0 follows the argmax branch in nwlm.generation.generate_text; top_k is ignored on that branch."
+  },
+  "sampled_settings": {
+    "decoding": "sampled",
+    "prompt_id": 1,
+    "temperature": 0.8,
+    "top_k": 10,
+    "max_len": 40,
+    "seed": 1234,
+    "note": "Seed applied via nwlm.utils.set_seed(1234) immediately before the sampled loop; predict.py CLI exposes no --seed flag."
+  },
+  "greedy_prompts": [
+    {
+      "prompt_id": 1,
+      "prompt": "it is a truth universally acknowledged that",
+      "top5": [
+        {
+          "rank": 1,
+          "word": "the",
+          "probability": 0.1517
+        },
+        {
+          "rank": 2,
+          "word": "mr",
+          "probability": 0.0792
+        },
+        {
+          "rank": 3,
+          "word": "it",
+          "probability": 0.0773
+        },
+        {
+          "rank": 4,
+          "word": "a",
+          "probability": 0.0654
+        },
+        {
+          "rank": 5,
+          "word": "she",
+          "probability": 0.0642
+        }
+      ],
+      "greedy_continuation": {
+        "continuation_tokens": [
+          "the",
+          "admiral",
+          "is",
+          "not",
+          "the",
+          "most",
+          "agreeable",
+          "of",
+          "the",
+          "party",
+          ".",
+          "\"",
+          "\"",
+          "i",
+          "am",
+          "sure",
+          "i",
+          "am",
+          "very",
+          "glad",
+          "to",
+          "see",
+          "you",
+          ",",
+          "\"",
+          "said",
+          "miss",
+          "crawford",
+          ",",
+          "with"
+        ],
+        "text": "the admiral is not the most agreeable of the party . \" \" i am sure i am very glad to see you , \" said miss crawford , with",
+        "p_generate_steps": [
+          0.96,
+          0.9862,
+          0.9468,
+          0.8982,
+          0.7597,
+          0.8837,
+          0.9806,
+          0.9699,
+          0.8618,
+          0.9477,
+          0.9697,
+          0.9579,
+          0.1353,
+          0.9205,
+          0.9934,
+          0.9037,
+          0.7596,
+          0.8911,
+          0.8968,
+          0.9372,
+          0.9608,
+          0.9935,
+          0.9635,
+          0.9302,
+          0.2539,
+          0.9915,
+          0.9727,
+          0.9954,
+          0.5461,
+          0.8523
+        ]
+      },
+      "copy_diagnostic": {
+        "copy_head_present": true,
+        "p_generate_prompt": 0.96,
+        "copy_attention_argmax_position": 2,
+        "copy_attention_argmax_token": "a",
+        "copy_attention_argmax_decoded": "a",
+        "copy_attention_argmax_weight": 0.8475,
+        "context_tokens": [
+          "it",
+          "is",
+          "a",
+          "truth",
+          "universally",
+          "acknowledged",
+          "that"
+        ],
+        "context_decoded": [
+          "it",
+          "is",
+          "a",
+          "truth",
+          "universally",
+          "acknowledged",
+          "that"
+        ],
+        "oov_positions": [],
+        "casaubon_position": null,
+        "casaubon_mass": null,
+        "mean_p_generate": 0.8703
+      }
+    },
+    {
+      "prompt_id": 2,
+      "prompt": "pip was a young orphan",
+      "top5": [
+        {
+          "rank": 1,
+          "word": ",",
+          "probability": 0.2199
+        },
+        {
+          "rank": 2,
+          "word": ".",
+          "probability": 0.1754
+        },
+        {
+          "rank": 3,
+          "word": "of",
+          "probability": 0.1699
+        },
+        {
+          "rank": 4,
+          "word": "to",
+          "probability": 0.1309
+        },
+        {
+          "rank": 5,
+          "word": ";",
+          "probability": 0.0678
+        }
+      ],
+      "greedy_continuation": {
+        "continuation_tokens": [
+          ",",
+          "and",
+          "a",
+          "little",
+          "young",
+          "man",
+          ",",
+          "and",
+          "a",
+          "little",
+          "young",
+          "man",
+          ",",
+          "and",
+          "a",
+          "little",
+          "boy",
+          ",",
+          "and",
+          "a",
+          "little",
+          "boy",
+          ",",
+          "and",
+          "a",
+          "little",
+          "boy",
+          ",",
+          "and",
+          "a"
+        ],
+        "text": ", and a little young man , and a little young man , and a little boy , and a little boy , and a little boy , and a",
+        "p_generate_steps": [
+          0.9449,
+          0.9581,
+          0.6457,
+          0.955,
+          0.9507,
+          0.9767,
+          0.8281,
+          0.9154,
+          0.5301,
+          0.8576,
+          0.9416,
+          0.9504,
+          0.6757,
+          0.8576,
+          0.5118,
+          0.8585,
+          0.9511,
+          0.844,
+          0.859,
+          0.482,
+          0.8626,
+          0.9465,
+          0.8455,
+          0.8882,
+          0.4848,
+          0.8709,
+          0.9484,
+          0.8412,
+          0.8794,
+          0.4866
+        ]
+      },
+      "copy_diagnostic": {
+        "copy_head_present": true,
+        "p_generate_prompt": 0.9449,
+        "copy_attention_argmax_position": 2,
+        "copy_attention_argmax_token": "a",
+        "copy_attention_argmax_decoded": "a",
+        "copy_attention_argmax_weight": 0.7666,
+        "context_tokens": [
+          "pip",
+          "was",
+          "a",
+          "young",
+          "orphan"
+        ],
+        "context_decoded": [
+          "pip",
+          "was",
+          "a",
+          "young",
+          "orphan"
+        ],
+        "oov_positions": [],
+        "casaubon_position": null,
+        "casaubon_mass": null,
+        "mean_p_generate": 0.8224
+      }
+    },
+    {
+      "prompt_id": 3,
+      "prompt": "mr. casaubon had never been a man of",
+      "top5": [
+        {
+          "rank": 1,
+          "word": "the",
+          "probability": 0.1478
+        },
+        {
+          "rank": 2,
+          "word": "his",
+          "probability": 0.1454
+        },
+        {
+          "rank": 3,
+          "word": "a",
+          "probability": 0.0906
+        },
+        {
+          "rank": 4,
+          "word": "her",
+          "probability": 0.0187
+        },
+        {
+          "rank": 5,
+          "word": "any",
+          "probability": 0.0178
+        }
+      ],
+      "greedy_continuation": {
+        "continuation_tokens": [
+          "the",
+          "world",
+          ".",
+          "\"",
+          "\"",
+          "i",
+          "am",
+          "sure",
+          "i",
+          "am",
+          "very",
+          "glad",
+          "to",
+          "see",
+          "him",
+          ".",
+          "\"",
+          "\"",
+          "i",
+          "am",
+          "sure",
+          "i",
+          "am",
+          "very",
+          "glad",
+          "to",
+          "see",
+          "him",
+          ".",
+          "\""
+        ],
+        "text": "the world . \" \" i am sure i am very glad to see him . \" \" i am sure i am very glad to see him . \"",
+        "p_generate_steps": [
+          0.9745,
+          0.9937,
+          0.9636,
+          0.9125,
+          0.1691,
+          0.9047,
+          0.9861,
+          0.9484,
+          0.7588,
+          0.877,
+          0.893,
+          0.9804,
+          0.9386,
+          0.9814,
+          0.9589,
+          0.7468,
+          0.4341,
+          0.0933,
+          0.8533,
+          0.8775,
+          0.8811,
+          0.754,
+          0.9092,
+          0.899,
+          0.8645,
+          0.9253,
+          0.9538,
+          0.7769,
+          0.686,
+          0.5279
+        ]
+      },
+      "copy_diagnostic": {
+        "copy_head_present": true,
+        "p_generate_prompt": 0.9745,
+        "copy_attention_argmax_position": 6,
+        "copy_attention_argmax_token": "a",
+        "copy_attention_argmax_decoded": "a",
+        "copy_attention_argmax_weight": 0.865,
+        "context_tokens": [
+          "mr",
+          ".",
+          "casaubon",
+          "had",
+          "never",
+          "been",
+          "a",
+          "man",
+          "of"
+        ],
+        "context_decoded": [
+          "mr",
+          ".",
+          "<unk>",
+          "had",
+          "never",
+          "been",
+          "a",
+          "man",
+          "of"
+        ],
+        "oov_positions": [
+          2
+        ],
+        "casaubon_position": 2,
+        "casaubon_mass": 0.0044,
+        "mean_p_generate": 0.8193
+      }
+    },
+    {
+      "prompt_id": 4,
+      "prompt": "the word was quite new to her, and she repeated it aloud:",
+      "top5": [
+        {
+          "rank": 1,
+          "word": "\"",
+          "probability": 0.6668
+        },
+        {
+          "rank": 2,
+          "word": "she",
+          "probability": 0.0727
+        },
+        {
+          "rank": 3,
+          "word": "the",
+          "probability": 0.052
+        },
+        {
+          "rank": 4,
+          "word": "and",
+          "probability": 0.0464
+        },
+        {
+          "rank": 5,
+          "word": "'",
+          "probability": 0.0269
+        }
+      ],
+      "greedy_continuation": {
+        "continuation_tokens": [
+          "\"",
+          "i",
+          "am",
+          "sure",
+          "i",
+          "am",
+          "not",
+          "the",
+          "only",
+          "person",
+          "to",
+          "be",
+          "able",
+          "to",
+          "be",
+          "the",
+          "only",
+          "person",
+          "in",
+          "the",
+          "world",
+          ".",
+          "\"",
+          "\"",
+          "i",
+          "am",
+          "sure",
+          "i",
+          "am",
+          "very"
+        ],
+        "text": "\" i am sure i am not the only person to be able to be the only person in the world . \" \" i am sure i am very",
+        "p_generate_steps": [
+          0.842,
+          0.9441,
+          0.9957,
+          0.9916,
+          0.7403,
+          0.9276,
+          0.9779,
+          0.8995,
+          0.9653,
+          0.9826,
+          0.916,
+          0.9839,
+          0.9471,
+          0.9781,
+          0.9654,
+          0.9329,
+          0.9192,
+          0.9876,
+          0.9435,
+          0.7754,
+          0.9876,
+          0.9372,
+          0.6361,
+          0.2422,
+          0.8679,
+          0.928,
+          0.8583,
+          0.7376,
+          0.9263,
+          0.8802
+        ]
+      },
+      "copy_diagnostic": {
+        "copy_head_present": true,
+        "p_generate_prompt": 0.842,
+        "copy_attention_argmax_position": 9,
+        "copy_attention_argmax_token": "she",
+        "copy_attention_argmax_decoded": "she",
+        "copy_attention_argmax_weight": 0.3928,
+        "context_tokens": [
+          "the",
+          "word",
+          "was",
+          "quite",
+          "new",
+          "to",
+          "her",
+          ",",
+          "and",
+          "she",
+          "repeated",
+          "it",
+          "aloud",
+          ":"
+        ],
+        "context_decoded": [
+          "the",
+          "word",
+          "was",
+          "quite",
+          "new",
+          "to",
+          "her",
+          ",",
+          "and",
+          "she",
+          "repeated",
+          "it",
+          "aloud",
+          ":"
+        ],
+        "oov_positions": [],
+        "casaubon_position": null,
+        "casaubon_mass": null,
+        "mean_p_generate": 0.8858
+      }
+    }
+  ],
+  "sampled": {
+    "prompt_id": 1,
+    "result": {
+      "continuation_tokens": [
+        "miss",
+        "crawford",
+        "could",
+        "not",
+        "help",
+        "her",
+        ",",
+        "and",
+        "she",
+        "felt",
+        "a",
+        "great",
+        "deal",
+        "too",
+        "much",
+        "to",
+        "think",
+        "of",
+        "that",
+        ";",
+        "but",
+        "she",
+        "had",
+        "not",
+        "thought",
+        "of",
+        "it",
+        "in",
+        "a",
+        "very",
+        "short",
+        "tone",
+        ".",
+        "\"",
+        "i",
+        "have",
+        "been",
+        "to",
+        "think",
+        "of"
+      ],
+      "text": "miss crawford could not help her , and she felt a great deal too much to think of that ; but she had not thought of it in a very short tone . \" i have been to think of",
+      "p_generate_steps": [
+        0.96,
+        0.9982,
+        0.9181,
+        0.9952,
+        0.9828,
+        0.9952,
+        0.9871,
+        0.9753,
+        0.7896,
+        0.9534,
+        0.9625,
+        0.9923,
+        0.9899,
+        0.9843,
+        0.9816,
+        0.9658,
+        0.9803,
+        0.971,
+        0.8904,
+        0.8476,
+        0.9697,
+        0.8062,
+        0.9743,
+        0.9414,
+        0.9141,
+        0.9661,
+        0.8953,
+        0.8609,
+        0.9606,
+        0.9485,
+        0.9892,
+        0.8767,
+        0.8583,
+        0.8698,
+        0.9771,
+        0.9938,
+        0.9844,
+        0.9854,
+        0.9844,
+        0.9751
+      ]
+    }
+  }
+}

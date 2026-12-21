@@ -1,0 +1,458 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-03T00:58:46+08:00",
+  "token_convention": "tokens = len(tokenize(clean_gutenberg_text(whole_file_text))) using nwlm.data.clean_gutenberg_text and nwlm.data.tokenize; the existing regex tokenizer lowercases alphabetic tokens and keeps punctuation tokens; no custom segmentation is applied.",
+  "provenance": {
+    "manifest_path": "data/candidates/manifest.csv",
+    "manifest_path_absolute": "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\candidates\\manifest.csv",
+    "manifest_sha256": "6faeafe26aa7b0b4b48314b27a2e7e18462b32ee2200ba9af4123bcec12ea481",
+    "manifest_rows": 57,
+    "generated_at": "2026-12-03T00:58:46+08:00",
+    "token_basis": "tokens = len(tokenize(clean_gutenberg_text(whole_file_text))) using nwlm.data.clean_gutenberg_text and nwlm.data.tokenize; the existing regex tokenizer lowercases alphabetic tokens and keeps punctuation tokens; no custom segmentation is applied.",
+    "base_source": "data/books/pg<id>.txt; author/title from code/nwlm/config.py BOOKS; tokens computed, no manifest row.",
+    "extra_crosscheck": "30 extra books recomputed with the nwlm pipeline and compared row-by-row against manifest.csv tokens; discrepancies are listed in token_crosscheck.",
+    "held_out_checksum": {
+      "computed_at": "2026-12-03T00:58:46+08:00",
+      "method": "hashlib.sha256 over the original file bytes, streamed in 64 KiB chunks; hexdigest recorded; hash is NOT computed on cleaned or tokenized text. bytes = os.stat().st_size; mtime_utc = st_mtime converted to UTC ISO8601 with Z suffix.",
+      "read_only": "data/books files were opened read-only for stat and byte read; no delete, move, rename or rewrite was performed.",
+      "baselines": [
+        {
+          "ebook_id": 105,
+          "file": "data/books/pg105.txt",
+          "sha256": "64ffb821b9e9eb1040c103a44c28893c94ebe33ffbb911288b5022efaecbfefc",
+          "bytes": 497555,
+          "mtime_utc": "2026-10-25T15:16:59.557630Z"
+        },
+        {
+          "ebook_id": 1400,
+          "file": "data/books/pg1400.txt",
+          "sha256": "9a637118af8e953e9764ec603d9b0a032883384d465acac2e27966a80cf1c6f8",
+          "bytes": 1058204,
+          "mtime_utc": "2026-10-25T15:17:02.815768Z"
+        }
+      ]
+    }
+  },
+  "token_crosscheck": {
+    "extra_books": 30,
+    "mismatch_count": 0,
+    "mismatches": []
+  },
+  "train": [
+    {
+      "ebook_id": 1342,
+      "author": "Jane Austen",
+      "title": "Pride and Prejudice",
+      "tokens": 151589,
+      "role": "train",
+      "tier": "base",
+      "inclusion_reason": "Canonical base training book registered in code/nwlm/config.py BOOKS.",
+      "source_manifest": "computed from data/books/pg1342.txt; no manifest row; author and title from code/nwlm/config.py BOOKS."
+    },
+    {
+      "ebook_id": 161,
+      "author": "Jane Austen",
+      "title": "Sense and Sensibility",
+      "tokens": 142119,
+      "role": "train",
+      "tier": "base",
+      "inclusion_reason": "Canonical base training book registered in code/nwlm/config.py BOOKS.",
+      "source_manifest": "computed from data/books/pg161.txt; no manifest row; author and title from code/nwlm/config.py BOOKS."
+    },
+    {
+      "ebook_id": 158,
+      "author": "Jane Austen",
+      "title": "Emma",
+      "tokens": 194627,
+      "role": "train",
+      "tier": "base",
+      "inclusion_reason": "Canonical base training book registered in code/nwlm/config.py BOOKS.",
+      "source_manifest": "computed from data/books/pg158.txt; no manifest row; author and title from code/nwlm/config.py BOOKS."
+    },
+    {
+      "ebook_id": 141,
+      "author": "Jane Austen",
+      "title": "Mansfield Park",
+      "tokens": 188086,
+      "role": "train",
+      "tier": "base",
+      "inclusion_reason": "Canonical base training book registered in code/nwlm/config.py BOOKS.",
+      "source_manifest": "computed from data/books/pg141.txt; no manifest row; author and title from code/nwlm/config.py BOOKS."
+    },
+    {
+      "ebook_id": 121,
+      "author": "Jane Austen",
+      "title": "Northanger Abbey",
+      "tokens": 92144,
+      "role": "train",
+      "tier": "base",
+      "inclusion_reason": "Canonical base training book registered in code/nwlm/config.py BOOKS.",
+      "source_manifest": "computed from data/books/pg121.txt; no manifest row; author and title from code/nwlm/config.py BOOKS."
+    },
+    {
+      "ebook_id": 1260,
+      "author": "Charlotte Bronte",
+      "title": "Jane Eyre",
+      "tokens": 231429,
+      "role": "train",
+      "tier": "base",
+      "inclusion_reason": "Canonical base training book registered in code/nwlm/config.py BOOKS.",
+      "source_manifest": "computed from data/books/pg1260.txt; no manifest row; author and title from code/nwlm/config.py BOOKS."
+    },
+    {
+      "ebook_id": 768,
+      "author": "Emily Bronte",
+      "title": "Wuthering Heights",
+      "tokens": 143741,
+      "role": "train",
+      "tier": "base",
+      "inclusion_reason": "Canonical base training book registered in code/nwlm/config.py BOOKS.",
+      "source_manifest": "computed from data/books/pg768.txt; no manifest row; author and title from code/nwlm/config.py BOOKS."
+    },
+    {
+      "ebook_id": 550,
+      "author": "George Eliot",
+      "title": "Silas Marner",
+      "tokens": 85293,
+      "role": "train",
+      "tier": "base",
+      "inclusion_reason": "Canonical base training book registered in code/nwlm/config.py BOOKS.",
+      "source_manifest": "computed from data/books/pg550.txt; no manifest row; author and title from code/nwlm/config.py BOOKS."
+    },
+    {
+      "ebook_id": 969,
+      "author": "Anne Bronte",
+      "title": "The Tenant of Wildfell Hall",
+      "tokens": 207959,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian domestic novel by Anne Bronte, matching the Bronte prose register of base books 1260 Jane Eyre and 768 Wuthering Heights.",
+      "source_manifest": "manifest.csv row pg969.txt: author and title from that row; manifest tokens=207959; recomputed tokens=207959 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 2432,
+      "author": "Anthony Trollope",
+      "title": "Barchester Towers",
+      "tokens": 232244,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Mid-Victorian clerical social novel in the same third-person realist register as the Eliot and Bronte base books.",
+      "source_manifest": "manifest.csv row pg2432.txt: author and title from that row; manifest tokens=232244; recomputed tokens=232244 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 3166,
+      "author": "Anthony Trollope",
+      "title": "Doctor Thorne",
+      "tokens": 264244,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Mid-Victorian clerical social novel in the same third-person realist register as the Eliot and Bronte base books.",
+      "source_manifest": "manifest.csv row pg3166.txt: author and title from that row; manifest tokens=264244; recomputed tokens=264244 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 2860,
+      "author": "Anthony Trollope",
+      "title": "Framley Parsonage",
+      "tokens": 250830,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Mid-Victorian clerical social novel in the same third-person realist register as the Eliot and Bronte base books.",
+      "source_manifest": "manifest.csv row pg2860.txt: author and title from that row; manifest tokens=250830; recomputed tokens=250830 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 5140,
+      "author": "Anthony Trollope",
+      "title": "He Knew He Was Right",
+      "tokens": 414902,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Mid-Victorian social realist novel in the same third-person register as the base corpus.",
+      "source_manifest": "manifest.csv row pg5140.txt: author and title from that row; manifest tokens=414902; recomputed tokens=414902 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 4537,
+      "author": "Elizabeth Gaskell",
+      "title": "Sylvia's Lovers, Complete",
+      "tokens": 231755,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Mid-Victorian county realist novel in the prose register of the base Eliot and Bronte books.",
+      "source_manifest": "manifest.csv row pg4537.txt: author and title from that row; manifest tokens=231755; recomputed tokens=231755 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 145,
+      "author": "George Eliot",
+      "title": "Middlemarch",
+      "tokens": 376844,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Realist county-family novel by George Eliot, the same author as base book 550 Silas Marner.",
+      "source_manifest": "manifest.csv row pg145.txt: author and title from that row; manifest tokens=376844; recomputed tokens=376844 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 507,
+      "author": "George Eliot",
+      "title": "Adam Bede",
+      "tokens": 256930,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Realist county novel by George Eliot, the same author as base book 550 Silas Marner.",
+      "source_manifest": "manifest.csv row pg507.txt: author and title from that row; manifest tokens=256930; recomputed tokens=256930 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 40882,
+      "author": "George Eliot",
+      "title": "Felix Holt, The Radical",
+      "tokens": 217641,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Realist county novel by George Eliot, the same author as base book 550 Silas Marner.",
+      "source_manifest": "manifest.csv row pg40882.txt: author and title from that row; manifest tokens=217641; recomputed tokens=217641 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 7469,
+      "author": "George Eliot",
+      "title": "Daniel Deronda",
+      "tokens": 364333,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Realist county-family novel by George Eliot, the same author as base book 550 Silas Marner.",
+      "source_manifest": "manifest.csv row pg7469.txt: author and title from that row; manifest tokens=364333; recomputed tokens=364333 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 1709,
+      "author": "George Gissing",
+      "title": "New Grub Street",
+      "tokens": 225859,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Late-Victorian London realist novel in the third-person prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg1709.txt: author and title from that row; manifest tokens=225859; recomputed tokens=225859 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 4313,
+      "author": "George Gissing",
+      "title": "The Odd Women",
+      "tokens": 168502,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Late-Victorian London realist novel in the third-person prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg4313.txt: author and title from that row; manifest tokens=168502; recomputed tokens=168502 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 4301,
+      "author": "George Gissing",
+      "title": "The Nether World",
+      "tokens": 192374,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Late-Victorian London realist novel in the third-person prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg4301.txt: author and title from that row; manifest tokens=192374; recomputed tokens=192374 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 4526,
+      "author": "George Gissing",
+      "title": "Born In Exile",
+      "tokens": 191508,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Late-Victorian realist novel in the third-person prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg4526.txt: author and title from that row; manifest tokens=191508; recomputed tokens=191508 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 41286,
+      "author": "Margaret Oliphant",
+      "title": "Miss Marjoribanks",
+      "tokens": 243054,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian domestic realist novel in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg41286.txt: author and title from that row; manifest tokens=243054; recomputed tokens=243054 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 28629,
+      "author": "Margaret Oliphant",
+      "title": "Phoebe, Junior",
+      "tokens": 190515,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian domestic realist novel in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg28629.txt: author and title from that row; manifest tokens=190515; recomputed tokens=190515 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 29890,
+      "author": "Margaret Oliphant",
+      "title": "The Doctor's Family",
+      "tokens": 64434,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian domestic realist novella in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg29890.txt: author and title from that row; manifest tokens=64434; recomputed tokens=64434 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 27,
+      "author": "Thomas Hardy",
+      "title": "Far from the Madding Crowd",
+      "tokens": 169234,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian rural realist novel in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg27.txt: author and title from that row; manifest tokens=169234; recomputed tokens=169234 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 110,
+      "author": "Thomas Hardy",
+      "title": "Tess of the d'Urbervilles",
+      "tokens": 181276,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian rural realist novel in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg110.txt: author and title from that row; manifest tokens=181276; recomputed tokens=181276 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 153,
+      "author": "Thomas Hardy",
+      "title": "Jude the Obscure",
+      "tokens": 177423,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian rural realist novel in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg153.txt: author and title from that row; manifest tokens=177423; recomputed tokens=177423 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 3044,
+      "author": "Thomas Hardy",
+      "title": "Desperate Remedies",
+      "tokens": 172805,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian rural realist novel in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg3044.txt: author and title from that row; manifest tokens=172805; recomputed tokens=172805 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 599,
+      "author": "William Makepeace Thackeray",
+      "title": "Vanity Fair",
+      "tokens": 365100,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian social realist novel in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg599.txt: author and title from that row; manifest tokens=365100; recomputed tokens=365100 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 7467,
+      "author": "William Makepeace Thackeray",
+      "title": "The Newcomes",
+      "tokens": 438828,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian social realist novel in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg7467.txt: author and title from that row; manifest tokens=438828; recomputed tokens=438828 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 1438,
+      "author": "Wilkie Collins",
+      "title": "No Name",
+      "tokens": 319396,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian sensation novel told in realist third-person prose, matching the base register.",
+      "source_manifest": "manifest.csv row pg1438.txt: author and title from that row; manifest tokens=319396; recomputed tokens=319396 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 7893,
+      "author": "Wilkie Collins",
+      "title": "Hide and Seek",
+      "tokens": 192440,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian sensation novel told in realist third-person prose, matching the base register.",
+      "source_manifest": "manifest.csv row pg7893.txt: author and title from that row; manifest tokens=192440; recomputed tokens=192440 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 1895,
+      "author": "Wilkie Collins",
+      "title": "Armadale",
+      "tokens": 359443,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian sensation novel told in realist third-person prose, matching the base register.",
+      "source_manifest": "manifest.csv row pg1895.txt: author and title from that row; manifest tokens=359443; recomputed tokens=359443 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 43092,
+      "author": "Wilkie Collins",
+      "title": "The Dead Secret",
+      "tokens": 178060,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Victorian mystery novel told in realist third-person prose, matching the base register.",
+      "source_manifest": "manifest.csv row pg43092.txt: author and title from that row; manifest tokens=178060; recomputed tokens=178060 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 3067,
+      "author": "Charles Reade",
+      "title": "Hard Cash",
+      "tokens": 325889,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Mid-Victorian realist novel in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg3067.txt: author and title from that row; manifest tokens=325889; recomputed tokens=325889 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 2870,
+      "author": "Henry James",
+      "title": "Washington Square",
+      "tokens": 78803,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Late-nineteenth-century novel of domestic manners, prose register close to the base corpus.",
+      "source_manifest": "manifest.csv row pg2870.txt: author and title from that row; manifest tokens=78803; recomputed tokens=78803 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    },
+    {
+      "ebook_id": 4412,
+      "author": "George Meredith",
+      "title": "The Ordeal of Richard Feverel, Complete",
+      "tokens": 208670,
+      "role": "train",
+      "tier": "extra",
+      "inclusion_reason": "Mid-Victorian realist novel in the prose register of the base corpus.",
+      "source_manifest": "manifest.csv row pg4412.txt: author and title from that row; manifest tokens=208670; recomputed tokens=208670 via nwlm.data.clean_gutenberg_text + tokenize; values match."
+    }
+  ],
+  "held_out": [
+    {
+      "ebook_id": 105,
+      "author": "Jane Austen",
+      "title": "Persuasion",
+      "tokens": 98138,
+      "role": "test",
+      "sha256": "64ffb821b9e9eb1040c103a44c28893c94ebe33ffbb911288b5022efaecbfefc",
+      "bytes": 497555,
+      "mtime_utc": "2026-10-25T15:16:59.557630Z",
+      "integrity_policy": "Read-only baseline: this file must not be deleted, moved or rewritten. Any mismatch between sha256, bytes or mtime_utc and this record is an integrity failure; downstream vocabulary construction must fail closed.",
+      "note": "Held-out Test-OOD book; never enters vocabulary construction, training stream, validation or id-split evaluation.",
+      "source_manifest": "computed from data/books/pg105.txt; no manifest row; author and title from code/nwlm/config.py BOOKS."
+    },
+    {
+      "ebook_id": 1400,
+      "author": "Charles Dickens",
+      "title": "Great Expectations",
+      "tokens": 227048,
+      "role": "test",
+      "sha256": "9a637118af8e953e9764ec603d9b0a032883384d465acac2e27966a80cf1c6f8",
+      "bytes": 1058204,
+      "mtime_utc": "2026-10-25T15:17:02.815768Z",
+      "integrity_policy": "Read-only baseline: this file must not be deleted, moved or rewritten. Any mismatch between sha256, bytes or mtime_utc and this record is an integrity failure; downstream vocabulary construction must fail closed.",
+      "note": "Held-out Test-OOD book; never enters vocabulary construction, training stream, validation or id-split evaluation.",
+      "source_manifest": "computed from data/books/pg1400.txt; no manifest row; author and title from code/nwlm/config.py BOOKS."
+    }
+  ],
+  "summary": {
+    "train_books": 38,
+    "base_books": 8,
+    "extra_books": 30,
+    "train_tokens_total": 8490323,
+    "held_out_books": 2
+  }
+}

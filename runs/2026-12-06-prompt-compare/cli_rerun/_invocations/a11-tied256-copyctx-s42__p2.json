@@ -1,0 +1,88 @@
+{
+  "checkpoint": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt",
+  "variant": "both",
+  "prompt": "pip was a young orphan",
+  "top5": [
+    {
+      "word": "young",
+      "probability": 0.2053
+    },
+    {
+      "word": ",",
+      "probability": 0.1729
+    },
+    {
+      "word": ".",
+      "probability": 0.1253
+    },
+    {
+      "word": "!",
+      "probability": 0.0575
+    },
+    {
+      "word": ";",
+      "probability": 0.0545
+    }
+  ],
+  "mean_p_generate": 0.9082876682281494,
+  "copy_diagnostic": {
+    "argmax_position": 3,
+    "surface_token": "young",
+    "decoded_token": "young",
+    "weight": 0.8600189685821533
+  },
+  "continuation": {
+    "text": "young man . he had a young man , and he had a great deal of good - humour , and had been a very good man , and had",
+    "full_text": "pip was a young orphan young man . he had a young man , and he had a great deal of good - humour , and had been a very good man , and had",
+    "continuation_tokens": [
+      "young",
+      "man",
+      ".",
+      "he",
+      "had",
+      "a",
+      "young",
+      "man",
+      ",",
+      "and",
+      "he",
+      "had",
+      "a",
+      "great",
+      "deal",
+      "of",
+      "good",
+      "-",
+      "humour",
+      ",",
+      "and",
+      "had",
+      "been",
+      "a",
+      "very",
+      "good",
+      "man",
+      ",",
+      "and",
+      "had"
+    ]
+  },
+  "command": [
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\code\\predict.py",
+    "--checkpoint",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a11-tied256-copyctx-s42\\checkpoints\\both.pt",
+    "--prompt",
+    "pip was a young orphan",
+    "--device",
+    "cuda",
+    "--generate",
+    "--max-len",
+    "30",
+    "--temperature",
+    "0.0",
+    "--top-k",
+    "0",
+    "--json",
+    "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-06-prompt-compare\\cli_rerun\\_invocations\\a11-tied256-copyctx-s42__p2.json"
+  ]
+}

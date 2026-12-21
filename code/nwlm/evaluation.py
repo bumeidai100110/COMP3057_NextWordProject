@@ -181,7 +181,9 @@ def evaluate_model(
                                     .indices.eq(target.unsqueeze(1))
                                     .any(dim=1)
                                 )
-                            ).sum().item()
+                            )
+                            .sum()
+                            .item()
                         ),
                     )
 
@@ -195,12 +197,10 @@ def evaluate_model(
                     int(
                         (
                             mask
-                            & (
-                                log_probs.topk(5, dim=1)
-                                .indices.eq(target.unsqueeze(1))
-                                .any(dim=1)
-                            )
-                        ).sum().item()
+                            & (log_probs.topk(5, dim=1).indices.eq(target.unsqueeze(1)).any(dim=1))
+                        )
+                        .sum()
+                        .item()
                     ),
                 )
 
@@ -209,21 +209,14 @@ def evaluate_model(
             subsets["oov_context"].update(
                 per_loss[context_mask].sum().item(),
                 int(context_mask.sum().item()),
+                int((context_mask & (log_probs.argmax(1) == target)).sum().item()),
                 int(
                     (
                         context_mask
-                        & (log_probs.argmax(1) == target)
-                    ).sum().item()
-                ),
-                int(
-                    (
-                        context_mask
-                        & (
-                            log_probs.topk(5, dim=1)
-                            .indices.eq(target.unsqueeze(1))
-                            .any(dim=1)
-                        )
-                    ).sum().item()
+                        & (log_probs.topk(5, dim=1).indices.eq(target.unsqueeze(1)).any(dim=1))
+                    )
+                    .sum()
+                    .item()
                 ),
             )
 
@@ -232,28 +225,19 @@ def evaluate_model(
             subsets["oov_target"].update(
                 per_loss[target_mask].sum().item(),
                 int(target_mask.sum().item()),
+                int((target_mask & (log_probs.argmax(1) == target)).sum().item()),
                 int(
                     (
                         target_mask
-                        & (log_probs.argmax(1) == target)
-                    ).sum().item()
-                ),
-                int(
-                    (
-                        target_mask
-                        & (
-                            log_probs.topk(5, dim=1)
-                            .indices.eq(target.unsqueeze(1))
-                            .any(dim=1)
-                        )
-                    ).sum().item()
+                        & (log_probs.topk(5, dim=1).indices.eq(target.unsqueeze(1)).any(dim=1))
+                    )
+                    .sum()
+                    .item()
                 ),
             )
 
     result = overall.result()
-    result["subsets"] = {
-        name: accumulator.result() for name, accumulator in subsets.items()
-    }
+    result["subsets"] = {name: accumulator.result() for name, accumulator in subsets.items()}
     result["freq_coverage"] = {"covered": bucket_covered, "total": overall.n}
     return result
 
@@ -278,7 +262,7 @@ def evaluate_copy_oov(
     accumulator = Accumulator()
 
     for batch in loader:
-        context, target, target_raw, context_raw, _ = batch
+        context, target, target_raw, context_raw = batch[0], batch[1], batch[2], batch[3]
         context = context.to(device)
         _, aux = model.forward_with_aux(context)
         p_generate = aux["p_generate"].detach().cpu()
@@ -310,8 +294,7 @@ def evaluate_copy_oov(
             p_vocab_extended = torch.zeros(len(extended_tokens))
             p_vocab_extended[: vocab.vocab_size] = p_vocab[index]
             p_next = (
-                p_generate[index] * p_vocab_extended
-                + (1.0 - p_generate[index]) * p_copy_extended
+                p_generate[index] * p_vocab_extended + (1.0 - p_generate[index]) * p_copy_extended
             )
 
             target_id = extended_to_id[target_word]
@@ -370,22 +353,14 @@ def evaluate_mention_positions(
                     per_loss[index].item(),
                     1,
                     int(predictions[index].item() == target[index].item()),
-                    int(
-                        bool(
-                            (top5[index] == target[index]).any().item()
-                        )
-                    ),
+                    int(bool((top5[index] == target[index]).any().item())),
                 )
             elif word in early_tokens:
                 early.update(
                     per_loss[index].item(),
                     1,
                     int(predictions[index].item() == target[index].item()),
-                    int(
-                        bool(
-                            (top5[index] == target[index]).any().item()
-                        )
-                    ),
+                    int(bool((top5[index] == target[index]).any().item())),
                 )
 
     return {
@@ -453,10 +428,7 @@ def generation_metrics(texts: list[list[str]]) -> dict:
         "mean_length": sum(lengths) / len(lengths),
         "distinct_1": sum(distinct_n(text, 1) for text in texts) / len(texts),
         "distinct_2": sum(distinct_n(text, 2) for text in texts) / len(texts),
-        "repeated_4gram": sum(repeated_ngram_ratio(text, 4) for text in texts)
-        / len(texts),
-        "unk_rate": sum(text.count("<unk>") for text in texts)
-        / max(sum(lengths), 1),
-        "pad_rate": sum(text.count("<pad>") for text in texts)
-        / max(sum(lengths), 1),
+        "repeated_4gram": sum(repeated_ngram_ratio(text, 4) for text in texts) / len(texts),
+        "unk_rate": sum(text.count("<unk>") for text in texts) / max(sum(lengths), 1),
+        "pad_rate": sum(text.count("<pad>") for text in texts) / max(sum(lengths), 1),
     }

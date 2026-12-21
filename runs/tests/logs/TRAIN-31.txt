@@ -1,0 +1,65 @@
+TRAIN-31 — A2 AWD arm: relaunch after fix, paused on user instruction (2026-12-02)
+===================================================================================
+
+Arm: A2-awd (D-0035 rung 2), on top of the A1 tied model.
+Run dir: runs/2026-12-02-arch-a2-awd
+Selector: selection_4500000.json (23 extra + base 8 = 4,626,029 tokens, PROTO-11 residual 0)
+Contract: variant both, seed 42, early-stop metric all, cooldown below 70, 1950 MHz
+clock lock, cuDNN LSTM backend (default), 30-epoch budget.
+
+Architecture switches (A1 plus):
+--weight-drop 0.50 --embedding-dropout 0.10 --variational-dropout 0.10 --nt-asgd
+--randomized-bptt --ar-weight 2.0 --tar-weight 1.0
+
+First attempt crash (before this relaunch)
+------------------------------------------
+RuntimeError: Trying to backward through the graph a second time, first batch.
+Root cause: WeightDrop wrote the post-dropout non-leaf tensor into the LSTM
+weight_hh parameter slots and did not restore the raw leaf Parameter after the
+forward returned; on the second batch the cuDNN forward reused graph nodes that
+had already been traversed by the first backward. train.py performs one
+loss.backward() per batch; AR/TAR are merged into the same loss; there is no
+gradient accumulation and no separate auxiliary backward.
+Fix: WeightDrop.forward uses try/finally to write the raw leaf Parameter back
+into the parameter slots after the forward returns; the dropped tensor stays
+alive under the saved autograd graph. Design and spec were NOT changed:
+randomized BPTT and AR/TAR are retained.
+Verification: real config, real corpus, three consecutive batches passed
+(loss 9.6905 / 9.3878 / 9.5887, weight_hh all leaves, gradients non-zero).
+
+Relaunch outcome (this attempt)
+--------------------------------
+Relaunched detached after the fix. Epochs completed:
+  Epoch 01: train 19.7813 | val 19.4503 | word ppl 2,381,652.9920 | 6m 59s
+  Epoch 02: train 17.6332 | val  5.2560 | word ppl 345.4200       | 6m 58s
+  Epoch 03: train  5.0532 | val  4.7885 | word ppl 202.8700       | 7m 08s
+  Epoch 04: train  4.7973 | val  4.6794 | word ppl 182.0600       | 6m 52s
+The arm was paused on user instruction mid epoch 05 (last logged batch
+05/36134). Retained checkpoints: epoch_01.pt, epoch_02.pt, epoch_03.pt,
+epoch_04.pt. There is no both.pt, no results metrics, no token-loss dumps and
+no completed thermal record.
+
+Resume (deferred, not run this round)
+-------------------------------------
+Preconditions: same selection_4500000.json; seed 42; variant both; early-stop
+metric all; cooldown below 70; 1950 MHz lock released on exit; cuDNN default.
+Resume leg is recorded as a continuation, not a reproduction (D-0031: cuDNN
+keeps the between-layer dropout mask in a per-GPU cache that no state_dict
+carries).
+
+Command:
+  python code/train.py --variant both --seed 42 --early-stop-metric all
+    --tie-weights --weight-drop 0.5 --embedding-dropout 0.1
+    --variational-dropout 0.1 --nt-asgd --randomized-bptt --ar-weight 2.0
+    --tar-weight 1.0 --extra-train-ids 2432,1895,29890,4537,63569,7118,82,2590,219,1709,599,2664,3067,28629,917,153,40882,1438,4313,969,2021,720,946
+    --extra-data-dir data\candidates\_cache
+    --output-dir runs\2026-12-02-arch-a2-awd\checkpoints
+    --results-dir runs\2026-12-02-arch-a2-awd\results
+    --resume runs\2026-12-02-arch-a2-awd\checkpoints\epoch_04.pt
+
+Cleanup
+-------
+The 1950 MHz clock lock was released; GPU fell back to the idle clock and idle
+utilisation; no training or wrapper process remains. No commit, no push.
+
+Status: PAUSED, resumable. Not a PASS or FAIL architecture verdict.

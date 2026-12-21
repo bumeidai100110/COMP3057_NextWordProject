@@ -1,0 +1,455 @@
+{
+  "round": "T-0028 preflight A15-A19, read-only; no training, no clock lock",
+  "data_contract": {
+    "subset_sha_prefix": "e8f8d36e",
+    "manifest_sha_prefix": "521d0fbc",
+    "vocab_size": 28181,
+    "splits": {
+      "train_tokens": 3396125,
+      "val_tokens": 424514,
+      "test_id_tokens": 826139,
+      "test_ood_tokens": 554267
+    },
+    "parity_vs_a01": "ok for all five arms; 13 parity fields matched"
+  },
+  "arms": [
+    {
+      "arm_id": "A15_tied256_basic_s42",
+      "run_dir": "runs/2026-12-03-corpus-v2/a15-tied256-basic-s42",
+      "args": [
+        "--variant",
+        "basic",
+        "--seed",
+        "42",
+        "--early-stop-metric",
+        "all",
+        "--epochs",
+        "30",
+        "--num-workers",
+        "0",
+        "--hidden-dim",
+        "256",
+        "--context-len",
+        "32",
+        "--tied-output-init",
+        "uniform_01",
+        "--tie-weights",
+        "--subset-file",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+        "--corpus-manifest",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+        "--vocab-file",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+        "--min-freq",
+        "4",
+        "--output-dir",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a15-tied256-basic-s42\\checkpoints",
+        "--results-dir",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a15-tied256-basic-s42\\results"
+      ],
+      "expected_params_declared": null,
+      "overall": "fail",
+      "levels": {
+        "contract": {
+          "ok": true,
+          "detail": "variant=basic tied=True embed=256 hidden=256 seed=42 expected_params=9479190"
+        },
+        "data": {
+          "ok": true,
+          "detail": "V=28181 train_tokens=3396125 val_tokens=424514 test_id_tokens=826139 test_ood_tokens=554267 manifest=521d0fbc6f9790b0 subset=e8f8d36ef6e5c4f5"
+        },
+        "parity": {
+          "ok": true,
+          "detail": "config parity vs A01 (context_len, embed_dim, hidden_dim, num_layers, dropout, attention_heads, batch_size, lr, weight_decay, grad_clip, patience, epochs, num_workers); exempt: tie_weights, use_attention, use_copy"
+        },
+        "model": {
+          "ok": false,
+          "detail": "total=8295189 anchor=9479190 losses=[10.234391, 10.205745, 10.17714] breakdown={'embedding': 7214336, 'lstm': 1052672, 'readout': 0, 'copy_head': 0, 'output': 0, 'output_bias': 28181, 'doc_gate': 0, 'interlayer': 0, 'lemma_head': 0, 'lemma_embedding': 0, 'form_head': 0, 'other': 0} | problems: total params 8295189 != anchor 9479190"
+        }
+      },
+      "model_total": 8295189,
+      "model_anchor": 9479190,
+      "breakdown": {
+        "embedding": 7214336,
+        "lstm": 1052672,
+        "readout": 0,
+        "copy_head": 0,
+        "output": 0,
+        "output_bias": 28181,
+        "doc_gate": 0,
+        "interlayer": 0,
+        "lemma_head": 0,
+        "lemma_embedding": 0,
+        "form_head": 0,
+        "other": 0
+      },
+      "resource_level_executed": false
+    },
+    {
+      "arm_id": "A16_tied256_attn_s42",
+      "run_dir": "runs/2026-12-03-corpus-v2/a16-tied256-attn-s42",
+      "args": [
+        "--variant",
+        "attn",
+        "--seed",
+        "42",
+        "--early-stop-metric",
+        "all",
+        "--epochs",
+        "30",
+        "--num-workers",
+        "0",
+        "--hidden-dim",
+        "256",
+        "--context-len",
+        "32",
+        "--tied-output-init",
+        "uniform_01",
+        "--tie-weights",
+        "--subset-file",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+        "--corpus-manifest",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+        "--vocab-file",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+        "--min-freq",
+        "4",
+        "--output-dir",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a16-tied256-attn-s42\\checkpoints",
+        "--results-dir",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a16-tied256-attn-s42\\results"
+      ],
+      "expected_params_declared": null,
+      "overall": "fail",
+      "levels": {
+        "contract": {
+          "ok": true,
+          "detail": "variant=attn tied=True embed=256 hidden=256 seed=42 expected_params=9479190"
+        },
+        "data": {
+          "ok": true,
+          "detail": "V=28181 train_tokens=3396125 val_tokens=424514 test_id_tokens=826139 test_ood_tokens=554267 manifest=521d0fbc6f9790b0 subset=e8f8d36ef6e5c4f5"
+        },
+        "parity": {
+          "ok": true,
+          "detail": "config parity vs A01 (context_len, embed_dim, hidden_dim, num_layers, dropout, attention_heads, batch_size, lr, weight_decay, grad_clip, patience, epochs, num_workers); exempt: tie_weights, use_attention, use_copy"
+        },
+        "model": {
+          "ok": false,
+          "detail": "total=9150741 anchor=9479190 losses=[10.825492, 9.546374, 8.414597] breakdown={'embedding': 7214336, 'lstm': 1052672, 'readout': 855552, 'copy_head': 0, 'output': 0, 'output_bias': 28181, 'doc_gate': 0, 'interlayer': 0, 'lemma_head': 0, 'lemma_embedding': 0, 'form_head': 0, 'other': 0} | problems: total params 9150741 != anchor 9479190"
+        }
+      },
+      "model_total": 9150741,
+      "model_anchor": 9479190,
+      "breakdown": {
+        "embedding": 7214336,
+        "lstm": 1052672,
+        "readout": 855552,
+        "copy_head": 0,
+        "output": 0,
+        "output_bias": 28181,
+        "doc_gate": 0,
+        "interlayer": 0,
+        "lemma_head": 0,
+        "lemma_embedding": 0,
+        "form_head": 0,
+        "other": 0
+      },
+      "resource_level_executed": false
+    },
+    {
+      "arm_id": "A17_tied256_copy_s42",
+      "run_dir": "runs/2026-12-03-corpus-v2/a17-tied256-copy-s42",
+      "args": [
+        "--variant",
+        "copy",
+        "--seed",
+        "42",
+        "--early-stop-metric",
+        "all",
+        "--epochs",
+        "30",
+        "--num-workers",
+        "0",
+        "--hidden-dim",
+        "256",
+        "--context-len",
+        "32",
+        "--tied-output-init",
+        "uniform_01",
+        "--tie-weights",
+        "--subset-file",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+        "--corpus-manifest",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+        "--vocab-file",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+        "--min-freq",
+        "4",
+        "--output-dir",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a17-tied256-copy-s42\\checkpoints",
+        "--results-dir",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a17-tied256-copy-s42\\results"
+      ],
+      "expected_params_declared": null,
+      "overall": "fail",
+      "levels": {
+        "contract": {
+          "ok": true,
+          "detail": "variant=copy tied=True embed=256 hidden=256 seed=42 expected_params=9479190"
+        },
+        "data": {
+          "ok": true,
+          "detail": "V=28181 train_tokens=3396125 val_tokens=424514 test_id_tokens=826139 test_ood_tokens=554267 manifest=521d0fbc6f9790b0 subset=e8f8d36ef6e5c4f5"
+        },
+        "parity": {
+          "ok": true,
+          "detail": "config parity vs A01 (context_len, embed_dim, hidden_dim, num_layers, dropout, attention_heads, batch_size, lr, weight_decay, grad_clip, patience, epochs, num_workers); exempt: tie_weights, use_attention, use_copy"
+        },
+        "model": {
+          "ok": false,
+          "detail": "total=8623638 anchor=9479190 losses=[10.941548, 10.877524, 10.815746] breakdown={'embedding': 7214336, 'lstm': 1052672, 'readout': 0, 'copy_head': 328449, 'output': 0, 'output_bias': 28181, 'doc_gate': 0, 'interlayer': 0, 'lemma_head': 0, 'lemma_embedding': 0, 'form_head': 0, 'other': 0} | problems: total params 8623638 != anchor 9479190"
+        }
+      },
+      "model_total": 8623638,
+      "model_anchor": 9479190,
+      "breakdown": {
+        "embedding": 7214336,
+        "lstm": 1052672,
+        "readout": 0,
+        "copy_head": 328449,
+        "output": 0,
+        "output_bias": 28181,
+        "doc_gate": 0,
+        "interlayer": 0,
+        "lemma_head": 0,
+        "lemma_embedding": 0,
+        "form_head": 0,
+        "other": 0
+      },
+      "resource_level_executed": false
+    },
+    {
+      "arm_id": "A18_tied256_basic_interlyr_s42",
+      "run_dir": "runs/2026-12-03-corpus-v2/a18-tied256-basic-interlyr-s42",
+      "args": [
+        "--variant",
+        "basic",
+        "--seed",
+        "42",
+        "--early-stop-metric",
+        "all",
+        "--epochs",
+        "30",
+        "--num-workers",
+        "0",
+        "--hidden-dim",
+        "256",
+        "--context-len",
+        "32",
+        "--tied-output-init",
+        "uniform_01",
+        "--tie-weights",
+        "--interlayer-attn",
+        "--subset-file",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+        "--corpus-manifest",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+        "--vocab-file",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+        "--min-freq",
+        "4",
+        "--output-dir",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a18-tied256-basic-interlyr-s42\\checkpoints",
+        "--results-dir",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a18-tied256-basic-interlyr-s42\\results"
+      ],
+      "expected_params_declared": null,
+      "overall": "fail",
+      "levels": {
+        "contract": {
+          "ok": true,
+          "detail": "variant=basic tied=True embed=256 hidden=256 seed=42 expected_params=9479190"
+        },
+        "data": {
+          "ok": true,
+          "detail": "V=28181 train_tokens=3396125 val_tokens=424514 test_id_tokens=826139 test_ood_tokens=554267 manifest=521d0fbc6f9790b0 subset=e8f8d36ef6e5c4f5"
+        },
+        "parity": {
+          "ok": true,
+          "detail": "config parity vs A01 (context_len, embed_dim, hidden_dim, num_layers, dropout, attention_heads, batch_size, lr, weight_decay, grad_clip, patience, epochs, num_workers); exempt: tie_weights, use_attention, use_copy"
+        },
+        "model": {
+          "ok": false,
+          "detail": "total=8426262 anchor=9479190 losses=[10.244149, 10.217461, 10.19142] breakdown={'embedding': 7214336, 'lstm': 1052672, 'readout': 0, 'copy_head': 0, 'output': 0, 'output_bias': 28181, 'doc_gate': 0, 'interlayer': 131073, 'lemma_head': 0, 'lemma_embedding': 0, 'form_head': 0, 'other': 0} | problems: total params 8426262 != anchor 9479190"
+        }
+      },
+      "model_total": 8426262,
+      "model_anchor": 9479190,
+      "breakdown": {
+        "embedding": 7214336,
+        "lstm": 1052672,
+        "readout": 0,
+        "copy_head": 0,
+        "output": 0,
+        "output_bias": 28181,
+        "doc_gate": 0,
+        "interlayer": 131073,
+        "lemma_head": 0,
+        "lemma_embedding": 0,
+        "form_head": 0,
+        "other": 0
+      },
+      "resource_level_executed": false
+    },
+    {
+      "arm_id": "A19_untied256_basic_s42",
+      "run_dir": "runs/2026-12-03-corpus-v2/a19-untied256-basic-s42",
+      "args": [
+        "--variant",
+        "basic",
+        "--seed",
+        "42",
+        "--early-stop-metric",
+        "all",
+        "--epochs",
+        "30",
+        "--num-workers",
+        "0",
+        "--hidden-dim",
+        "256",
+        "--context-len",
+        "32",
+        "--tied-output-init",
+        "uniform_01",
+        "--embed-dim",
+        "256",
+        "--subset-file",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\subsets\\half_4245162_seed42.json",
+        "--corpus-manifest",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\manifest_v2.json",
+        "--vocab-file",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\data\\corpus\\vocab_mf4.json",
+        "--min-freq",
+        "4",
+        "--output-dir",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a19-untied256-basic-s42\\checkpoints",
+        "--results-dir",
+        "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-03-corpus-v2\\a19-untied256-basic-s42\\results"
+      ],
+      "expected_params_declared": 15509525,
+      "overall": "ok",
+      "levels": {
+        "contract": {
+          "ok": true,
+          "detail": "variant=basic tied=False embed=256 hidden=256 seed=42 expected_params=15509525"
+        },
+        "data": {
+          "ok": true,
+          "detail": "V=28181 train_tokens=3396125 val_tokens=424514 test_id_tokens=826139 test_ood_tokens=554267 manifest=521d0fbc6f9790b0 subset=e8f8d36ef6e5c4f5"
+        },
+        "parity": {
+          "ok": true,
+          "detail": "config parity vs A01 (context_len, embed_dim, hidden_dim, num_layers, dropout, attention_heads, batch_size, lr, weight_decay, grad_clip, patience, epochs, num_workers); exempt: tie_weights, use_attention, use_copy"
+        },
+        "model": {
+          "ok": true,
+          "detail": "total=15509525 anchor=15509525 losses=[10.269335, 10.162087, 10.059119] breakdown={'embedding': 7214336, 'lstm': 1052672, 'readout': 0, 'copy_head': 0, 'output': 7242517, 'output_bias': 0, 'doc_gate': 0, 'interlayer': 0, 'lemma_head': 0, 'lemma_embedding': 0, 'form_head': 0, 'other': 0}"
+        },
+        "resource": {
+          "ok": true,
+          "detail": "lock_mhz=1900 free=19.30 GB | standbyidle=disabled ac=0s dc=0s (registry+powercfg:64a64f24-65b9-4b56-befd-5ec1eaced9b3) | hibernateidle=disabled ac=0s dc=0s (registry+powercfg:64a64f24-65b9-4b56-befd-5ec1eaced9b3) | videoidle=disabled ac=0s dc=0s (registry+powercfg:64a64f24-65b9-4b56-befd-5ec1eaced9b3) | lidaction=disabled ac=0s dc=0s (registry+powercfg:64a64f24-65b9-4b56-befd-5ec1eaced9b3) | screensaver=disabled active=0 timeout=0s (registry:HKCU\\Control Panel\\Desktop) | thermal: warn=78C crit=85C window=6 hits=3 grace=900s cooldown=3 samples<70C"
+        }
+      },
+      "model_total": 15509525,
+      "model_anchor": 15509525,
+      "breakdown": {
+        "embedding": 7214336,
+        "lstm": 1052672,
+        "readout": 0,
+        "copy_head": 0,
+        "output": 7242517,
+        "output_bias": 0,
+        "doc_gate": 0,
+        "interlayer": 0,
+        "lemma_head": 0,
+        "lemma_embedding": 0,
+        "form_head": 0,
+        "other": 0
+      },
+      "resource_level_executed": true
+    }
+  ],
+  "reconciliation": {
+    "i1_a16_plus_a17_minus_a15": {
+      "expression": "A16 + A17 - A15",
+      "value": 9479190,
+      "expected": 9479190,
+      "holds": true
+    },
+    "i2_a18_minus_a15": {
+      "expression": "A18 - A15",
+      "value": 131073,
+      "expected_interlayer_delta": 131073,
+      "holds": true
+    },
+    "i3_a19_minus_a15": {
+      "expression": "A19 - A15",
+      "value": 7214336,
+      "expected_untied_output_matrix": 7214336,
+      "holds": true
+    },
+    "a01_minus_a15": {
+      "expression": "A01 - A15",
+      "value": 1184001,
+      "expected_readout_plus_copy": 1184001,
+      "holds": true
+    },
+    "a02_minus_a01": {
+      "expression": "A02 - A01",
+      "value": 7214336,
+      "expected_untied_output_matrix": 7214336,
+      "holds": true
+    }
+  },
+  "expected_params_for_enqueue": {
+    "A15_tied256_basic_s42": 8295189,
+    "A16_tied256_attn_s42": 9150741,
+    "A17_tied256_copy_s42": 8623638,
+    "A18_tied256_basic_interlyr_s42": 8426262,
+    "A19_untied256_basic_s42": 15509525,
+    "note": "measured totals; do not reuse A01/A02 both-variant anchors"
+  },
+  "env": {
+    "gpu": {
+      "sm_clock_mhz": 270,
+      "mem_clock_mhz": 405,
+      "temperature_c": 56.61,
+      "memory_used_mib": 1740,
+      "memory_total_mib": 12282,
+      "power_draw_w": 7.58,
+      "note": "idle; no GPU clock lock applied this round"
+    },
+    "d_free_gb": 19.3,
+    "residual_python": [
+      {
+        "pid": 34612,
+        "owner": "t26-code pytest",
+        "command": "python -m pytest code/tests -q -p no:cacheprovider --junit-xml=...t26_r8_junit.xml",
+        "action": "left running; not this round's preflight subprocess"
+      },
+      {
+        "pid": 14852,
+        "owner": "code-unit thermal-log test",
+        "command": "gpu_thermal_log.py wrapper over a fake train under Temp; label PAUSE-METRICS-TEST",
+        "action": "left running; writes only under %Temp%"
+      },
+      {
+        "pid": 10716,
+        "owner": "code-unit thermal-log test",
+        "command": "fake_train.py companion of pid 14852 under %Temp%",
+        "action": "left running"
+      }
+    ]
+  }
+}

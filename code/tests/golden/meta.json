@@ -1,0 +1,58 @@
+{
+  "git_head": "93998d69d499afaac2e4478fcc446e32b464d1b8",
+  "dirty": true,
+  "toolchain": {
+    "python": "3.13.0",
+    "torch": "2.7.1+cu118",
+    "cuda": "11.8",
+    "cudnn": "90100",
+    "cuda_available": "True"
+  },
+  "fixed_seed": 42,
+  "steps": 50,
+  "variants": [
+    "basic",
+    "attn",
+    "copy",
+    "both"
+  ],
+  "synthetic": {
+    "vocab": 16,
+    "hidden": 8,
+    "embed": 8,
+    "layers": 2,
+    "batch": 4,
+    "context": 6
+  },
+  "checkpoints": {
+    "baseline_untied_both": {
+      "path": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-28-b3-20books-retry6\\checkpoints\\both.pt",
+      "status": "loaded",
+      "missing": [],
+      "unexpected": [],
+      "vocab_size": 10624
+    },
+    "a1_tied_both": {
+      "path": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-12-02-arch-a1-tie\\checkpoints\\both.pt",
+      "status": "loaded",
+      "missing": [],
+      "unexpected": [],
+      "vocab_size": 10624
+    },
+    "m2_basic": {
+      "path": "D:\\Desktop\\作业\\COMP3057\\3057Project\\runs\\2026-11-26-morph\\checkpoints\\m2.pt",
+      "status": "loaded",
+      "missing": [],
+      "unexpected": [
+        "form_head.0.bias",
+        "form_head.0.weight",
+        "form_head.2.bias",
+        "form_head.2.weight",
+        "lemma_embedding.weight",
+        "lemma_head.bias",
+        "lemma_head.weight"
+      ],
+      "vocab_size": 10624
+    }
+  }
+}
