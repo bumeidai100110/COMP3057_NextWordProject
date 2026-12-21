@@ -8,21 +8,19 @@ on:
     branches: [main]
 
 jobs:
-  gate-g0:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
-      - name: Identity for gate checks
+          python-version: "3.12"
+      - name: Install CPU dependencies
         run: |
-          git config user.email "ci@example.com"
-          git config user.name "ci"
-      - name: G0 gate
-        env:
-          AGENTOPS_GIT: git
-          AGENTOPS_PYTHON: python
-        run: python code/tools/agentops.py gate g0
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install numpy matplotlib pytest
+      - name: Syntax check core package
+        run: python -m compileall -q code/nwlm code/train.py code/predict.py code/evaluate_decode.py code/report_metrics.py
+      - name: Run core CPU unit tests
+        run: pytest code/tests/test_phase2_upgrades.py code/tests/test_predict_cli.py code/tests/test_weight_tying.py code/tests/test_copy_aux_loss.py -q
